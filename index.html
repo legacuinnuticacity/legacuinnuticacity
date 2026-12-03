@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestione Calcetto Amici</title>
+    <style>
+        :root {
+            --primary: #27ae60;
+            --secondary: #2c3e50;
+            --danger: #e74c3c;
+            --youtube: #ff0000;
+            --light: #ecf0f1;
+            --title-bg: #1e293b;
+            --title-color: #ffffff;
+            --title-border: #27ae60;
+            --font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --base-font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-family);
+            font-size: var(--base-font-size);
+            margin: 0;
+            padding: 20px;
+            background-color: var(--light);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--secondary);
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Logo fisso in alto a sinistra su tutte le schermate */
+        .top-brand-bar {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.94);
+            padding: 6px 12px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .brand-logo-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        .brand-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .brand-title-text {
+            font-weight: bold;
+            font-size: 0.95em;
+            color: var(--secondary);
+            white-space: nowrap;
+        }
+
+        .main-wrapper {
+            padding-top: 56px;
+        }
+
+        h1, h2, h3 { text-align: center; font-family: var(--font-family); }
+        h1 { font-size: 1.9em; margin: 0; }
+        h2 { font-size: 1.45em; }
+        h3 { font-size: 1.15em; }
+
+        /* Box colorato sotto la scritta centrale Calcetto Manager */
+        .title-banner-wrapper {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .page-title {
+            display: inline-block;
+            background: var(--title-bg);
+            color: var(--title-color);
+            padding: 10px 24px;
+            border-radius: 12px;
+            border-bottom: 4px solid var(--title-border);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+        }
+
+        .nav { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        button, .btn-link, .file-label, select { font-family: var(--font-family); padding: 10px 15px; border: none; border-radius: 5px; background: var(--secondary); color: white; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; font-size: 0.9em; }
+        select { background: white; color: var(--secondary); border: 1px solid #ccc; }
+        button:hover, .btn-link:hover, .file-label:hover { opacity: 0.9; }
+        button.active { background: var(--primary); }
+        button.danger { background: var(--danger); }
+        .btn-youtube { background: var(--youtube); }
+        .card { background: rgba(255, 255, 255, 0.96); padding: 15px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.14); margin-bottom: 20px; max-width: 1050px; margin-left: auto; margin-right: auto; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.95em; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; vertical-align: middle; }
+        th { background-color: #f8f9fa; }
+        .admin-controls { display: flex; align-items: center; gap: 6px; }
+        .admin-btn { padding: 5px 9px; font-size: 0.85em; }
+        .hidden { display: none; }
+        .pin-box { max-width: 300px; margin: 20px auto; text-align: center; }
+        .pin-input { font-family: var(--font-family); padding: 10px; font-size: 1.15em; width: 140px; text-align: center; border: 2px solid #ccc; border-radius: 5px; margin-bottom: 10px; }
+        .error-msg { color: var(--danger); font-size: 0.9em; margin-top: 8px; }
+
+        /* Stili Avatar Giocatore */
+        .avatar-col { width: 56px; text-align: center; }
+        .player-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); background: #e0e0e0; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; color: #7f8c8d; overflow: hidden; }
+        .avatar-edit-wrapper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .photo-upload-btn { font-size: 0.75em; padding: 3px 6px; background: #34495e; color: white; border-radius: 4px; cursor: pointer; display: inline-block; }
+
+        /* Stili Configurazione Badge nell'Admin */
+        .badge-config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-top: 10px; }
+        .badge-config-card { background: white; border: 1px solid #dcdcdc; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+        .badge-config-card input[type="text"] { font-family: var(--font-family); width: 100%; box-sizing: border-box; padding: 5px 7px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.8em; text-align: center; font-weight: bold; }
+
+        /* Stili Classifica Badge (5 box foto + counter) */
+        .badges-row { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+        .badge-slot-box { min-width: 78px; background: #fffdf5; border: 1px solid #f0e2b6; border-radius: 8px; padding: 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .badge-img-box { width: 46px; height: 46px; border-radius: 6px; background: #fff3cd; border: 1px solid #ffe69c; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 22px; }
+        .badge-img-box img { width: 100%; height: 100%; object-fit: contain; }
+        .badge-slot-label { font-size: 0.7em; font-weight: bold; color: #6c5200; white-space: nowrap; max-width: 74px; overflow: hidden; text-overflow: ellipsis; }
+        .badge-counter-val { font-size: 0.95em; font-weight: bold; color: var(--secondary); }
+        .badge-admin-steps { display: flex; gap: 4px; }
+        .badge-step-btn { padding: 2px 7px; font-size: 0.8em; border-radius: 4px; }
+
+        /* Stili Video YouTube */
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #000; margin-top: 15px; }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+        .video-list { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+        .video-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8f9fa; border-radius: 6px; border: 1px solid #e0e0e0; }
+        .input-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+        .input-group input[type="text"], .input-group input[type="url"] { font-family: var(--font-family); font-size: 0.95em; padding: 8px; flex: 1; min-width: 160px; border: 1px solid #ccc; border-radius: 4px; }
+        .admin-box { margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 6px; border: 1px solid #e0e0e0; overflow-x: auto; }
+        .bg-preview-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .bg-thumb { width: 96px; height: 54px; border-radius: 6px; border: 1px solid #ccc; background: #e9ecef; object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 0.75em; color: #666; overflow: hidden; }
+        .font-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .font-size-group { display: flex; align-items: center; gap: 8px; }
+
+        @media (max-width: 600px) {
+            .top-brand-bar {
+                position: static;
+                margin-bottom: 12px;
+                justify-content: flex-start;
+            }
+            .main-wrapper {
+                padding-top: 0;
+            }
+            .page-title {
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGO FISSO IN ALTO A SINISTRA -->
+    <div class="top-brand-bar">
+        <div id="top-logo-box" class="brand-logo-box">⚽</div>
+       
+    </div>
+
+    <div class="main-wrapper">
+        <div class="title-banner-wrapper">
+            <h1 class="page-title">LEGA CUINNUTI CA CITY</h1>
+        </div>
+
+        <div class="nav">
+            <button class="nav-btn active" onclick="showSection('home', this)">Canale Youtube</button>
+            <button class="nav-btn" onclick="showSection('ranking', this)">Classifica</button>
+            <button class="nav-btn" onclick="showSection('badges', this)">Badge</button>
+            <button class="nav-btn" onclick="showSection('admin', this)">Pannello Amministrazione 🔒</button>
+        </div>
+
+        <!-- HOME SECTION (VIDEO PARTITE & CANALE) -->
+        <div id="home" class="section card">
+            <h2>🎥 Guarda tutte le nostre partite su YouTube 🎥</h2>
+            <div style="text-align: center; margin-bottom: 15px;">
+                <a id="channel-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube">
+                    ▶ Vai al Canale YouTube
+                </a>
+            </div>
+
+            <div id="featured-video-container">
+                <h3 id="featured-video-title" style="margin-bottom: 5px;">ISCRIVITI AL CANALE E LASCIA UN MI PIACE A TUTTI I VIDEO</h3>
+                <div id="video-player-box" class="video-wrapper hidden">
+                    <iframe id="youtube-iframe" src="" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div id="video-history" class="video-list"></div>
+        </div>
+
+        <!-- RANKING SECTION -->
+        <div id="ranking" class="section card hidden">
+            <h2>Classifica Giocatori</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th class="avatar-col">Foto</th>
+                        <th>Giocatore</th>
+                        <th>Partite giocate</th>
+                        <th>Gol</th>
+                        <th>Assist</th>
+                    </tr>
+                </thead>
+                <tbody id="ranking-body"></tbody>
+            </table>
+        </div>
+
+        <!-- BADGES SECTION (CLASSIFICA BADGE CON 5 BOX FOTO + COUNTER) -->
+        <div id="badges" class="section card hidden">
+            <h2>Badge Accumulati</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th class="avatar-col">Foto</th>
+                        <th>Giocatore</th>
+                        <th>Badge (5)</th>
+                    </tr>
+                </thead>
+                <tbody id="badges-ranking-body"></tbody>
+            </table>
+        </div>
+
+        <!-- ADMIN SECTION (PROTETTA DA PIN) -->
+        <div id="admin" class="section card hidden">
+            <div id="admin-login" class="pin-box">
+                <h3>Accesso Riservato Admin</h3>
+                <p>Inserisci il PIN per gestire i dati:</p>
+                <input type="password" id="pin-input" class="pin-input" placeholder="PIN" maxlength="8" onkeyup="if(event.key==='Enter') checkPin()">
+                <br>
+                <button onclick="checkPin()">Invio</button>
+                <div id="pin-error" class="error-msg hidden">PIN errato. Riprova.</div>
+            </div>
+
+            <div id="admin-content" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <h2 style="margin: 0;">Pannello Gestione</h2>
+                    <button class="danger" onclick="lockAdmin()">Esci</button>
+                </div>
+
+                <!-- LOGO PERSONALIZZATO -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">Logo in Alto a Sinistra</h3>
+                    <div class="bg-preview-box">
+                        <div id="logo-thumb" class="bg-thumb">⚽</div>
+                        <label class="file-label" for="logo-image-input" style="background: #34495e;">Carica Logo</label>
+                        <input type="file" id="logo-image-input" accept="image/*" class="hidden" onchange="changeLogoImage(this)">
+                        <button class="admin-btn danger" onclick="resetLogoImage()">Rimuovi Logo</button>
+                    </div>
+                </div>
+
+                <!-- FONT E DIMENSIONE TESTO -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">Font e Dimensione del sito</h3>
+                    <div class="font-controls">
+                        <label for="font-family-select" style="font-size: 0.9em; font-weight: bold;">Font:</label>
+                        <select id="font-family-select" onchange="changeFontFamily(this.value)">
+                            <option value='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'>Sans Pulito (Predefinito)</option>
+                            <option value='"Trebuchet MS", "Segoe UI", sans-serif'>Sportivo / Bold</option>
+                            <option value='Verdana, Geneva, sans-serif'>Largo / Leggibile</option>
+                            <option value='Georgia, "Times New Roman", serif'>Classico / Editoriale</option>
+                            <option value='"Courier New", Courier, monospace'>Tabellare / Monospace</option>
+                        </select>
+
+                        <div class="font-size-group">
+                            <label for="font-size-range" style="font-size: 0.9em; font-weight: bold;">Dimensione:</label>
+                            <input type="range" id="font-size-range" min="14" max="20" step="1" value="16" oninput="changeFontSize(this.value)">
+                            <span id="font-size-label" style="font-weight: bold; min-width: 42px;">16px</span>
+                        </div>
+
+                        <button class="admin-btn" onclick="resetFontSettings()">Ripristina</button>
+                    </div>
+                </div>
+
+                <!-- SFONDO PAGINA -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">Sfondo Pagina Personalizzato</h3>
+                    <div class="bg-preview-box">
+                        <div id="bg-thumb" class="bg-thumb">Default</div>
+                        <label class="file-label" for="bg-image-input" style="background: #34495e;">🖼️ Carica Sfondo</label>
+                        <input type="file" id="bg-image-input" accept="image/*" class="hidden" onchange="changeBackgroundImage(this)">
+                        <button class="admin-btn danger" onclick="resetBackgroundImage()">Ripristina Sfondo</button>
+                    </div>
+                </div>
+
+                <!-- GESTIONE FOTO E NOMI DEI 5 BADGE -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">Gestione dei Badge</h3>
+                    <div id="badge-config-grid" class="badge-config-grid"></div>
+                </div>
+
+                <!-- GESTIONE YOUTUBE -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">Gestione Canale YouTube</h3>
+
+                    <label style="font-size: 0.85em; font-weight: bold;">Link del tuo Canale YouTube:</label>
+                    <div class="input-group" style="margin-top: 4px;">
+                        <input type="url" id="channel-url-input" placeholder="https://www.youtube.com/@TuoCanale">
+                        <button onclick="saveChannelUrl()">Salva Canale</button>
+                    </div>
+
+
+                    <div id="admin-video-list" class="video-list"></div>
+                </div>
+
+                <!-- GESTIONE GIOCATORI E COUNTER BADGE -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">Gestione Giocatori e statistiche </h3>
+                    <div class="input-group">
+                        <input type="text" id="new-player-name" placeholder="Nome nuovo giocatore">
+                        <label class="file-label" for="new-player-photo" style="background: #34495e;">📷 Scegli Foto</label>
+                        <input type="file" id="new-player-photo" accept="image/*" class="hidden" onchange="updateFileLabel(this)">
+                        <button onclick="addPlayer()">Aggiungi Giocatore</button>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="avatar-col">Foto</th>
+                                <th>Giocatore</th>
+                                <th>Partite giocate</th>
+                                <th>Gol</th>
+                                <th>Assist</th>
+                                <th>Badge (5)</th>
+                                <th>Rimuovi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // IMPOSTA QUI IL TUO PIN PERSONALE
+        const ADMIN_PIN = "1234";
+        let isAdminUnlocked = false;
+
+        const DEFAULT_FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+        const DEFAULT_FONT_SIZE = 16;
+
+        const DEFAULT_BADGES = [
+            { key: "b1", label: "MVP", icon: "🥇", img: "" },
+            { key: "b2", label: "Assistman", icon: "🎯", img: "" },
+            { key: "b3", label: "Best Goal", icon: "🔥", img: "" },
+            { key: "b4", label: "Portiere", icon: "🧤", img: "" },
+            { key: "b5", label: "Goleador", icon: "👑", img: "" }
+        ];
+
+        function defaultBadgeCounts() {
+            return { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 };
+        }
+
+        let state = JSON.parse(localStorage.getItem('calcettoState')) || {
+            players: [
+                { id: 1, name: "Mario", photo: "", matches: 4, goals: 5, assists: 3, badgeCounts: { b1: 1, b2: 0, b3: 0, b4: 0, b5: 0 } },
+                { id: 2, name: "Luigi", photo: "", matches: 4, goals: 2, assists: 6, badgeCounts: { b1: 0, b2: 1, b3: 0, b4: 0, b5: 0 } }
+            ],
+            badges: DEFAULT_BADGES.map(b => ({ ...b })),
+            bgImage: "",
+            logoImage: "",
+            fontFamily: DEFAULT_FONT_FAMILY,
+            fontSize: DEFAULT_FONT_SIZE,
+            channelUrl: "https://www.youtube.com",
+            videos: []
+        };
+
+        if (!state.videos) state.videos = [];
+        if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
+        if (typeof state.bgImage !== 'string') state.bgImage = "";
+        if (typeof state.logoImage !== 'string') state.logoImage = "";
+        if (typeof state.fontFamily !== 'string' || !state.fontFamily) state.fontFamily = DEFAULT_FONT_FAMILY;
+        if (typeof state.fontSize !== 'number' || state.fontSize < 12 || state.fontSize > 26) state.fontSize = DEFAULT_FONT_SIZE;
+        if (!Array.isArray(state.badges) || state.badges.length !== 5) {
+            state.badges = DEFAULT_BADGES.map(b => ({ ...b }));
+        }
+        state.players.forEach(p => {
+            if (typeof p.matches !== 'number') p.matches = 0;
+            if (!p.badgeCounts) p.badgeCounts = defaultBadgeCounts();
+            state.badges.forEach(slot => {
+                if (typeof p.badgeCounts[slot.key] !== 'number') p.badgeCounts[slot.key] = 0;
+            });
+        });
+
+        let selectedVideoIndex = 0;
+
+        function saveState() {
+            try {
+                localStorage.setItem('calcettoState', JSON.stringify(state));
+                updateUI();
+            } catch (e) {
+                alert("Spazio di memoria esaurito! Prova a usare immagini più leggere o a rimuovere vecchi elementi.");
+            }
+        }
+
+        function applyLogoUI() {
+            const topBox = document.getElementById('top-logo-box');
+            const thumb = document.getElementById('logo-thumb');
+            if (state.logoImage) {
+                topBox.innerHTML = `<img src="${state.logoImage}" alt="Logo">`;
+                if (thumb) thumb.innerHTML = `<img src="${state.logoImage}" alt="Logo" style="width:100%;height:100%;object-fit:contain;">`;
+            } else {
+                topBox.innerHTML = "⚽";
+                if (thumb) thumb.innerHTML = "⚽";
+            }
+        }
+
+        function changeLogoImage(input) {
+            if (!isAdminUnlocked || !input.files || !input.files[0]) return;
+            resizeImage(input.files[0], (imgData) => {
+                state.logoImage = imgData;
+                input.value = '';
+                saveState();
+            }, 160, 160, 0.9, 'image/png');
+        }
+
+        function resetLogoImage() {
+            if (!isAdminUnlocked) return;
+            state.logoImage = "";
+            saveState();
+        }
+
+        function applyFontUI() {
+            document.documentElement.style.setProperty('--font-family', state.fontFamily);
+            document.documentElement.style.setProperty('--base-font-size', `${state.fontSize}px`);
+
+            const selectEl = document.getElementById('font-family-select');
+            const rangeEl = document.getElementById('font-size-range');
+            const labelEl = document.getElementById('font-size-label');
+
+            if (selectEl) {
+                const matchOption = Array.from(selectEl.options).find(opt => opt.value === state.fontFamily);
+                if (matchOption) selectEl.value = state.fontFamily;
+            }
+            if (rangeEl) rangeEl.value = state.fontSize;
+            if (labelEl) labelEl.innerText = `${state.fontSize}px`;
+        }
+
+        function changeFontFamily(newFont) {
+            if (!isAdminUnlocked || !newFont) return;
+            state.fontFamily = newFont;
+            saveState();
+        }
+
+        function changeFontSize(newSize) {
+            if (!isAdminUnlocked) return;
+            const parsed = parseInt(newSize, 10);
+            if (!Number.isNaN(parsed)) {
+                state.fontSize = parsed;
+                saveState();
+            }
+        }
+
+        function resetFontSettings() {
+            if (!isAdminUnlocked) return;
+            state.fontFamily = DEFAULT_FONT_FAMILY;
+            state.fontSize = DEFAULT_FONT_SIZE;
+            saveState();
+        }
+
+        function showSection(sectionId, btnElement) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            btnElement.classList.add('active');
+        }
+
+        function checkPin() {
+            const input = document.getElementById('pin-input').value;
+            const errorMsg = document.getElementById('pin-error');
+            if (input === ADMIN_PIN) {
+                isAdminUnlocked = true;
+                document.getElementById('pin-input').value = '';
+                errorMsg.classList.add('hidden');
+                document.getElementById('admin-login').classList.add('hidden');
+                document.getElementById('admin-content').classList.remove('hidden');
+                document.getElementById('channel-url-input').value = state.channelUrl;
+                applyFontUI();
+                applyLogoUI();
+            } else {
+                errorMsg.classList.remove('hidden');
+            }
+        }
+
+        function lockAdmin() {
+            isAdminUnlocked = false;
+            document.getElementById('admin-content').classList.add('hidden');
+            document.getElementById('admin-login').classList.remove('hidden');
+        }
+
+        function resizeImage(file, callback, maxWidth = 140, maxHeight = 140, quality = 0.85, mime = 'image/png') {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    let targetW = maxWidth;
+                    let targetH = maxHeight;
+
+                    if (maxWidth !== maxHeight) {
+                        const scale = Math.min(maxWidth / img.width, maxHeight / img.height, 1);
+                        targetW = Math.max(1, Math.round(img.width * scale));
+                        targetH = Math.max(1, Math.round(img.height * scale));
+                    }
+
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                    const ctx = canvas.getContext('2d');
+
+                    if (maxWidth === maxHeight) {
+                        const minSide = Math.min(img.width, img.height);
+                        const sx = (img.width - minSide) / 2;
+                        const sy = (img.height - minSide) / 2;
+                        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, targetW, targetH);
+                    } else {
+                        ctx.drawImage(img, 0, 0, targetW, targetH);
+                    }
+
+                    callback(canvas.toDataURL(mime, quality));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateFileLabel(input) {
+            const label = document.querySelector('label[for="new-player-photo"]');
+            label.innerText = input.files && input.files[0] ? "✅ Foto pronta" : "📷 Scegli Foto";
+        }
+
+        function changeBackgroundImage(input) {
+            if (!isAdminUnlocked || !input.files || !input.files[0]) return;
+            resizeImage(input.files[0], (imgData) => {
+                state.bgImage = imgData;
+                input.value = '';
+                saveState();
+            }, 1280, 720, 0.75, 'image/jpeg');
+        }
+
+        function resetBackgroundImage() {
+            if (!isAdminUnlocked) return;
+            state.bgImage = "";
+            saveState();
+        }
+
+        function applyBackgroundUI() {
+            const thumb = document.getElementById('bg-thumb');
+            if (state.bgImage) {
+                document.body.style.backgroundImage = `url("${state.bgImage}")`;
+                if (thumb) thumb.innerHTML = `<img src="${state.bgImage}" alt="Sfondo" style="width:100%;height:100%;object-fit:cover;">`;
+            } else {
+                document.body.style.backgroundImage = "";
+                if (thumb) thumb.innerHTML = "Default";
+            }
+        }
+
+        function changeBadgeImage(badgeKey, input) {
+            if (!isAdminUnlocked || !input.files || !input.files[0]) return;
+            resizeImage(input.files[0], (imgData) => {
+                const badge = state.badges.find(b => b.key === badgeKey);
+                if (badge) {
+                    badge.img = imgData;
+                    saveState();
+                }
+            }, 150, 150);
+        }
+
+        function renameBadge(badgeKey, newLabel) {
+            if (!isAdminUnlocked) return;
+            const badge = state.badges.find(b => b.key === badgeKey);
+            if (badge) {
+                badge.label = newLabel.trim() || badge.label;
+                try {
+                    localStorage.setItem('calcettoState', JSON.stringify(state));
+                    refreshPublicAndTables();
+                } catch (e) {}
+            }
+        }
+
+        function extractYouTubeId(url) {
+            const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+            const match = url.match(regExp);
+            return match ? match[1] : null;
+        }
+
+        function saveChannelUrl() {
+            if (!isAdminUnlocked) return;
+            const url = document.getElementById('channel-url-input').value.trim();
+            if (url) {
+                state.channelUrl = url;
+                saveState();
+                alert("Link del canale aggiornato!");
+            }
+        }
+
+        function addVideo() {
+            if (!isAdminUnlocked) return;
+            const titleInput = document.getElementById('new-video-title');
+            const urlInput = document.getElementById('new-video-url');
+            const videoId = extractYouTubeId(urlInput.value.trim());
+
+            if (!videoId) {
+                alert("Inserisci un link YouTube valido (es. https://www.youtube.com/watch?v=... o https://youtu.be/...)");
+                return;
+            }
+
+            const title = titleInput.value.trim() || "Partita di Calcetto";
+            state.videos.unshift({
+                id: Date.now(),
+                title: title,
+                videoId: videoId,
+                url: urlInput.value.trim()
+            });
+
+            selectedVideoIndex = 0;
+            titleInput.value = '';
+            urlInput.value = '';
+            saveState();
+        }
+
+        function deleteVideo(videoId) {
+            if (!isAdminUnlocked) return;
+            state.videos = state.videos.filter(v => v.id !== videoId);
+            selectedVideoIndex = 0;
+            saveState();
+        }
+
+        function selectVideo(index) {
+            selectedVideoIndex = index;
+            updateUI();
+        }
+
+        function addPlayer() {
+            if (!isAdminUnlocked) return;
+            const nameInput = document.getElementById('new-player-name');
+            const photoInput = document.getElementById('new-player-photo');
+            const name = nameInput.value.trim();
+            if (!name) return;
+
+            const finalizeAdd = (photoData) => {
+                state.players.push({
+                    id: Date.now(),
+                    name: name,
+                    photo: photoData,
+                    matches: 0,
+                    goals: 0,
+                    assists: 0,
+                    badgeCounts: defaultBadgeCounts()
+                });
+                nameInput.value = '';
+                photoInput.value = '';
+                updateFileLabel(photoInput);
+                saveState();
+            };
+
+            if (photoInput.files && photoInput.files[0]) {
+                resizeImage(photoInput.files[0], finalizeAdd, 120, 120);
+            } else {
+                finalizeAdd("");
+            }
+        }
+
+        function changePlayerPhoto(playerId, input) {
+            if (!isAdminUnlocked || !input.files || !input.files[0]) return;
+            resizeImage(input.files[0], (photoData) => {
+                const player = state.players.find(p => p.id === playerId);
+                if (player) {
+                    player.photo = photoData;
+                    saveState();
+                }
+            }, 120, 120);
+        }
+
+        function removePlayer(playerId) {
+            if (!isAdminUnlocked) return;
+            const player = state.players.find(p => p.id === playerId);
+            if (!player) return;
+            if (confirm(`Vuoi davvero rimuovere ${player.name} e le sue statistiche?`)) {
+                state.players = state.players.filter(p => p.id !== playerId);
+                saveState();
+            }
+        }
+
+        function updateStat(playerId, stat, delta) {
+            if (!isAdminUnlocked) return;
+            const player = state.players.find(p => p.id === playerId);
+            if (player) {
+                if (stat === 'matches') player.matches = Math.max(0, player.matches + delta);
+                if (stat === 'goals') player.goals = Math.max(0, player.goals + delta);
+                if (stat === 'assists') player.assists = Math.max(0, player.assists + delta);
+                saveState();
+            }
+        }
+
+        function updateBadgeCount(playerId, badgeKey, delta) {
+            if (!isAdminUnlocked) return;
+            const player = state.players.find(p => p.id === playerId);
+            if (player) {
+                const current = player.badgeCounts[badgeKey] || 0;
+                player.badgeCounts[badgeKey] = Math.max(0, current + delta);
+                saveState();
+            }
+        }
+
+        function getTotalBadges(player) {
+            return state.badges.reduce((sum, slot) => sum + (player.badgeCounts[slot.key] || 0), 0);
+        }
+
+        function renderAvatar(photoUrl, name) {
+            if (photoUrl) {
+                return `<img src="${photoUrl}" alt="${name}" class="player-avatar">`;
+            }
+            return `<div class="player-avatar">👤</div>`;
+        }
+
+        function renderBadgeVisual(slot) {
+            if (slot.img) {
+                return `<img src="${slot.img}" alt="${slot.label}">`;
+            }
+            return `<span>${slot.icon}</span>`;
+        }
+
+        function renderBadgeConfigGrid() {
+            const grid = document.getElementById('badge-config-grid');
+            grid.innerHTML = '';
+            state.badges.forEach(slot => {
+                grid.innerHTML += `
+                    <div class="badge-config-card">
+                        <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
+                        <input type="text" value="${slot.label}" onchange="renameBadge('${slot.key}', this.value)" title="Nome badge">
+                        <label class="photo-upload-btn" for="badge-img-${slot.key}">📷 Carica Foto</label>
+                        <input type="file" id="badge-img-${slot.key}" accept="image/*" class="hidden" onchange="changeBadgeImage('${slot.key}', this)">
+                    </div>
+                `;
+            });
+        }
+
+        function refreshPublicAndTables() {
+            applyLogoUI();
+            applyFontUI();
+            applyBackgroundUI();
+            document.getElementById('channel-btn').href = state.channelUrl || "https://www.youtube.com";
+
+            const titleEl = document.getElementById('featured-video-title');
+            const playerBox = document.getElementById('video-player-box');
+            const iframe = document.getElementById('youtube-iframe');
+            const historyBox = document.getElementById('video-history');
+
+            if (state.videos.length > 0) {
+                const current = state.videos[selectedVideoIndex] || state.videos[0];
+                titleEl.innerText = current.title;
+                playerBox.classList.remove('hidden');
+                const embedUrl = `https://www.youtube.com/embed/${current.videoId}`;
+                if (iframe.src !== embedUrl) {
+                    iframe.src = embedUrl;
+                }
+
+                historyBox.innerHTML = state.videos.length > 1 ? '<h4 style="margin-bottom:5px;">Altri video caricati:</h4>' : '';
+                state.videos.forEach((v, idx) => {
+                    if (idx !== selectedVideoIndex) {
+                        historyBox.innerHTML += `
+                            <div class="video-item">
+                                <span>🎬 ${v.title}</span>
+                                <button class="admin-btn" onclick="selectVideo(${idx})">Guarda</button>
+                            </div>
+                        `;
+                    }
+                });
+            } else {
+                titleEl.innerText = "ISCRIVITI AL CANALE E LASCIA UN MI PIACE A TUTTI I VIDEO";
+                playerBox.classList.add('hidden');
+                iframe.src = "";
+                historyBox.innerHTML = "";
+            }
+
+            const adminVideoList = document.getElementById('admin-video-list');
+            adminVideoList.innerHTML = '';
+            state.videos.forEach(v => {
+                adminVideoList.innerHTML += `
+                    <div class="video-item">
+                        <span><strong>${v.title}</strong></span>
+                        <button class="admin-btn danger" onclick="deleteVideo(${v.id})">Elimina</button>
+                    </div>
+                `;
+            });
+
+            // Classifica Giocatori
+            const rankingBody = document.getElementById('ranking-body');
+            rankingBody.innerHTML = '';
+            const sortedPlayers = [...state.players].sort((a, b) => (b.goals + b.assists) - (a.goals + a.assists));
+            sortedPlayers.forEach(p => {
+                rankingBody.innerHTML += `
+                    <tr>
+                        <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
+                        <td><strong>${p.name}</strong></td>
+                        <td>${p.matches}</td>
+                        <td>${p.goals}</td>
+                        <td>${p.assists}</td>
+                    </tr>
+                `;
+            });
+
+            // Classifica Bacheca Badge (Foto, Giocatore, 5 box badge con counter)
+            const badgesRankingBody = document.getElementById('badges-ranking-body');
+            badgesRankingBody.innerHTML = '';
+            const sortedByBadges = [...state.players].sort((a, b) => getTotalBadges(b) - getTotalBadges(a));
+            sortedByBadges.forEach(p => {
+                const slotsHtml = state.badges.map(slot => {
+                    const count = p.badgeCounts[slot.key] || 0;
+                    return `
+                        <div class="badge-slot-box">
+                            <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
+                            <div class="badge-slot-label">${slot.label}</div>
+                            <div class="badge-counter-val">${count}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                badgesRankingBody.innerHTML += `
+                    <tr>
+                        <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
+                        <td><strong>${p.name}</strong></td>
+                        <td>
+                            <div class="badges-row">${slotsHtml}</div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // Tabella Giocatori Admin
+            const adminBody = document.getElementById('admin-body');
+            adminBody.innerHTML = '';
+            state.players.forEach(p => {
+                const badgeCountersHtml = state.badges.map(slot => {
+                    const count = p.badgeCounts[slot.key] || 0;
+                    return `
+                        <div class="badge-slot-box">
+                            <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
+                            <div class="badge-slot-label">${slot.label}</div>
+                            <div class="badge-counter-val">${count}</div>
+                            <div class="badge-admin-steps">
+                                <button class="badge-step-btn" onclick="updateBadgeCount(${p.id}, '${slot.key}', -1)">-</button>
+                                <button class="badge-step-btn" onclick="updateBadgeCount(${p.id}, '${slot.key}', 1)">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                adminBody.innerHTML += `
+                    <tr>
+                        <td class="avatar-col">
+                            <div class="avatar-edit-wrapper">
+                                ${renderAvatar(p.photo, p.name)}
+                                <label class="photo-upload-btn" for="photo-${p.id}">Foto</label>
+                                <input type="file" id="photo-${p.id}" accept="image/*" class="hidden" onchange="changePlayerPhoto(${p.id}, this)">
+                            </div>
+                        </td>
+                        <td><strong>${p.name}</strong></td>
+                        <td>
+                            <div class="admin-controls">
+                                <button class="admin-btn" onclick="updateStat(${p.id}, 'matches', -1)">-</button>
+                                <span>${p.matches}</span>
+                                <button class="admin-btn" onclick="updateStat(${p.id}, 'matches', 1)">+</button>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="admin-controls">
+                                <button class="admin-btn" onclick="updateStat(${p.id}, 'goals', -1)">-</button>
+                                <span>${p.goals}</span>
+                                <button class="admin-btn" onclick="updateStat(${p.id}, 'goals', 1)">+</button>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="admin-controls">
+                                <button class="admin-btn" onclick="updateStat(${p.id}, 'assists', -1)">-</button>
+                                <span>${p.assists}</span>
+                                <button class="admin-btn" onclick="updateStat(${p.id}, 'assists', 1)">+</button>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="badges-row">${badgeCountersHtml}</div>
+                        </td>
+                        <td>
+                            <button class="admin-btn danger" onclick="removePlayer(${p.id})">✕</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function updateUI() {
+            renderBadgeConfigGrid();
+            refreshPublicAndTables();
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>

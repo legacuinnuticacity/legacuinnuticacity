@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lega Cuinnuti Ca City</title>
+    <title>Gestione Calcetto Amici</title>
     <style>
         :root {
             --primary: #27ae60;
@@ -168,7 +168,6 @@
     <!-- LOGO FISSO IN ALTO A SINISTRA -->
     <div class="top-brand-bar">
         <div id="top-logo-box" class="brand-logo-box">⚽</div>
-       
     </div>
 
     <div class="main-wrapper">
@@ -312,13 +311,12 @@
                         <button onclick="saveChannelUrl()">Salva Canale</button>
                     </div>
 
-
                     <div id="admin-video-list" class="video-list"></div>
                 </div>
 
                 <!-- GESTIONE GIOCATORI E COUNTER BADGE -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Giocatori e statistiche </h3>
+                    <h3 style="margin-top: 0;">Gestione Giocatori e statistiche</h3>
                     <div class="input-group">
                         <input type="text" id="new-player-name" placeholder="Nome nuovo giocatore">
                         <label class="file-label" for="new-player-photo" style="background: #34495e;">📷 Scegli Foto</label>
@@ -354,35 +352,55 @@
         const DEFAULT_FONT_SIZE = 16;
 
         const DEFAULT_BADGES = [
-            { key: "b1", label: "MVP", icon: "🥇", img: "" },
-            { key: "b2", label: "Assistman", icon: "🎯", img: "" },
-            { key: "b3", label: "Best Goal", icon: "🔥", img: "" },
-            { key: "b4", label: "Portiere", icon: "🧤", img: "" },
-            { key: "b5", label: "Goleador", icon: "👑", img: "" }
+            { key: "b1", label: "MVP", icon: "🥇", img: "150x150.png" },
+            { key: "b2", label: "Assistman", icon: "🎯", img: "150x150 - Copia (2).png" },
+            { key: "b3", label: "Best Goal", icon: "🔥", img: "150x150 - Copia (2) - Copia.png" },
+            { key: "b4", label: "Portiere", icon: "🧤", img: "150x150 - Copia (3) - Copia.png" },
+            { key: "b5", label: "Goleador", icon: "👑", img: "150x150 - Copia (5) - Copia.png" }
         ];
 
-        function defaultBadgeCounts() {
-            return { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 };
-        }
-
-        let state = JSON.parse(localStorage.getItem('calcettoState')) || {
+        const INITIAL_STATE = {
             players: [
-                { id: 1, name: "Mario", photo: "", matches: 4, goals: 5, assists: 3, badgeCounts: { b1: 1, b2: 0, b3: 0, b4: 0, b5: 0 } },
-                { id: 2, name: "Luigi", photo: "", matches: 4, goals: 2, assists: 6, badgeCounts: { b1: 0, b2: 1, b3: 0, b4: 0, b5: 0 } }
+                { id: 1, name: "Ciccio 1", photo: "Ciccio 1.png", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+                { id: 2, name: "Crnigoj", photo: "", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+                { id: 3, name: "Cristian Grande", photo: "Cristian Grande.png", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+                { id: 4, name: "Gabri", photo: "Gabri.png", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+                { id: 5, name: "Giacomo", photo: "Giacomo.png", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+                { id: 6, name: "Josè", photo: "Jose.png", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+                { id: 7, name: "Karim", photo: "Karim.png", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+                { id: 8, name: "Nasti", photo: "Nasty.png", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+                { id: 9, name: "Nicolas", photo: "Nicolas.png", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+                { id: 10, name: "Paolo", photo: "Paolo.png", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+                { id: 11, name: "Peppe", photo: "Peppe.png", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+                { id: 12, name: "Piruso", photo: "Piluso.png", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } }
             ],
             badges: DEFAULT_BADGES.map(b => ({ ...b })),
-            bgImage: "",
-            logoImage: "",
+            bgImage: "Gemini_Generated_Image_e4qblve4qblve4qb.jpg",
+            logoImage: "1024x1024.png",
             fontFamily: DEFAULT_FONT_FAMILY,
             fontSize: DEFAULT_FONT_SIZE,
             channelUrl: "https://www.youtube.com",
             videos: []
         };
 
+        function assetUrl(pathOrData) {
+            if (!pathOrData) return "";
+            if (pathOrData.startsWith("data:") || pathOrData.startsWith("http://") || pathOrData.startsWith("https://")) {
+                return pathOrData;
+            }
+            return encodeURI(pathOrData);
+        }
+
+        function defaultBadgeCounts() {
+            return { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 };
+        }
+
+        let state = JSON.parse(localStorage.getItem('calcettoState')) || JSON.parse(JSON.stringify(INITIAL_STATE));
+
         if (!state.videos) state.videos = [];
         if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
-        if (typeof state.bgImage !== 'string') state.bgImage = "";
-        if (typeof state.logoImage !== 'string') state.logoImage = "";
+        if (typeof state.bgImage !== 'string') state.bgImage = INITIAL_STATE.bgImage;
+        if (typeof state.logoImage !== 'string') state.logoImage = INITIAL_STATE.logoImage;
         if (typeof state.fontFamily !== 'string' || !state.fontFamily) state.fontFamily = DEFAULT_FONT_FAMILY;
         if (typeof state.fontSize !== 'number' || state.fontSize < 12 || state.fontSize > 26) state.fontSize = DEFAULT_FONT_SIZE;
         if (!Array.isArray(state.badges) || state.badges.length !== 5) {
@@ -410,9 +428,10 @@
         function applyLogoUI() {
             const topBox = document.getElementById('top-logo-box');
             const thumb = document.getElementById('logo-thumb');
-            if (state.logoImage) {
-                topBox.innerHTML = `<img src="${state.logoImage}" alt="Logo">`;
-                if (thumb) thumb.innerHTML = `<img src="${state.logoImage}" alt="Logo" style="width:100%;height:100%;object-fit:contain;">`;
+            const src = assetUrl(state.logoImage);
+            if (src) {
+                topBox.innerHTML = `<img src="${src}" alt="Logo">`;
+                if (thumb) thumb.innerHTML = `<img src="${src}" alt="Logo" style="width:100%;height:100%;object-fit:contain;">`;
             } else {
                 topBox.innerHTML = "⚽";
                 if (thumb) thumb.innerHTML = "⚽";
@@ -559,9 +578,10 @@
 
         function applyBackgroundUI() {
             const thumb = document.getElementById('bg-thumb');
-            if (state.bgImage) {
-                document.body.style.backgroundImage = `url("${state.bgImage}")`;
-                if (thumb) thumb.innerHTML = `<img src="${state.bgImage}" alt="Sfondo" style="width:100%;height:100%;object-fit:cover;">`;
+            const src = assetUrl(state.bgImage);
+            if (src) {
+                document.body.style.backgroundImage = `url("${src}")`;
+                if (thumb) thumb.innerHTML = `<img src="${src}" alt="Sfondo" style="width:100%;height:100%;object-fit:cover;">`;
             } else {
                 document.body.style.backgroundImage = "";
                 if (thumb) thumb.innerHTML = "Default";
@@ -721,15 +741,17 @@
         }
 
         function renderAvatar(photoUrl, name) {
-            if (photoUrl) {
-                return `<img src="${photoUrl}" alt="${name}" class="player-avatar">`;
+            const src = assetUrl(photoUrl);
+            if (src) {
+                return `<img src="${src}" alt="${name}" class="player-avatar">`;
             }
             return `<div class="player-avatar">👤</div>`;
         }
 
         function renderBadgeVisual(slot) {
-            if (slot.img) {
-                return `<img src="${slot.img}" alt="${slot.label}">`;
+            const src = assetUrl(slot.img);
+            if (src) {
+                return `<img src="${src}" alt="${slot.label}">`;
             }
             return `<span>${slot.icon}</span>`;
         }

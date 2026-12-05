@@ -192,7 +192,7 @@
         .video-list { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
         .video-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8f9fa; border-radius: 6px; border: 1px solid #e0e0e0; }
         .input-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
-        .input-group input[type="text"], .input-group input[type="url"], .input-group input[type="password"] { font-family: var(--font-family); font-size: 0.95em; padding: 8px; flex: 1; min-width: 150px; border: 1px solid #ccc; border-radius: 4px; }
+        .input-group input[type="text"], .input-group input[type="url"] { font-family: var(--font-family); font-size: 0.95em; padding: 8px; flex: 1; min-width: 150px; border: 1px solid #ccc; border-radius: 4px; }
         .admin-box { margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 6px; border: 1px solid #e0e0e0; overflow-x: auto; }
         .bg-preview-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .bg-thumb { width: 96px; height: 54px; border-radius: 6px; border: 1px solid #ccc; background: #e9ecef; object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 0.75em; color: #666; overflow: hidden; }
@@ -353,12 +353,11 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                     <h2 style="margin: 0;">Pannello Gestione</h2>
                     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                        <button type="button" onclick="copyStateJson()">📋 Copia JSON</button>
-                        <button type="button" class="success" onclick="publishToGitHub()">🚀 Pubblica su GitHub</button>
+                        <button type="button" class="success" onclick="copyStateJson()">📋 Copia JSON</button>
                         <button type="button" class="danger" onclick="lockAdmin()">Blocca Admin</button>
                     </div>
                 </div>
-                <div id="github-sync-feedback" class="sync-feedback" style="text-align: right; margin-top: 6px;"></div>
+                <div id="json-copy-feedback" class="sync-feedback" style="text-align: right; margin-top: 6px;"></div>
 
                 <div id="json-preview-wrap" class="json-box hidden">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap;">
@@ -366,25 +365,6 @@
                         <button type="button" class="admin-btn" onclick="hideJsonPreview()">Chiudi box</button>
                     </div>
                     <textarea id="json-preview-textarea" class="json-textarea" readonly></textarea>
-                </div>
-
-                <!-- PUBBLICAZIONE AUTOMATICA SU GITHUB (state.json) -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Aggiornamento Condiviso per Tutti (GitHub state.json)</h3>
-                    <p style="font-size: 0.85em; color: #475569; margin-top: 0;">
-                        Puoi usare <strong>Copia JSON</strong> per incollarlo a mano in <code>state.json</code> su GitHub senza token, oppure compilare i campi qui sotto per pubblicarlo con un clic. Se carichi un file <code>.mp4</code> nella cartella del repo su GitHub, scrivi il suo nome esatto in <code>fileName</code> dentro <code>state.json</code>.
-                    </p>
-                    <div class="input-group">
-                        <input type="text" id="gh-owner" placeholder="Utente o Organizzazione GitHub">
-                        <input type="text" id="gh-repo" placeholder="Nome Repository">
-                        <input type="text" id="gh-path" placeholder="Percorso file (es. state.json)">
-                        <input type="password" id="gh-token" placeholder="Fine-Grained Token (Contents: Read/Write)">
-                    </div>
-                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <button type="button" onclick="saveGitHubConfig()">Salva Dati Repo</button>
-                        <button type="button" class="success" onclick="publishToGitHub()">🚀 Pubblica su GitHub</button>
-                        <button type="button" class="admin-btn danger" onclick="clearGitHubToken()">Cancella Token</button>
-                    </div>
                 </div>
 
                 <!-- GESTIONE FORMAZIONE (2 BOX FOTO) -->
@@ -609,55 +589,6 @@
             return trimmed;
         }
 
-        function getGitHubConfig() {
-            try {
-                return JSON.parse(localStorage.getItem('calcettoGitHubConfig')) || {
-                    owner: "",
-                    repo: "",
-                    path: "state.json",
-                    token: ""
-                };
-            } catch (e) {
-                return { owner: "", repo: "", path: "state.json", token: "" };
-            }
-        }
-
-        function fillGitHubInputs() {
-            const cfg = getGitHubConfig();
-            const ownerEl = document.getElementById('gh-owner');
-            const repoEl = document.getElementById('gh-repo');
-            const pathEl = document.getElementById('gh-path');
-            const tokenEl = document.getElementById('gh-token');
-            if (ownerEl) ownerEl.value = cfg.owner || "";
-            if (repoEl) repoEl.value = cfg.repo || "";
-            if (pathEl) pathEl.value = cfg.path || "state.json";
-            if (tokenEl) tokenEl.value = cfg.token || "";
-        }
-
-        function saveGitHubConfig() {
-            if (!isAdminUnlocked) return;
-            const cfg = {
-                owner: (document.getElementById('gh-owner')?.value || "").trim(),
-                repo: (document.getElementById('gh-repo')?.value || "").trim(),
-                path: (document.getElementById('gh-path')?.value || "state.json").trim() || "state.json",
-                token: (document.getElementById('gh-token')?.value || "").trim()
-            };
-            localStorage.setItem('calcettoGitHubConfig', JSON.stringify(cfg));
-            const fb = document.getElementById('github-sync-feedback');
-            if (fb) fb.innerText = "💾 Dati repository salvati in questo browser.";
-        }
-
-        function clearGitHubToken() {
-            if (!isAdminUnlocked) return;
-            const cfg = getGitHubConfig();
-            cfg.token = "";
-            localStorage.setItem('calcettoGitHubConfig', JSON.stringify(cfg));
-            const tokenEl = document.getElementById('gh-token');
-            if (tokenEl) tokenEl.value = "";
-            const fb = document.getElementById('github-sync-feedback');
-            if (fb) fb.innerText = "🗑️ Token rimosso dal browser.";
-        }
-
         function buildSharedStateObject() {
             return {
                 players: state.players.map(p => ({
@@ -713,7 +644,7 @@
         function copyStateJson() {
             if (!isAdminUnlocked) return;
             const jsonText = JSON.stringify(buildSharedStateObject(), null, 2);
-            const fb = document.getElementById('github-sync-feedback');
+            const fb = document.getElementById('json-copy-feedback');
             const wrap = document.getElementById('json-preview-wrap');
             const ta = document.getElementById('json-preview-textarea');
 
@@ -743,73 +674,6 @@
                 navigator.clipboard.writeText(jsonText).then(done).catch(fallback);
             } else {
                 fallback();
-            }
-        }
-
-        function toBase64Utf8(str) {
-            const bytes = new TextEncoder().encode(str);
-            let bin = "";
-            for (let i = 0; i < bytes.length; i++) {
-                bin += String.fromCharCode(bytes[i]);
-            }
-            return btoa(bin);
-        }
-
-        async function publishToGitHub() {
-            if (!isAdminUnlocked) return;
-            saveGitHubConfig();
-            const cfg = getGitHubConfig();
-            const fb = document.getElementById('github-sync-feedback');
-
-            if (!cfg.owner || !cfg.repo || !cfg.token) {
-                if (fb) fb.innerText = "⚠️ Inserisci Utente GitHub, Nome Repository e Token oppure usa '📋 Copia JSON'.";
-                return;
-            }
-
-            if (fb) fb.innerText = "⏳ Pubblicazione su GitHub in corso...";
-
-            const cleanPath = cfg.path.replace(/^\/+/, "");
-            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cleanPath.split('/').map(encodeURIComponent).join('/')}`;
-            const headers = {
-                "Authorization": `Bearer ${cfg.token}`,
-                "Accept": "application/vnd.github+json",
-                "Content-Type": "application/json"
-            };
-
-            try {
-                let sha = undefined;
-                const getRes = await fetch(apiUrl, { headers });
-                if (getRes.ok) {
-                    const getData = await getRes.json();
-                    sha = getData.sha;
-                } else if (getRes.status !== 404) {
-                    const errText = await getRes.text();
-                    throw new Error(`Errore lettura file (${getRes.status}): ${errText}`);
-                }
-
-                const jsonContent = JSON.stringify(buildSharedStateObject(), null, 2);
-                const payload = {
-                    message: `Aggiorna ${cleanPath} da Calcetto Manager`,
-                    content: toBase64Utf8(jsonContent)
-                };
-                if (sha) payload.sha = sha;
-
-                const putRes = await fetch(apiUrl, {
-                    method: "PUT",
-                    headers,
-                    body: JSON.stringify(payload)
-                });
-
-                if (!putRes.ok) {
-                    const putErr = await putRes.text();
-                    throw new Error(`Errore salvataggio (${putRes.status}): ${putErr}`);
-                }
-
-                if (fb) {
-                    fb.innerText = `✅ Pubblicato su GitHub (${cleanPath})! I tuoi amici vedranno l'aggiornamento appena GitHub Pages ricarica il file.`;
-                }
-            } catch (err) {
-                if (fb) fb.innerText = `❌ ${err.message}`;
             }
         }
 
@@ -853,12 +717,10 @@
         }
 
         async function loadInitialData() {
-            const cfg = getGitHubConfig();
-            const jsonPath = (cfg.path || "state.json").replace(/^\/+/, "");
             let loadedFromRemote = false;
 
             try {
-                const res = await fetch(`./${jsonPath}?t=${Date.now()}`, { cache: "no-store" });
+                const res = await fetch(`./state.json?t=${Date.now()}`, { cache: "no-store" });
                 if (res.ok) {
                     const remoteData = await res.json();
                     if (remoteData && typeof remoteData === "object") {
@@ -1311,7 +1173,6 @@
                 document.getElementById('custom-cat-filename-input').value = state.customCategory.fileName || "";
                 document.getElementById('pagelle-video-title-input').value = state.pagelle.videoTitle || "";
                 document.getElementById('pagelle-video-filename-input').value = state.pagelle.fileName || "";
-                fillGitHubInputs();
                 applyFontUI();
                 applyLogoUI();
                 applyFormationsUI();
@@ -1327,7 +1188,7 @@
             document.getElementById('admin-content').classList.add('hidden');
             document.getElementById('admin-login').classList.remove('hidden');
             hideJsonPreview();
-            const fb = document.getElementById('github-sync-feedback');
+            const fb = document.getElementById('json-copy-feedback');
             if (fb) fb.innerText = "";
         }
 

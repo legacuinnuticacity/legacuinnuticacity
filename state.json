@@ -1,0 +1,62 @@
+{
+  "players": [
+    {
+      "id": 1,
+      "name": "Mario",
+      "photo": "",
+      "matches": 4,
+      "goals": 5,
+      "assists": 3,
+      "badgeCounts": {
+        "b1": 1,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    },
+    {
+      "id": 2,
+      "name": "Luigi",
+      "photo": "",
+      "matches": 4,
+      "goals": 2,
+      "assists": 6,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 1,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    }
+  ],
+  "badges": [
+    { "key": "b1", "label": "MVP", "icon": "🥇", "img": "" },
+    { "key": "b2", "label": "Assistman", "icon": "🎯", "img": "" },
+    { "key": "b3", "label": "Best Goal", "icon": "🔥", "img": "" },
+    { "key": "b4", "label": "Portiere", "icon": "🧤", "img": "" },
+    { "key": "b5", "label": "Goleador", "icon": "👑", "img": "" }
+  ],
+  "bgImage": "",
+  "logoImage": "",
+  "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "fontSize": 16,
+  "channelUrl": "https://www.youtube.com",
+  "videos": [],
+  "customCategory": {
+    "name": "🎬 Video dal PC",
+    "videoTitle": "",
+    "fileName": ""
+  },
+  "formations": {
+    "photo1": "",
+    "title1": "Formazione 1",
+    "photo2": "",
+    "title2": "Formazione 2"
+  },
+  "pagelle": {
+    "videoTitle": "",
+    "fileName": ""
+  }
+}

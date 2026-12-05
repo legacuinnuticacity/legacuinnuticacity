@@ -102,6 +102,7 @@
         button:hover, .btn-link:hover, .file-label:hover { opacity: 0.9; }
         button.active { background: var(--primary); }
         button.danger { background: var(--danger); }
+        button.success { background: var(--primary); }
         .btn-youtube { background: var(--youtube); }
         .card { background: rgba(255, 255, 255, 0.96); padding: 15px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.14); margin-bottom: 20px; max-width: 1050px; margin-left: auto; margin-right: auto; overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.95em; }
@@ -148,6 +149,7 @@
         .bg-thumb { width: 96px; height: 54px; border-radius: 6px; border: 1px solid #ccc; background: #e9ecef; object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 0.75em; color: #666; overflow: hidden; }
         .font-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
         .font-size-group { display: flex; align-items: center; gap: 8px; }
+        .copy-feedback { font-size: 0.85em; font-weight: bold; color: var(--primary); }
 
         @media (max-width: 600px) {
             .top-brand-bar {
@@ -257,8 +259,12 @@
             <div id="admin-content" class="hidden">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                     <h2 style="margin: 0;">Pannello Gestione</h2>
-                    <button class="danger" onclick="lockAdmin()">Blocca Admin</button>
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <button class="success" onclick="copyInitialState()">📋 Copia Initial State</button>
+                        <button class="danger" onclick="lockAdmin()">Blocca Admin</button>
+                    </div>
                 </div>
+                <div id="copy-initial-state-feedback" class="copy-feedback" style="text-align: right; margin-top: 6px;"></div>
 
                 <!-- GESTIONE NUOVA CATEGORIA VIDEO DA PC -->
                 <div class="admin-box">
@@ -399,7 +405,7 @@
             return { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 };
         }
 
-        let state = JSON.parse(localStorage.getItem('calcettoState')) || {
+        const INITIAL_STATE = {
             players: [
                 { id: 1, name: "Mario", photo: "", matches: 4, goals: 5, assists: 3, badgeCounts: { b1: 1, b2: 0, b3: 0, b4: 0, b5: 0 } },
                 { id: 2, name: "Luigi", photo: "", matches: 4, goals: 2, assists: 6, badgeCounts: { b1: 0, b2: 1, b3: 0, b4: 0, b5: 0 } }
@@ -417,6 +423,8 @@
                 fileName: ""
             }
         };
+
+        let state = JSON.parse(localStorage.getItem('calcettoState')) || JSON.parse(JSON.stringify(INITIAL_STATE));
 
         if (!state.videos) state.videos = [];
         if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
@@ -442,8 +450,81 @@
         let currentCustomVideoObjectUrl = null;
         let dbInstance = null;
 
+        function buildInitialStateSnippet() {
+            const cleanState = {
+                players: state.players.map(p => ({
+                    id: p.id,
+                    name: p.name,
+                    photo: p.photo || "",
+                    matches: Number(p.matches) || 0,
+                    goals: Number(p.goals) || 0,
+                    assists: Number(p.assists) || 0,
+                    badgeCounts: {
+                        b1: Number(p.badgeCounts?.b1) || 0,
+                        b2: Number(p.badgeCounts?.b2) || 0,
+                        b3: Number(p.badgeCounts?.b3) || 0,
+                        b4: Number(p.badgeCounts?.b4) || 0,
+                        b5: Number(p.badgeCounts?.b5) || 0
+                    }
+                })),
+                badges: state.badges.map(b => ({
+                    key: b.key,
+                    label: b.label,
+                    icon: b.icon,
+                    img: b.img || ""
+                })),
+                bgImage: state.bgImage || "",
+                logoImage: state.logoImage || "",
+                fontFamily: state.fontFamily || DEFAULT_FONT_FAMILY,
+                fontSize: Number(state.fontSize) || DEFAULT_FONT_SIZE,
+                channelUrl: state.channelUrl || "https://www.youtube.com",
+                videos: Array.isArray(state.videos) ? state.videos : [],
+                customCategory: {
+                    name: state.customCategory?.name || "🎬 Video dal PC",
+                    videoTitle: state.customCategory?.videoTitle || "",
+                    fileName: state.customCategory?.fileName || ""
+                }
+            };
+            return `const INITIAL_STATE = ${JSON.stringify(cleanState, null, 4)};`;
+        }
+
+        function copyInitialState() {
+            if (!isAdminUnlocked) return;
+            const snippet = buildInitialStateSnippet();
+            const feedbackEl = document.getElementById('copy-initial-state-feedback');
+
+            const onSuccess = () => {
+                if (feedbackEl) {
+                    feedbackEl.innerText = "✅ INITIAL_STATE copiato negli appunti! Ora puoi incollarlo su GitHub.";
+                }
+            };
+
+            const onFallback = () => {
+                const ta = document.createElement('textarea');
+                ta.value = snippet;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    onSuccess();
+                } catch (err) {
+                    if (feedbackEl) feedbackEl.innerText = "⚠️ Impossibile copiare automaticamente.";
+                }
+                document.body.removeChild(ta);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(snippet).then(onSuccess).catch(onFallback);
+            } else {
+                onFallback();
+            }
+        }
+
         function openVideoDB() {
-            return new Promise((resolve, reject) => {
+            return new Promise((resolve) => {
                 if (!window.indexedDB) {
                     resolve(null);
                     return;
@@ -691,6 +772,8 @@
             isAdminUnlocked = false;
             document.getElementById('admin-content').classList.add('hidden');
             document.getElementById('admin-login').classList.remove('hidden');
+            const feedbackEl = document.getElementById('copy-initial-state-feedback');
+            if (feedbackEl) feedbackEl.innerText = "";
         }
 
         function resizeImage(file, callback, maxWidth = 140, maxHeight = 140, quality = 0.85, mime = 'image/png') {
@@ -990,10 +1073,14 @@
                 `;
             });
 
-            // Classifica Giocatori
+            // Classifica Giocatori: 1° Gol, 2° Assist, 3° Partite giocate
             const rankingBody = document.getElementById('ranking-body');
             rankingBody.innerHTML = '';
-            const sortedPlayers = [...state.players].sort((a, b) => (b.goals + b.assists) - (a.goals + a.assists));
+            const sortedPlayers = [...state.players].sort((a, b) => {
+                if (b.goals !== a.goals) return b.goals - a.goals;
+                if (b.assists !== a.assists) return b.assists - a.assists;
+                return b.matches - a.matches;
+            });
             sortedPlayers.forEach(p => {
                 rankingBody.innerHTML += `
                     <tr>

@@ -121,6 +121,134 @@
         .avatar-edit-wrapper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .photo-upload-btn { font-size: 0.75em; padding: 3px 6px; background: #34495e; color: white; border-radius: 4px; cursor: pointer; display: inline-block; }
 
+        /* SCHEDE GIOCATORE STILE PLAYER PROFILE */
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 18px;
+            margin-top: 12px;
+        }
+        .player-profile-card {
+            background: linear-gradient(145deg, #1b211e 0%, #141816 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 16px 18px 18px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: left;
+        }
+        .profile-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .profile-card-heading {
+            font-size: 0.95em;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #f1f5f9;
+        }
+        .profile-season-badge {
+            background: rgba(34, 197, 94, 0.16);
+            color: #4ade80;
+            font-size: 0.72em;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+        .profile-card-body {
+            display: flex;
+            gap: 16px;
+            align-items: stretch;
+        }
+        .profile-photo-box {
+            width: 124px;
+            min-height: 158px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #1e3a8a 0%, #166534 100%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 42px;
+        }
+        .profile-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .profile-details-col {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+        }
+        .profile-name-title {
+            font-size: 1.3em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #ffffff;
+            line-height: 1.15;
+            word-break: break-word;
+        }
+        .profile-jersey-number {
+            font-size: 1.25em;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+        .profile-meta-line {
+            font-size: 0.88em;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+        .profile-meta-line strong {
+            color: #f8fafc;
+            font-weight: 700;
+        }
+        .profile-meta-underline {
+            display: inline-block;
+            min-width: 72px;
+            border-bottom: 1px solid #94a3b8;
+            padding: 0 4px;
+            color: #e2e8f0;
+        }
+
+        .admin-profile-editor-card {
+            background: #ffffff;
+            border: 1px solid #dbe2e8;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 12px;
+        }
+        .admin-profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .admin-profile-grid input, .admin-profile-grid select {
+            width: 100%;
+            padding: 7px 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-family: var(--font-family);
+            font-size: 0.88em;
+        }
+
         .badge-config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-top: 10px; }
         .badge-config-card { background: white; border: 1px solid #dcdcdc; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
         .badge-config-card input[type="text"] { font-family: var(--font-family); width: 100%; padding: 5px 7px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.8em; text-align: center; font-weight: bold; }
@@ -192,7 +320,7 @@
         .video-list { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
         .video-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8f9fa; border-radius: 6px; border: 1px solid #e0e0e0; }
         .input-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
-        .input-group input[type="text"], .input-group input[type="url"] { font-family: var(--font-family); font-size: 0.95em; padding: 8px; flex: 1; min-width: 150px; border: 1px solid #ccc; border-radius: 4px; }
+        .input-group input[type="text"], .input-group input[type="url"], .input-group input[type="number"] { font-family: var(--font-family); font-size: 0.95em; padding: 8px; flex: 1; min-width: 130px; border: 1px solid #ccc; border-radius: 4px; }
         .admin-box { margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 6px; border: 1px solid #e0e0e0; overflow-x: auto; }
         .bg-preview-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .bg-thumb { width: 96px; height: 54px; border-radius: 6px; border: 1px solid #ccc; background: #e9ecef; object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 0.75em; color: #666; overflow: hidden; }
@@ -231,6 +359,14 @@
             .page-title {
                 padding: 8px 16px;
             }
+            .profile-card-body {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .profile-details-col {
+                align-items: center;
+            }
         }
     </style>
 </head>
@@ -252,6 +388,7 @@
             <button type="button" class="nav-btn" onclick="showSection('ranking', this)">Classifica</button>
             <button type="button" class="nav-btn" onclick="showSection('formations', this)">Formazioni</button>
             <button type="button" class="nav-btn" onclick="showSection('pagelle', this)">Pagelle</button>
+            <button type="button" class="nav-btn" onclick="showSection('profiles', this)">👤 Schede Giocatori</button>
             <button type="button" class="nav-btn" onclick="showSection('badges', this)">Bacheca Badge</button>
             <button type="button" class="nav-btn" onclick="showSection('admin', this)">🔒 Admin</button>
         </div>
@@ -325,6 +462,11 @@
             </div>
         </div>
 
+        <div id="profiles" class="section card hidden">
+            <h2>👤 Schede Giocatori</h2>
+            <div id="player-profiles-grid" class="profiles-grid"></div>
+        </div>
+
         <div id="badges" class="section card hidden">
             <h2>🏆 Classifica Bacheca Badge</h2>
             <table>
@@ -365,6 +507,28 @@
                         <button type="button" class="admin-btn" onclick="hideJsonPreview()">Chiudi box</button>
                     </div>
                     <textarea id="json-preview-textarea" class="json-textarea" readonly></textarea>
+                </div>
+
+                <!-- GESTIONE SCHEDE GIOCATORI (AGGIUNGI TUTTI I MEMBRI E MODIFICA) -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">Gestione Schede Giocatori (Aggiungi Membri & Modifica)</h3>
+                    <div class="input-group">
+                        <input type="text" id="new-card-name" placeholder="Nome Cognome">
+                        <input type="text" id="new-card-number" placeholder="Numero (es. 10)" style="max-width: 120px;">
+                        <input type="text" id="new-card-role" placeholder="Ruolo (es. Attaccante)">
+                        <input type="number" id="new-card-age" placeholder="Età" min="5" max="99" style="max-width: 95px;">
+                        <select id="new-card-foot">
+                            <option value="Destro">Piede: Destro</option>
+                            <option value="Sinistro">Piede: Sinistro</option>
+                            <option value="Ambidestro">Piede: Ambidestro</option>
+                        </select>
+                        <input type="text" id="new-card-skill" placeholder="Skill (es. Tiro / Dribbling)">
+                        <input type="text" id="new-card-team" placeholder="Squadra (opzionale)">
+                        <label class="file-label" for="new-card-photo" style="background: #34495e;">📷 Foto Scheda</label>
+                        <input type="file" id="new-card-photo" accept="image/*" class="hidden" onchange="updateCardPhotoLabel(this)">
+                        <button type="button" class="success" onclick="addPlayerCard()">+ Aggiungi Membro</button>
+                    </div>
+                    <div id="admin-profiles-list"></div>
                 </div>
 
                 <!-- GESTIONE FORMAZIONE (2 BOX FOTO) -->
@@ -550,6 +714,19 @@
                 { id: 1, name: "Mario", photo: "", matches: 4, goals: 5, assists: 3, badgeCounts: { b1: 1, b2: 0, b3: 0, b4: 0, b5: 0 } },
                 { id: 2, name: "Luigi", photo: "", matches: 4, goals: 2, assists: 6, badgeCounts: { b1: 0, b2: 1, b3: 0, b4: 0, b5: 0 } }
             ],
+            playerCards: [
+                {
+                    id: 101,
+                    fullName: "NOME COGNOME",
+                    number: "10",
+                    role: "Attaccante",
+                    age: "27",
+                    foot: "Destro",
+                    skill: "Tiro & Dribbling",
+                    team: "",
+                    photo: ""
+                }
+            ],
             badges: DEFAULT_BADGES.map(b => ({ ...b })),
             bgImage: "",
             logoImage: "",
@@ -605,6 +782,17 @@
                         b4: Number(p.badgeCounts?.b4) || 0,
                         b5: Number(p.badgeCounts?.b5) || 0
                     }
+                })),
+                playerCards: (state.playerCards || []).map(c => ({
+                    id: c.id,
+                    fullName: c.fullName || "NOME COGNOME",
+                    number: String(c.number ?? ""),
+                    role: c.role || "",
+                    age: String(c.age ?? ""),
+                    foot: c.foot || "",
+                    skill: c.skill || "",
+                    team: c.team || "",
+                    photo: c.photo || ""
                 })),
                 badges: state.badges.map(b => ({
                     key: b.key,
@@ -679,6 +867,7 @@
 
         function normalizeState() {
             if (!Array.isArray(state.players)) state.players = [];
+            if (!Array.isArray(state.playerCards)) state.playerCards = [];
             if (!Array.isArray(state.videos)) state.videos = [];
             if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
             if (!state.customCategory || typeof state.customCategory !== "object") {
@@ -714,6 +903,183 @@
                     if (typeof p.badgeCounts[slot.key] !== 'number') p.badgeCounts[slot.key] = 0;
                 });
             });
+            state.playerCards = state.playerCards.map((c, idx) => ({
+                id: c.id || (Date.now() + idx),
+                fullName: typeof c.fullName === 'string' && c.fullName.trim() ? c.fullName : "NOME COGNOME",
+                number: c.number !== undefined && c.number !== null ? String(c.number) : "",
+                role: typeof c.role === 'string' ? c.role : "",
+                age: c.age !== undefined && c.age !== null ? String(c.age) : "",
+                foot: typeof c.foot === 'string' ? c.foot : "",
+                skill: typeof c.skill === 'string' ? c.skill : "",
+                team: typeof c.team === 'string' ? c.team : "",
+                photo: typeof c.photo === 'string' ? c.photo : ""
+            }));
+        }
+
+        function updateCardPhotoLabel(input) {
+            const label = document.querySelector('label[for="new-card-photo"]');
+            if (label) {
+                label.innerText = input.files && input.files[0] ? "✅ Foto pronta" : "📷 Foto Scheda";
+            }
+        }
+
+        function addPlayerCard() {
+            if (!isAdminUnlocked) return;
+            const nameEl = document.getElementById('new-card-name');
+            const numEl = document.getElementById('new-card-number');
+            const roleEl = document.getElementById('new-card-role');
+            const ageEl = document.getElementById('new-card-age');
+            const footEl = document.getElementById('new-card-foot');
+            const skillEl = document.getElementById('new-card-skill');
+            const teamEl = document.getElementById('new-card-team');
+            const photoInput = document.getElementById('new-card-photo');
+
+            const fullName = (nameEl?.value || "").trim() || "NOME COGNOME";
+            const number = (numEl?.value || "").trim();
+            const role = (roleEl?.value || "").trim() || "Attaccante";
+            const age = (ageEl?.value || "").trim();
+            const foot = (footEl?.value || "").trim() || "Destro";
+            const skill = (skillEl?.value || "").trim();
+            const team = (teamEl?.value || "").trim();
+
+            const finalizeCard = (photoData) => {
+                state.playerCards.push({
+                    id: Date.now(),
+                    fullName,
+                    number,
+                    role,
+                    age,
+                    foot,
+                    skill,
+                    team,
+                    photo: photoData
+                });
+                if (nameEl) nameEl.value = '';
+                if (numEl) numEl.value = '';
+                if (roleEl) roleEl.value = '';
+                if (ageEl) ageEl.value = '';
+                if (skillEl) skillEl.value = '';
+                if (teamEl) teamEl.value = '';
+                if (photoInput) {
+                    photoInput.value = '';
+                    updateCardPhotoLabel(photoInput);
+                }
+                saveState();
+            };
+
+            if (photoInput && photoInput.files && photoInput.files[0]) {
+                resizeImage(photoInput.files[0], finalizeCard, 260, 320, 0.8, 'image/jpeg');
+            } else {
+                finalizeCard("");
+            }
+        }
+
+        function updateCardField(cardId, field, value) {
+            if (!isAdminUnlocked) return;
+            const card = state.playerCards.find(c => c.id === cardId);
+            if (!card) return;
+            card[field] = value;
+            try {
+                localStorage.setItem('calcettoState', JSON.stringify(state));
+                renderPlayerCardsPublic();
+            } catch (e) {}
+        }
+
+        function changeCardPhoto(cardId, input) {
+            if (!isAdminUnlocked || !input.files || !input.files[0]) return;
+            resizeImage(input.files[0], (photoData) => {
+                const card = state.playerCards.find(c => c.id === cardId);
+                if (card) {
+                    card.photo = photoData;
+                    input.value = '';
+                    saveState();
+                }
+            }, 260, 320, 0.8, 'image/jpeg');
+        }
+
+        function removePlayerCard(cardId) {
+            if (!isAdminUnlocked) return;
+            const card = state.playerCards.find(c => c.id === cardId);
+            if (!card) return;
+            if (confirm(`Vuoi rimuovere la scheda di ${card.fullName}?`)) {
+                state.playerCards = state.playerCards.filter(c => c.id !== cardId);
+                saveState();
+            }
+        }
+
+        function renderPlayerCardsPublic() {
+            const grid = document.getElementById('player-profiles-grid');
+            if (!grid) return;
+
+            if (!state.playerCards.length) {
+                grid.innerHTML = `<div style="text-align:center; padding: 24px; color:#64748b;">Nessuna scheda giocatore inserita. Aggiungila dal pannello Admin.</div>`;
+                return;
+            }
+
+            grid.innerHTML = state.playerCards.map(c => {
+                const photoHtml = c.photo
+                    ? `<img src="${c.photo}" alt="${c.fullName}">`
+                    : `<span>⚽</span>`;
+                const teamDisplay = c.team
+                    ? `<span>${c.team}</span>`
+                    : `<span class="profile-meta-underline"></span>`;
+
+                return `
+                    <div class="player-profile-card">
+                        <div class="profile-card-header">
+                            <span class="profile-card-heading">PLAYER PROFILE</span>
+                            <span class="profile-season-badge">STAGIONE 2026/27</span>
+                        </div>
+                        <div class="profile-card-body">
+                            <div class="profile-photo-box">${photoHtml}</div>
+                            <div class="profile-details-col">
+                                <div class="profile-name-title">${c.fullName || "NOME COGNOME"}</div>
+                                <div class="profile-jersey-number">${c.number || "-"}</div>
+                                <div class="profile-meta-line"><strong>Squadra:</strong> ${teamDisplay}</div>
+                                <div class="profile-meta-line"><strong>Ruolo:</strong> ${c.role || "-"}</div>
+                                <div class="profile-meta-line"><strong>Età:</strong> ${c.age || "-"}</div>
+                                <div class="profile-meta-line"><strong>Piede preferito:</strong> ${c.foot || "-"}</div>
+                                <div class="profile-meta-line"><strong>Skill:</strong> ${c.skill || "-"}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPlayerCardsAdmin() {
+            const wrap = document.getElementById('admin-profiles-list');
+            if (!wrap) return;
+
+            if (!state.playerCards.length) {
+                wrap.innerHTML = `<p style="font-size:0.88em; color:#64748b; margin: 8px 0 0;">Nessun membro presente nelle schede.</p>`;
+                return;
+            }
+
+            wrap.innerHTML = state.playerCards.map(c => `
+                <div class="admin-profile-editor-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div style="width:38px; height:48px; border-radius:6px; background:#e2e8f0; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:18px;">
+                                ${c.photo ? `<img src="${c.photo}" alt="${c.fullName}" style="width:100%;height:100%;object-fit:cover;">` : "⚽"}
+                            </div>
+                            <strong>${c.fullName || "Giocatore"}</strong>
+                            <label class="photo-upload-btn" for="card-photo-${c.id}">📷 Cambia Foto</label>
+                            <input type="file" id="card-photo-${c.id}" accept="image/*" class="hidden" onchange="changeCardPhoto(${c.id}, this)">
+                        </div>
+                        <button type="button" class="admin-btn danger" onclick="removePlayerCard(${c.id})">Rimuovi Scheda</button>
+                    </div>
+                    <div class="admin-profile-grid">
+                        <input type="text" value="${c.fullName}" placeholder="Nome Cognome" onchange="updateCardField(${c.id}, 'fullName', this.value)">
+                        <input type="text" value="${c.number}" placeholder="Numero" onchange="updateCardField(${c.id}, 'number', this.value)">
+                        <input type="text" value="${c.role}" placeholder="Ruolo" onchange="updateCardField(${c.id}, 'role', this.value)">
+                        <input type="text" value="${c.age}" placeholder="Età" onchange="updateCardField(${c.id}, 'age', this.value)">
+                        <input type="text" value="${c.foot}" placeholder="Piede preferito" onchange="updateCardField(${c.id}, 'foot', this.value)">
+                        <input type="text" value="${c.skill}" placeholder="Skill" onchange="updateCardField(${c.id}, 'skill', this.value)">
+                        <input type="text" value="${c.team}" placeholder="Squadra (opzionale)" onchange="updateCardField(${c.id}, 'team', this.value)">
+                    </div>
+                </div>
+            `).join('');
         }
 
         async function loadInitialData() {
@@ -1178,6 +1544,7 @@
                 applyFormationsUI();
                 renderPagelleVideo();
                 renderCustomCategoryVideo();
+                renderPlayerCardsAdmin();
             } else {
                 errorMsg.classList.remove('hidden');
             }
@@ -1448,6 +1815,8 @@
                 applyFormationsUI();
                 renderPagelleVideo();
                 renderCustomCategoryVideo();
+                renderPlayerCardsPublic();
+                if (isAdminUnlocked) renderPlayerCardsAdmin();
                 document.getElementById('channel-btn').href = state.channelUrl || "https://www.youtube.com";
 
                 const titleEl = document.getElementById('featured-video-title');

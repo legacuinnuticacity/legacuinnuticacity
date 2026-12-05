@@ -32,11 +32,36 @@
     }
   ],
   "badges": [
-    { "key": "b1", "label": "MVP", "icon": "🥇", "img": "" },
-    { "key": "b2", "label": "Assistman", "icon": "🎯", "img": "" },
-    { "key": "b3", "label": "Best Goal", "icon": "🔥", "img": "" },
-    { "key": "b4", "label": "Portiere", "icon": "🧤", "img": "" },
-    { "key": "b5", "label": "Goleador", "icon": "👑", "img": "" }
+    {
+      "key": "b1",
+      "label": "MVP",
+      "icon": "🥇",
+      "img": ""
+    },
+    {
+      "key": "b2",
+      "label": "Assistman",
+      "icon": "🎯",
+      "img": ""
+    },
+    {
+      "key": "b3",
+      "label": "Best Goal",
+      "icon": "🔥",
+      "img": ""
+    },
+    {
+      "key": "b4",
+      "label": "Portiere",
+      "icon": "🧤",
+      "img": ""
+    },
+    {
+      "key": "b5",
+      "label": "Goleador",
+      "icon": "👑",
+      "img": ""
+    }
   ],
   "bgImage": "",
   "logoImage": "",
@@ -46,8 +71,8 @@
   "videos": [],
   "customCategory": {
     "name": "🎬 Video dal PC",
-    "videoTitle": "",
-    "fileName": "5giornata.mp4"
+    "videoTitle": "Formazioni 5° Giornata",
+    "fileName": "1giornata.mov"
   },
   "formations": {
     "photo1": "",

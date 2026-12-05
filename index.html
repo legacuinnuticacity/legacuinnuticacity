@@ -136,6 +136,59 @@
         .badge-admin-steps { display: flex; gap: 4px; }
         .badge-step-btn { padding: 2px 7px; font-size: 0.8em; border-radius: 4px; }
 
+        /* Stili Formazioni (1 contenitore con 2 box foto) & Pagelle (1 contenitore con 1 box video) */
+        .section-outer-box {
+            background: #f8f9fa;
+            border: 1px solid #dce1e7;
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        .formations-two-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .media-sub-box {
+            background: #ffffff;
+            border: 1px solid #e2e6ea;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+        }
+        .formation-photo-frame {
+            width: 100%;
+            min-height: 230px;
+            max-height: 440px;
+            border-radius: 8px;
+            background: #eef2f5;
+            border: 1px dashed #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #64748b;
+            font-size: 0.9em;
+        }
+        .formation-photo-frame img {
+            width: 100%;
+            height: 100%;
+            max-height: 440px;
+            object-fit: contain;
+            display: block;
+        }
+        .pagelle-single-box {
+            background: #ffffff;
+            border: 1px solid #e2e6ea;
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+        }
+
         /* Stili Video */
         .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #000; margin-top: 15px; }
         .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
@@ -183,6 +236,8 @@
             <button class="nav-btn active" onclick="showSection('home', this)">Home & Video</button>
             <button id="custom-cat-nav-btn" class="nav-btn" onclick="showSection('custom-video-cat', this)">🎬 Video dal PC</button>
             <button class="nav-btn" onclick="showSection('ranking', this)">Classifica</button>
+            <button class="nav-btn" onclick="showSection('formations', this)">Formazioni</button>
+            <button class="nav-btn" onclick="showSection('pagelle', this)">Pagelle</button>
             <button class="nav-btn" onclick="showSection('badges', this)">Bacheca Badge</button>
             <button class="nav-btn" onclick="showSection('admin', this)">🔒 Admin</button>
         </div>
@@ -230,6 +285,37 @@
             </table>
         </div>
 
+        <!-- FORMAZIONE SECTION (1 BOX CON 2 BOX FOTO) -->
+        <div id="formations" class="section card hidden">
+            <h2>Formazioni</h2>
+            <div class="section-outer-box">
+                <div class="formations-two-grid">
+                    <div class="media-sub-box">
+                        <h3 id="formation-title-1" style="margin: 0;">Formazione 1</h3>
+                        <div id="formation-photo-box-1" class="formation-photo-frame">Nessuna foto caricata</div>
+                    </div>
+                    <div class="media-sub-box">
+                        <h3 id="formation-title-2" style="margin: 0;">Formazione 2</h3>
+                        <div id="formation-photo-box-2" class="formation-photo-frame">Nessuna foto caricata</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGELLE SECTION (1 BOX CON 1 SOLO BOX VIDEO) -->
+        <div id="pagelle" class="section card hidden">
+            <h2>Pagelle</h2>
+            <div class="section-outer-box">
+                <div class="pagelle-single-box">
+                    <h3 id="pagelle-video-title" style="margin: 0 0 8px 0;">Nessun video pagelle caricato</h3>
+                    <video id="pagelle-video-player" class="local-video-player hidden" controls playsinline></video>
+                    <div id="pagelle-video-empty" style="padding: 36px 12px; color: #64748b; background: #eef2f5; border-radius: 8px; border: 1px dashed #cbd5e1;">
+                        Nessun video caricato in Pagelle
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- BADGES SECTION (CLASSIFICA BADGE CON 5 BOX FOTO + COUNTER) -->
         <div id="badges" class="section card hidden">
             <h2>🏆 Classifica Bacheca Badge</h2>
@@ -265,6 +351,44 @@
                     </div>
                 </div>
                 <div id="copy-initial-state-feedback" class="copy-feedback" style="text-align: right; margin-top: 6px;"></div>
+
+                <!-- GESTIONE FORMAZIONE (2 BOX FOTO) -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">Gestione Formazioni (2 Box Fotografie)</h3>
+                    <div class="formations-two-grid">
+                        <div class="media-sub-box">
+                            <input type="text" id="formation-title-input-1" placeholder="Titolo Box Foto 1" onchange="renameFormationSlot(1, this.value)" style="width: 100%; box-sizing: border-box; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
+                            <div id="admin-formation-thumb-1" class="formation-photo-frame" style="min-height: 150px; max-height: 220px;">Nessuna foto</div>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+                                <label class="photo-upload-btn" for="formation-photo-input-1">📷 Carica Foto 1</label>
+                                <input type="file" id="formation-photo-input-1" accept="image/*" class="hidden" onchange="changeFormationPhoto(1, this)">
+                                <button class="admin-btn danger" onclick="clearFormationPhoto(1)">Rimuovi</button>
+                            </div>
+                        </div>
+
+                        <div class="media-sub-box">
+                            <input type="text" id="formation-title-input-2" placeholder="Titolo Box Foto 2" onchange="renameFormationSlot(2, this.value)" style="width: 100%; box-sizing: border-box; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
+                            <div id="admin-formation-thumb-2" class="formation-photo-frame" style="min-height: 150px; max-height: 220px;">Nessuna foto</div>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+                                <label class="photo-upload-btn" for="formation-photo-input-2">📷 Carica Foto 2</label>
+                                <input type="file" id="formation-photo-input-2" accept="image/*" class="hidden" onchange="changeFormationPhoto(2, this)">
+                                <button class="admin-btn danger" onclick="clearFormationPhoto(2)">Rimuovi</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GESTIONE PAGELLE (1 SOLO BOX VIDEO) -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">Gestione Pagelle (1 Box Video dal PC)</h3>
+                    <div class="input-group">
+                        <input type="text" id="pagelle-video-title-input" placeholder="Titolo video Pagelle" onchange="renamePagelleVideo(this.value)">
+                        <label class="file-label" for="pagelle-video-file-input" style="background: #34495e;">🎬 Carica Video Pagelle</label>
+                        <input type="file" id="pagelle-video-file-input" accept="video/*" class="hidden" onchange="handlePagelleVideoFile(this)">
+                        <button class="admin-btn danger" onclick="clearPagelleVideo()">Rimuovi Video</button>
+                    </div>
+                    <div id="pagelle-video-status" style="font-size: 0.85em; color: #555;"></div>
+                </div>
 
                 <!-- GESTIONE NUOVA CATEGORIA VIDEO DA PC -->
                 <div class="admin-box">
@@ -421,6 +545,16 @@
                 name: "🎬 Video dal PC",
                 videoTitle: "",
                 fileName: ""
+            },
+            formations: {
+                photo1: "",
+                title1: "Formazione 1",
+                photo2: "",
+                title2: "Formazione 2"
+            },
+            pagelle: {
+                videoTitle: "",
+                fileName: ""
             }
         };
 
@@ -430,6 +564,20 @@
         if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
         if (!state.customCategory) {
             state.customCategory = { name: "🎬 Video dal PC", videoTitle: "", fileName: "" };
+        }
+        if (!state.formations) {
+            state.formations = { photo1: "", title1: "Formazione 1", photo2: "", title2: "Formazione 2" };
+        } else {
+            if (typeof state.formations.photo1 !== 'string') state.formations.photo1 = "";
+            if (typeof state.formations.title1 !== 'string' || !state.formations.title1) state.formations.title1 = "Formazione 1";
+            if (typeof state.formations.photo2 !== 'string') state.formations.photo2 = "";
+            if (typeof state.formations.title2 !== 'string' || !state.formations.title2) state.formations.title2 = "Formazione 2";
+        }
+        if (!state.pagelle) {
+            state.pagelle = { videoTitle: "", fileName: "" };
+        } else {
+            if (typeof state.pagelle.videoTitle !== 'string') state.pagelle.videoTitle = "";
+            if (typeof state.pagelle.fileName !== 'string') state.pagelle.fileName = "";
         }
         if (typeof state.bgImage !== 'string') state.bgImage = "";
         if (typeof state.logoImage !== 'string') state.logoImage = "";
@@ -448,6 +596,7 @@
 
         let selectedVideoIndex = 0;
         let currentCustomVideoObjectUrl = null;
+        let currentPagelleVideoObjectUrl = null;
         let dbInstance = null;
 
         function buildInitialStateSnippet() {
@@ -483,6 +632,16 @@
                     name: state.customCategory?.name || "🎬 Video dal PC",
                     videoTitle: state.customCategory?.videoTitle || "",
                     fileName: state.customCategory?.fileName || ""
+                },
+                formations: {
+                    photo1: state.formations?.photo1 || "",
+                    title1: state.formations?.title1 || "Formazione 1",
+                    photo2: state.formations?.photo2 || "",
+                    title2: state.formations?.title2 || "Formazione 2"
+                },
+                pagelle: {
+                    videoTitle: state.pagelle?.videoTitle || "",
+                    fileName: state.pagelle?.fileName || ""
                 }
             };
             return `const INITIAL_STATE = ${JSON.stringify(cleanState, null, 4)};`;
@@ -546,13 +705,13 @@
             });
         }
 
-        async function saveVideoBlobToDB(blob) {
+        async function saveVideoBlobToDB(key, blob) {
             const db = dbInstance || await openVideoDB();
             if (!db) return false;
             return new Promise((resolve) => {
                 try {
                     const tx = db.transaction('videos', 'readwrite');
-                    tx.objectStore('videos').put(blob, 'customCatVideo');
+                    tx.objectStore('videos').put(blob, key);
                     tx.oncomplete = () => resolve(true);
                     tx.onerror = () => resolve(false);
                 } catch (e) {
@@ -561,13 +720,13 @@
             });
         }
 
-        async function getVideoBlobFromDB() {
+        async function getVideoBlobFromDB(key) {
             const db = dbInstance || await openVideoDB();
             if (!db) return null;
             return new Promise((resolve) => {
                 try {
                     const tx = db.transaction('videos', 'readonly');
-                    const req = tx.objectStore('videos').get('customCatVideo');
+                    const req = tx.objectStore('videos').get(key);
                     req.onsuccess = () => resolve(req.result || null);
                     req.onerror = () => resolve(null);
                 } catch (e) {
@@ -576,13 +735,13 @@
             });
         }
 
-        async function deleteVideoBlobFromDB() {
+        async function deleteVideoBlobFromDB(key) {
             const db = dbInstance || await openVideoDB();
             if (!db) return;
             return new Promise((resolve) => {
                 try {
                     const tx = db.transaction('videos', 'readwrite');
-                    tx.objectStore('videos').delete('customCatVideo');
+                    tx.objectStore('videos').delete(key);
                     tx.oncomplete = () => resolve();
                     tx.onerror = () => resolve();
                 } catch (e) {
@@ -597,6 +756,129 @@
                 updateUI();
             } catch (e) {
                 alert("Spazio di memoria esaurito! Prova a usare immagini più leggere o a rimuovere vecchi elementi.");
+            }
+        }
+
+        /* FUNZIONI FORMAZIONE (2 BOX FOTO) */
+        function renameFormationSlot(slotNum, newTitle) {
+            if (!isAdminUnlocked) return;
+            if (slotNum === 1) state.formations.title1 = newTitle.trim() || "Formazione 1";
+            if (slotNum === 2) state.formations.title2 = newTitle.trim() || "Formazione 2";
+            saveState();
+        }
+
+        function changeFormationPhoto(slotNum, input) {
+            if (!isAdminUnlocked || !input.files || !input.files[0]) return;
+            resizeImage(input.files[0], (imgData) => {
+                if (slotNum === 1) state.formations.photo1 = imgData;
+                if (slotNum === 2) state.formations.photo2 = imgData;
+                input.value = '';
+                saveState();
+            }, 900, 600, 0.82, 'image/jpeg');
+        }
+
+        function clearFormationPhoto(slotNum) {
+            if (!isAdminUnlocked) return;
+            if (slotNum === 1) state.formations.photo1 = "";
+            if (slotNum === 2) state.formations.photo2 = "";
+            saveState();
+        }
+
+        function applyFormationsUI() {
+            const t1 = state.formations.title1 || "Formazione 1";
+            const t2 = state.formations.title2 || "Formazione 2";
+            const p1 = state.formations.photo1 || "";
+            const p2 = state.formations.photo2 || "";
+
+            document.getElementById('formation-title-1').innerText = t1;
+            document.getElementById('formation-title-2').innerText = t2;
+
+            const box1 = document.getElementById('formation-photo-box-1');
+            const box2 = document.getElementById('formation-photo-box-2');
+            box1.innerHTML = p1 ? `<img src="${p1}" alt="${t1}">` : "Nessuna foto caricata";
+            box2.innerHTML = p2 ? `<img src="${p2}" alt="${t2}">` : "Nessuna foto caricata";
+
+            const inp1 = document.getElementById('formation-title-input-1');
+            const inp2 = document.getElementById('formation-title-input-2');
+            if (inp1 && document.activeElement !== inp1) inp1.value = t1;
+            if (inp2 && document.activeElement !== inp2) inp2.value = t2;
+
+            const thumb1 = document.getElementById('admin-formation-thumb-1');
+            const thumb2 = document.getElementById('admin-formation-thumb-2');
+            if (thumb1) thumb1.innerHTML = p1 ? `<img src="${p1}" alt="${t1}">` : "Nessuna foto";
+            if (thumb2) thumb2.innerHTML = p2 ? `<img src="${p2}" alt="${t2}">` : "Nessuna foto";
+        }
+
+        /* FUNZIONI PAGELLE (1 SOLO BOX VIDEO) */
+        function renamePagelleVideo(newTitle) {
+            if (!isAdminUnlocked) return;
+            state.pagelle.videoTitle = newTitle.trim();
+            saveState();
+        }
+
+        async function handlePagelleVideoFile(input) {
+            if (!isAdminUnlocked || !input.files || !input.files[0]) return;
+            const file = input.files[0];
+            const titleInput = document.getElementById('pagelle-video-title-input');
+            const customTitle = titleInput.value.trim() || file.name.replace(/\.[^/.]+$/, "");
+
+            await saveVideoBlobToDB('pagelleVideo', file);
+            state.pagelle.videoTitle = customTitle;
+            state.pagelle.fileName = file.name;
+            input.value = '';
+            saveState();
+        }
+
+        async function clearPagelleVideo() {
+            if (!isAdminUnlocked) return;
+            await deleteVideoBlobFromDB('pagelleVideo');
+            state.pagelle.videoTitle = "";
+            state.pagelle.fileName = "";
+            const titleInput = document.getElementById('pagelle-video-title-input');
+            if (titleInput) titleInput.value = "";
+            saveState();
+        }
+
+        async function renderPagelleVideo() {
+            const titleEl = document.getElementById('pagelle-video-title');
+            const playerEl = document.getElementById('pagelle-video-player');
+            const emptyEl = document.getElementById('pagelle-video-empty');
+            const statusEl = document.getElementById('pagelle-video-status');
+            const titleInput = document.getElementById('pagelle-video-title-input');
+
+            if (titleInput && document.activeElement !== titleInput) {
+                titleInput.value = state.pagelle.videoTitle || "";
+            }
+
+            const blob = await getVideoBlobFromDB('pagelleVideo');
+            if (blob) {
+                if (currentPagelleVideoObjectUrl) {
+                    URL.revokeObjectURL(currentPagelleVideoObjectUrl);
+                }
+                currentPagelleVideoObjectUrl = URL.createObjectURL(blob);
+                titleEl.innerText = state.pagelle.videoTitle || state.pagelle.fileName || "Video Pagelle";
+                playerEl.classList.remove('hidden');
+                if (emptyEl) emptyEl.classList.add('hidden');
+                if (playerEl.getAttribute('src') !== currentPagelleVideoObjectUrl) {
+                    playerEl.src = currentPagelleVideoObjectUrl;
+                }
+                if (statusEl) {
+                    statusEl.innerText = `Video pagelle attivo: ${state.pagelle.fileName || "caricato"}`;
+                }
+            } else {
+                if (currentPagelleVideoObjectUrl) {
+                    URL.revokeObjectURL(currentPagelleVideoObjectUrl);
+                    currentPagelleVideoObjectUrl = null;
+                }
+                titleEl.innerText = state.pagelle.videoTitle || "Nessun video pagelle caricato";
+                playerEl.classList.add('hidden');
+                if (emptyEl) emptyEl.classList.remove('hidden');
+                playerEl.pause();
+                playerEl.removeAttribute('src');
+                playerEl.load();
+                if (statusEl) {
+                    statusEl.innerText = "Nessun video pagelle caricato.";
+                }
             }
         }
 
@@ -616,7 +898,7 @@
             const titleInput = document.getElementById('custom-cat-title-input');
             const customTitle = titleInput.value.trim() || file.name.replace(/\.[^/.]+$/, "");
 
-            const saved = await saveVideoBlobToDB(file);
+            const saved = await saveVideoBlobToDB('customCatVideo', file);
             state.customCategory.videoTitle = customTitle;
             state.customCategory.fileName = file.name;
             input.value = '';
@@ -632,7 +914,7 @@
 
         async function clearCustomCategoryVideo() {
             if (!isAdminUnlocked) return;
-            await deleteVideoBlobFromDB();
+            await deleteVideoBlobFromDB('customCatVideo');
             state.customCategory.videoTitle = "";
             state.customCategory.fileName = "";
             document.getElementById('custom-cat-title-input').value = "";
@@ -650,7 +932,7 @@
             const playerEl = document.getElementById('custom-cat-video-player');
             const statusEl = document.getElementById('custom-cat-status');
 
-            const blob = await getVideoBlobFromDB();
+            const blob = await getVideoBlobFromDB('customCatVideo');
             if (blob) {
                 if (currentCustomVideoObjectUrl) {
                     URL.revokeObjectURL(currentCustomVideoObjectUrl);
@@ -763,6 +1045,8 @@
                 document.getElementById('custom-cat-title-input').value = state.customCategory.videoTitle || "";
                 applyFontUI();
                 applyLogoUI();
+                applyFormationsUI();
+                renderPagelleVideo();
             } else {
                 errorMsg.classList.remove('hidden');
             }
@@ -1027,6 +1311,8 @@
             applyLogoUI();
             applyFontUI();
             applyBackgroundUI();
+            applyFormationsUI();
+            renderPagelleVideo();
             renderCustomCategoryVideo();
             document.getElementById('channel-btn').href = state.channelUrl || "https://www.youtube.com";
 

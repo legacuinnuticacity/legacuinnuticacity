@@ -372,7 +372,7 @@
                 <div class="admin-box">
                     <h3 style="margin-top: 0;">Aggiornamento Condiviso per Tutti (GitHub state.json)</h3>
                     <p style="font-size: 0.85em; color: #475569; margin-top: 0;">
-                        Puoi usare <strong>Copia JSON</strong> per incollarlo a mano in <code>state.json</code> su GitHub senza token, oppure compilare i campi qui sotto per pubblicarlo con un clic.
+                        Puoi usare <strong>Copia JSON</strong> per incollarlo a mano in <code>state.json</code> su GitHub senza token, oppure compilare i campi qui sotto per pubblicarlo con un clic. Se carichi un file <code>.mp4</code> nella cartella del repo su GitHub, scrivi il suo nome esatto in <code>fileName</code> dentro <code>state.json</code>.
                     </p>
                     <div class="input-group">
                         <input type="text" id="gh-owner" placeholder="Utente o Organizzazione GitHub">
@@ -415,28 +415,30 @@
 
                 <!-- GESTIONE PAGELLE (1 SOLO BOX VIDEO) -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Pagelle (1 Box Video dal PC)</h3>
+                    <h3 style="margin-top: 0;">Gestione Pagelle (1 Box Video)</h3>
                     <div class="input-group">
                         <input type="text" id="pagelle-video-title-input" placeholder="Titolo video Pagelle" onchange="renamePagelleVideo(this.value)">
-                        <label class="file-label" for="pagelle-video-file-input" style="background: #34495e;">🎬 Carica Video Pagelle</label>
+                        <input type="text" id="pagelle-video-filename-input" placeholder="Nome file su GitHub (es. pagelle.mp4)" onchange="renamePagelleFileName(this.value)">
+                        <label class="file-label" for="pagelle-video-file-input" style="background: #34495e;">🎬 Carica Video dal PC</label>
                         <input type="file" id="pagelle-video-file-input" accept="video/*" class="hidden" onchange="handlePagelleVideoFile(this)">
                         <button type="button" class="admin-btn danger" onclick="clearPagelleVideo()">Rimuovi Video</button>
                     </div>
                     <div id="pagelle-video-status" style="font-size: 0.85em; color: #555;"></div>
                 </div>
 
-                <!-- GESTIONE NUOVA CATEGORIA VIDEO DA PC -->
+                <!-- GESTIONE NUOVA CATEGORIA VIDEO -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Carica Video nella Nuova Categoria (Solo Admin)</h3>
+                    <h3 style="margin-top: 0;">Gestione Nuova Categoria Video (Solo Admin)</h3>
                     <label style="font-size: 0.85em; font-weight: bold;">Nome della categoria nella barra in alto:</label>
                     <div class="input-group" style="margin-top: 4px;">
                         <input type="text" id="custom-cat-name-input" placeholder="Es. Video Partita / Extra">
                         <button type="button" onclick="saveCustomCategoryName()">Salva Nome Categoria</button>
                     </div>
 
-                    <label style="font-size: 0.85em; font-weight: bold;">Titolo e file video dal tuo PC (MP4, WebM, MOV):</label>
+                    <label style="font-size: 0.85em; font-weight: bold;">Titolo, nome file su GitHub (es. partita.mp4) oppure file video dal PC:</label>
                     <div class="input-group" style="margin-top: 4px;">
-                        <input type="text" id="custom-cat-title-input" placeholder="Titolo del video">
+                        <input type="text" id="custom-cat-title-input" placeholder="Titolo del video" onchange="renameCustomCategoryTitle(this.value)">
+                        <input type="text" id="custom-cat-filename-input" placeholder="Nome file su GitHub (es. partita.mp4)" onchange="renameCustomCategoryFileName(this.value)">
                         <label class="file-label" for="custom-cat-video-file" style="background: #34495e;">🎬 Scegli Video dal PC</label>
                         <input type="file" id="custom-cat-video-file" accept="video/*" class="hidden" onchange="handleCustomVideoFile(this)">
                         <button type="button" class="danger" onclick="clearCustomCategoryVideo()">Rimuovi Video</button>
@@ -597,6 +599,15 @@
         let currentCustomVideoObjectUrl = null;
         let currentPagelleVideoObjectUrl = null;
         let dbInstance = null;
+
+        function sanitizeRepoFileName(rawName) {
+            if (!rawName || typeof rawName !== "string") return "";
+            const trimmed = rawName.trim().replace(/^\/+/, "");
+            if (!trimmed) return "";
+            if (/^(https?:|blob:|data:|javascript:)/i.test(trimmed)) return "";
+            if (trimmed.includes("..")) return "";
+            return trimmed;
+        }
 
         function getGitHubConfig() {
             try {
@@ -1005,6 +1016,12 @@
             saveState();
         }
 
+        function renamePagelleFileName(newFileName) {
+            if (!isAdminUnlocked) return;
+            state.pagelle.fileName = sanitizeRepoFileName(newFileName);
+            saveState();
+        }
+
         async function handlePagelleVideoFile(input) {
             if (!isAdminUnlocked || !input.files || !input.files[0]) return;
             const file = input.files[0];
@@ -1013,7 +1030,7 @@
 
             await saveVideoBlobToDB('pagelleVideo', file);
             state.pagelle.videoTitle = customTitle;
-            state.pagelle.fileName = file.name;
+            state.pagelle.fileName = sanitizeRepoFileName(file.name);
             input.value = '';
             saveState();
         }
@@ -1024,7 +1041,9 @@
             state.pagelle.videoTitle = "";
             state.pagelle.fileName = "";
             const titleInput = document.getElementById('pagelle-video-title-input');
+            const fnInput = document.getElementById('pagelle-video-filename-input');
             if (titleInput) titleInput.value = "";
+            if (fnInput) fnInput.value = "";
             saveState();
         }
 
@@ -1034,25 +1053,42 @@
             const emptyEl = document.getElementById('pagelle-video-empty');
             const statusEl = document.getElementById('pagelle-video-status');
             const titleInput = document.getElementById('pagelle-video-title-input');
+            const fnInput = document.getElementById('pagelle-video-filename-input');
 
             if (titleInput && document.activeElement !== titleInput) {
                 titleInput.value = state.pagelle.videoTitle || "";
             }
+            if (fnInput && document.activeElement !== fnInput) {
+                fnInput.value = state.pagelle.fileName || "";
+            }
 
             const blob = await getVideoBlobFromDB('pagelleVideo');
+            const repoFile = sanitizeRepoFileName(state.pagelle.fileName);
+
             if (blob) {
                 if (currentPagelleVideoObjectUrl) {
                     URL.revokeObjectURL(currentPagelleVideoObjectUrl);
                 }
                 currentPagelleVideoObjectUrl = URL.createObjectURL(blob);
-                titleEl.innerText = state.pagelle.videoTitle || state.pagelle.fileName || "Video Pagelle";
+                titleEl.innerText = state.pagelle.videoTitle || repoFile || "Video Pagelle";
                 playerEl.classList.remove('hidden');
                 if (emptyEl) emptyEl.classList.add('hidden');
                 if (playerEl.getAttribute('src') !== currentPagelleVideoObjectUrl) {
                     playerEl.src = currentPagelleVideoObjectUrl;
                 }
                 if (statusEl) {
-                    statusEl.innerText = `Video pagelle attivo (solo in questo browser): ${state.pagelle.fileName || "caricato"}`;
+                    statusEl.innerText = `Video pagelle locale attivo: ${repoFile || "caricato"}`;
+                }
+            } else if (repoFile) {
+                const repoSrc = `./${encodeURI(repoFile)}`;
+                titleEl.innerText = state.pagelle.videoTitle || repoFile;
+                playerEl.classList.remove('hidden');
+                if (emptyEl) emptyEl.classList.add('hidden');
+                if (playerEl.getAttribute('src') !== repoSrc) {
+                    playerEl.src = repoSrc;
+                }
+                if (statusEl) {
+                    statusEl.innerText = `Video pagelle collegato al file su GitHub: ${repoFile}`;
                 }
             } else {
                 if (currentPagelleVideoObjectUrl) {
@@ -1066,7 +1102,7 @@
                 playerEl.removeAttribute('src');
                 playerEl.load();
                 if (statusEl) {
-                    statusEl.innerText = "Nessun video pagelle caricato in questo browser.";
+                    statusEl.innerText = "Nessun video pagelle impostato.";
                 }
             }
         }
@@ -1081,6 +1117,18 @@
             }
         }
 
+        function renameCustomCategoryTitle(newTitle) {
+            if (!isAdminUnlocked) return;
+            state.customCategory.videoTitle = newTitle.trim();
+            saveState();
+        }
+
+        function renameCustomCategoryFileName(newFileName) {
+            if (!isAdminUnlocked) return;
+            state.customCategory.fileName = sanitizeRepoFileName(newFileName);
+            saveState();
+        }
+
         async function handleCustomVideoFile(input) {
             if (!isAdminUnlocked || !input.files || !input.files[0]) return;
             const file = input.files[0];
@@ -1089,7 +1137,7 @@
 
             const saved = await saveVideoBlobToDB('customCatVideo', file);
             state.customCategory.videoTitle = customTitle;
-            state.customCategory.fileName = file.name;
+            state.customCategory.fileName = sanitizeRepoFileName(file.name);
             input.value = '';
             saveState();
 
@@ -1106,7 +1154,10 @@
             await deleteVideoBlobFromDB('customCatVideo');
             state.customCategory.videoTitle = "";
             state.customCategory.fileName = "";
-            document.getElementById('custom-cat-title-input').value = "";
+            const tInp = document.getElementById('custom-cat-title-input');
+            const fInp = document.getElementById('custom-cat-filename-input');
+            if (tInp) tInp.value = "";
+            if (fInp) fInp.value = "";
             const statusEl = document.getElementById('custom-cat-status');
             if (statusEl) statusEl.innerText = "Nessun video caricato.";
             saveState();
@@ -1120,20 +1171,41 @@
             const titleEl = document.getElementById('custom-cat-video-title');
             const playerEl = document.getElementById('custom-cat-video-player');
             const statusEl = document.getElementById('custom-cat-status');
+            const tInp = document.getElementById('custom-cat-title-input');
+            const fInp = document.getElementById('custom-cat-filename-input');
+
+            if (tInp && document.activeElement !== tInp) {
+                tInp.value = state.customCategory.videoTitle || "";
+            }
+            if (fInp && document.activeElement !== fInp) {
+                fInp.value = state.customCategory.fileName || "";
+            }
 
             const blob = await getVideoBlobFromDB('customCatVideo');
+            const repoFile = sanitizeRepoFileName(state.customCategory.fileName);
+
             if (blob) {
                 if (currentCustomVideoObjectUrl) {
                     URL.revokeObjectURL(currentCustomVideoObjectUrl);
                 }
                 currentCustomVideoObjectUrl = URL.createObjectURL(blob);
-                titleEl.innerText = state.customCategory.videoTitle || state.customCategory.fileName || "Video caricato";
+                titleEl.innerText = state.customCategory.videoTitle || repoFile || "Video caricato";
                 playerEl.classList.remove('hidden');
                 if (playerEl.getAttribute('src') !== currentCustomVideoObjectUrl) {
                     playerEl.src = currentCustomVideoObjectUrl;
                 }
-                if (statusEl && state.customCategory.fileName) {
-                    statusEl.innerText = `Video attivo (solo in questo browser): ${state.customCategory.fileName}`;
+                if (statusEl) {
+                    statusEl.innerText = `Video locale attivo: ${repoFile || "caricato"}`;
+                }
+            } else if (repoFile) {
+                const repoSrc = `./${encodeURI(repoFile)}`;
+                titleEl.innerText = state.customCategory.videoTitle || repoFile;
+                playerEl.classList.remove('hidden');
+                if (playerEl.getAttribute('src') !== repoSrc) {
+                    playerEl.src = repoSrc;
+                }
+                if (statusEl) {
+                    statusEl.innerText = `Video collegato al file su GitHub: ${repoFile}`;
                 }
             } else {
                 if (currentCustomVideoObjectUrl) {
@@ -1145,6 +1217,9 @@
                 playerEl.pause();
                 playerEl.removeAttribute('src');
                 playerEl.load();
+                if (statusEl) {
+                    statusEl.innerText = "Nessun video impostato.";
+                }
             }
         }
 
@@ -1233,11 +1308,15 @@
                 document.getElementById('channel-url-input').value = state.channelUrl;
                 document.getElementById('custom-cat-name-input').value = state.customCategory.name || "";
                 document.getElementById('custom-cat-title-input').value = state.customCategory.videoTitle || "";
+                document.getElementById('custom-cat-filename-input').value = state.customCategory.fileName || "";
+                document.getElementById('pagelle-video-title-input').value = state.pagelle.videoTitle || "";
+                document.getElementById('pagelle-video-filename-input').value = state.pagelle.fileName || "";
                 fillGitHubInputs();
                 applyFontUI();
                 applyLogoUI();
                 applyFormationsUI();
                 renderPagelleVideo();
+                renderCustomCategoryVideo();
             } else {
                 errorMsg.classList.remove('hidden');
             }

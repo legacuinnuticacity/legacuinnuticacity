@@ -18,6 +18,8 @@
             --base-font-size: 16px;
         }
 
+        * { box-sizing: border-box; }
+
         body {
             font-family: var(--font-family);
             font-size: var(--base-font-size);
@@ -30,7 +32,6 @@
             background-repeat: no-repeat;
             color: var(--secondary);
             min-height: 100vh;
-            box-sizing: border-box;
         }
 
         /* Logo fisso in alto a sinistra su tutte le schermate */
@@ -38,11 +39,11 @@
             position: fixed;
             top: 12px;
             left: 12px;
-            z-index: 100;
+            z-index: 50;
             display: flex;
             align-items: center;
             gap: 10px;
-            background: rgba(255, 255, 255, 0.94);
+            background: rgba(255, 255, 255, 0.95);
             padding: 6px 12px;
             border-radius: 10px;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
@@ -74,6 +75,8 @@
 
         .main-wrapper {
             padding-top: 56px;
+            position: relative;
+            z-index: 1;
         }
 
         h1, h2, h3 { text-align: center; font-family: var(--font-family); }
@@ -110,7 +113,7 @@
         th { background-color: #f8f9fa; }
         .admin-controls { display: flex; align-items: center; gap: 6px; }
         .admin-btn { padding: 5px 9px; font-size: 0.85em; }
-        .hidden { display: none; }
+        .hidden { display: none !important; }
         .pin-box { max-width: 300px; margin: 20px auto; text-align: center; }
         .pin-input { font-family: var(--font-family); padding: 10px; font-size: 1.15em; width: 140px; text-align: center; border: 2px solid #ccc; border-radius: 5px; margin-bottom: 10px; }
         .error-msg { color: var(--danger); font-size: 0.9em; margin-top: 8px; }
@@ -124,7 +127,7 @@
         /* Stili Configurazione Badge nell'Admin */
         .badge-config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-top: 10px; }
         .badge-config-card { background: white; border: 1px solid #dcdcdc; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
-        .badge-config-card input[type="text"] { font-family: var(--font-family); width: 100%; box-sizing: border-box; padding: 5px 7px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.8em; text-align: center; font-weight: bold; }
+        .badge-config-card input[type="text"] { font-family: var(--font-family); width: 100%; padding: 5px 7px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.8em; text-align: center; font-weight: bold; }
 
         /* Stili Classifica Badge (5 box foto + counter) */
         .badges-row { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
@@ -203,6 +206,25 @@
         .font-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
         .font-size-group { display: flex; align-items: center; gap: 8px; }
         .copy-feedback { font-size: 0.85em; font-weight: bold; color: var(--primary); }
+        .initial-state-box {
+            margin-top: 12px;
+            padding: 12px;
+            background: #eef2f7;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+        .initial-state-textarea {
+            width: 100%;
+            min-height: 170px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.8em;
+            padding: 10px;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #0f172a;
+            resize: vertical;
+        }
 
         @media (max-width: 600px) {
             .top-brand-bar {
@@ -233,13 +255,13 @@
         </div>
 
         <div class="nav">
-            <button class="nav-btn active" onclick="showSection('home', this)">Home & Video</button>
-            <button id="custom-cat-nav-btn" class="nav-btn" onclick="showSection('custom-video-cat', this)">🎬 Video dal PC</button>
-            <button class="nav-btn" onclick="showSection('ranking', this)">Classifica</button>
-            <button class="nav-btn" onclick="showSection('formations', this)">Formazioni</button>
-            <button class="nav-btn" onclick="showSection('pagelle', this)">Pagelle</button>
-            <button class="nav-btn" onclick="showSection('badges', this)">Bacheca Badge</button>
-            <button class="nav-btn" onclick="showSection('admin', this)">🔒 Admin</button>
+            <button type="button" class="nav-btn active" onclick="showSection('home', this)">Home & Video</button>
+            <button type="button" id="custom-cat-nav-btn" class="nav-btn" onclick="showSection('custom-video-cat', this)">🎬 Video dal PC</button>
+            <button type="button" class="nav-btn" onclick="showSection('ranking', this)">Classifica</button>
+            <button type="button" class="nav-btn" onclick="showSection('formations', this)">Formazioni</button>
+            <button type="button" class="nav-btn" onclick="showSection('pagelle', this)">Pagelle</button>
+            <button type="button" class="nav-btn" onclick="showSection('badges', this)">Bacheca Badge</button>
+            <button type="button" class="nav-btn" onclick="showSection('admin', this)">🔒 Admin</button>
         </div>
 
         <!-- HOME SECTION (VIDEO PARTITE & CANALE) -->
@@ -338,7 +360,7 @@
                 <p>Inserisci il PIN per gestire i dati:</p>
                 <input type="password" id="pin-input" class="pin-input" placeholder="PIN" maxlength="8" onkeyup="if(event.key==='Enter') checkPin()">
                 <br>
-                <button onclick="checkPin()">Sblocca Pannello</button>
+                <button type="button" onclick="checkPin()">Sblocca Pannello</button>
                 <div id="pin-error" class="error-msg hidden">PIN errato. Riprova.</div>
             </div>
 
@@ -346,33 +368,41 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                     <h2 style="margin: 0;">Pannello Gestione</h2>
                     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                        <button class="success" onclick="copyInitialState()">📋 Copia Initial State</button>
-                        <button class="danger" onclick="lockAdmin()">Blocca Admin</button>
+                        <button type="button" class="success" onclick="copyInitialState()">📋 Copia Initial State</button>
+                        <button type="button" class="danger" onclick="lockAdmin()">Blocca Admin</button>
                     </div>
                 </div>
                 <div id="copy-initial-state-feedback" class="copy-feedback" style="text-align: right; margin-top: 6px;"></div>
+
+                <div id="initial-state-preview-wrap" class="initial-state-box hidden">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap;">
+                        <strong style="font-size: 0.85em;">Codice INITIAL_STATE pronto da incollare su GitHub:</strong>
+                        <button type="button" class="admin-btn" onclick="hideInitialStatePreview()">Chiudi box</button>
+                    </div>
+                    <textarea id="initial-state-textarea" class="initial-state-textarea" readonly></textarea>
+                </div>
 
                 <!-- GESTIONE FORMAZIONE (2 BOX FOTO) -->
                 <div class="admin-box">
                     <h3 style="margin-top: 0;">Gestione Formazioni (2 Box Fotografie)</h3>
                     <div class="formations-two-grid">
                         <div class="media-sub-box">
-                            <input type="text" id="formation-title-input-1" placeholder="Titolo Box Foto 1" onchange="renameFormationSlot(1, this.value)" style="width: 100%; box-sizing: border-box; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
+                            <input type="text" id="formation-title-input-1" placeholder="Titolo Box Foto 1" onchange="renameFormationSlot(1, this.value)" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
                             <div id="admin-formation-thumb-1" class="formation-photo-frame" style="min-height: 150px; max-height: 220px;">Nessuna foto</div>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
                                 <label class="photo-upload-btn" for="formation-photo-input-1">📷 Carica Foto 1</label>
                                 <input type="file" id="formation-photo-input-1" accept="image/*" class="hidden" onchange="changeFormationPhoto(1, this)">
-                                <button class="admin-btn danger" onclick="clearFormationPhoto(1)">Rimuovi</button>
+                                <button type="button" class="admin-btn danger" onclick="clearFormationPhoto(1)">Rimuovi</button>
                             </div>
                         </div>
 
                         <div class="media-sub-box">
-                            <input type="text" id="formation-title-input-2" placeholder="Titolo Box Foto 2" onchange="renameFormationSlot(2, this.value)" style="width: 100%; box-sizing: border-box; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
+                            <input type="text" id="formation-title-input-2" placeholder="Titolo Box Foto 2" onchange="renameFormationSlot(2, this.value)" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
                             <div id="admin-formation-thumb-2" class="formation-photo-frame" style="min-height: 150px; max-height: 220px;">Nessuna foto</div>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
                                 <label class="photo-upload-btn" for="formation-photo-input-2">📷 Carica Foto 2</label>
                                 <input type="file" id="formation-photo-input-2" accept="image/*" class="hidden" onchange="changeFormationPhoto(2, this)">
-                                <button class="admin-btn danger" onclick="clearFormationPhoto(2)">Rimuovi</button>
+                                <button type="button" class="admin-btn danger" onclick="clearFormationPhoto(2)">Rimuovi</button>
                             </div>
                         </div>
                     </div>
@@ -385,7 +415,7 @@
                         <input type="text" id="pagelle-video-title-input" placeholder="Titolo video Pagelle" onchange="renamePagelleVideo(this.value)">
                         <label class="file-label" for="pagelle-video-file-input" style="background: #34495e;">🎬 Carica Video Pagelle</label>
                         <input type="file" id="pagelle-video-file-input" accept="video/*" class="hidden" onchange="handlePagelleVideoFile(this)">
-                        <button class="admin-btn danger" onclick="clearPagelleVideo()">Rimuovi Video</button>
+                        <button type="button" class="admin-btn danger" onclick="clearPagelleVideo()">Rimuovi Video</button>
                     </div>
                     <div id="pagelle-video-status" style="font-size: 0.85em; color: #555;"></div>
                 </div>
@@ -396,7 +426,7 @@
                     <label style="font-size: 0.85em; font-weight: bold;">Nome della categoria nella barra in alto:</label>
                     <div class="input-group" style="margin-top: 4px;">
                         <input type="text" id="custom-cat-name-input" placeholder="Es. Video Partita / Extra">
-                        <button onclick="saveCustomCategoryName()">Salva Nome Categoria</button>
+                        <button type="button" onclick="saveCustomCategoryName()">Salva Nome Categoria</button>
                     </div>
 
                     <label style="font-size: 0.85em; font-weight: bold;">Titolo e file video dal tuo PC (MP4, WebM, MOV):</label>
@@ -404,7 +434,7 @@
                         <input type="text" id="custom-cat-title-input" placeholder="Titolo del video">
                         <label class="file-label" for="custom-cat-video-file" style="background: #34495e;">🎬 Scegli Video dal PC</label>
                         <input type="file" id="custom-cat-video-file" accept="video/*" class="hidden" onchange="handleCustomVideoFile(this)">
-                        <button class="danger" onclick="clearCustomCategoryVideo()">Rimuovi Video</button>
+                        <button type="button" class="danger" onclick="clearCustomCategoryVideo()">Rimuovi Video</button>
                     </div>
                     <div id="custom-cat-status" style="font-size: 0.85em; color: #555;"></div>
                 </div>
@@ -416,7 +446,7 @@
                         <div id="logo-thumb" class="bg-thumb">⚽</div>
                         <label class="file-label" for="logo-image-input" style="background: #34495e;">🛡️ Carica Logo</label>
                         <input type="file" id="logo-image-input" accept="image/*" class="hidden" onchange="changeLogoImage(this)">
-                        <button class="admin-btn danger" onclick="resetLogoImage()">Rimuovi Logo</button>
+                        <button type="button" class="admin-btn danger" onclick="resetLogoImage()">Rimuovi Logo</button>
                     </div>
                 </div>
 
@@ -439,7 +469,7 @@
                             <span id="font-size-label" style="font-weight: bold; min-width: 42px;">16px</span>
                         </div>
 
-                        <button class="admin-btn" onclick="resetFontSettings()">Ripristina</button>
+                        <button type="button" class="admin-btn" onclick="resetFontSettings()">Ripristina</button>
                     </div>
                 </div>
 
@@ -450,7 +480,7 @@
                         <div id="bg-thumb" class="bg-thumb">Default</div>
                         <label class="file-label" for="bg-image-input" style="background: #34495e;">🖼️ Carica Sfondo</label>
                         <input type="file" id="bg-image-input" accept="image/*" class="hidden" onchange="changeBackgroundImage(this)">
-                        <button class="admin-btn danger" onclick="resetBackgroundImage()">Ripristina Sfondo</button>
+                        <button type="button" class="admin-btn danger" onclick="resetBackgroundImage()">Ripristina Sfondo</button>
                     </div>
                 </div>
 
@@ -467,14 +497,14 @@
                     <label style="font-size: 0.85em; font-weight: bold;">Link del tuo Canale YouTube:</label>
                     <div class="input-group" style="margin-top: 4px;">
                         <input type="url" id="channel-url-input" placeholder="https://www.youtube.com/@TuoCanale">
-                        <button onclick="saveChannelUrl()">Salva Canale</button>
+                        <button type="button" onclick="saveChannelUrl()">Salva Canale</button>
                     </div>
 
                     <label style="font-size: 0.85em; font-weight: bold;">Pubblica nuovo video partita:</label>
                     <div class="input-group" style="margin-top: 4px;">
                         <input type="text" id="new-video-title" placeholder="Titolo (es. Partita 03/12 - Gol e Azioni)">
                         <input type="url" id="new-video-url" placeholder="Incolla link video YouTube">
-                        <button onclick="addVideo()">Pubblica Video</button>
+                        <button type="button" onclick="addVideo()">Pubblica Video</button>
                     </div>
 
                     <div id="admin-video-list" class="video-list"></div>
@@ -487,7 +517,7 @@
                         <input type="text" id="new-player-name" placeholder="Nome nuovo giocatore">
                         <label class="file-label" for="new-player-photo" style="background: #34495e;">📷 Scegli Foto</label>
                         <input type="file" id="new-player-photo" accept="image/*" class="hidden" onchange="updateFileLabel(this)">
-                        <button onclick="addPlayer()">Aggiungi Giocatore</button>
+                        <button type="button" onclick="addPlayer()">Aggiungi Giocatore</button>
                     </div>
 
                     <table>
@@ -558,41 +588,80 @@
             }
         };
 
-        let state = JSON.parse(localStorage.getItem('calcettoState')) || JSON.parse(JSON.stringify(INITIAL_STATE));
+        function loadInitialStateSafe() {
+            try {
+                if (typeof INITIAL_STATE !== "undefined" && INITIAL_STATE && typeof INITIAL_STATE === "object") {
+                    return JSON.parse(JSON.stringify(INITIAL_STATE));
+                }
+            } catch (e) {}
+            return {
+                players: [],
+                badges: DEFAULT_BADGES.map(b => ({ ...b })),
+                bgImage: "",
+                logoImage: "",
+                fontFamily: DEFAULT_FONT_FAMILY,
+                fontSize: DEFAULT_FONT_SIZE,
+                channelUrl: "https://www.youtube.com",
+                videos: [],
+                customCategory: { name: "🎬 Video dal PC", videoTitle: "", fileName: "" },
+                formations: { photo1: "", title1: "Formazione 1", photo2: "", title2: "Formazione 2" },
+                pagelle: { videoTitle: "", fileName: "" }
+            };
+        }
 
-        if (!state.videos) state.videos = [];
-        if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
-        if (!state.customCategory) {
-            state.customCategory = { name: "🎬 Video dal PC", videoTitle: "", fileName: "" };
+        let state = loadInitialStateSafe();
+        try {
+            const rawSaved = localStorage.getItem('calcettoState');
+            if (rawSaved) {
+                const parsedSaved = JSON.parse(rawSaved);
+                if (parsedSaved && typeof parsedSaved === "object") {
+                    state = parsedSaved;
+                }
+            }
+        } catch (e) {
+            state = loadInitialStateSafe();
         }
-        if (!state.formations) {
-            state.formations = { photo1: "", title1: "Formazione 1", photo2: "", title2: "Formazione 2" };
-        } else {
-            if (typeof state.formations.photo1 !== 'string') state.formations.photo1 = "";
-            if (typeof state.formations.title1 !== 'string' || !state.formations.title1) state.formations.title1 = "Formazione 1";
-            if (typeof state.formations.photo2 !== 'string') state.formations.photo2 = "";
-            if (typeof state.formations.title2 !== 'string' || !state.formations.title2) state.formations.title2 = "Formazione 2";
-        }
-        if (!state.pagelle) {
-            state.pagelle = { videoTitle: "", fileName: "" };
-        } else {
-            if (typeof state.pagelle.videoTitle !== 'string') state.pagelle.videoTitle = "";
-            if (typeof state.pagelle.fileName !== 'string') state.pagelle.fileName = "";
-        }
-        if (typeof state.bgImage !== 'string') state.bgImage = "";
-        if (typeof state.logoImage !== 'string') state.logoImage = "";
-        if (typeof state.fontFamily !== 'string' || !state.fontFamily) state.fontFamily = DEFAULT_FONT_FAMILY;
-        if (typeof state.fontSize !== 'number' || state.fontSize < 12 || state.fontSize > 26) state.fontSize = DEFAULT_FONT_SIZE;
-        if (!Array.isArray(state.badges) || state.badges.length !== 5) {
-            state.badges = DEFAULT_BADGES.map(b => ({ ...b }));
-        }
-        state.players.forEach(p => {
-            if (typeof p.matches !== 'number') p.matches = 0;
-            if (!p.badgeCounts) p.badgeCounts = defaultBadgeCounts();
-            state.badges.forEach(slot => {
-                if (typeof p.badgeCounts[slot.key] !== 'number') p.badgeCounts[slot.key] = 0;
+
+        function normalizeState() {
+            if (!Array.isArray(state.players)) state.players = [];
+            if (!Array.isArray(state.videos)) state.videos = [];
+            if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
+            if (!state.customCategory || typeof state.customCategory !== "object") {
+                state.customCategory = { name: "🎬 Video dal PC", videoTitle: "", fileName: "" };
+            }
+            if (!state.formations || typeof state.formations !== "object") {
+                state.formations = { photo1: "", title1: "Formazione 1", photo2: "", title2: "Formazione 2" };
+            } else {
+                if (typeof state.formations.photo1 !== 'string') state.formations.photo1 = "";
+                if (typeof state.formations.title1 !== 'string' || !state.formations.title1) state.formations.title1 = "Formazione 1";
+                if (typeof state.formations.photo2 !== 'string') state.formations.photo2 = "";
+                if (typeof state.formations.title2 !== 'string' || !state.formations.title2) state.formations.title2 = "Formazione 2";
+            }
+            if (!state.pagelle || typeof state.pagelle !== "object") {
+                state.pagelle = { videoTitle: "", fileName: "" };
+            } else {
+                if (typeof state.pagelle.videoTitle !== 'string') state.pagelle.videoTitle = "";
+                if (typeof state.pagelle.fileName !== 'string') state.pagelle.fileName = "";
+            }
+            if (typeof state.bgImage !== 'string') state.bgImage = "";
+            if (typeof state.logoImage !== 'string') state.logoImage = "";
+            if (typeof state.fontFamily !== 'string' || !state.fontFamily) state.fontFamily = DEFAULT_FONT_FAMILY;
+            if (typeof state.fontSize !== 'number' || state.fontSize < 12 || state.fontSize > 26) state.fontSize = DEFAULT_FONT_SIZE;
+            if (!Array.isArray(state.badges) || state.badges.length !== 5) {
+                state.badges = DEFAULT_BADGES.map(b => ({ ...b }));
+            }
+            state.players.forEach(p => {
+                if (typeof p.matches !== 'number') p.matches = 0;
+                if (typeof p.goals !== 'number') p.goals = 0;
+                if (typeof p.assists !== 'number') p.assists = 0;
+                if (!p.badgeCounts || typeof p.badgeCounts !== "object") p.badgeCounts = defaultBadgeCounts();
+                state.badges.forEach(slot => {
+                    if (typeof p.badgeCounts[slot.key] !== 'number') p.badgeCounts[slot.key] = 0;
+                });
             });
-        });
+        }
+
+        normalizeState();
 
         let selectedVideoIndex = 0;
         let currentCustomVideoObjectUrl = null;
@@ -647,32 +716,42 @@
             return `const INITIAL_STATE = ${JSON.stringify(cleanState, null, 4)};`;
         }
 
+        function hideInitialStatePreview() {
+            const wrap = document.getElementById('initial-state-preview-wrap');
+            if (wrap) wrap.classList.add('hidden');
+        }
+
         function copyInitialState() {
             if (!isAdminUnlocked) return;
             const snippet = buildInitialStateSnippet();
             const feedbackEl = document.getElementById('copy-initial-state-feedback');
+            const wrapEl = document.getElementById('initial-state-preview-wrap');
+            const taEl = document.getElementById('initial-state-textarea');
+
+            if (wrapEl && taEl) {
+                taEl.value = snippet;
+                wrapEl.classList.remove('hidden');
+            }
 
             const onSuccess = () => {
                 if (feedbackEl) {
-                    feedbackEl.innerText = "✅ INITIAL_STATE copiato negli appunti! Ora puoi incollarlo su GitHub.";
+                    feedbackEl.innerText = "✅ INITIAL_STATE copiato negli appunti (e mostrato qui sotto per sicurezza).";
                 }
             };
 
             const onFallback = () => {
-                const ta = document.createElement('textarea');
-                ta.value = snippet;
-                ta.setAttribute('readonly', '');
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                try {
-                    document.execCommand('copy');
-                    onSuccess();
-                } catch (err) {
-                    if (feedbackEl) feedbackEl.innerText = "⚠️ Impossibile copiare automaticamente.";
+                if (taEl) {
+                    taEl.focus();
+                    taEl.select();
+                    try {
+                        document.execCommand('copy');
+                        onSuccess();
+                        return;
+                    } catch (err) {}
                 }
-                document.body.removeChild(ta);
+                if (feedbackEl) {
+                    feedbackEl.innerText = "📋 Seleziona e copia il codice dal box qui sotto.";
+                }
             };
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -684,24 +763,28 @@
 
         function openVideoDB() {
             return new Promise((resolve) => {
-                if (!window.indexedDB) {
-                    resolve(null);
-                    return;
-                }
-                const req = indexedDB.open('CalcettoMediaDB', 1);
-                req.onupgradeneeded = function(e) {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains('videos')) {
-                        db.createObjectStore('videos');
+                try {
+                    if (!window.indexedDB) {
+                        resolve(null);
+                        return;
                     }
-                };
-                req.onsuccess = function(e) {
-                    dbInstance = e.target.result;
-                    resolve(dbInstance);
-                };
-                req.onerror = function() {
+                    const req = indexedDB.open('CalcettoMediaDB', 1);
+                    req.onupgradeneeded = function(e) {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains('videos')) {
+                            db.createObjectStore('videos');
+                        }
+                    };
+                    req.onsuccess = function(e) {
+                        dbInstance = e.target.result;
+                        resolve(dbInstance);
+                    };
+                    req.onerror = function() {
+                        resolve(null);
+                    };
+                } catch (e) {
                     resolve(null);
-                };
+                }
             });
         }
 
@@ -753,10 +836,10 @@
         function saveState() {
             try {
                 localStorage.setItem('calcettoState', JSON.stringify(state));
-                updateUI();
             } catch (e) {
-                alert("Spazio di memoria esaurito! Prova a usare immagini più leggere o a rimuovere vecchi elementi.");
+                alert("Spazio di memoria esaurito nel browser! Riduci la dimensione delle immagini o rimuovi elementi vecchi.");
             }
+            updateUI();
         }
 
         /* FUNZIONI FORMAZIONE (2 BOX FOTO) */
@@ -774,7 +857,7 @@
                 if (slotNum === 2) state.formations.photo2 = imgData;
                 input.value = '';
                 saveState();
-            }, 900, 600, 0.82, 'image/jpeg');
+            }, 800, 500, 0.78, 'image/jpeg');
         }
 
         function clearFormationPhoto(slotNum) {
@@ -820,7 +903,7 @@
             if (!isAdminUnlocked || !input.files || !input.files[0]) return;
             const file = input.files[0];
             const titleInput = document.getElementById('pagelle-video-title-input');
-            const customTitle = titleInput.value.trim() || file.name.replace(/\.[^/.]+$/, "");
+            const customTitle = (titleInput && titleInput.value.trim()) || file.name.replace(/\.[^/.]+$/, "");
 
             await saveVideoBlobToDB('pagelleVideo', file);
             state.pagelle.videoTitle = customTitle;
@@ -896,7 +979,7 @@
             if (!isAdminUnlocked || !input.files || !input.files[0]) return;
             const file = input.files[0];
             const titleInput = document.getElementById('custom-cat-title-input');
-            const customTitle = titleInput.value.trim() || file.name.replace(/\.[^/.]+$/, "");
+            const customTitle = (titleInput && titleInput.value.trim()) || file.name.replace(/\.[^/.]+$/, "");
 
             const saved = await saveVideoBlobToDB('customCatVideo', file);
             state.customCategory.videoTitle = customTitle;
@@ -977,7 +1060,7 @@
                 state.logoImage = imgData;
                 input.value = '';
                 saveState();
-            }, 160, 160, 0.9, 'image/png');
+            }, 140, 140, 0.8, 'image/jpeg');
         }
 
         function resetLogoImage() {
@@ -1027,8 +1110,9 @@
         function showSection(sectionId, btnElement) {
             document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById(sectionId).classList.remove('hidden');
-            btnElement.classList.add('active');
+            const target = document.getElementById(sectionId);
+            if (target) target.classList.remove('hidden');
+            if (btnElement) btnElement.classList.add('active');
         }
 
         function checkPin() {
@@ -1056,11 +1140,12 @@
             isAdminUnlocked = false;
             document.getElementById('admin-content').classList.add('hidden');
             document.getElementById('admin-login').classList.remove('hidden');
+            hideInitialStatePreview();
             const feedbackEl = document.getElementById('copy-initial-state-feedback');
             if (feedbackEl) feedbackEl.innerText = "";
         }
 
-        function resizeImage(file, callback, maxWidth = 140, maxHeight = 140, quality = 0.85, mime = 'image/png') {
+        function resizeImage(file, callback, maxWidth = 120, maxHeight = 120, quality = 0.78, mime = 'image/jpeg') {
             const reader = new FileReader();
             reader.onload = function(e) {
                 const img = new Image();
@@ -1106,7 +1191,7 @@
                 state.bgImage = imgData;
                 input.value = '';
                 saveState();
-            }, 1280, 720, 0.75, 'image/jpeg');
+            }, 1024, 576, 0.7, 'image/jpeg');
         }
 
         function resetBackgroundImage() {
@@ -1134,7 +1219,7 @@
                     badge.img = imgData;
                     saveState();
                 }
-            }, 150, 150);
+            }, 120, 120, 0.78, 'image/jpeg');
         }
 
         function renameBadge(badgeKey, newLabel) {
@@ -1226,7 +1311,7 @@
             };
 
             if (photoInput.files && photoInput.files[0]) {
-                resizeImage(photoInput.files[0], finalizeAdd, 120, 120);
+                resizeImage(photoInput.files[0], finalizeAdd, 110, 110, 0.78, 'image/jpeg');
             } else {
                 finalizeAdd("");
             }
@@ -1240,7 +1325,7 @@
                     player.photo = photoData;
                     saveState();
                 }
-            }, 120, 120);
+            }, 110, 110, 0.78, 'image/jpeg');
         }
 
         function removePlayer(playerId) {
@@ -1308,163 +1393,168 @@
         }
 
         function refreshPublicAndTables() {
-            applyLogoUI();
-            applyFontUI();
-            applyBackgroundUI();
-            applyFormationsUI();
-            renderPagelleVideo();
-            renderCustomCategoryVideo();
-            document.getElementById('channel-btn').href = state.channelUrl || "https://www.youtube.com";
+            try {
+                normalizeState();
+                applyLogoUI();
+                applyFontUI();
+                applyBackgroundUI();
+                applyFormationsUI();
+                renderPagelleVideo();
+                renderCustomCategoryVideo();
+                document.getElementById('channel-btn').href = state.channelUrl || "https://www.youtube.com";
 
-            const titleEl = document.getElementById('featured-video-title');
-            const playerBox = document.getElementById('video-player-box');
-            const iframe = document.getElementById('youtube-iframe');
-            const historyBox = document.getElementById('video-history');
+                const titleEl = document.getElementById('featured-video-title');
+                const playerBox = document.getElementById('video-player-box');
+                const iframe = document.getElementById('youtube-iframe');
+                const historyBox = document.getElementById('video-history');
 
-            if (state.videos.length > 0) {
-                const current = state.videos[selectedVideoIndex] || state.videos[0];
-                titleEl.innerText = current.title;
-                playerBox.classList.remove('hidden');
-                const embedUrl = `https://www.youtube.com/embed/${current.videoId}`;
-                if (iframe.src !== embedUrl) {
-                    iframe.src = embedUrl;
+                if (state.videos.length > 0) {
+                    const current = state.videos[selectedVideoIndex] || state.videos[0];
+                    titleEl.innerText = current.title;
+                    playerBox.classList.remove('hidden');
+                    const embedUrl = `https://www.youtube.com/embed/${current.videoId}`;
+                    if (iframe.src !== embedUrl) {
+                        iframe.src = embedUrl;
+                    }
+
+                    historyBox.innerHTML = state.videos.length > 1 ? '<h4 style="margin-bottom:5px;">Altri video caricati:</h4>' : '';
+                    state.videos.forEach((v, idx) => {
+                        if (idx !== selectedVideoIndex) {
+                            historyBox.innerHTML += `
+                                <div class="video-item">
+                                    <span>🎬 ${v.title}</span>
+                                    <button type="button" class="admin-btn" onclick="selectVideo(${idx})">Guarda</button>
+                                </div>
+                            `;
+                        }
+                    });
+                } else {
+                    titleEl.innerText = "Nessun video caricato al momento";
+                    playerBox.classList.add('hidden');
+                    iframe.src = "";
+                    historyBox.innerHTML = "";
                 }
 
-                historyBox.innerHTML = state.videos.length > 1 ? '<h4 style="margin-bottom:5px;">Altri video caricati:</h4>' : '';
-                state.videos.forEach((v, idx) => {
-                    if (idx !== selectedVideoIndex) {
-                        historyBox.innerHTML += `
-                            <div class="video-item">
-                                <span>🎬 ${v.title}</span>
-                                <button class="admin-btn" onclick="selectVideo(${idx})">Guarda</button>
+                const adminVideoList = document.getElementById('admin-video-list');
+                adminVideoList.innerHTML = '';
+                state.videos.forEach(v => {
+                    adminVideoList.innerHTML += `
+                        <div class="video-item">
+                            <span><strong>${v.title}</strong></span>
+                            <button type="button" class="admin-btn danger" onclick="deleteVideo(${v.id})">Elimina</button>
+                        </div>
+                    `;
+                });
+
+                // Classifica Giocatori: 1° Gol, 2° Assist, 3° Partite giocate
+                const rankingBody = document.getElementById('ranking-body');
+                rankingBody.innerHTML = '';
+                const sortedPlayers = [...state.players].sort((a, b) => {
+                    if (b.goals !== a.goals) return b.goals - a.goals;
+                    if (b.assists !== a.assists) return b.assists - a.assists;
+                    return b.matches - a.matches;
+                });
+                sortedPlayers.forEach(p => {
+                    rankingBody.innerHTML += `
+                        <tr>
+                            <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
+                            <td><strong>${p.name}</strong></td>
+                            <td>${p.matches}</td>
+                            <td>${p.goals}</td>
+                            <td>${p.assists}</td>
+                        </tr>
+                    `;
+                });
+
+                // Classifica Bacheca Badge (Foto, Giocatore, 5 box badge con counter)
+                const badgesRankingBody = document.getElementById('badges-ranking-body');
+                badgesRankingBody.innerHTML = '';
+                const sortedByBadges = [...state.players].sort((a, b) => getTotalBadges(b) - getTotalBadges(a));
+                sortedByBadges.forEach(p => {
+                    const slotsHtml = state.badges.map(slot => {
+                        const count = p.badgeCounts[slot.key] || 0;
+                        return `
+                            <div class="badge-slot-box">
+                                <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
+                                <div class="badge-slot-label">${slot.label}</div>
+                                <div class="badge-counter-val">${count}</div>
                             </div>
                         `;
-                    }
+                    }).join('');
+
+                    badgesRankingBody.innerHTML += `
+                        <tr>
+                            <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
+                            <td><strong>${p.name}</strong></td>
+                            <td>
+                                <div class="badges-row">${slotsHtml}</div>
+                            </td>
+                        </tr>
+                    `;
                 });
-            } else {
-                titleEl.innerText = "Nessun video caricato al momento";
-                playerBox.classList.add('hidden');
-                iframe.src = "";
-                historyBox.innerHTML = "";
+
+                // Tabella Giocatori Admin
+                const adminBody = document.getElementById('admin-body');
+                adminBody.innerHTML = '';
+                state.players.forEach(p => {
+                    const badgeCountersHtml = state.badges.map(slot => {
+                        const count = p.badgeCounts[slot.key] || 0;
+                        return `
+                            <div class="badge-slot-box">
+                                <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
+                                <div class="badge-slot-label">${slot.label}</div>
+                                <div class="badge-counter-val">${count}</div>
+                                <div class="badge-admin-steps">
+                                    <button type="button" class="badge-step-btn" onclick="updateBadgeCount(${p.id}, '${slot.key}', -1)">-</button>
+                                    <button type="button" class="badge-step-btn" onclick="updateBadgeCount(${p.id}, '${slot.key}', 1)">+</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    adminBody.innerHTML += `
+                        <tr>
+                            <td class="avatar-col">
+                                <div class="avatar-edit-wrapper">
+                                    ${renderAvatar(p.photo, p.name)}
+                                    <label class="photo-upload-btn" for="photo-${p.id}">Foto</label>
+                                    <input type="file" id="photo-${p.id}" accept="image/*" class="hidden" onchange="changePlayerPhoto(${p.id}, this)">
+                                </div>
+                            </td>
+                            <td><strong>${p.name}</strong></td>
+                            <td>
+                                <div class="admin-controls">
+                                    <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'matches', -1)">-</button>
+                                    <span>${p.matches}</span>
+                                    <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'matches', 1)">+</button>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="admin-controls">
+                                    <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'goals', -1)">-</button>
+                                    <span>${p.goals}</span>
+                                    <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'goals', 1)">+</button>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="admin-controls">
+                                    <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'assists', -1)">-</button>
+                                    <span>${p.assists}</span>
+                                    <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'assists', 1)">+</button>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="badges-row">${badgeCountersHtml}</div>
+                            </td>
+                            <td>
+                                <button type="button" class="admin-btn danger" onclick="removePlayer(${p.id})">✕</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } catch (err) {
+                console.error("Errore aggiornamento UI:", err);
             }
-
-            const adminVideoList = document.getElementById('admin-video-list');
-            adminVideoList.innerHTML = '';
-            state.videos.forEach(v => {
-                adminVideoList.innerHTML += `
-                    <div class="video-item">
-                        <span><strong>${v.title}</strong></span>
-                        <button class="admin-btn danger" onclick="deleteVideo(${v.id})">Elimina</button>
-                    </div>
-                `;
-            });
-
-            // Classifica Giocatori: 1° Gol, 2° Assist, 3° Partite giocate
-            const rankingBody = document.getElementById('ranking-body');
-            rankingBody.innerHTML = '';
-            const sortedPlayers = [...state.players].sort((a, b) => {
-                if (b.goals !== a.goals) return b.goals - a.goals;
-                if (b.assists !== a.assists) return b.assists - a.assists;
-                return b.matches - a.matches;
-            });
-            sortedPlayers.forEach(p => {
-                rankingBody.innerHTML += `
-                    <tr>
-                        <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
-                        <td><strong>${p.name}</strong></td>
-                        <td>${p.matches}</td>
-                        <td>${p.goals}</td>
-                        <td>${p.assists}</td>
-                    </tr>
-                `;
-            });
-
-            // Classifica Bacheca Badge (Foto, Giocatore, 5 box badge con counter)
-            const badgesRankingBody = document.getElementById('badges-ranking-body');
-            badgesRankingBody.innerHTML = '';
-            const sortedByBadges = [...state.players].sort((a, b) => getTotalBadges(b) - getTotalBadges(a));
-            sortedByBadges.forEach(p => {
-                const slotsHtml = state.badges.map(slot => {
-                    const count = p.badgeCounts[slot.key] || 0;
-                    return `
-                        <div class="badge-slot-box">
-                            <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
-                            <div class="badge-slot-label">${slot.label}</div>
-                            <div class="badge-counter-val">${count}</div>
-                        </div>
-                    `;
-                }).join('');
-
-                badgesRankingBody.innerHTML += `
-                    <tr>
-                        <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
-                        <td><strong>${p.name}</strong></td>
-                        <td>
-                            <div class="badges-row">${slotsHtml}</div>
-                        </td>
-                    </tr>
-                `;
-            });
-
-            // Tabella Giocatori Admin
-            const adminBody = document.getElementById('admin-body');
-            adminBody.innerHTML = '';
-            state.players.forEach(p => {
-                const badgeCountersHtml = state.badges.map(slot => {
-                    const count = p.badgeCounts[slot.key] || 0;
-                    return `
-                        <div class="badge-slot-box">
-                            <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
-                            <div class="badge-slot-label">${slot.label}</div>
-                            <div class="badge-counter-val">${count}</div>
-                            <div class="badge-admin-steps">
-                                <button class="badge-step-btn" onclick="updateBadgeCount(${p.id}, '${slot.key}', -1)">-</button>
-                                <button class="badge-step-btn" onclick="updateBadgeCount(${p.id}, '${slot.key}', 1)">+</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                adminBody.innerHTML += `
-                    <tr>
-                        <td class="avatar-col">
-                            <div class="avatar-edit-wrapper">
-                                ${renderAvatar(p.photo, p.name)}
-                                <label class="photo-upload-btn" for="photo-${p.id}">Foto</label>
-                                <input type="file" id="photo-${p.id}" accept="image/*" class="hidden" onchange="changePlayerPhoto(${p.id}, this)">
-                            </div>
-                        </td>
-                        <td><strong>${p.name}</strong></td>
-                        <td>
-                            <div class="admin-controls">
-                                <button class="admin-btn" onclick="updateStat(${p.id}, 'matches', -1)">-</button>
-                                <span>${p.matches}</span>
-                                <button class="admin-btn" onclick="updateStat(${p.id}, 'matches', 1)">+</button>
-                            </div>
-                        </td>
-                        <td>
-                            <div class="admin-controls">
-                                <button class="admin-btn" onclick="updateStat(${p.id}, 'goals', -1)">-</button>
-                                <span>${p.goals}</span>
-                                <button class="admin-btn" onclick="updateStat(${p.id}, 'goals', 1)">+</button>
-                            </div>
-                        </td>
-                        <td>
-                            <div class="admin-controls">
-                                <button class="admin-btn" onclick="updateStat(${p.id}, 'assists', -1)">-</button>
-                                <span>${p.assists}</span>
-                                <button class="admin-btn" onclick="updateStat(${p.id}, 'assists', 1)">+</button>
-                            </div>
-                        </td>
-                        <td>
-                            <div class="badges-row">${badgeCountersHtml}</div>
-                        </td>
-                        <td>
-                            <button class="admin-btn danger" onclick="removePlayer(${p.id})">✕</button>
-                        </td>
-                    </tr>
-                `;
-            });
         }
 
         function updateUI() {
@@ -1472,7 +1562,11 @@
             refreshPublicAndTables();
         }
 
-        openVideoDB().then(() => updateUI());
+        updateUI();
+        openVideoDB().then(() => {
+            renderCustomCategoryVideo();
+            renderPagelleVideo();
+        });
     </script>
 </body>
 </html>

@@ -10,6 +10,7 @@
             --secondary: #2c3e50;
             --danger: #e74c3c;
             --youtube: #ff0000;
+            --tiktok: #111827;
             --light: #ecf0f1;
             --title-bg: #1e293b;
             --title-color: #ffffff;
@@ -105,6 +106,8 @@
         button.danger { background: var(--danger); }
         button.success { background: var(--primary); }
         .btn-youtube { background: var(--youtube); }
+        .btn-tiktok { background: var(--tiktok); border-bottom: 3px solid #fe2c55; }
+        .social-links-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
         .card { background: rgba(255, 255, 255, 0.96); padding: 15px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.14); margin-bottom: 20px; max-width: 1050px; margin-left: auto; margin-right: auto; overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.95em; }
         th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; vertical-align: middle; }
@@ -121,7 +124,6 @@
         .avatar-edit-wrapper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .photo-upload-btn { font-size: 0.75em; padding: 3px 6px; background: #34495e; color: white; border-radius: 4px; cursor: pointer; display: inline-block; }
 
-        /* SCHEDE GIOCATORE STILE PLAYER PROFILE */
         .profiles-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -395,9 +397,12 @@
 
         <div id="home" class="section card">
             <h2>🎥 Partite & Highlights</h2>
-            <div style="text-align: center; margin-bottom: 15px;">
+            <div class="social-links-row">
                 <a id="channel-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube">
                     ▶ Vai al Canale YouTube
+                </a>
+                <a id="tiktok-btn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-tiktok">
+                    🎵 Vai al profilo TikTok
                 </a>
             </div>
 
@@ -641,14 +646,20 @@
                     <div id="badge-config-grid" class="badge-config-grid"></div>
                 </div>
 
-                <!-- GESTIONE YOUTUBE -->
+                <!-- GESTIONE YOUTUBE & TIKTOK -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Canale e Video YouTube (Home)</h3>
+                    <h3 style="margin-top: 0;">Gestione Canale YouTube, TikTok e Video (Home)</h3>
 
                     <label style="font-size: 0.85em; font-weight: bold;">Link del tuo Canale YouTube:</label>
                     <div class="input-group" style="margin-top: 4px;">
                         <input type="url" id="channel-url-input" placeholder="https://www.youtube.com/@TuoCanale">
                         <button type="button" onclick="saveChannelUrl()">Salva Canale</button>
+                    </div>
+
+                    <label style="font-size: 0.85em; font-weight: bold;">Link del tuo profilo TikTok:</label>
+                    <div class="input-group" style="margin-top: 4px;">
+                        <input type="url" id="tiktok-url-input" placeholder="https://www.tiktok.com/@TuoProfilo">
+                        <button type="button" onclick="saveTikTokUrl()">Salva TikTok</button>
                     </div>
 
                     <label style="font-size: 0.85em; font-weight: bold;">Pubblica nuovo video partita:</label>
@@ -733,6 +744,7 @@
             fontFamily: DEFAULT_FONT_FAMILY,
             fontSize: DEFAULT_FONT_SIZE,
             channelUrl: "https://www.youtube.com",
+            tiktokUrl: "https://www.tiktok.com",
             videos: [],
             customCategory: {
                 name: "🎬 Video dal PC",
@@ -764,6 +776,14 @@
             if (/^(https?:|blob:|data:|javascript:)/i.test(trimmed)) return "";
             if (trimmed.includes("..")) return "";
             return trimmed;
+        }
+
+        function sanitizeExternalUrl(rawUrl, fallback = "https://www.tiktok.com") {
+            if (!rawUrl || typeof rawUrl !== "string") return fallback;
+            const trimmed = rawUrl.trim();
+            if (!trimmed) return fallback;
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            return `https://${trimmed}`;
         }
 
         function buildSharedStateObject() {
@@ -805,6 +825,7 @@
                 fontFamily: state.fontFamily || DEFAULT_FONT_FAMILY,
                 fontSize: Number(state.fontSize) || DEFAULT_FONT_SIZE,
                 channelUrl: state.channelUrl || "https://www.youtube.com",
+                tiktokUrl: state.tiktokUrl || "https://www.tiktok.com",
                 videos: Array.isArray(state.videos) ? state.videos : [],
                 customCategory: {
                     name: state.customCategory?.name || "🎬 Video dal PC",
@@ -870,6 +891,7 @@
             if (!Array.isArray(state.playerCards)) state.playerCards = [];
             if (!Array.isArray(state.videos)) state.videos = [];
             if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
+            state.tiktokUrl = sanitizeExternalUrl(state.tiktokUrl, "https://www.tiktok.com");
             if (!state.customCategory || typeof state.customCategory !== "object") {
                 state.customCategory = { name: "🎬 Video dal PC", videoTitle: "", fileName: "" };
             }
@@ -1534,6 +1556,7 @@
                 document.getElementById('admin-login').classList.add('hidden');
                 document.getElementById('admin-content').classList.remove('hidden');
                 document.getElementById('channel-url-input').value = state.channelUrl;
+                document.getElementById('tiktok-url-input').value = state.tiktokUrl;
                 document.getElementById('custom-cat-name-input').value = state.customCategory.name || "";
                 document.getElementById('custom-cat-title-input').value = state.customCategory.videoTitle || "";
                 document.getElementById('custom-cat-filename-input').value = state.customCategory.fileName || "";
@@ -1661,6 +1684,16 @@
                 state.channelUrl = url;
                 saveState();
                 alert("Link del canale aggiornato!");
+            }
+        }
+
+        function saveTikTokUrl() {
+            if (!isAdminUnlocked) return;
+            const raw = document.getElementById('tiktok-url-input').value.trim();
+            if (raw) {
+                state.tiktokUrl = sanitizeExternalUrl(raw, "https://www.tiktok.com");
+                saveState();
+                alert("Link TikTok aggiornato!");
             }
         }
 
@@ -1818,6 +1851,7 @@
                 renderPlayerCardsPublic();
                 if (isAdminUnlocked) renderPlayerCardsAdmin();
                 document.getElementById('channel-btn').href = state.channelUrl || "https://www.youtube.com";
+                document.getElementById('tiktok-btn').href = state.tiktokUrl || "https://www.tiktok.com";
 
                 const titleEl = document.getElementById('featured-video-title');
                 const playerBox = document.getElementById('video-player-box');

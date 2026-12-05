@@ -34,7 +34,6 @@
             min-height: 100vh;
         }
 
-        /* Logo fisso in alto a sinistra su tutte le schermate */
         .top-brand-bar {
             position: fixed;
             top: 12px;
@@ -84,7 +83,6 @@
         h2 { font-size: 1.45em; }
         h3 { font-size: 1.15em; }
 
-        /* Box colorato sotto la scritta centrale Calcetto Manager */
         .title-banner-wrapper {
             text-align: center;
             margin-bottom: 18px;
@@ -118,18 +116,15 @@
         .pin-input { font-family: var(--font-family); padding: 10px; font-size: 1.15em; width: 140px; text-align: center; border: 2px solid #ccc; border-radius: 5px; margin-bottom: 10px; }
         .error-msg { color: var(--danger); font-size: 0.9em; margin-top: 8px; }
 
-        /* Stili Avatar Giocatore */
         .avatar-col { width: 56px; text-align: center; }
         .player-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); background: #e0e0e0; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; color: #7f8c8d; overflow: hidden; }
         .avatar-edit-wrapper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .photo-upload-btn { font-size: 0.75em; padding: 3px 6px; background: #34495e; color: white; border-radius: 4px; cursor: pointer; display: inline-block; }
 
-        /* Stili Configurazione Badge nell'Admin */
         .badge-config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-top: 10px; }
         .badge-config-card { background: white; border: 1px solid #dcdcdc; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
         .badge-config-card input[type="text"] { font-family: var(--font-family); width: 100%; padding: 5px 7px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.8em; text-align: center; font-weight: bold; }
 
-        /* Stili Classifica Badge (5 box foto + counter) */
         .badges-row { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
         .badge-slot-box { min-width: 78px; background: #fffdf5; border: 1px solid #f0e2b6; border-radius: 8px; padding: 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .badge-img-box { width: 46px; height: 46px; border-radius: 6px; background: #fff3cd; border: 1px solid #ffe69c; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 22px; }
@@ -139,7 +134,6 @@
         .badge-admin-steps { display: flex; gap: 4px; }
         .badge-step-btn { padding: 2px 7px; font-size: 0.8em; border-radius: 4px; }
 
-        /* Stili Formazioni (1 contenitore con 2 box foto) & Pagelle (1 contenitore con 1 box video) */
         .section-outer-box {
             background: #f8f9fa;
             border: 1px solid #dce1e7;
@@ -192,28 +186,27 @@
             text-align: center;
         }
 
-        /* Stili Video */
         .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #000; margin-top: 15px; }
         .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
         .local-video-player { width: 100%; max-height: 520px; border-radius: 8px; background: #000; margin-top: 12px; display: block; }
         .video-list { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
         .video-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8f9fa; border-radius: 6px; border: 1px solid #e0e0e0; }
         .input-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
-        .input-group input[type="text"], .input-group input[type="url"] { font-family: var(--font-family); font-size: 0.95em; padding: 8px; flex: 1; min-width: 160px; border: 1px solid #ccc; border-radius: 4px; }
+        .input-group input[type="text"], .input-group input[type="url"], .input-group input[type="password"] { font-family: var(--font-family); font-size: 0.95em; padding: 8px; flex: 1; min-width: 150px; border: 1px solid #ccc; border-radius: 4px; }
         .admin-box { margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 6px; border: 1px solid #e0e0e0; overflow-x: auto; }
         .bg-preview-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .bg-thumb { width: 96px; height: 54px; border-radius: 6px; border: 1px solid #ccc; background: #e9ecef; object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 0.75em; color: #666; overflow: hidden; }
         .font-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
         .font-size-group { display: flex; align-items: center; gap: 8px; }
-        .copy-feedback { font-size: 0.85em; font-weight: bold; color: var(--primary); }
-        .initial-state-box {
+        .sync-feedback { font-size: 0.85em; font-weight: bold; color: var(--primary); }
+        .json-box {
             margin-top: 12px;
             padding: 12px;
             background: #eef2f7;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
         }
-        .initial-state-textarea {
+        .json-textarea {
             width: 100%;
             min-height: 170px;
             font-family: "Courier New", Courier, monospace;
@@ -243,7 +236,6 @@
 </head>
 <body>
 
-    <!-- LOGO FISSO IN ALTO A SINISTRA -->
     <div class="top-brand-bar">
         <div id="top-logo-box" class="brand-logo-box">⚽</div>
         <span class="brand-title-text">Calcetto Manager</span>
@@ -264,7 +256,6 @@
             <button type="button" class="nav-btn" onclick="showSection('admin', this)">🔒 Admin</button>
         </div>
 
-        <!-- HOME SECTION (VIDEO PARTITE & CANALE) -->
         <div id="home" class="section card">
             <h2>🎥 Partite & Highlights</h2>
             <div style="text-align: center; margin-bottom: 15px;">
@@ -283,14 +274,12 @@
             <div id="video-history" class="video-list"></div>
         </div>
 
-        <!-- NUOVA CATEGORIA VIDEO CARICATO DAL PC (SOLO ADMIN) -->
         <div id="custom-video-cat" class="section card hidden">
             <h2 id="custom-cat-heading">🎬 Video dal PC</h2>
             <h3 id="custom-cat-video-title" style="margin-bottom: 5px;">Nessun video caricato in questa categoria</h3>
             <video id="custom-cat-video-player" class="local-video-player hidden" controls playsinline></video>
         </div>
 
-        <!-- RANKING SECTION -->
         <div id="ranking" class="section card hidden">
             <h2>Classifica Giocatori</h2>
             <table>
@@ -307,7 +296,6 @@
             </table>
         </div>
 
-        <!-- FORMAZIONE SECTION (1 BOX CON 2 BOX FOTO) -->
         <div id="formations" class="section card hidden">
             <h2>Formazioni</h2>
             <div class="section-outer-box">
@@ -324,7 +312,6 @@
             </div>
         </div>
 
-        <!-- PAGELLE SECTION (1 BOX CON 1 SOLO BOX VIDEO) -->
         <div id="pagelle" class="section card hidden">
             <h2>Pagelle</h2>
             <div class="section-outer-box">
@@ -338,7 +325,6 @@
             </div>
         </div>
 
-        <!-- BADGES SECTION (CLASSIFICA BADGE CON 5 BOX FOTO + COUNTER) -->
         <div id="badges" class="section card hidden">
             <h2>🏆 Classifica Bacheca Badge</h2>
             <table>
@@ -353,7 +339,6 @@
             </table>
         </div>
 
-        <!-- ADMIN SECTION (PROTETTA DA PIN) -->
         <div id="admin" class="section card hidden">
             <div id="admin-login" class="pin-box">
                 <h3>Accesso Riservato Admin</h3>
@@ -368,18 +353,38 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                     <h2 style="margin: 0;">Pannello Gestione</h2>
                     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                        <button type="button" class="success" onclick="copyInitialState()">📋 Copia Initial State</button>
+                        <button type="button" onclick="copyStateJson()">📋 Copia JSON</button>
+                        <button type="button" class="success" onclick="publishToGitHub()">🚀 Pubblica su GitHub</button>
                         <button type="button" class="danger" onclick="lockAdmin()">Blocca Admin</button>
                     </div>
                 </div>
-                <div id="copy-initial-state-feedback" class="copy-feedback" style="text-align: right; margin-top: 6px;"></div>
+                <div id="github-sync-feedback" class="sync-feedback" style="text-align: right; margin-top: 6px;"></div>
 
-                <div id="initial-state-preview-wrap" class="initial-state-box hidden">
+                <div id="json-preview-wrap" class="json-box hidden">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap;">
-                        <strong style="font-size: 0.85em;">Codice INITIAL_STATE pronto da incollare su GitHub:</strong>
-                        <button type="button" class="admin-btn" onclick="hideInitialStatePreview()">Chiudi box</button>
+                        <strong style="font-size: 0.85em;">Contenuto JSON pronto da incollare in <code>state.json</code> su GitHub:</strong>
+                        <button type="button" class="admin-btn" onclick="hideJsonPreview()">Chiudi box</button>
                     </div>
-                    <textarea id="initial-state-textarea" class="initial-state-textarea" readonly></textarea>
+                    <textarea id="json-preview-textarea" class="json-textarea" readonly></textarea>
+                </div>
+
+                <!-- PUBBLICAZIONE AUTOMATICA SU GITHUB (state.json) -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">Aggiornamento Condiviso per Tutti (GitHub state.json)</h3>
+                    <p style="font-size: 0.85em; color: #475569; margin-top: 0;">
+                        Puoi usare <strong>Copia JSON</strong> per incollarlo a mano in <code>state.json</code> su GitHub senza token, oppure compilare i campi qui sotto per pubblicarlo con un clic.
+                    </p>
+                    <div class="input-group">
+                        <input type="text" id="gh-owner" placeholder="Utente o Organizzazione GitHub">
+                        <input type="text" id="gh-repo" placeholder="Nome Repository">
+                        <input type="text" id="gh-path" placeholder="Percorso file (es. state.json)">
+                        <input type="password" id="gh-token" placeholder="Fine-Grained Token (Contents: Read/Write)">
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" onclick="saveGitHubConfig()">Salva Dati Repo</button>
+                        <button type="button" class="success" onclick="publishToGitHub()">🚀 Pubblica su GitHub</button>
+                        <button type="button" class="admin-btn danger" onclick="clearGitHubToken()">Cancella Token</button>
+                    </div>
                 </div>
 
                 <!-- GESTIONE FORMAZIONE (2 BOX FOTO) -->
@@ -540,7 +545,6 @@
     </div>
 
     <script>
-        // IMPOSTA QUI IL TUO PIN PERSONALE
         const ADMIN_PIN = "1234";
         let isAdminUnlocked = false;
 
@@ -588,88 +592,63 @@
             }
         };
 
-        function loadInitialStateSafe() {
-            try {
-                if (typeof INITIAL_STATE !== "undefined" && INITIAL_STATE && typeof INITIAL_STATE === "object") {
-                    return JSON.parse(JSON.stringify(INITIAL_STATE));
-                }
-            } catch (e) {}
-            return {
-                players: [],
-                badges: DEFAULT_BADGES.map(b => ({ ...b })),
-                bgImage: "",
-                logoImage: "",
-                fontFamily: DEFAULT_FONT_FAMILY,
-                fontSize: DEFAULT_FONT_SIZE,
-                channelUrl: "https://www.youtube.com",
-                videos: [],
-                customCategory: { name: "🎬 Video dal PC", videoTitle: "", fileName: "" },
-                formations: { photo1: "", title1: "Formazione 1", photo2: "", title2: "Formazione 2" },
-                pagelle: { videoTitle: "", fileName: "" }
-            };
-        }
-
-        let state = loadInitialStateSafe();
-        try {
-            const rawSaved = localStorage.getItem('calcettoState');
-            if (rawSaved) {
-                const parsedSaved = JSON.parse(rawSaved);
-                if (parsedSaved && typeof parsedSaved === "object") {
-                    state = parsedSaved;
-                }
-            }
-        } catch (e) {
-            state = loadInitialStateSafe();
-        }
-
-        function normalizeState() {
-            if (!Array.isArray(state.players)) state.players = [];
-            if (!Array.isArray(state.videos)) state.videos = [];
-            if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
-            if (!state.customCategory || typeof state.customCategory !== "object") {
-                state.customCategory = { name: "🎬 Video dal PC", videoTitle: "", fileName: "" };
-            }
-            if (!state.formations || typeof state.formations !== "object") {
-                state.formations = { photo1: "", title1: "Formazione 1", photo2: "", title2: "Formazione 2" };
-            } else {
-                if (typeof state.formations.photo1 !== 'string') state.formations.photo1 = "";
-                if (typeof state.formations.title1 !== 'string' || !state.formations.title1) state.formations.title1 = "Formazione 1";
-                if (typeof state.formations.photo2 !== 'string') state.formations.photo2 = "";
-                if (typeof state.formations.title2 !== 'string' || !state.formations.title2) state.formations.title2 = "Formazione 2";
-            }
-            if (!state.pagelle || typeof state.pagelle !== "object") {
-                state.pagelle = { videoTitle: "", fileName: "" };
-            } else {
-                if (typeof state.pagelle.videoTitle !== 'string') state.pagelle.videoTitle = "";
-                if (typeof state.pagelle.fileName !== 'string') state.pagelle.fileName = "";
-            }
-            if (typeof state.bgImage !== 'string') state.bgImage = "";
-            if (typeof state.logoImage !== 'string') state.logoImage = "";
-            if (typeof state.fontFamily !== 'string' || !state.fontFamily) state.fontFamily = DEFAULT_FONT_FAMILY;
-            if (typeof state.fontSize !== 'number' || state.fontSize < 12 || state.fontSize > 26) state.fontSize = DEFAULT_FONT_SIZE;
-            if (!Array.isArray(state.badges) || state.badges.length !== 5) {
-                state.badges = DEFAULT_BADGES.map(b => ({ ...b }));
-            }
-            state.players.forEach(p => {
-                if (typeof p.matches !== 'number') p.matches = 0;
-                if (typeof p.goals !== 'number') p.goals = 0;
-                if (typeof p.assists !== 'number') p.assists = 0;
-                if (!p.badgeCounts || typeof p.badgeCounts !== "object") p.badgeCounts = defaultBadgeCounts();
-                state.badges.forEach(slot => {
-                    if (typeof p.badgeCounts[slot.key] !== 'number') p.badgeCounts[slot.key] = 0;
-                });
-            });
-        }
-
-        normalizeState();
-
+        let state = JSON.parse(JSON.stringify(INITIAL_STATE));
         let selectedVideoIndex = 0;
         let currentCustomVideoObjectUrl = null;
         let currentPagelleVideoObjectUrl = null;
         let dbInstance = null;
 
-        function buildInitialStateSnippet() {
-            const cleanState = {
+        function getGitHubConfig() {
+            try {
+                return JSON.parse(localStorage.getItem('calcettoGitHubConfig')) || {
+                    owner: "",
+                    repo: "",
+                    path: "state.json",
+                    token: ""
+                };
+            } catch (e) {
+                return { owner: "", repo: "", path: "state.json", token: "" };
+            }
+        }
+
+        function fillGitHubInputs() {
+            const cfg = getGitHubConfig();
+            const ownerEl = document.getElementById('gh-owner');
+            const repoEl = document.getElementById('gh-repo');
+            const pathEl = document.getElementById('gh-path');
+            const tokenEl = document.getElementById('gh-token');
+            if (ownerEl) ownerEl.value = cfg.owner || "";
+            if (repoEl) repoEl.value = cfg.repo || "";
+            if (pathEl) pathEl.value = cfg.path || "state.json";
+            if (tokenEl) tokenEl.value = cfg.token || "";
+        }
+
+        function saveGitHubConfig() {
+            if (!isAdminUnlocked) return;
+            const cfg = {
+                owner: (document.getElementById('gh-owner')?.value || "").trim(),
+                repo: (document.getElementById('gh-repo')?.value || "").trim(),
+                path: (document.getElementById('gh-path')?.value || "state.json").trim() || "state.json",
+                token: (document.getElementById('gh-token')?.value || "").trim()
+            };
+            localStorage.setItem('calcettoGitHubConfig', JSON.stringify(cfg));
+            const fb = document.getElementById('github-sync-feedback');
+            if (fb) fb.innerText = "💾 Dati repository salvati in questo browser.";
+        }
+
+        function clearGitHubToken() {
+            if (!isAdminUnlocked) return;
+            const cfg = getGitHubConfig();
+            cfg.token = "";
+            localStorage.setItem('calcettoGitHubConfig', JSON.stringify(cfg));
+            const tokenEl = document.getElementById('gh-token');
+            if (tokenEl) tokenEl.value = "";
+            const fb = document.getElementById('github-sync-feedback');
+            if (fb) fb.innerText = "🗑️ Token rimosso dal browser.";
+        }
+
+        function buildSharedStateObject() {
+            return {
                 players: state.players.map(p => ({
                     id: p.id,
                     name: p.name,
@@ -713,52 +692,183 @@
                     fileName: state.pagelle?.fileName || ""
                 }
             };
-            return `const INITIAL_STATE = ${JSON.stringify(cleanState, null, 4)};`;
         }
 
-        function hideInitialStatePreview() {
-            const wrap = document.getElementById('initial-state-preview-wrap');
+        function hideJsonPreview() {
+            const wrap = document.getElementById('json-preview-wrap');
             if (wrap) wrap.classList.add('hidden');
         }
 
-        function copyInitialState() {
+        function copyStateJson() {
             if (!isAdminUnlocked) return;
-            const snippet = buildInitialStateSnippet();
-            const feedbackEl = document.getElementById('copy-initial-state-feedback');
-            const wrapEl = document.getElementById('initial-state-preview-wrap');
-            const taEl = document.getElementById('initial-state-textarea');
+            const jsonText = JSON.stringify(buildSharedStateObject(), null, 2);
+            const fb = document.getElementById('github-sync-feedback');
+            const wrap = document.getElementById('json-preview-wrap');
+            const ta = document.getElementById('json-preview-textarea');
 
-            if (wrapEl && taEl) {
-                taEl.value = snippet;
-                wrapEl.classList.remove('hidden');
+            if (wrap && ta) {
+                ta.value = jsonText;
+                wrap.classList.remove('hidden');
             }
 
-            const onSuccess = () => {
-                if (feedbackEl) {
-                    feedbackEl.innerText = "✅ INITIAL_STATE copiato negli appunti (e mostrato qui sotto per sicurezza).";
-                }
+            const done = () => {
+                if (fb) fb.innerText = "📋 JSON copiato! Incollalo in state.json su GitHub e salva.";
             };
 
-            const onFallback = () => {
-                if (taEl) {
-                    taEl.focus();
-                    taEl.select();
+            const fallback = () => {
+                if (ta) {
+                    ta.focus();
+                    ta.select();
                     try {
                         document.execCommand('copy');
-                        onSuccess();
+                        done();
                         return;
-                    } catch (err) {}
+                    } catch (e) {}
                 }
-                if (feedbackEl) {
-                    feedbackEl.innerText = "📋 Seleziona e copia il codice dal box qui sotto.";
-                }
+                if (fb) fb.innerText = "📋 Seleziona e copia il JSON dal box qui sotto.";
             };
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(snippet).then(onSuccess).catch(onFallback);
+                navigator.clipboard.writeText(jsonText).then(done).catch(fallback);
             } else {
-                onFallback();
+                fallback();
             }
+        }
+
+        function toBase64Utf8(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = "";
+            for (let i = 0; i < bytes.length; i++) {
+                bin += String.fromCharCode(bytes[i]);
+            }
+            return btoa(bin);
+        }
+
+        async function publishToGitHub() {
+            if (!isAdminUnlocked) return;
+            saveGitHubConfig();
+            const cfg = getGitHubConfig();
+            const fb = document.getElementById('github-sync-feedback');
+
+            if (!cfg.owner || !cfg.repo || !cfg.token) {
+                if (fb) fb.innerText = "⚠️ Inserisci Utente GitHub, Nome Repository e Token oppure usa '📋 Copia JSON'.";
+                return;
+            }
+
+            if (fb) fb.innerText = "⏳ Pubblicazione su GitHub in corso...";
+
+            const cleanPath = cfg.path.replace(/^\/+/, "");
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cleanPath.split('/').map(encodeURIComponent).join('/')}`;
+            const headers = {
+                "Authorization": `Bearer ${cfg.token}`,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json"
+            };
+
+            try {
+                let sha = undefined;
+                const getRes = await fetch(apiUrl, { headers });
+                if (getRes.ok) {
+                    const getData = await getRes.json();
+                    sha = getData.sha;
+                } else if (getRes.status !== 404) {
+                    const errText = await getRes.text();
+                    throw new Error(`Errore lettura file (${getRes.status}): ${errText}`);
+                }
+
+                const jsonContent = JSON.stringify(buildSharedStateObject(), null, 2);
+                const payload = {
+                    message: `Aggiorna ${cleanPath} da Calcetto Manager`,
+                    content: toBase64Utf8(jsonContent)
+                };
+                if (sha) payload.sha = sha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: "PUT",
+                    headers,
+                    body: JSON.stringify(payload)
+                });
+
+                if (!putRes.ok) {
+                    const putErr = await putRes.text();
+                    throw new Error(`Errore salvataggio (${putRes.status}): ${putErr}`);
+                }
+
+                if (fb) {
+                    fb.innerText = `✅ Pubblicato su GitHub (${cleanPath})! I tuoi amici vedranno l'aggiornamento appena GitHub Pages ricarica il file.`;
+                }
+            } catch (err) {
+                if (fb) fb.innerText = `❌ ${err.message}`;
+            }
+        }
+
+        function normalizeState() {
+            if (!Array.isArray(state.players)) state.players = [];
+            if (!Array.isArray(state.videos)) state.videos = [];
+            if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
+            if (!state.customCategory || typeof state.customCategory !== "object") {
+                state.customCategory = { name: "🎬 Video dal PC", videoTitle: "", fileName: "" };
+            }
+            if (!state.formations || typeof state.formations !== "object") {
+                state.formations = { photo1: "", title1: "Formazione 1", photo2: "", title2: "Formazione 2" };
+            } else {
+                if (typeof state.formations.photo1 !== 'string') state.formations.photo1 = "";
+                if (typeof state.formations.title1 !== 'string' || !state.formations.title1) state.formations.title1 = "Formazione 1";
+                if (typeof state.formations.photo2 !== 'string') state.formations.photo2 = "";
+                if (typeof state.formations.title2 !== 'string' || !state.formations.title2) state.formations.title2 = "Formazione 2";
+            }
+            if (!state.pagelle || typeof state.pagelle !== "object") {
+                state.pagelle = { videoTitle: "", fileName: "" };
+            } else {
+                if (typeof state.pagelle.videoTitle !== 'string') state.pagelle.videoTitle = "";
+                if (typeof state.pagelle.fileName !== 'string') state.pagelle.fileName = "";
+            }
+            if (typeof state.bgImage !== 'string') state.bgImage = "";
+            if (typeof state.logoImage !== 'string') state.logoImage = "";
+            if (typeof state.fontFamily !== 'string' || !state.fontFamily) state.fontFamily = DEFAULT_FONT_FAMILY;
+            if (typeof state.fontSize !== 'number' || state.fontSize < 12 || state.fontSize > 26) state.fontSize = DEFAULT_FONT_SIZE;
+            if (!Array.isArray(state.badges) || state.badges.length !== 5) {
+                state.badges = DEFAULT_BADGES.map(b => ({ ...b }));
+            }
+            state.players.forEach(p => {
+                if (typeof p.matches !== 'number') p.matches = 0;
+                if (typeof p.goals !== 'number') p.goals = 0;
+                if (typeof p.assists !== 'number') p.assists = 0;
+                if (!p.badgeCounts || typeof p.badgeCounts !== "object") p.badgeCounts = defaultBadgeCounts();
+                state.badges.forEach(slot => {
+                    if (typeof p.badgeCounts[slot.key] !== 'number') p.badgeCounts[slot.key] = 0;
+                });
+            });
+        }
+
+        async function loadInitialData() {
+            const cfg = getGitHubConfig();
+            const jsonPath = (cfg.path || "state.json").replace(/^\/+/, "");
+            let loadedFromRemote = false;
+
+            try {
+                const res = await fetch(`./${jsonPath}?t=${Date.now()}`, { cache: "no-store" });
+                if (res.ok) {
+                    const remoteData = await res.json();
+                    if (remoteData && typeof remoteData === "object") {
+                        state = remoteData;
+                        loadedFromRemote = true;
+                    }
+                }
+            } catch (e) {}
+
+            if (!loadedFromRemote) {
+                try {
+                    const localSaved = localStorage.getItem('calcettoState');
+                    if (localSaved) {
+                        const parsed = JSON.parse(localSaved);
+                        if (parsed && typeof parsed === "object") state = parsed;
+                    }
+                } catch (e) {}
+            }
+
+            normalizeState();
+            updateUI();
         }
 
         function openVideoDB() {
@@ -836,13 +946,10 @@
         function saveState() {
             try {
                 localStorage.setItem('calcettoState', JSON.stringify(state));
-            } catch (e) {
-                alert("Spazio di memoria esaurito nel browser! Riduci la dimensione delle immagini o rimuovi elementi vecchi.");
-            }
+            } catch (e) {}
             updateUI();
         }
 
-        /* FUNZIONI FORMAZIONE (2 BOX FOTO) */
         function renameFormationSlot(slotNum, newTitle) {
             if (!isAdminUnlocked) return;
             if (slotNum === 1) state.formations.title1 = newTitle.trim() || "Formazione 1";
@@ -892,7 +999,6 @@
             if (thumb2) thumb2.innerHTML = p2 ? `<img src="${p2}" alt="${t2}">` : "Nessuna foto";
         }
 
-        /* FUNZIONI PAGELLE (1 SOLO BOX VIDEO) */
         function renamePagelleVideo(newTitle) {
             if (!isAdminUnlocked) return;
             state.pagelle.videoTitle = newTitle.trim();
@@ -946,7 +1052,7 @@
                     playerEl.src = currentPagelleVideoObjectUrl;
                 }
                 if (statusEl) {
-                    statusEl.innerText = `Video pagelle attivo: ${state.pagelle.fileName || "caricato"}`;
+                    statusEl.innerText = `Video pagelle attivo (solo in questo browser): ${state.pagelle.fileName || "caricato"}`;
                 }
             } else {
                 if (currentPagelleVideoObjectUrl) {
@@ -960,7 +1066,7 @@
                 playerEl.removeAttribute('src');
                 playerEl.load();
                 if (statusEl) {
-                    statusEl.innerText = "Nessun video pagelle caricato.";
+                    statusEl.innerText = "Nessun video pagelle caricato in questo browser.";
                 }
             }
         }
@@ -990,7 +1096,7 @@
             const statusEl = document.getElementById('custom-cat-status');
             if (statusEl) {
                 statusEl.innerText = saved
-                    ? `Video caricato: ${file.name} (salvato nel browser)`
+                    ? `Video caricato: ${file.name} (salvato in questo browser)`
                     : `Video caricato per la sessione: ${file.name}`;
             }
         }
@@ -1027,7 +1133,7 @@
                     playerEl.src = currentCustomVideoObjectUrl;
                 }
                 if (statusEl && state.customCategory.fileName) {
-                    statusEl.innerText = `Video attivo: ${state.customCategory.fileName}`;
+                    statusEl.innerText = `Video attivo (solo in questo browser): ${state.customCategory.fileName}`;
                 }
             } else {
                 if (currentCustomVideoObjectUrl) {
@@ -1127,6 +1233,7 @@
                 document.getElementById('channel-url-input').value = state.channelUrl;
                 document.getElementById('custom-cat-name-input').value = state.customCategory.name || "";
                 document.getElementById('custom-cat-title-input').value = state.customCategory.videoTitle || "";
+                fillGitHubInputs();
                 applyFontUI();
                 applyLogoUI();
                 applyFormationsUI();
@@ -1140,9 +1247,9 @@
             isAdminUnlocked = false;
             document.getElementById('admin-content').classList.add('hidden');
             document.getElementById('admin-login').classList.remove('hidden');
-            hideInitialStatePreview();
-            const feedbackEl = document.getElementById('copy-initial-state-feedback');
-            if (feedbackEl) feedbackEl.innerText = "";
+            hideJsonPreview();
+            const fb = document.getElementById('github-sync-feedback');
+            if (fb) fb.innerText = "";
         }
 
         function resizeImage(file, callback, maxWidth = 120, maxHeight = 120, quality = 0.78, mime = 'image/jpeg') {
@@ -1446,7 +1553,6 @@
                     `;
                 });
 
-                // Classifica Giocatori: 1° Gol, 2° Assist, 3° Partite giocate
                 const rankingBody = document.getElementById('ranking-body');
                 rankingBody.innerHTML = '';
                 const sortedPlayers = [...state.players].sort((a, b) => {
@@ -1466,7 +1572,6 @@
                     `;
                 });
 
-                // Classifica Bacheca Badge (Foto, Giocatore, 5 box badge con counter)
                 const badgesRankingBody = document.getElementById('badges-ranking-body');
                 badgesRankingBody.innerHTML = '';
                 const sortedByBadges = [...state.players].sort((a, b) => getTotalBadges(b) - getTotalBadges(a));
@@ -1493,7 +1598,6 @@
                     `;
                 });
 
-                // Tabella Giocatori Admin
                 const adminBody = document.getElementById('admin-body');
                 adminBody.innerHTML = '';
                 state.players.forEach(p => {
@@ -1562,10 +1666,11 @@
             refreshPublicAndTables();
         }
 
-        updateUI();
-        openVideoDB().then(() => {
-            renderCustomCategoryVideo();
-            renderPagelleVideo();
+        loadInitialData().then(() => {
+            openVideoDB().then(() => {
+                renderCustomCategoryVideo();
+                renderPagelleVideo();
+            });
         });
     </script>
 </body>

@@ -530,7 +530,7 @@
                             <option value="Ambidestro">Piede: Ambidestro</option>
                         </select>
                         <input type="text" id="new-card-skill" placeholder="Skill (es. Tiro / Dribbling)">
-                        <input type="text" id="new-card-team" placeholder="Squadra (opzionale)">
+                        <input type="text" id="new-card-team" placeholder="Soprannome">
                         <label class="file-label" for="new-card-photo" style="background: #34495e;">Carica foto giocatore 📷</label>
                         <input type="file" id="new-card-photo" accept="image/*" class="hidden" onchange="updateCardPhotoLabel(this)">
                         <button type="button" class="success" onclick="addPlayerCard()">+ Aggiungi Membro</button>
@@ -1094,7 +1094,7 @@
                             <div class="profile-details-col">
                                 <div class="profile-name-title">${c.fullName || "NOME COGNOME"}</div>
                                 <div class="profile-jersey-number">${c.number || "-"}</div>
-                                <div class="profile-meta-line"><strong>Squadra:</strong> ${teamDisplay}</div>
+                                <div class="profile-meta-line"><strong>Soprannome:</strong> ${teamDisplay}</div>
                                 <div class="profile-meta-line"><strong>Ruolo:</strong> ${c.role || "-"}</div>
                                 <div class="profile-meta-line"><strong>Età:</strong> ${c.age || "-"}</div>
                                 <div class="profile-meta-line"><strong>Piede preferito:</strong> ${c.foot || "-"}</div>
@@ -1138,7 +1138,7 @@
                             <input type="text" value="${c.age}" placeholder="Età" onchange="updateCardField(${c.id}, 'age', this.value)">
                             <input type="text" value="${c.foot}" placeholder="Piede preferito" onchange="updateCardField(${c.id}, 'foot', this.value)">
                             <input type="text" value="${c.skill}" placeholder="Skill" onchange="updateCardField(${c.id}, 'skill', this.value)">
-                            <input type="text" value="${c.team}" placeholder="Squadra (opzionale)" onchange="updateCardField(${c.id}, 'team', this.value)">
+                            <input type="text" value="${c.team}" placeholder="Soprannome" onchange="updateCardField(${c.id}, 'team', this.value)">
                         </div>
                     </div>
                 `;

@@ -405,8 +405,9 @@
                     🎵 Vai al profilo TikTok
                 </a>
             </div>
-            
+
             <div id="featured-video-container">
+                <h3 id="featured-video-title" style="margin-bottom: 5px;">Nessun video caricato</h3>
                 <div id="video-player-box" class="video-wrapper hidden">
                     <iframe id="youtube-iframe" src="" allowfullscreen></iframe>
                 </div>
@@ -417,7 +418,7 @@
 
         <div id="custom-video-cat" class="section card hidden">
             <h2 id="custom-cat-heading">Formazioni</h2>
-            <h3 id="custom-cat-video-title" style="margin-bottom: 5px;">ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE</h3>
+            <h3 id="custom-cat-video-title" style="margin-bottom: 5px;">ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE!</h3>
             <video id="custom-cat-video-player" class="local-video-player hidden" controls playsinline></video>
         </div>
 
@@ -513,7 +514,7 @@
                     <textarea id="json-preview-textarea" class="json-textarea" readonly></textarea>
                 </div>
 
-                <!-- GESTIONE SCHEDE GIOCATORI (AGGIUNGI TUTTI I MEMBRI E MODIFICA) -->
+                <!-- GESTIONE SCHEDE GIOCATORI -->
                 <div class="admin-box">
                     <h3 style="margin-top: 0;">Gestione Schede Giocatori</h3>
                     <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
@@ -530,7 +531,7 @@
                             <option value="Ambidestro">Piede: Ambidestro</option>
                         </select>
                         <input type="text" id="new-card-skill" placeholder="Skill (es. Tiro / Dribbling)">
-                        <input type="text" id="new-card-team" placeholder="Soprannome">
+                        <input type="text" id="new-card-team" placeholder="Squadra (opzionale)">
                         <label class="file-label" for="new-card-photo" style="background: #34495e;">Carica foto giocatore 📷</label>
                         <input type="file" id="new-card-photo" accept="image/*" class="hidden" onchange="updateCardPhotoLabel(this)">
                         <button type="button" class="success" onclick="addPlayerCard()">+ Aggiungi Membro</button>
@@ -538,7 +539,7 @@
                     <div id="admin-profiles-list"></div>
                 </div>
 
-                <!-- GESTIONE FORMAZIONE (2 BOX FOTO) -->
+                <!-- GESTIONE PAGELLE (2 BOX FOTO) -->
                 <div class="admin-box">
                     <h3 style="margin-top: 0;">Gestione Pagelle</h3>
                     <div class="formations-two-grid">
@@ -564,7 +565,7 @@
                     </div>
                 </div>
 
-                <!-- GESTIONE PAGELLE (1 SOLO BOX VIDEO) -->
+                <!-- GESTIONE MVP (1 SOLO BOX VIDEO) -->
                 <div class="admin-box">
                     <h3 style="margin-top: 0;">Gestione MVP</h3>
                     <div class="input-group">
@@ -577,7 +578,7 @@
                     <div id="pagelle-video-status" style="font-size: 0.85em; color: #555;"></div>
                 </div>
 
-                <!-- GESTIONE NUOVA CATEGORIA VIDEO -->
+                <!-- GESTIONE FORMAZI0NI (CATEGORIA VIDEO) -->
                 <div class="admin-box">
                     <h3 style="margin-top: 0;">Gestione Formazioni</h3>
                     <label style="font-size: 0.85em; font-weight: bold;">Nome della categoria nella barra in alto:</label>
@@ -724,8 +725,19 @@
 
         const INITIAL_STATE = {
             players: [
-                { id: 1, name: "Mario", photo: "", matches: 4, goals: 5, assists: 3, badgeCounts: { b1: 1, b2: 0, b3: 0, b4: 0, b5: 0 } },
-                { id: 2, name: "Luigi", photo: "", matches: 4, goals: 2, assists: 6, badgeCounts: { b1: 0, b2: 1, b3: 0, b4: 0, b5: 0 } }
+                { id: 1796563926221, name: "CARDINALE", photo: "paolossw.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796563957902, name: "RIZZUTO", photo: "ciccioq.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796563986434, name: "SMANNO", photo: "nicosss.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564015878, name: "CACIOPPO", photo: "rikwsa.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564034152, name: "VIRZI'", photo: "cricc.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564052006, name: "LA ROSA", photo: "crip.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564064622, name: "PICCIURRO", photo: "gabrya.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564075910, name: "PECORA", photo: "giacomoaw.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564162861, name: "MANISCALCO", photo: "Giuseppeww.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564302547, name: "BELLI", photo: "Karimws.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564315736, name: "NASTESE", photo: "nastysw.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564329164, name: "JOSE'", photo: "josews.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564634584, name: "KEKKO JR", photo: "Pilusoaaa.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() }
             ],
             playerCards: [
                 {
@@ -1036,7 +1048,7 @@
             if (!card) return;
             card[field] = value;
             try {
-                localStorage.setItem('calcettoState', JSON.stringify(state));
+                localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
                 renderPlayerCardsPublic();
             } catch (e) {}
         }
@@ -1070,7 +1082,7 @@
             if (!grid) return;
 
             if (!state.playerCards.length) {
-                grid.innerHTML = `<div style="text-align:center; padding: 24px; color:#64748b;">Nessun partecipante inserito</div>`;
+                grid.innerHTML = `<div style="text-align:center; padding: 24px; color:#64748b;">Nessuna scheda giocatore inserita. Aggiungila dal pannello Admin.</div>`;
                 return;
             }
 
@@ -1094,7 +1106,7 @@
                             <div class="profile-details-col">
                                 <div class="profile-name-title">${c.fullName || "NOME COGNOME"}</div>
                                 <div class="profile-jersey-number">${c.number || "-"}</div>
-                                <div class="profile-meta-line"><strong>Soprannome:</strong> ${teamDisplay}</div>
+                                <div class="profile-meta-line"><strong>Squadra:</strong> ${teamDisplay}</div>
                                 <div class="profile-meta-line"><strong>Ruolo:</strong> ${c.role || "-"}</div>
                                 <div class="profile-meta-line"><strong>Età:</strong> ${c.age || "-"}</div>
                                 <div class="profile-meta-line"><strong>Piede preferito:</strong> ${c.foot || "-"}</div>
@@ -1138,7 +1150,7 @@
                             <input type="text" value="${c.age}" placeholder="Età" onchange="updateCardField(${c.id}, 'age', this.value)">
                             <input type="text" value="${c.foot}" placeholder="Piede preferito" onchange="updateCardField(${c.id}, 'foot', this.value)">
                             <input type="text" value="${c.skill}" placeholder="Skill" onchange="updateCardField(${c.id}, 'skill', this.value)">
-                            <input type="text" value="${c.team}" placeholder="Soprannome" onchange="updateCardField(${c.id}, 'team', this.value)">
+                            <input type="text" value="${c.team}" placeholder="Squadra (opzionale)" onchange="updateCardField(${c.id}, 'team', this.value)">
                         </div>
                     </div>
                 `;
@@ -1155,9 +1167,14 @@
                     if (remoteData && typeof remoteData === "object") {
                         state = remoteData;
                         loadedFromRemote = true;
+                        try {
+                            localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
+                        } catch (e) {}
                     }
                 }
-            } catch (e) {}
+            } catch (e) {
+                console.error("Errore lettura state.json:", e);
+            }
 
             if (!loadedFromRemote) {
                 try {
@@ -1284,13 +1301,15 @@
             const p1 = resolveImageSrc(state.formations.photo1);
             const p2 = resolveImageSrc(state.formations.photo2);
 
-            document.getElementById('formation-title-1').innerText = t1;
-            document.getElementById('formation-title-2').innerText = t2;
+            const ft1 = document.getElementById('formation-title-1');
+            const ft2 = document.getElementById('formation-title-2');
+            if (ft1) ft1.innerText = t1;
+            if (ft2) ft2.innerText = t2;
 
             const box1 = document.getElementById('formation-photo-box-1');
             const box2 = document.getElementById('formation-photo-box-2');
-            box1.innerHTML = p1 ? `<img src="${p1}" alt="${t1}">` : "Nessuna foto caricata";
-            box2.innerHTML = p2 ? `<img src="${p2}" alt="${t2}">` : "Nessuna foto caricata";
+            if (box1) box1.innerHTML = p1 ? `<img src="${p1}" alt="${t1}">` : "Nessuna foto caricata";
+            if (box2) box2.innerHTML = p2 ? `<img src="${p2}" alt="${t2}">` : "Nessuna foto caricata";
 
             const inp1 = document.getElementById('formation-title-input-1');
             const inp2 = document.getElementById('formation-title-input-2');
@@ -1347,6 +1366,8 @@
             const statusEl = document.getElementById('pagelle-video-status');
             const titleInput = document.getElementById('pagelle-video-title-input');
             const fnInput = document.getElementById('pagelle-video-filename-input');
+
+            if (!titleEl || !playerEl) return;
 
             if (titleInput && document.activeElement !== titleInput) {
                 titleInput.value = state.pagelle.videoTitle || "";
@@ -1458,14 +1479,18 @@
 
         async function renderCustomCategoryVideo() {
             const catName = state.customCategory.name || "Formazioni";
-            document.getElementById('custom-cat-nav-btn').innerText = catName;
-            document.getElementById('custom-cat-heading').innerText = catName;
+            const navBtn = document.getElementById('custom-cat-nav-btn');
+            const heading = document.getElementById('custom-cat-heading');
+            if (navBtn) navBtn.innerText = catName;
+            if (heading) heading.innerText = catName;
 
             const titleEl = document.getElementById('custom-cat-video-title');
             const playerEl = document.getElementById('custom-cat-video-player');
             const statusEl = document.getElementById('custom-cat-status');
             const tInp = document.getElementById('custom-cat-title-input');
             const fInp = document.getElementById('custom-cat-filename-input');
+
+            if (!titleEl || !playerEl) return;
 
             if (tInp && document.activeElement !== tInp) {
                 tInp.value = state.customCategory.videoTitle || "";
@@ -1520,12 +1545,11 @@
             const topBox = document.getElementById('top-logo-box');
             const thumb = document.getElementById('logo-thumb');
             const logoSrc = resolveImageSrc(state.logoImage);
-            if (logoSrc) {
-                topBox.innerHTML = `<img src="${logoSrc}" alt="Logo">`;
-                if (thumb) thumb.innerHTML = `<img src="${logoSrc}" alt="Logo" style="width:100%;height:100%;object-fit:contain;">`;
-            } else {
-                topBox.innerHTML = "⚽";
-                if (thumb) thumb.innerHTML = "⚽";
+            if (topBox) {
+                topBox.innerHTML = logoSrc ? `<img src="${logoSrc}" alt="Logo">` : "⚽";
+            }
+            if (thumb) {
+                thumb.innerHTML = logoSrc ? `<img src="${logoSrc}" alt="Logo" style="width:100%;height:100%;object-fit:contain;">` : "⚽";
             }
         }
 
@@ -1629,7 +1653,9 @@
 
         function updateFileLabel(input) {
             const label = document.querySelector('label[for="new-player-photo"]');
-            label.innerText = input.files && input.files[0] ? `✅ ${input.files[0].name}` : "📷 Carica Foto";
+            if (label) {
+                label.innerText = input.files && input.files[0] ? `✅ ${input.files[0].name}` : "📷 Carica Foto";
+            }
         }
 
         function changeBackgroundImage(input) {
@@ -1806,9 +1832,9 @@
             if (!isAdminUnlocked) return;
             const player = state.players.find(p => p.id === playerId);
             if (player) {
-                if (stat === 'matches') player.matches = Math.max(0, player.matches + delta);
-                if (stat === 'goals') player.goals = Math.max(0, player.goals + delta);
-                if (stat === 'assists') player.assists = Math.max(0, player.assists + delta);
+                if (stat === 'matches') player.matches = Math.max(0, (player.matches || 0) + delta);
+                if (stat === 'goals') player.goals = Math.max(0, (player.goals || 0) + delta);
+                if (stat === 'assists') player.assists = Math.max(0, (player.assists || 0) + delta);
                 saveState();
             }
         }
@@ -1817,6 +1843,7 @@
             if (!isAdminUnlocked) return;
             const player = state.players.find(p => p.id === playerId);
             if (player) {
+                if (!player.badgeCounts) player.badgeCounts = defaultBadgeCounts();
                 const current = player.badgeCounts[badgeKey] || 0;
                 player.badgeCounts[badgeKey] = Math.max(0, current + delta);
                 saveState();
@@ -1824,7 +1851,7 @@
         }
 
         function getTotalBadges(player) {
-            return state.badges.reduce((sum, slot) => sum + (player.badgeCounts[slot.key] || 0), 0);
+            return state.badges.reduce((sum, slot) => sum + ((player.badgeCounts && player.badgeCounts[slot.key]) || 0), 0);
         }
 
         function renderAvatar(photoUrl, name) {
@@ -1845,6 +1872,7 @@
 
         function renderBadgeConfigGrid() {
             const grid = document.getElementById('badge-config-grid');
+            if (!grid) return;
             grid.innerHTML = '';
             state.badges.forEach(slot => {
                 grid.innerHTML += `
@@ -1860,24 +1888,29 @@
         }
 
         function refreshPublicAndTables() {
-            try {
-                normalizeState();
-                applyLogoUI();
-                applyFontUI();
-                applyBackgroundUI();
-                applyFormationsUI();
-                renderPagelleVideo();
-                renderCustomCategoryVideo();
-                renderPlayerCardsPublic();
-                if (isAdminUnlocked) renderPlayerCardsAdmin();
-                document.getElementById('channel-btn').href = state.channelUrl || "https://www.youtube.com";
-                document.getElementById('tiktok-btn').href = state.tiktokUrl || "https://www.tiktok.com";
+            normalizeState();
 
-                const titleEl = document.getElementById('featured-video-title');
-                const playerBox = document.getElementById('video-player-box');
-                const iframe = document.getElementById('youtube-iframe');
-                const historyBox = document.getElementById('video-history');
+            try { applyLogoUI(); } catch (err) { console.error("Logo:", err); }
+            try { applyFontUI(); } catch (err) { console.error("Font:", err); }
+            try { applyBackgroundUI(); } catch (err) { console.error("Sfondo:", err); }
+            try { applyFormationsUI(); } catch (err) { console.error("Formazioni:", err); }
+            try { renderPagelleVideo(); } catch (err) { console.error("Pagelle:", err); }
+            try { renderCustomCategoryVideo(); } catch (err) { console.error("Categoria video:", err); }
+            try { renderPlayerCardsPublic(); } catch (err) { console.error("Schede:", err); }
+            try { if (isAdminUnlocked) renderPlayerCardsAdmin(); } catch (err) { console.error("Schede admin:", err); }
 
+            const channelBtn = document.getElementById('channel-btn');
+            if (channelBtn) channelBtn.href = state.channelUrl || "https://www.youtube.com";
+
+            const tiktokBtn = document.getElementById('tiktok-btn');
+            if (tiktokBtn) tiktokBtn.href = state.tiktokUrl || "https://www.tiktok.com";
+
+            const titleEl = document.getElementById('featured-video-title');
+            const playerBox = document.getElementById('video-player-box');
+            const iframe = document.getElementById('youtube-iframe');
+            const historyBox = document.getElementById('video-history');
+
+            if (titleEl && playerBox && iframe && historyBox) {
                 if (state.videos.length > 0) {
                     const current = state.videos[selectedVideoIndex] || state.videos[0];
                     titleEl.innerText = current.title;
@@ -1904,8 +1937,10 @@
                     iframe.src = "";
                     historyBox.innerHTML = "";
                 }
+            }
 
-                const adminVideoList = document.getElementById('admin-video-list');
+            const adminVideoList = document.getElementById('admin-video-list');
+            if (adminVideoList) {
                 adminVideoList.innerHTML = '';
                 state.videos.forEach(v => {
                     adminVideoList.innerHTML += `
@@ -1915,32 +1950,36 @@
                         </div>
                     `;
                 });
+            }
 
-                const rankingBody = document.getElementById('ranking-body');
+            const rankingBody = document.getElementById('ranking-body');
+            if (rankingBody) {
                 rankingBody.innerHTML = '';
                 const sortedPlayers = [...state.players].sort((a, b) => {
-                    if (b.goals !== a.goals) return b.goals - a.goals;
-                    if (b.assists !== a.assists) return b.assists - a.assists;
-                    return b.matches - a.matches;
+                    if ((b.goals || 0) !== (a.goals || 0)) return (b.goals || 0) - (a.goals || 0);
+                    if ((b.assists || 0) !== (a.assists || 0)) return (b.assists || 0) - (a.assists || 0);
+                    return (b.matches || 0) - (a.matches || 0);
                 });
                 sortedPlayers.forEach(p => {
                     rankingBody.innerHTML += `
                         <tr>
                             <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
                             <td><strong>${p.name}</strong></td>
-                            <td>${p.matches}</td>
-                            <td>${p.goals}</td>
-                            <td>${p.assists}</td>
+                            <td>${p.matches || 0}</td>
+                            <td>${p.goals || 0}</td>
+                            <td>${p.assists || 0}</td>
                         </tr>
                     `;
                 });
+            }
 
-                const badgesRankingBody = document.getElementById('badges-ranking-body');
+            const badgesRankingBody = document.getElementById('badges-ranking-body');
+            if (badgesRankingBody) {
                 badgesRankingBody.innerHTML = '';
                 const sortedByBadges = [...state.players].sort((a, b) => getTotalBadges(b) - getTotalBadges(a));
                 sortedByBadges.forEach(p => {
                     const slotsHtml = state.badges.map(slot => {
-                        const count = p.badgeCounts[slot.key] || 0;
+                        const count = (p.badgeCounts && p.badgeCounts[slot.key]) || 0;
                         return `
                             <div class="badge-slot-box">
                                 <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
@@ -1960,12 +1999,14 @@
                         </tr>
                     `;
                 });
+            }
 
-                const adminBody = document.getElementById('admin-body');
+            const adminBody = document.getElementById('admin-body');
+            if (adminBody) {
                 adminBody.innerHTML = '';
                 state.players.forEach(p => {
                     const badgeCountersHtml = state.badges.map(slot => {
-                        const count = p.badgeCounts[slot.key] || 0;
+                        const count = (p.badgeCounts && p.badgeCounts[slot.key]) || 0;
                         return `
                             <div class="badge-slot-box">
                                 <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
@@ -1992,21 +2033,21 @@
                             <td>
                                 <div class="admin-controls">
                                     <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'matches', -1)">-</button>
-                                    <span>${p.matches}</span>
+                                    <span>${p.matches || 0}</span>
                                     <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'matches', 1)">+</button>
                                 </div>
                             </td>
                             <td>
                                 <div class="admin-controls">
                                     <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'goals', -1)">-</button>
-                                    <span>${p.goals}</span>
+                                    <span>${p.goals || 0}</span>
                                     <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'goals', 1)">+</button>
                                 </div>
                             </td>
                             <td>
                                 <div class="admin-controls">
                                     <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'assists', -1)">-</button>
-                                    <span>${p.assists}</span>
+                                    <span>${p.assists || 0}</span>
                                     <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'assists', 1)">+</button>
                                 </div>
                             </td>
@@ -2019,8 +2060,6 @@
                         </tr>
                     `;
                 });
-            } catch (err) {
-                console.error("Errore aggiornamento UI:", err);
             }
         }
 

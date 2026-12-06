@@ -179,9 +179,157 @@
         "b4": 0,
         "b5": 0
       }
+    },
+    {
+      "id": 1796564634584,
+      "name": "KEKKO JR",
+      "photo": "Pilusoaaa.png",
+      "matches": 0,
+      "goals": 0,
+      "assists": 0,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
     }
   ],
-  "playerCards": [],
+  "playerCards": [
+    {
+      "id": 1796564649010,
+      "fullName": "CARDINALE PAOLO",
+      "number": "27",
+      "role": "DIFENSORE",
+      "age": "27",
+      "foot": "Destro",
+      "skill": "MURO/PASSAGGIO LUNGO",
+      "team": "/",
+      "photo": "paolossw.png"
+    },
+    {
+      "id": 1796564738196,
+      "fullName": "RIZZUTO FRANCESCO",
+      "number": "7",
+      "role": "ATTACCANTE",
+      "age": "",
+      "foot": "Destro",
+      "skill": "POTENZA TIRO/PRECISIONE/ DRIBBLING",
+      "team": "/",
+      "photo": "ciccioq.png"
+    },
+    {
+      "id": 1796564821837,
+      "fullName": "SMANNO NICOLAS",
+      "number": "69",
+      "role": "ATTACCANTE",
+      "age": "",
+      "foot": "Destro",
+      "skill": "DRIBBLING/VISIONE DI GIOCO",
+      "team": "/",
+      "photo": "nicosss.png"
+    },
+    {
+      "id": 1796564898650,
+      "fullName": "CACIOPPO RICCARDO",
+      "number": "1",
+      "role": "ALA/ESTERNO",
+      "age": "16",
+      "foot": "Destro",
+      "skill": "VELOCITA'",
+      "team": "/",
+      "photo": "rikwsa.png"
+    },
+    {
+      "id": 1796565393556,
+      "fullName": "LA ROSA CRISTIAN",
+      "number": "9",
+      "role": "ESTERNO/ATTACCANTE",
+      "age": "",
+      "foot": "Destro",
+      "skill": "DOPPIO PASSO",
+      "team": "/",
+      "photo": "crip.png"
+    },
+    {
+      "id": 1796565434502,
+      "fullName": "VIRZI' CRISTIAN",
+      "number": "13",
+      "role": "DIFENSORE",
+      "age": "",
+      "foot": "Destro",
+      "skill": "GRINTA/PRESSING",
+      "team": "/",
+      "photo": "cricc.png"
+    },
+    {
+      "id": 1796565545943,
+      "fullName": "BELLI KARIM",
+      "number": "26",
+      "role": "DIFENSORE",
+      "age": "",
+      "foot": "Destro",
+      "skill": "GRINTA/VELOCITA'",
+      "team": "/",
+      "photo": "Karimws.png"
+    },
+    {
+      "id": 1796565767011,
+      "fullName": "MARTINEZ JOSE'",
+      "number": "20",
+      "role": "DIFENSORE",
+      "age": "",
+      "foot": "Destro",
+      "skill": "/",
+      "team": "/",
+      "photo": "josews.png"
+    },
+    {
+      "id": 1796565837873,
+      "fullName": "PICCIURRO GABRIEL",
+      "number": "10",
+      "role": "ALA",
+      "age": "",
+      "foot": "Destro",
+      "skill": "SCIVOLATA",
+      "team": "/",
+      "photo": "gabrya.png"
+    },
+    {
+      "id": 1796565904772,
+      "fullName": "MANISCALCO GIUSEPPE",
+      "number": "30",
+      "role": "ALA",
+      "age": "",
+      "foot": "Destro",
+      "skill": "VELOCITA'/ACROBAZIE",
+      "team": "/",
+      "photo": "Giuseppeww.png"
+    },
+    {
+      "id": 1796565957180,
+      "fullName": "NASTESE GIUSEPPE",
+      "number": "15",
+      "role": "ESTERNO",
+      "age": "",
+      "foot": "Destro",
+      "skill": "GRINTA/PRESSING/VENTOLIN",
+      "team": "/",
+      "photo": "nastysw.png"
+    },
+    {
+      "id": 1796566027534,
+      "fullName": "PECORA GIACOMO",
+      "number": "23",
+      "role": "ATTACCANTE",
+      "age": "26",
+      "foot": "Destro",
+      "skill": "FUNAMBOLO",
+      "team": "/",
+      "photo": "giacomoaw.png"
+    }
+  ],
   "badges": [
     {
       "key": "b1",

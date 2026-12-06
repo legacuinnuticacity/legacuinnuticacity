@@ -1,21 +1,5 @@
 {
-  "players": [
-    {
-      "id": 2,
-      "name": "Luigi",
-      "photo": "",
-      "matches": 4,
-      "goals": 2,
-      "assists": 6,
-      "badgeCounts": {
-        "b1": 0,
-        "b2": 1,
-        "b3": 0,
-        "b4": 0,
-        "b5": 0
-      }
-    }
-  ],
+  "players": [],
   "playerCards": [],
   "badges": [
     {
@@ -49,8 +33,8 @@
       "img": ""
     }
   ],
-  "bgImage": "Gemini_Generated_Image_e4qblve4qblve4qb.jpg"
-  "logoImage": "1024x1024.png"
+  "bgImage": "Gemini_Generated_Image_e4qblve4qblve4qb.jpg",
+  "logoImage": "1024x1024.png",
   "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
   "fontSize": 20,
   "channelUrl": "https://www.youtube.com",

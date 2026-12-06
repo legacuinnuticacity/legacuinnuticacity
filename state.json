@@ -1,36 +1,217 @@
 {
-  "players": [],
+  "players": [
+    {
+      "id": 1796563926221,
+      "name": "CARDINALE",
+      "photo": "paolossw.png",
+      "matches": 0,
+      "goals": 0,
+      "assists": 0,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    },
+    {
+      "id": 1796563957902,
+      "name": "RIZZUTO",
+      "photo": "ciccioq.png",
+      "matches": 0,
+      "goals": 0,
+      "assists": 0,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    },
+    {
+      "id": 1796563986434,
+      "name": "SMANNO",
+      "photo": "nicosss.png",
+      "matches": 0,
+      "goals": 0,
+      "assists": 0,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    },
+    {
+      "id": 1796564015878,
+      "name": "CACIOPPO",
+      "photo": "rikwsa.png",
+      "matches": 0,
+      "goals": 0,
+      "assists": 0,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    },
+    {
+      "id": 1796564034152,
+      "name": "VIRZI'",
+      "photo": "cricc.png",
+      "matches": 0,
+      "goals": 0,
+      "assists": 0,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    },
+    {
+      "id": 1796564052006,
+      "name": "LA ROSA",
+      "photo": "crip.png",
+      "matches": 0,
+      "goals": 0,
+      "assists": 0,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    },
+    {
+      "id": 1796564064622,
+      "name": "PICCIURRO",
+      "photo": "gabrya.png",
+      "matches": 0,
+      "goals": 0,
+      "assists": 0,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    },
+    {
+      "id": 1796564075910,
+      "name": "PECORA",
+      "photo": "giacomoaw.png",
+      "matches": 0,
+      "goals": 0,
+      "assists": 0,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    },
+    {
+      "id": 1796564162861,
+      "name": "MANISCALCO",
+      "photo": "Giuseppeww.png",
+      "matches": 0,
+      "goals": 0,
+      "assists": 0,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    },
+    {
+      "id": 1796564302547,
+      "name": "BELLI",
+      "photo": "Karimws.png",
+      "matches": 0,
+      "goals": 0,
+      "assists": 0,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    },
+    {
+      "id": 1796564315736,
+      "name": "NASTESE",
+      "photo": "nastysw.png",
+      "matches": 0,
+      "goals": 0,
+      "assists": 0,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    },
+    {
+      "id": 1796564329164,
+      "name": "JOSE'",
+      "photo": "josews.png",
+      "matches": 0,
+      "goals": 0,
+      "assists": 0,
+      "badgeCounts": {
+        "b1": 0,
+        "b2": 0,
+        "b3": 0,
+        "b4": 0,
+        "b5": 0
+      }
+    }
+  ],
   "playerCards": [],
   "badges": [
     {
       "key": "b1",
       "label": "MVP",
       "icon": "🥇",
-      "img": ""
+      "img": "123.jpg"
     },
     {
       "key": "b2",
       "label": "Assistman",
       "icon": "🎯",
-      "img": ""
+      "img": "32.jpg"
     },
     {
       "key": "b3",
       "label": "Best Goal",
       "icon": "🔥",
-      "img": ""
+      "img": "re.jpg"
     },
     {
       "key": "b4",
       "label": "Portiere",
       "icon": "🧤",
-      "img": ""
+      "img": "tg.jpg"
     },
     {
       "key": "b5",
       "label": "Goleador",
       "icon": "👑",
-      "img": ""
+      "img": "rtg.jpg"
     }
   ],
   "bgImage": "Gemini_Generated_Image_e4qblve4qblve4qb.jpg",

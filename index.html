@@ -138,7 +138,7 @@
         button.active { background: var(--primary); }
         button.danger { background: var(--danger); }
         button.success { background: var(--primary); }
-        .btn-youtube { background: var(--youtube); }
+        .btn- { background: var(--); }
         .btn-tiktok { background: var(--tiktok); border-bottom: 3px solid #fe2c55; }
         .social-links-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
 
@@ -542,7 +542,7 @@
         </div>
 
         <div class="nav">
-            <button type="button" class="nav-btn active" onclick="showSection('home', this)">Youtube & TikTok</button>
+            <button type="button" class="nav-btn active" onclick="showSection('home', this)"> & TikTok</button>
             <button type="button" id="custom-cat-nav-btn" class="nav-btn" onclick="showSection('custom-video-cat', this)">Formazioni</button>
             <button type="button" class="nav-btn" onclick="showSection('ranking', this)">Classifica</button>
             <button type="button" class="nav-btn" onclick="showSection('formations', this)">Pagelle</button>
@@ -2089,7 +2089,7 @@
                         }
                     });
                 } else {
-                    titleEl.innerText = "Nessun video caricato al momento";
+                    titleEl.innerText = "ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE!";
                     playerBox.classList.add('hidden');
                     iframe.src = "";
                     historyBox.innerHTML = "";

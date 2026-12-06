@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestione Calcetto Amici</title>
+    <title>Lega Cuinnuti Ca City</title>
     <style>
         :root {
             --primary: #27ae60;
@@ -376,27 +376,27 @@
 
     <div class="top-brand-bar">
         <div id="top-logo-box" class="brand-logo-box">⚽</div>
-        <span class="brand-title-text">Calcetto Manager</span>
+        <span class="brand-title-text">Lega Cuinnuti Ca City</span>
     </div>
 
     <div class="main-wrapper">
         <div class="title-banner-wrapper">
-            <h1 class="page-title">⚽ Calcetto Manager</h1>
+            <h1 class="page-title">LEGA CUINNUTI CA CITY</h1>
         </div>
 
         <div class="nav">
-            <button type="button" class="nav-btn active" onclick="showSection('home', this)">Home & Video</button>
-            <button type="button" id="custom-cat-nav-btn" class="nav-btn" onclick="showSection('custom-video-cat', this)">🎬 Video dal PC</button>
+            <button type="button" class="nav-btn active" onclick="showSection('home', this)">Youtube & TikTok</button>
+            <button type="button" id="custom-cat-nav-btn" class="nav-btn" onclick="showSection('custom-video-cat', this)">Formazioni</button>
             <button type="button" class="nav-btn" onclick="showSection('ranking', this)">Classifica</button>
-            <button type="button" class="nav-btn" onclick="showSection('formations', this)">Formazioni</button>
-            <button type="button" class="nav-btn" onclick="showSection('pagelle', this)">Pagelle</button>
-            <button type="button" class="nav-btn" onclick="showSection('profiles', this)">👤 Schede Giocatori</button>
-            <button type="button" class="nav-btn" onclick="showSection('badges', this)">Bacheca Badge</button>
-            <button type="button" class="nav-btn" onclick="showSection('admin', this)">🔒 Admin</button>
+            <button type="button" class="nav-btn" onclick="showSection('formations', this)">Pagelle</button>
+            <button type="button" class="nav-btn" onclick="showSection('pagelle', this)">MVP</button>
+            <button type="button" class="nav-btn" onclick="showSection('profiles', this)">Partecipanti</button>
+            <button type="button" class="nav-btn" onclick="showSection('badges', this)">Badge</button>
+            <button type="button" class="nav-btn" onclick="showSection('admin', this)">Pannello Amministrazione🔒</button>
         </div>
 
         <div id="home" class="section card">
-            <h2>🎥 Partite & Highlights</h2>
+            <h2>SEGUICI SUI NOSTRI CANALI</h2>
             <div class="social-links-row">
                 <a id="channel-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube">
                     ▶ Vai al Canale YouTube
@@ -417,8 +417,8 @@
         </div>
 
         <div id="custom-video-cat" class="section card hidden">
-            <h2 id="custom-cat-heading">🎬 Video dal PC</h2>
-            <h3 id="custom-cat-video-title" style="margin-bottom: 5px;">Nessun video caricato in questa categoria</h3>
+            <h2 id="custom-cat-heading">Formazioni</h2>
+            <h3 id="custom-cat-video-title" style="margin-bottom: 5px;">ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE!</h3>
             <video id="custom-cat-video-player" class="local-video-player hidden" controls playsinline></video>
         </div>
 
@@ -430,7 +430,7 @@
                         <th class="avatar-col">Foto</th>
                         <th>Giocatore</th>
                         <th>Partite giocate</th>
-                        <th>Gol</th>
+                        <th>Goal</th>
                         <th>Assist</th>
                     </tr>
                 </thead>
@@ -439,15 +439,15 @@
         </div>
 
         <div id="formations" class="section card hidden">
-            <h2>Formazioni</h2>
+            <h2>Pagelle</h2>
             <div class="section-outer-box">
                 <div class="formations-two-grid">
                     <div class="media-sub-box">
-                        <h3 id="formation-title-1" style="margin: 0;">Formazione 1</h3>
+                        <h3 id="formation-title-1" style="margin: 0;">Pagella squadra Rosa</h3>
                         <div id="formation-photo-box-1" class="formation-photo-frame">Nessuna foto caricata</div>
                     </div>
                     <div class="media-sub-box">
-                        <h3 id="formation-title-2" style="margin: 0;">Formazione 2</h3>
+                        <h3 id="formation-title-2" style="margin: 0;">Pagella squadra Nera</h3>
                         <div id="formation-photo-box-2" class="formation-photo-frame">Nessuna foto caricata</div>
                     </div>
                 </div>
@@ -455,31 +455,31 @@
         </div>
 
         <div id="pagelle" class="section card hidden">
-            <h2>Pagelle</h2>
+            <h2>MVP</h2>
             <div class="section-outer-box">
                 <div class="pagelle-single-box">
-                    <h3 id="pagelle-video-title" style="margin: 0 0 8px 0;">Nessun video pagelle caricato</h3>
+                    <h3 id="pagelle-video-title" style="margin: 0 0 8px 0;">Nessun video MVP caricato</h3>
                     <video id="pagelle-video-player" class="local-video-player hidden" controls playsinline></video>
                     <div id="pagelle-video-empty" style="padding: 36px 12px; color: #64748b; background: #eef2f5; border-radius: 8px; border: 1px dashed #cbd5e1;">
-                        Nessun video caricato in Pagelle
+                        Nessun video caricato in MVP
                     </div>
                 </div>
             </div>
         </div>
 
         <div id="profiles" class="section card hidden">
-            <h2>👤 Schede Giocatori</h2>
+            <h2>Partecipanti</h2>
             <div id="player-profiles-grid" class="profiles-grid"></div>
         </div>
 
         <div id="badges" class="section card hidden">
-            <h2>🏆 Classifica Bacheca Badge</h2>
+            <h2>🏆 Classifica Badge 🏆</h2>
             <table>
                 <thead>
                     <tr>
                         <th class="avatar-col">Foto</th>
                         <th>Giocatore</th>
-                        <th>Badge (5)</th>
+                        <th>Badge</th>
                     </tr>
                 </thead>
                 <tbody id="badges-ranking-body"></tbody>
@@ -492,7 +492,7 @@
                 <p>Inserisci il PIN per gestire i dati:</p>
                 <input type="password" id="pin-input" class="pin-input" placeholder="PIN" maxlength="8" onkeyup="if(event.key==='Enter') checkPin()">
                 <br>
-                <button type="button" onclick="checkPin()">Sblocca Pannello</button>
+                <button type="button" onclick="checkPin()">Invio</button>
                 <div id="pin-error" class="error-msg hidden">PIN errato. Riprova.</div>
             </div>
 
@@ -501,7 +501,7 @@
                     <h2 style="margin: 0;">Pannello Gestione</h2>
                     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                         <button type="button" class="success" onclick="copyStateJson()">📋 Copia JSON</button>
-                        <button type="button" class="danger" onclick="lockAdmin()">Blocca Admin</button>
+                        <button type="button" class="danger" onclick="lockAdmin()">Esci</button>
                     </div>
                 </div>
                 <div id="json-copy-feedback" class="sync-feedback" style="text-align: right; margin-top: 6px;"></div>
@@ -516,7 +516,7 @@
 
                 <!-- GESTIONE SCHEDE GIOCATORI (AGGIUNGI TUTTI I MEMBRI E MODIFICA) -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Schede Giocatori (Aggiungi Membri & Modifica)</h3>
+                    <h3 style="margin-top: 0;">Gestione Schede Giocatori</h3>
                     <div class="input-group">
                         <input type="text" id="new-card-name" placeholder="Nome Cognome">
                         <input type="text" id="new-card-number" placeholder="Numero (es. 10)" style="max-width: 120px;">
@@ -529,7 +529,7 @@
                         </select>
                         <input type="text" id="new-card-skill" placeholder="Skill (es. Tiro / Dribbling)">
                         <input type="text" id="new-card-team" placeholder="Squadra (opzionale)">
-                        <label class="file-label" for="new-card-photo" style="background: #34495e;">📷 Foto Scheda</label>
+                        <label class="file-label" for="new-card-photo" style="background: #34495e;">Carica foto giocatore 📷</label>
                         <input type="file" id="new-card-photo" accept="image/*" class="hidden" onchange="updateCardPhotoLabel(this)">
                         <button type="button" class="success" onclick="addPlayerCard()">+ Aggiungi Membro</button>
                     </div>
@@ -538,13 +538,13 @@
 
                 <!-- GESTIONE FORMAZIONE (2 BOX FOTO) -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Formazioni (2 Box Fotografie)</h3>
+                    <h3 style="margin-top: 0;">Gestione Pagelle</h3>
                     <div class="formations-two-grid">
                         <div class="media-sub-box">
                             <input type="text" id="formation-title-input-1" placeholder="Titolo Box Foto 1" onchange="renameFormationSlot(1, this.value)" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
                             <div id="admin-formation-thumb-1" class="formation-photo-frame" style="min-height: 150px; max-height: 220px;">Nessuna foto</div>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
-                                <label class="photo-upload-btn" for="formation-photo-input-1">📷 Carica Foto 1</label>
+                                <label class="photo-upload-btn" for="formation-photo-input-1">📷 Carica Pagella Rosa</label>
                                 <input type="file" id="formation-photo-input-1" accept="image/*" class="hidden" onchange="changeFormationPhoto(1, this)">
                                 <button type="button" class="admin-btn danger" onclick="clearFormationPhoto(1)">Rimuovi</button>
                             </div>
@@ -554,7 +554,7 @@
                             <input type="text" id="formation-title-input-2" placeholder="Titolo Box Foto 2" onchange="renameFormationSlot(2, this.value)" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
                             <div id="admin-formation-thumb-2" class="formation-photo-frame" style="min-height: 150px; max-height: 220px;">Nessuna foto</div>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
-                                <label class="photo-upload-btn" for="formation-photo-input-2">📷 Carica Foto 2</label>
+                                <label class="photo-upload-btn" for="formation-photo-input-2">📷 Carica Pagella Nero</label>
                                 <input type="file" id="formation-photo-input-2" accept="image/*" class="hidden" onchange="changeFormationPhoto(2, this)">
                                 <button type="button" class="admin-btn danger" onclick="clearFormationPhoto(2)">Rimuovi</button>
                             </div>
@@ -564,33 +564,33 @@
 
                 <!-- GESTIONE PAGELLE (1 SOLO BOX VIDEO) -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Pagelle (1 Box Video)</h3>
+                    <h3 style="margin-top: 0;">Gestione MVP</h3>
                     <div class="input-group">
-                        <input type="text" id="pagelle-video-title-input" placeholder="Titolo video Pagelle" onchange="renamePagelleVideo(this.value)">
-                        <input type="text" id="pagelle-video-filename-input" placeholder="Nome file su GitHub (es. pagelle.mp4)" onchange="renamePagelleFileName(this.value)">
-                        <label class="file-label" for="pagelle-video-file-input" style="background: #34495e;">🎬 Carica Video dal PC</label>
+                        <input type="text" id="pagelle-video-title-input" placeholder="Titolo video MVP" onchange="renamePagelleVideo(this.value)">
+                        <input type="text" id="pagelle-video-filename-input" placeholder="Nome file su GitHub (es. mvp5.mp4)" onchange="renamePagelleFileName(this.value)">
+                        <label class="file-label" for="pagelle-video-file-input" style="background: #34495e;">🎬 Carica Video MVP</label>
                         <input type="file" id="pagelle-video-file-input" accept="video/*" class="hidden" onchange="handlePagelleVideoFile(this)">
-                        <button type="button" class="admin-btn danger" onclick="clearPagelleVideo()">Rimuovi Video</button>
+                        <button type="button" class="admin-btn danger" onclick="clearPagelleVideo()">Rimuovi</button>
                     </div>
                     <div id="pagelle-video-status" style="font-size: 0.85em; color: #555;"></div>
                 </div>
 
                 <!-- GESTIONE NUOVA CATEGORIA VIDEO -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Nuova Categoria Video (Solo Admin)</h3>
+                    <h3 style="margin-top: 0;">Gestione Formazioni</h3>
                     <label style="font-size: 0.85em; font-weight: bold;">Nome della categoria nella barra in alto:</label>
                     <div class="input-group" style="margin-top: 4px;">
-                        <input type="text" id="custom-cat-name-input" placeholder="Es. Video Partita / Extra">
+                        <input type="text" id="custom-cat-name-input" placeholder="Es. Formazioni 1° Giornata / Extra">
                         <button type="button" onclick="saveCustomCategoryName()">Salva Nome Categoria</button>
                     </div>
 
-                    <label style="font-size: 0.85em; font-weight: bold;">Titolo, nome file su GitHub (es. partita.mp4) oppure file video dal PC:</label>
+                    <label style="font-size: 0.85em; font-weight: bold;">Titolo, nome file su GitHub (es. formazioni5.mp4) oppure file video dal PC:</label>
                     <div class="input-group" style="margin-top: 4px;">
                         <input type="text" id="custom-cat-title-input" placeholder="Titolo del video" onchange="renameCustomCategoryTitle(this.value)">
-                        <input type="text" id="custom-cat-filename-input" placeholder="Nome file su GitHub (es. partita.mp4)" onchange="renameCustomCategoryFileName(this.value)">
-                        <label class="file-label" for="custom-cat-video-file" style="background: #34495e;">🎬 Scegli Video dal PC</label>
+                        <input type="text" id="custom-cat-filename-input" placeholder="Nome file su GitHub (es. formazioni5.mp4)" onchange="renameCustomCategoryFileName(this.value)">
+                        <label class="file-label" for="custom-cat-video-file" style="background: #34495e;">🎬 Carica Video Formazioni</label>
                         <input type="file" id="custom-cat-video-file" accept="video/*" class="hidden" onchange="handleCustomVideoFile(this)">
-                        <button type="button" class="danger" onclick="clearCustomCategoryVideo()">Rimuovi Video</button>
+                        <button type="button" class="danger" onclick="clearCustomCategoryVideo()">Rimuovi</button>
                     </div>
                     <div id="custom-cat-status" style="font-size: 0.85em; color: #555;"></div>
                 </div>
@@ -600,7 +600,7 @@
                     <h3 style="margin-top: 0;">Logo in Alto a Sinistra</h3>
                     <div class="bg-preview-box">
                         <div id="logo-thumb" class="bg-thumb">⚽</div>
-                        <label class="file-label" for="logo-image-input" style="background: #34495e;">🛡️ Carica Logo</label>
+                        <label class="file-label" for="logo-image-input" style="background: #34495e;">📷 Carica Logo</label>
                         <input type="file" id="logo-image-input" accept="image/*" class="hidden" onchange="changeLogoImage(this)">
                         <button type="button" class="admin-btn danger" onclick="resetLogoImage()">Rimuovi Logo</button>
                     </div>
@@ -634,7 +634,7 @@
                     <h3 style="margin-top: 0;">Sfondo Pagina Personalizzato</h3>
                     <div class="bg-preview-box">
                         <div id="bg-thumb" class="bg-thumb">Default</div>
-                        <label class="file-label" for="bg-image-input" style="background: #34495e;">🖼️ Carica Sfondo</label>
+                        <label class="file-label" for="bg-image-input" style="background: #34495e;">📷 Carica Sfondo</label>
                         <input type="file" id="bg-image-input" accept="image/*" class="hidden" onchange="changeBackgroundImage(this)">
                         <button type="button" class="admin-btn danger" onclick="resetBackgroundImage()">Ripristina Sfondo</button>
                     </div>
@@ -642,24 +642,24 @@
 
                 <!-- GESTIONE FOTO E NOMI DEI 5 BADGE -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Immagini dei 5 Badge (Carica dal Computer)</h3>
+                    <h3 style="margin-top: 0;">Gestione Badge</h3>
                     <div id="badge-config-grid" class="badge-config-grid"></div>
                 </div>
 
                 <!-- GESTIONE YOUTUBE & TIKTOK -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Canale YouTube, TikTok e Video (Home)</h3>
+                    <h3 style="margin-top: 0;">Gestione Canale YouTube e TikTok</h3>
 
                     <label style="font-size: 0.85em; font-weight: bold;">Link del tuo Canale YouTube:</label>
                     <div class="input-group" style="margin-top: 4px;">
                         <input type="url" id="channel-url-input" placeholder="https://www.youtube.com/@TuoCanale">
-                        <button type="button" onclick="saveChannelUrl()">Salva Canale</button>
+                        <button type="button" onclick="saveChannelUrl()">Salva</button>
                     </div>
 
                     <label style="font-size: 0.85em; font-weight: bold;">Link del tuo profilo TikTok:</label>
                     <div class="input-group" style="margin-top: 4px;">
                         <input type="url" id="tiktok-url-input" placeholder="https://www.tiktok.com/@TuoProfilo">
-                        <button type="button" onclick="saveTikTokUrl()">Salva TikTok</button>
+                        <button type="button" onclick="saveTikTokUrl()">Salva</button>
                     </div>
 
                     <label style="font-size: 0.85em; font-weight: bold;">Pubblica nuovo video partita:</label>
@@ -674,10 +674,10 @@
 
                 <!-- GESTIONE GIOCATORI E COUNTER BADGE -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Giocatori, Statistiche e Counter Badge</h3>
+                    <h3 style="margin-top: 0;">Gestione Giocatori e Statistiche</h3>
                     <div class="input-group">
                         <input type="text" id="new-player-name" placeholder="Nome nuovo giocatore">
-                        <label class="file-label" for="new-player-photo" style="background: #34495e;">📷 Scegli Foto</label>
+                        <label class="file-label" for="new-player-photo" style="background: #34495e;">📷 Carica Foto</label>
                         <input type="file" id="new-player-photo" accept="image/*" class="hidden" onchange="updateFileLabel(this)">
                         <button type="button" onclick="addPlayer()">Aggiungi Giocatore</button>
                     </div>
@@ -688,9 +688,9 @@
                                 <th class="avatar-col">Foto</th>
                                 <th>Giocatore</th>
                                 <th>Partite giocate</th>
-                                <th>Gol</th>
+                                <th>Goal</th>
                                 <th>Assist</th>
-                                <th>Counter Badge (5)</th>
+                                <th>Badge</th>
                                 <th>Rimuovi</th>
                             </tr>
                         </thead>
@@ -747,7 +747,7 @@
             tiktokUrl: "https://www.tiktok.com",
             videos: [],
             customCategory: {
-                name: "🎬 Video dal PC",
+                name: "Formazioni",
                 videoTitle: "",
                 fileName: ""
             },
@@ -828,7 +828,7 @@
                 tiktokUrl: state.tiktokUrl || "https://www.tiktok.com",
                 videos: Array.isArray(state.videos) ? state.videos : [],
                 customCategory: {
-                    name: state.customCategory?.name || "🎬 Video dal PC",
+                    name: state.customCategory?.name || "Formazioni",
                     videoTitle: state.customCategory?.videoTitle || "",
                     fileName: state.customCategory?.fileName || ""
                 },
@@ -893,7 +893,7 @@
             if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
             state.tiktokUrl = sanitizeExternalUrl(state.tiktokUrl, "https://www.tiktok.com");
             if (!state.customCategory || typeof state.customCategory !== "object") {
-                state.customCategory = { name: "🎬 Video dal PC", videoTitle: "", fileName: "" };
+                state.customCategory = { name: "Formazioni", videoTitle: "", fileName: "" };
             }
             if (!state.formations || typeof state.formations !== "object") {
                 state.formations = { photo1: "", title1: "Formazione 1", photo2: "", title2: "Formazione 2" };
@@ -1049,7 +1049,7 @@
                 return `
                     <div class="player-profile-card">
                         <div class="profile-card-header">
-                            <span class="profile-card-heading">PLAYER PROFILE</span>
+                            <span class="profile-card-heading">Statistiche Giocatori</span>
                             <span class="profile-season-badge">STAGIONE 2026/27</span>
                         </div>
                         <div class="profile-card-body">
@@ -1074,7 +1074,7 @@
             if (!wrap) return;
 
             if (!state.playerCards.length) {
-                wrap.innerHTML = `<p style="font-size:0.88em; color:#64748b; margin: 8px 0 0;">Nessun membro presente nelle schede.</p>`;
+                wrap.innerHTML = `<p style="font-size:0.88em; color:#64748b; margin: 8px 0 0;">Nessun membro presente nei partecipanti.</p>`;
                 return;
             }
 
@@ -1414,7 +1414,7 @@
         }
 
         async function renderCustomCategoryVideo() {
-            const catName = state.customCategory.name || "🎬 Video dal PC";
+            const catName = state.customCategory.name || "Formazioni";
             document.getElementById('custom-cat-nav-btn').innerText = catName;
             document.getElementById('custom-cat-heading').innerText = catName;
 

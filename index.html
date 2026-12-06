@@ -517,6 +517,9 @@
                 <!-- GESTIONE SCHEDE GIOCATORI (AGGIUNGI TUTTI I MEMBRI E MODIFICA) -->
                 <div class="admin-box">
                     <h3 style="margin-top: 0;">Gestione Schede Giocatori</h3>
+                    <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
+                        Caricando una foto dal PC viene salvato solo il nome del file (es. <code>mario.jpg</code>): carica lo stesso file nella cartella del repository su GitHub.
+                    </p>
                     <div class="input-group">
                         <input type="text" id="new-card-name" placeholder="Nome Cognome">
                         <input type="text" id="new-card-number" placeholder="Numero (es. 10)" style="max-width: 120px;">
@@ -753,9 +756,9 @@
             },
             formations: {
                 photo1: "",
-                title1: "Formazione 1",
+                title1: "Pagella squadra Rosa",
                 photo2: "",
-                title2: "Formazione 2"
+                title2: "Pagella squadra Nera"
             },
             pagelle: {
                 videoTitle: "",
@@ -768,6 +771,7 @@
         let currentCustomVideoObjectUrl = null;
         let currentPagelleVideoObjectUrl = null;
         let dbInstance = null;
+        const localImagePreviewMap = new Map();
 
         function sanitizeRepoFileName(rawName) {
             if (!rawName || typeof rawName !== "string") return "";
@@ -776,6 +780,30 @@
             if (/^(https?:|blob:|data:|javascript:)/i.test(trimmed)) return "";
             if (trimmed.includes("..")) return "";
             return trimmed;
+        }
+
+        function registerLocalImagePreview(fileName, file) {
+            if (!fileName || !file) return;
+            const prevUrl = localImagePreviewMap.get(fileName);
+            if (prevUrl) {
+                try { URL.revokeObjectURL(prevUrl); } catch (e) {}
+            }
+            localImagePreviewMap.set(fileName, URL.createObjectURL(file));
+        }
+
+        function resolveImageSrc(rawValue) {
+            if (!rawValue || typeof rawValue !== "string") return "";
+            const cleanName = sanitizeRepoFileName(rawValue);
+            if (!cleanName) {
+                if (/^(https?:\/\/|blob:|data:)/i.test(rawValue.trim())) {
+                    return rawValue.trim();
+                }
+                return "";
+            }
+            if (localImagePreviewMap.has(cleanName)) {
+                return localImagePreviewMap.get(cleanName);
+            }
+            return `./${encodeURI(cleanName)}`;
         }
 
         function sanitizeExternalUrl(rawUrl, fallback = "https://www.tiktok.com") {
@@ -791,7 +819,7 @@
                 players: state.players.map(p => ({
                     id: p.id,
                     name: p.name,
-                    photo: p.photo || "",
+                    photo: sanitizeRepoFileName(p.photo),
                     matches: Number(p.matches) || 0,
                     goals: Number(p.goals) || 0,
                     assists: Number(p.assists) || 0,
@@ -812,16 +840,16 @@
                     foot: c.foot || "",
                     skill: c.skill || "",
                     team: c.team || "",
-                    photo: c.photo || ""
+                    photo: sanitizeRepoFileName(c.photo)
                 })),
                 badges: state.badges.map(b => ({
                     key: b.key,
                     label: b.label,
                     icon: b.icon,
-                    img: b.img || ""
+                    img: sanitizeRepoFileName(b.img)
                 })),
-                bgImage: state.bgImage || "",
-                logoImage: state.logoImage || "",
+                bgImage: sanitizeRepoFileName(state.bgImage),
+                logoImage: sanitizeRepoFileName(state.logoImage),
                 fontFamily: state.fontFamily || DEFAULT_FONT_FAMILY,
                 fontSize: Number(state.fontSize) || DEFAULT_FONT_SIZE,
                 channelUrl: state.channelUrl || "https://www.youtube.com",
@@ -830,17 +858,17 @@
                 customCategory: {
                     name: state.customCategory?.name || "Formazioni",
                     videoTitle: state.customCategory?.videoTitle || "",
-                    fileName: state.customCategory?.fileName || ""
+                    fileName: sanitizeRepoFileName(state.customCategory?.fileName)
                 },
                 formations: {
-                    photo1: state.formations?.photo1 || "",
-                    title1: state.formations?.title1 || "Formazione 1",
-                    photo2: state.formations?.photo2 || "",
-                    title2: state.formations?.title2 || "Formazione 2"
+                    photo1: sanitizeRepoFileName(state.formations?.photo1),
+                    title1: state.formations?.title1 || "Pagella squadra Rosa",
+                    photo2: sanitizeRepoFileName(state.formations?.photo2),
+                    title2: state.formations?.title2 || "Pagella squadra Nera"
                 },
                 pagelle: {
                     videoTitle: state.pagelle?.videoTitle || "",
-                    fileName: state.pagelle?.fileName || ""
+                    fileName: sanitizeRepoFileName(state.pagelle?.fileName)
                 }
             };
         }
@@ -894,29 +922,36 @@
             state.tiktokUrl = sanitizeExternalUrl(state.tiktokUrl, "https://www.tiktok.com");
             if (!state.customCategory || typeof state.customCategory !== "object") {
                 state.customCategory = { name: "Formazioni", videoTitle: "", fileName: "" };
+            } else {
+                state.customCategory.fileName = sanitizeRepoFileName(state.customCategory.fileName);
             }
             if (!state.formations || typeof state.formations !== "object") {
-                state.formations = { photo1: "", title1: "Formazione 1", photo2: "", title2: "Formazione 2" };
+                state.formations = { photo1: "", title1: "Pagella squadra Rosa", photo2: "", title2: "Pagella squadra Nera" };
             } else {
-                if (typeof state.formations.photo1 !== 'string') state.formations.photo1 = "";
-                if (typeof state.formations.title1 !== 'string' || !state.formations.title1) state.formations.title1 = "Formazione 1";
-                if (typeof state.formations.photo2 !== 'string') state.formations.photo2 = "";
-                if (typeof state.formations.title2 !== 'string' || !state.formations.title2) state.formations.title2 = "Formazione 2";
+                state.formations.photo1 = sanitizeRepoFileName(state.formations.photo1);
+                if (typeof state.formations.title1 !== 'string' || !state.formations.title1) state.formations.title1 = "Pagella squadra Rosa";
+                state.formations.photo2 = sanitizeRepoFileName(state.formations.photo2);
+                if (typeof state.formations.title2 !== 'string' || !state.formations.title2) state.formations.title2 = "Pagella squadra Nera";
             }
             if (!state.pagelle || typeof state.pagelle !== "object") {
                 state.pagelle = { videoTitle: "", fileName: "" };
             } else {
                 if (typeof state.pagelle.videoTitle !== 'string') state.pagelle.videoTitle = "";
-                if (typeof state.pagelle.fileName !== 'string') state.pagelle.fileName = "";
+                state.pagelle.fileName = sanitizeRepoFileName(state.pagelle.fileName);
             }
-            if (typeof state.bgImage !== 'string') state.bgImage = "";
-            if (typeof state.logoImage !== 'string') state.logoImage = "";
+            state.bgImage = sanitizeRepoFileName(state.bgImage);
+            state.logoImage = sanitizeRepoFileName(state.logoImage);
             if (typeof state.fontFamily !== 'string' || !state.fontFamily) state.fontFamily = DEFAULT_FONT_FAMILY;
             if (typeof state.fontSize !== 'number' || state.fontSize < 12 || state.fontSize > 26) state.fontSize = DEFAULT_FONT_SIZE;
             if (!Array.isArray(state.badges) || state.badges.length !== 5) {
                 state.badges = DEFAULT_BADGES.map(b => ({ ...b }));
+            } else {
+                state.badges.forEach(b => {
+                    b.img = sanitizeRepoFileName(b.img);
+                });
             }
             state.players.forEach(p => {
+                p.photo = sanitizeRepoFileName(p.photo);
                 if (typeof p.matches !== 'number') p.matches = 0;
                 if (typeof p.goals !== 'number') p.goals = 0;
                 if (typeof p.assists !== 'number') p.assists = 0;
@@ -934,14 +969,14 @@
                 foot: typeof c.foot === 'string' ? c.foot : "",
                 skill: typeof c.skill === 'string' ? c.skill : "",
                 team: typeof c.team === 'string' ? c.team : "",
-                photo: typeof c.photo === 'string' ? c.photo : ""
+                photo: sanitizeRepoFileName(c.photo)
             }));
         }
 
         function updateCardPhotoLabel(input) {
             const label = document.querySelector('label[for="new-card-photo"]');
             if (label) {
-                label.innerText = input.files && input.files[0] ? "✅ Foto pronta" : "📷 Foto Scheda";
+                label.innerText = input.files && input.files[0] ? `✅ ${input.files[0].name}` : "Carica foto giocatore 📷";
             }
         }
 
@@ -964,36 +999,36 @@
             const skill = (skillEl?.value || "").trim();
             const team = (teamEl?.value || "").trim();
 
-            const finalizeCard = (photoData) => {
-                state.playerCards.push({
-                    id: Date.now(),
-                    fullName,
-                    number,
-                    role,
-                    age,
-                    foot,
-                    skill,
-                    team,
-                    photo: photoData
-                });
-                if (nameEl) nameEl.value = '';
-                if (numEl) numEl.value = '';
-                if (roleEl) roleEl.value = '';
-                if (ageEl) ageEl.value = '';
-                if (skillEl) skillEl.value = '';
-                if (teamEl) teamEl.value = '';
-                if (photoInput) {
-                    photoInput.value = '';
-                    updateCardPhotoLabel(photoInput);
-                }
-                saveState();
-            };
-
+            let photoFileName = "";
             if (photoInput && photoInput.files && photoInput.files[0]) {
-                resizeImage(photoInput.files[0], finalizeCard, 260, 320, 0.8, 'image/jpeg');
-            } else {
-                finalizeCard("");
+                const file = photoInput.files[0];
+                photoFileName = sanitizeRepoFileName(file.name);
+                registerLocalImagePreview(photoFileName, file);
             }
+
+            state.playerCards.push({
+                id: Date.now(),
+                fullName,
+                number,
+                role,
+                age,
+                foot,
+                skill,
+                team,
+                photo: photoFileName
+            });
+
+            if (nameEl) nameEl.value = '';
+            if (numEl) numEl.value = '';
+            if (roleEl) roleEl.value = '';
+            if (ageEl) ageEl.value = '';
+            if (skillEl) skillEl.value = '';
+            if (teamEl) teamEl.value = '';
+            if (photoInput) {
+                photoInput.value = '';
+                updateCardPhotoLabel(photoInput);
+            }
+            saveState();
         }
 
         function updateCardField(cardId, field, value) {
@@ -1009,14 +1044,16 @@
 
         function changeCardPhoto(cardId, input) {
             if (!isAdminUnlocked || !input.files || !input.files[0]) return;
-            resizeImage(input.files[0], (photoData) => {
-                const card = state.playerCards.find(c => c.id === cardId);
-                if (card) {
-                    card.photo = photoData;
-                    input.value = '';
-                    saveState();
-                }
-            }, 260, 320, 0.8, 'image/jpeg');
+            const file = input.files[0];
+            const fileName = sanitizeRepoFileName(file.name);
+            registerLocalImagePreview(fileName, file);
+
+            const card = state.playerCards.find(c => c.id === cardId);
+            if (card) {
+                card.photo = fileName;
+                input.value = '';
+                saveState();
+            }
         }
 
         function removePlayerCard(cardId) {
@@ -1039,8 +1076,9 @@
             }
 
             grid.innerHTML = state.playerCards.map(c => {
-                const photoHtml = c.photo
-                    ? `<img src="${c.photo}" alt="${c.fullName}">`
+                const resolvedPhoto = resolveImageSrc(c.photo);
+                const photoHtml = resolvedPhoto
+                    ? `<img src="${resolvedPhoto}" alt="${c.fullName}">`
                     : `<span>⚽</span>`;
                 const teamDisplay = c.team
                     ? `<span>${c.team}</span>`
@@ -1078,30 +1116,34 @@
                 return;
             }
 
-            wrap.innerHTML = state.playerCards.map(c => `
-                <div class="admin-profile-editor-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                        <div style="display:flex; align-items:center; gap:10px;">
-                            <div style="width:38px; height:48px; border-radius:6px; background:#e2e8f0; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:18px;">
-                                ${c.photo ? `<img src="${c.photo}" alt="${c.fullName}" style="width:100%;height:100%;object-fit:cover;">` : "⚽"}
+            wrap.innerHTML = state.playerCards.map(c => {
+                const resolvedPhoto = resolveImageSrc(c.photo);
+                return `
+                    <div class="admin-profile-editor-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                <div style="width:38px; height:48px; border-radius:6px; background:#e2e8f0; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:18px;">
+                                    ${resolvedPhoto ? `<img src="${resolvedPhoto}" alt="${c.fullName}" style="width:100%;height:100%;object-fit:cover;">` : "⚽"}
+                                </div>
+                                <strong>${c.fullName || "Giocatore"}</strong>
+                                ${c.photo ? `<span style="font-size:0.78em; color:#475569;">(${c.photo})</span>` : ""}
+                                <label class="photo-upload-btn" for="card-photo-${c.id}">📷 Cambia Foto</label>
+                                <input type="file" id="card-photo-${c.id}" accept="image/*" class="hidden" onchange="changeCardPhoto(${c.id}, this)">
                             </div>
-                            <strong>${c.fullName || "Giocatore"}</strong>
-                            <label class="photo-upload-btn" for="card-photo-${c.id}">📷 Cambia Foto</label>
-                            <input type="file" id="card-photo-${c.id}" accept="image/*" class="hidden" onchange="changeCardPhoto(${c.id}, this)">
+                            <button type="button" class="admin-btn danger" onclick="removePlayerCard(${c.id})">Rimuovi Scheda</button>
                         </div>
-                        <button type="button" class="admin-btn danger" onclick="removePlayerCard(${c.id})">Rimuovi Scheda</button>
+                        <div class="admin-profile-grid">
+                            <input type="text" value="${c.fullName}" placeholder="Nome Cognome" onchange="updateCardField(${c.id}, 'fullName', this.value)">
+                            <input type="text" value="${c.number}" placeholder="Numero" onchange="updateCardField(${c.id}, 'number', this.value)">
+                            <input type="text" value="${c.role}" placeholder="Ruolo" onchange="updateCardField(${c.id}, 'role', this.value)">
+                            <input type="text" value="${c.age}" placeholder="Età" onchange="updateCardField(${c.id}, 'age', this.value)">
+                            <input type="text" value="${c.foot}" placeholder="Piede preferito" onchange="updateCardField(${c.id}, 'foot', this.value)">
+                            <input type="text" value="${c.skill}" placeholder="Skill" onchange="updateCardField(${c.id}, 'skill', this.value)">
+                            <input type="text" value="${c.team}" placeholder="Squadra (opzionale)" onchange="updateCardField(${c.id}, 'team', this.value)">
+                        </div>
                     </div>
-                    <div class="admin-profile-grid">
-                        <input type="text" value="${c.fullName}" placeholder="Nome Cognome" onchange="updateCardField(${c.id}, 'fullName', this.value)">
-                        <input type="text" value="${c.number}" placeholder="Numero" onchange="updateCardField(${c.id}, 'number', this.value)">
-                        <input type="text" value="${c.role}" placeholder="Ruolo" onchange="updateCardField(${c.id}, 'role', this.value)">
-                        <input type="text" value="${c.age}" placeholder="Età" onchange="updateCardField(${c.id}, 'age', this.value)">
-                        <input type="text" value="${c.foot}" placeholder="Piede preferito" onchange="updateCardField(${c.id}, 'foot', this.value)">
-                        <input type="text" value="${c.skill}" placeholder="Skill" onchange="updateCardField(${c.id}, 'skill', this.value)">
-                        <input type="text" value="${c.team}" placeholder="Squadra (opzionale)" onchange="updateCardField(${c.id}, 'team', this.value)">
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         async function loadInitialData() {
@@ -1206,26 +1248,28 @@
 
         function saveState() {
             try {
-                localStorage.setItem('calcettoState', JSON.stringify(state));
+                localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
             } catch (e) {}
             updateUI();
         }
 
         function renameFormationSlot(slotNum, newTitle) {
             if (!isAdminUnlocked) return;
-            if (slotNum === 1) state.formations.title1 = newTitle.trim() || "Formazione 1";
-            if (slotNum === 2) state.formations.title2 = newTitle.trim() || "Formazione 2";
+            if (slotNum === 1) state.formations.title1 = newTitle.trim() || "Pagella squadra Rosa";
+            if (slotNum === 2) state.formations.title2 = newTitle.trim() || "Pagella squadra Nera";
             saveState();
         }
 
         function changeFormationPhoto(slotNum, input) {
             if (!isAdminUnlocked || !input.files || !input.files[0]) return;
-            resizeImage(input.files[0], (imgData) => {
-                if (slotNum === 1) state.formations.photo1 = imgData;
-                if (slotNum === 2) state.formations.photo2 = imgData;
-                input.value = '';
-                saveState();
-            }, 800, 500, 0.78, 'image/jpeg');
+            const file = input.files[0];
+            const fileName = sanitizeRepoFileName(file.name);
+            registerLocalImagePreview(fileName, file);
+
+            if (slotNum === 1) state.formations.photo1 = fileName;
+            if (slotNum === 2) state.formations.photo2 = fileName;
+            input.value = '';
+            saveState();
         }
 
         function clearFormationPhoto(slotNum) {
@@ -1236,10 +1280,10 @@
         }
 
         function applyFormationsUI() {
-            const t1 = state.formations.title1 || "Formazione 1";
-            const t2 = state.formations.title2 || "Formazione 2";
-            const p1 = state.formations.photo1 || "";
-            const p2 = state.formations.photo2 || "";
+            const t1 = state.formations.title1 || "Pagella squadra Rosa";
+            const t2 = state.formations.title2 || "Pagella squadra Nera";
+            const p1 = resolveImageSrc(state.formations.photo1);
+            const p2 = resolveImageSrc(state.formations.photo2);
 
             document.getElementById('formation-title-1').innerText = t1;
             document.getElementById('formation-title-2').innerText = t2;
@@ -1320,14 +1364,14 @@
                     URL.revokeObjectURL(currentPagelleVideoObjectUrl);
                 }
                 currentPagelleVideoObjectUrl = URL.createObjectURL(blob);
-                titleEl.innerText = state.pagelle.videoTitle || repoFile || "Video Pagelle";
+                titleEl.innerText = state.pagelle.videoTitle || repoFile || "Video MVP";
                 playerEl.classList.remove('hidden');
                 if (emptyEl) emptyEl.classList.add('hidden');
                 if (playerEl.getAttribute('src') !== currentPagelleVideoObjectUrl) {
                     playerEl.src = currentPagelleVideoObjectUrl;
                 }
                 if (statusEl) {
-                    statusEl.innerText = `Video pagelle locale attivo: ${repoFile || "caricato"}`;
+                    statusEl.innerText = `Video locale attivo: ${repoFile || "caricato"}`;
                 }
             } else if (repoFile) {
                 const repoSrc = `./${encodeURI(repoFile)}`;
@@ -1338,21 +1382,21 @@
                     playerEl.src = repoSrc;
                 }
                 if (statusEl) {
-                    statusEl.innerText = `Video pagelle collegato al file su GitHub: ${repoFile}`;
+                    statusEl.innerText = `Video collegato al file su GitHub: ${repoFile}`;
                 }
             } else {
                 if (currentPagelleVideoObjectUrl) {
                     URL.revokeObjectURL(currentPagelleVideoObjectUrl);
                     currentPagelleVideoObjectUrl = null;
                 }
-                titleEl.innerText = state.pagelle.videoTitle || "Nessun video pagelle caricato";
+                titleEl.innerText = state.pagelle.videoTitle || "Nessun video MVP caricato";
                 playerEl.classList.add('hidden');
                 if (emptyEl) emptyEl.classList.remove('hidden');
                 playerEl.pause();
                 playerEl.removeAttribute('src');
                 playerEl.load();
                 if (statusEl) {
-                    statusEl.innerText = "Nessun video pagelle impostato.";
+                    statusEl.innerText = "Nessun video impostato.";
                 }
             }
         }
@@ -1462,7 +1506,7 @@
                     URL.revokeObjectURL(currentCustomVideoObjectUrl);
                     currentCustomVideoObjectUrl = null;
                 }
-                titleEl.innerText = "Nessun video caricato in questa categoria";
+                titleEl.innerText = state.customCategory.videoTitle || "ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE!";
                 playerEl.classList.add('hidden');
                 playerEl.pause();
                 playerEl.removeAttribute('src');
@@ -1476,9 +1520,10 @@
         function applyLogoUI() {
             const topBox = document.getElementById('top-logo-box');
             const thumb = document.getElementById('logo-thumb');
-            if (state.logoImage) {
-                topBox.innerHTML = `<img src="${state.logoImage}" alt="Logo">`;
-                if (thumb) thumb.innerHTML = `<img src="${state.logoImage}" alt="Logo" style="width:100%;height:100%;object-fit:contain;">`;
+            const logoSrc = resolveImageSrc(state.logoImage);
+            if (logoSrc) {
+                topBox.innerHTML = `<img src="${logoSrc}" alt="Logo">`;
+                if (thumb) thumb.innerHTML = `<img src="${logoSrc}" alt="Logo" style="width:100%;height:100%;object-fit:contain;">`;
             } else {
                 topBox.innerHTML = "⚽";
                 if (thumb) thumb.innerHTML = "⚽";
@@ -1487,11 +1532,12 @@
 
         function changeLogoImage(input) {
             if (!isAdminUnlocked || !input.files || !input.files[0]) return;
-            resizeImage(input.files[0], (imgData) => {
-                state.logoImage = imgData;
-                input.value = '';
-                saveState();
-            }, 140, 140, 0.8, 'image/jpeg');
+            const file = input.files[0];
+            const fileName = sanitizeRepoFileName(file.name);
+            registerLocalImagePreview(fileName, file);
+            state.logoImage = fileName;
+            input.value = '';
+            saveState();
         }
 
         function resetLogoImage() {
@@ -1582,53 +1628,19 @@
             if (fb) fb.innerText = "";
         }
 
-        function resizeImage(file, callback, maxWidth = 120, maxHeight = 120, quality = 0.78, mime = 'image/jpeg') {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    let targetW = maxWidth;
-                    let targetH = maxHeight;
-
-                    if (maxWidth !== maxHeight) {
-                        const scale = Math.min(maxWidth / img.width, maxHeight / img.height, 1);
-                        targetW = Math.max(1, Math.round(img.width * scale));
-                        targetH = Math.max(1, Math.round(img.height * scale));
-                    }
-
-                    canvas.width = targetW;
-                    canvas.height = targetH;
-                    const ctx = canvas.getContext('2d');
-
-                    if (maxWidth === maxHeight) {
-                        const minSide = Math.min(img.width, img.height);
-                        const sx = (img.width - minSide) / 2;
-                        const sy = (img.height - minSide) / 2;
-                        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, targetW, targetH);
-                    } else {
-                        ctx.drawImage(img, 0, 0, targetW, targetH);
-                    }
-
-                    callback(canvas.toDataURL(mime, quality));
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
         function updateFileLabel(input) {
             const label = document.querySelector('label[for="new-player-photo"]');
-            label.innerText = input.files && input.files[0] ? "✅ Foto pronta" : "📷 Scegli Foto";
+            label.innerText = input.files && input.files[0] ? `✅ ${input.files[0].name}` : "📷 Carica Foto";
         }
 
         function changeBackgroundImage(input) {
             if (!isAdminUnlocked || !input.files || !input.files[0]) return;
-            resizeImage(input.files[0], (imgData) => {
-                state.bgImage = imgData;
-                input.value = '';
-                saveState();
-            }, 1024, 576, 0.7, 'image/jpeg');
+            const file = input.files[0];
+            const fileName = sanitizeRepoFileName(file.name);
+            registerLocalImagePreview(fileName, file);
+            state.bgImage = fileName;
+            input.value = '';
+            saveState();
         }
 
         function resetBackgroundImage() {
@@ -1639,9 +1651,10 @@
 
         function applyBackgroundUI() {
             const thumb = document.getElementById('bg-thumb');
-            if (state.bgImage) {
-                document.body.style.backgroundImage = `url("${state.bgImage}")`;
-                if (thumb) thumb.innerHTML = `<img src="${state.bgImage}" alt="Sfondo" style="width:100%;height:100%;object-fit:cover;">`;
+            const bgSrc = resolveImageSrc(state.bgImage);
+            if (bgSrc) {
+                document.body.style.backgroundImage = `url("${bgSrc}")`;
+                if (thumb) thumb.innerHTML = `<img src="${bgSrc}" alt="Sfondo" style="width:100%;height:100%;object-fit:cover;">`;
             } else {
                 document.body.style.backgroundImage = "";
                 if (thumb) thumb.innerHTML = "Default";
@@ -1650,13 +1663,15 @@
 
         function changeBadgeImage(badgeKey, input) {
             if (!isAdminUnlocked || !input.files || !input.files[0]) return;
-            resizeImage(input.files[0], (imgData) => {
-                const badge = state.badges.find(b => b.key === badgeKey);
-                if (badge) {
-                    badge.img = imgData;
-                    saveState();
-                }
-            }, 120, 120, 0.78, 'image/jpeg');
+            const file = input.files[0];
+            const fileName = sanitizeRepoFileName(file.name);
+            registerLocalImagePreview(fileName, file);
+            const badge = state.badges.find(b => b.key === badgeKey);
+            if (badge) {
+                badge.img = fileName;
+                input.value = '';
+                saveState();
+            }
         }
 
         function renameBadge(badgeKey, newLabel) {
@@ -1665,7 +1680,7 @@
             if (badge) {
                 badge.label = newLabel.trim() || badge.label;
                 try {
-                    localStorage.setItem('calcettoState', JSON.stringify(state));
+                    localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
                     refreshPublicAndTables();
                 } catch (e) {}
             }
@@ -1741,38 +1756,41 @@
             const name = nameInput.value.trim();
             if (!name) return;
 
-            const finalizeAdd = (photoData) => {
-                state.players.push({
-                    id: Date.now(),
-                    name: name,
-                    photo: photoData,
-                    matches: 0,
-                    goals: 0,
-                    assists: 0,
-                    badgeCounts: defaultBadgeCounts()
-                });
-                nameInput.value = '';
-                photoInput.value = '';
-                updateFileLabel(photoInput);
-                saveState();
-            };
-
+            let photoFileName = "";
             if (photoInput.files && photoInput.files[0]) {
-                resizeImage(photoInput.files[0], finalizeAdd, 110, 110, 0.78, 'image/jpeg');
-            } else {
-                finalizeAdd("");
+                const file = photoInput.files[0];
+                photoFileName = sanitizeRepoFileName(file.name);
+                registerLocalImagePreview(photoFileName, file);
             }
+
+            state.players.push({
+                id: Date.now(),
+                name: name,
+                photo: photoFileName,
+                matches: 0,
+                goals: 0,
+                assists: 0,
+                badgeCounts: defaultBadgeCounts()
+            });
+
+            nameInput.value = '';
+            photoInput.value = '';
+            updateFileLabel(photoInput);
+            saveState();
         }
 
         function changePlayerPhoto(playerId, input) {
             if (!isAdminUnlocked || !input.files || !input.files[0]) return;
-            resizeImage(input.files[0], (photoData) => {
-                const player = state.players.find(p => p.id === playerId);
-                if (player) {
-                    player.photo = photoData;
-                    saveState();
-                }
-            }, 110, 110, 0.78, 'image/jpeg');
+            const file = input.files[0];
+            const fileName = sanitizeRepoFileName(file.name);
+            registerLocalImagePreview(fileName, file);
+
+            const player = state.players.find(p => p.id === playerId);
+            if (player) {
+                player.photo = fileName;
+                input.value = '';
+                saveState();
+            }
         }
 
         function removePlayer(playerId) {
@@ -1811,15 +1829,17 @@
         }
 
         function renderAvatar(photoUrl, name) {
-            if (photoUrl) {
-                return `<img src="${photoUrl}" alt="${name}" class="player-avatar">`;
+            const resolved = resolveImageSrc(photoUrl);
+            if (resolved) {
+                return `<img src="${resolved}" alt="${name}" class="player-avatar">`;
             }
             return `<div class="player-avatar">👤</div>`;
         }
 
         function renderBadgeVisual(slot) {
-            if (slot.img) {
-                return `<img src="${slot.img}" alt="${slot.label}">`;
+            const resolved = resolveImageSrc(slot.img);
+            if (resolved) {
+                return `<img src="${resolved}" alt="${slot.label}">`;
             }
             return `<span>${slot.icon}</span>`;
         }
@@ -1832,6 +1852,7 @@
                     <div class="badge-config-card">
                         <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
                         <input type="text" value="${slot.label}" onchange="renameBadge('${slot.key}', this.value)" title="Nome badge">
+                        ${slot.img ? `<span style="font-size:0.72em; color:#475569;">${slot.img}</span>` : ""}
                         <label class="photo-upload-btn" for="badge-img-${slot.key}">📷 Carica Foto</label>
                         <input type="file" id="badge-img-${slot.key}" accept="image/*" class="hidden" onchange="changeBadgeImage('${slot.key}', this)">
                     </div>

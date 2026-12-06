@@ -31,6 +31,7 @@
       }
     }
   ],
+  "playerCards": [],
   "badges": [
     {
       "key": "b1",
@@ -68,11 +69,12 @@
   "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
   "fontSize": 16,
   "channelUrl": "https://www.youtube.com",
+  "tiktokUrl": "https://www.tiktok.com",
   "videos": [],
   "customCategory": {
-    "name": "🎬 Video dal PC",
+    "name": "Formazioni",
     "videoTitle": "Formazioni 5° Giornata",
-    "fileName": "1giornata.mov"
+    "fileName": "5giornata.mp4"
   },
   "formations": {
     "photo1": "",

@@ -138,7 +138,7 @@
         button.active { background: var(--primary); }
         button.danger { background: var(--danger); }
         button.success { background: var(--primary); }
-        .btn- { background: var(--); }
+        .btn-youtube { background: var(--youtube); }
         .btn-tiktok { background: var(--tiktok); border-bottom: 3px solid #fe2c55; }
         .social-links-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
 
@@ -542,7 +542,7 @@
         </div>
 
         <div class="nav">
-            <button type="button" class="nav-btn active" onclick="showSection('home', this)"> & TikTok</button>
+            <button type="button" class="nav-btn active" onclick="showSection('home', this)">Youtube & TikTok</button>
             <button type="button" id="custom-cat-nav-btn" class="nav-btn" onclick="showSection('custom-video-cat', this)">Formazioni</button>
             <button type="button" class="nav-btn" onclick="showSection('ranking', this)">Classifica</button>
             <button type="button" class="nav-btn" onclick="showSection('formations', this)">Pagelle</button>
@@ -575,7 +575,7 @@
 
         <div id="custom-video-cat" class="section card hidden">
             <h2 id="custom-cat-heading">Formazioni</h2>
-            <h3 id="custom-cat-video-title" style="margin-bottom: 5px;"></h3>
+            <h3 id="custom-cat-video-title" style="margin-bottom: 5px;">ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE!</h3>
             <video id="custom-cat-video-player" class="local-video-player hidden" controls playsinline></video>
         </div>
 
@@ -1307,7 +1307,7 @@
                             <input type="text" value="${c.age}" placeholder="Età" onchange="updateCardField(${c.id}, 'age', this.value)">
                             <input type="text" value="${c.foot}" placeholder="Piede preferito" onchange="updateCardField(${c.id}, 'foot', this.value)">
                             <input type="text" value="${c.skill}" placeholder="Skill" onchange="updateCardField(${c.id}, 'skill', this.value)">
-                            <input type="text" value="${c.team}" placeholder="Soprannome" onchange="updateCardField(${c.id}, 'team', this.value)">
+                            <input type="text" value="${c.team}" placeholder="Squadra (opzionale)" onchange="updateCardField(${c.id}, 'team', this.value)">
                         </div>
                     </div>
                 `;
@@ -2089,7 +2089,7 @@
                         }
                     });
                 } else {
-                    titleEl.innerText = "";
+                    titleEl.innerText = "Nessun video caricato al momento";
                     playerBox.classList.add('hidden');
                     iframe.src = "";
                     historyBox.innerHTML = "";

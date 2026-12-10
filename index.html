@@ -648,57 +648,237 @@
             font-size: 0.96em;
         }
 
-        /* STORICO RISULTATI */
+        /* STORICO RISULTATI RESTYLING */
         .results-list {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 14px;
             margin-top: 10px;
         }
-        .result-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-left: 5px solid var(--primary);
-            border-radius: 12px;
-            padding: 12px 14px;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        .match-showcase-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 15px 16px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
         }
-        .result-card-top {
+        .match-card-top-bar {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
+            margin-bottom: 12px;
         }
         .result-date {
             font-size: 0.78em;
             font-weight: 800;
-            color: #64748b;
-            background: #f1f5f9;
-            padding: 3px 9px;
+            color: #f8fafc;
+            background: #0f172a;
+            padding: 4px 12px;
             border-radius: 999px;
+            letter-spacing: 0.03em;
         }
-        .result-matchup {
-            display: flex;
+        .match-scoreboard-strip {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
             gap: 10px;
-            flex-wrap: wrap;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+        .scoreboard-team-label {
             font-weight: 900;
-            font-size: 1.02em;
-            color: #0f172a;
+            font-size: 1em;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .scoreboard-team-rosa {
+            text-align: left;
+            color: #f9a8d4;
+        }
+        .scoreboard-team-nera {
+            text-align: right;
+            color: #e2e8f0;
         }
         .result-score-pill {
-            background: #0f172a;
-            color: #4ade80;
-            padding: 4px 11px;
-            border-radius: 8px;
-            font-size: 0.98em;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: #ffffff;
+            padding: 5px 14px;
+            border-radius: 10px;
+            font-size: 1.08em;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+        }
+        .match-teams-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .match-team-panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .match-team-panel.rosa {
+            border-top: 4px solid #ec4899;
+            background: linear-gradient(180deg, rgba(252, 231, 243, 0.35) 0%, #ffffff 35%);
+        }
+        .match-team-panel.nera {
+            border-top: 4px solid #1e293b;
+            background: linear-gradient(180deg, rgba(226, 232, 240, 0.45) 0%, #ffffff 35%);
+        }
+        .match-team-panel-title {
+            font-weight: 900;
+            font-size: 0.92em;
+            text-transform: uppercase;
             letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .match-roster-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .roster-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 0.8em;
+            font-weight: 800;
+            background: #f1f5f9;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+        .match-scorers-subbox {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 9px 10px;
+        }
+        .match-scorers-label {
+            font-size: 0.74em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #475569;
+            margin-bottom: 5px;
+        }
+        .match-scorers-text {
+            font-size: 0.86em;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.4;
         }
         .result-notes {
-            margin-top: 6px;
-            font-size: 0.86em;
+            margin-top: 10px;
+            font-size: 0.84em;
             color: #475569;
+            background: #f1f5f9;
+            padding: 8px 11px;
+            border-radius: 8px;
+        }
+
+        /* EDITOR RISULTATI ADMIN */
+        .match-builder-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .team-builder-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .team-builder-box.rosa {
+            border-top: 4px solid #ec4899;
+        }
+        .team-builder-box.nera {
+            border-top: 4px solid #1e293b;
+        }
+        .builder-selected-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 34px;
+            padding: 8px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+        }
+        .removable-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 999px;
+        }
+        .removable-chip button {
+            background: #ef4444;
+            color: #ffffff;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            min-height: 18px;
+            padding: 0;
+            font-size: 0.75em;
+            line-height: 1;
+        }
+        .participants-quick-picker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            max-height: 120px;
+            overflow-y: auto;
+            padding: 6px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        .picker-pill-btn {
+            padding: 4px 8px;
+            min-height: 28px;
+            font-size: 0.76em;
+            border-radius: 6px;
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+        .picker-pill-btn.is-picked {
+            background: #22c55e;
+            color: #ffffff;
+        }
+        .scorer-box-editor {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
 
         .admin-profile-editor-card {
@@ -969,6 +1149,19 @@
                 grid-template-columns: 1fr;
                 gap: 12px;
             }
+            .match-builder-grid,
+            .match-teams-grid {
+                grid-template-columns: 1fr;
+            }
+            .match-scoreboard-strip {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 6px;
+            }
+            .scoreboard-team-rosa,
+            .scoreboard-team-nera {
+                text-align: center;
+            }
             .profile-card-body {
                 flex-direction: column;
                 align-items: center;
@@ -1214,14 +1407,72 @@
                 <div class="admin-box">
                     <h3 style="margin-top: 0;">🗓️ Gestione Risultati Ultime Partite</h3>
                     <div class="input-group">
-                        <input type="text" id="new-res-date" placeholder="Data (es. 09/12/2026)" style="max-width: 150px;">
-                        <input type="text" id="new-res-team1" placeholder="Squadra 1 (es. Squadra Rosa)">
-                        <input type="text" id="new-res-score" placeholder="Risultato (es. 7 - 5)" style="max-width: 130px;">
-                        <input type="text" id="new-res-team2" placeholder="Squadra 2 (es. Squadra Nera)">
-                        <input type="text" id="new-res-notes" placeholder="Marcatori / Note (opzionale)">
-                        <button type="button" class="success" onclick="addMatchResult()">+ Aggiungi Risultato</button>
+                        <input type="text" id="new-res-date" placeholder="Data partita (es. 09/12/2026)" style="max-width: 190px;">
+                        <input type="text" id="new-res-score" placeholder="Risultato finale (es. 7 - 5)" style="max-width: 180px;">
+                        <input type="text" id="new-res-notes" placeholder="Note / Arbitro / Dettagli (opzionale)">
                     </div>
-                    <div id="admin-results-list" class="results-list"></div>
+
+                    <div class="match-builder-grid">
+                        <!-- BOX SQUADRA ROSA -->
+                        <div class="team-builder-box rosa">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <strong style="color:#9d174d;">🩷 Squadra Rosa</strong>
+                                <span style="font-size:0.75em; color:#64748b;">Clicca partecipanti per aggiungerli</span>
+                            </div>
+
+                            <div id="rosa-selected-roster" class="builder-selected-list"></div>
+
+                            <div id="rosa-participants-picker" class="participants-quick-picker"></div>
+
+                            <div class="input-group" style="margin-bottom:0;">
+                                <input type="text" id="rosa-custom-member-input" placeholder="Aggiungi nome libero in Squadra Rosa...">
+                                <button type="button" class="admin-btn success" onclick="addCustomTeamMember('rosa')">+ Aggiungi</button>
+                            </div>
+
+                            <div class="scorer-box-editor">
+                                <strong style="font-size:0.8em; color:#9d174d;">⚽ Marcatori Squadra Rosa</strong>
+                                <div class="input-group" style="margin-bottom:0;">
+                                    <select id="rosa-scorer-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
+                                    <input type="number" id="rosa-scorer-goals" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Gol">
+                                    <button type="button" class="admin-btn" onclick="appendScorerToTeam('rosa')">+ Gol</button>
+                                </div>
+                                <input type="text" id="new-res-scorers-rosa" placeholder="Es. Cardinale (3), Rizzuto (2), Smanno (2)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
+                            </div>
+                        </div>
+
+                        <!-- BOX SQUADRA NERA -->
+                        <div class="team-builder-box nera">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <strong style="color:#0f172a;">🖤 Squadra Nera</strong>
+                                <span style="font-size:0.75em; color:#64748b;">Clicca partecipanti per aggiungerli</span>
+                            </div>
+
+                            <div id="nera-selected-roster" class="builder-selected-list"></div>
+
+                            <div id="nera-participants-picker" class="participants-quick-picker"></div>
+
+                            <div class="input-group" style="margin-bottom:0;">
+                                <input type="text" id="nera-custom-member-input" placeholder="Aggiungi nome libero in Squadra Nera...">
+                                <button type="button" class="admin-btn success" onclick="addCustomTeamMember('nera')">+ Aggiungi</button>
+                            </div>
+
+                            <div class="scorer-box-editor">
+                                <strong style="font-size:0.8em; color:#0f172a;">⚽ Marcatori Squadra Nera</strong>
+                                <div class="input-group" style="margin-bottom:0;">
+                                    <select id="nera-scorer-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
+                                    <input type="number" id="nera-scorer-goals" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Gol">
+                                    <button type="button" class="admin-btn" onclick="appendScorerToTeam('nera')">+ Gol</button>
+                                </div>
+                                <input type="text" id="new-res-scorers-nera" placeholder="Es. Belli (2), Pecora (2), Virzì (1)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:12px; text-align:center;">
+                        <button type="button" class="success" onclick="addMatchResult()">💾 Salva Risultato Partita</button>
+                    </div>
+
+                    <div id="admin-results-list" class="results-list" style="margin-top:14px;"></div>
                 </div>
 
                 <!-- GESTIONE SCHEDE GIOCATORI + CARTA FIFA -->
@@ -1507,6 +1758,9 @@
         const localImagePreviewMap = new Map();
         const fifaCardToggleMap = new Map();
 
+        let draftRosaPlayers = [];
+        let draftNeraPlayers = [];
+
         function sanitizeRepoFileName(rawName) {
             if (!rawName || typeof rawName !== "string") return "";
             const trimmed = rawName.trim().replace(/^\/+/, "");
@@ -1563,6 +1817,24 @@
             return (roleText || "JO").slice(0, 3).toUpperCase();
         }
 
+        function getAllAvailableParticipants() {
+            const names = [];
+            const seen = new Set();
+            const pushName = (raw) => {
+                const clean = (raw || "").trim();
+                if (!clean) return;
+                const key = clean.toUpperCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    names.push(clean);
+                }
+            };
+
+            (state.players || []).forEach(p => pushName(p.name));
+            (state.playerCards || []).forEach(c => pushName(c.fullName || c.surname));
+            return names;
+        }
+
         function buildSharedStateObject() {
             return {
                 players: state.players.map(p => ({
@@ -1604,9 +1876,13 @@
                 matchResults: (state.matchResults || []).map(r => ({
                     id: r.id,
                     date: r.date || "",
-                    team1: r.team1 || "Squadra 1",
+                    team1: r.team1 || "Squadra Rosa",
                     score: r.score || "0 - 0",
-                    team2: r.team2 || "Squadra 2",
+                    team2: r.team2 || "Squadra Nera",
+                    rosaRoster: Array.isArray(r.rosaRoster) ? r.rosaRoster : [],
+                    neraRoster: Array.isArray(r.neraRoster) ? r.neraRoster : [],
+                    scorersRosa: r.scorersRosa || "",
+                    scorersNera: r.scorersNera || "",
                     notes: r.notes || ""
                 })),
                 liveAlert: {
@@ -1777,6 +2053,10 @@
                 team1: typeof r.team1 === 'string' && r.team1.trim() ? r.team1 : "Squadra Rosa",
                 score: typeof r.score === 'string' && r.score.trim() ? r.score : "0 - 0",
                 team2: typeof r.team2 === 'string' && r.team2.trim() ? r.team2 : "Squadra Nera",
+                rosaRoster: Array.isArray(r.rosaRoster) ? r.rosaRoster.filter(Boolean) : [],
+                neraRoster: Array.isArray(r.neraRoster) ? r.neraRoster.filter(Boolean) : [],
+                scorersRosa: typeof r.scorersRosa === 'string' ? r.scorersRosa : "",
+                scorersNera: typeof r.scorersNera === 'string' ? r.scorersNera : "",
                 notes: typeof r.notes === 'string' ? r.notes : ""
             }));
         }
@@ -1842,36 +2122,162 @@
             saveState();
         }
 
+        function getDraftArray(teamKey) {
+            return teamKey === 'rosa' ? draftRosaPlayers : draftNeraPlayers;
+        }
+
+        function setDraftArray(teamKey, arr) {
+            if (teamKey === 'rosa') draftRosaPlayers = arr;
+            else draftNeraPlayers = arr;
+        }
+
+        function toggleParticipantInDraft(teamKey, playerName) {
+            if (!isAdminUnlocked) return;
+            const clean = (playerName || "").trim();
+            if (!clean) return;
+            const arr = [...getDraftArray(teamKey)];
+            const idx = arr.findIndex(item => item.toUpperCase() === clean.toUpperCase());
+            if (idx >= 0) {
+                arr.splice(idx, 1);
+            } else {
+                arr.push(clean);
+            }
+            setDraftArray(teamKey, arr);
+            renderMatchBuilderUI();
+        }
+
+        function removeDraftMember(teamKey, index) {
+            if (!isAdminUnlocked) return;
+            const arr = [...getDraftArray(teamKey)];
+            arr.splice(index, 1);
+            setDraftArray(teamKey, arr);
+            renderMatchBuilderUI();
+        }
+
+        function addCustomTeamMember(teamKey) {
+            if (!isAdminUnlocked) return;
+            const inputId = teamKey === 'rosa' ? 'rosa-custom-member-input' : 'nera-custom-member-input';
+            const inputEl = document.getElementById(inputId);
+            const val = (inputEl?.value || "").trim();
+            if (!val) return;
+            const arr = [...getDraftArray(teamKey)];
+            if (!arr.some(item => item.toUpperCase() === val.toUpperCase())) {
+                arr.push(val);
+            }
+            setDraftArray(teamKey, arr);
+            if (inputEl) inputEl.value = '';
+            renderMatchBuilderUI();
+        }
+
+        function appendScorerToTeam(teamKey) {
+            if (!isAdminUnlocked) return;
+            const selId = teamKey === 'rosa' ? 'rosa-scorer-select' : 'nera-scorer-select';
+            const goalsId = teamKey === 'rosa' ? 'rosa-scorer-goals' : 'nera-scorer-goals';
+            const inputId = teamKey === 'rosa' ? 'new-res-scorers-rosa' : 'new-res-scorers-nera';
+
+            const sel = document.getElementById(selId);
+            const goalsEl = document.getElementById(goalsId);
+            const targetInput = document.getElementById(inputId);
+
+            const playerName = (sel?.value || "").trim();
+            const goalsCount = Math.max(1, parseInt(goalsEl?.value || "1", 10) || 1);
+            if (!playerName || !targetInput) return;
+
+            const entry = goalsCount > 1 ? `${playerName} (${goalsCount})` : playerName;
+            const current = targetInput.value.trim();
+            targetInput.value = current ? `${current}, ${entry}` : entry;
+            if (goalsEl) goalsEl.value = "1";
+        }
+
+        function renderMatchBuilderUI() {
+            const allParticipants = getAllAvailableParticipants();
+            const teams = [
+                { key: 'rosa', listId: 'rosa-selected-roster', pickerId: 'rosa-participants-picker', selectId: 'rosa-scorer-select', arr: draftRosaPlayers },
+                { key: 'nera', listId: 'nera-selected-roster', pickerId: 'nera-participants-picker', selectId: 'nera-scorer-select', arr: draftNeraPlayers }
+            ];
+
+            teams.forEach(t => {
+                const listEl = document.getElementById(t.listId);
+                const pickerEl = document.getElementById(t.pickerId);
+                const selectEl = document.getElementById(t.selectId);
+
+                if (listEl) {
+                    if (!t.arr.length) {
+                        listEl.innerHTML = `<span style="font-size:0.78em; color:#94a3b8;">Nessun componente selezionato</span>`;
+                    } else {
+                        listEl.innerHTML = t.arr.map((name, i) => `
+                            <span class="removable-chip">
+                                ${name}
+                                <button type="button" onclick="removeDraftMember('${t.key}', ${i})" title="Rimuovi">×</button>
+                            </span>
+                        `).join('');
+                    }
+                }
+
+                if (pickerEl) {
+                    if (!allParticipants.length) {
+                        pickerEl.innerHTML = `<span style="font-size:0.78em; color:#64748b;">Nessun partecipante disponibile</span>`;
+                    } else {
+                        pickerEl.innerHTML = allParticipants.map(name => {
+                            const isPicked = t.arr.some(item => item.toUpperCase() === name.toUpperCase());
+                            return `
+                                <button type="button" class="picker-pill-btn ${isPicked ? 'is-picked' : ''}" onclick="toggleParticipantInDraft('${t.key}', '${name.replace(/'/g, "\\'")}')">
+                                    ${isPicked ? '✓ ' : '+ '}${name}
+                                </button>
+                            `;
+                        }).join('');
+                    }
+                }
+
+                if (selectEl) {
+                    const optionsSource = t.arr.length ? t.arr : allParticipants;
+                    selectEl.innerHTML = optionsSource.length
+                        ? optionsSource.map(name => `<option value="${name.replace(/"/g, '&quot;')}">${name}</option>`).join('')
+                        : `<option value="">-- Giocatore --</option>`;
+                }
+            });
+        }
+
         function addMatchResult() {
             if (!isAdminUnlocked) return;
             const dateEl = document.getElementById('new-res-date');
-            const t1El = document.getElementById('new-res-team1');
             const scoreEl = document.getElementById('new-res-score');
-            const t2El = document.getElementById('new-res-team2');
+            const scorersRosaEl = document.getElementById('new-res-scorers-rosa');
+            const scorersNeraEl = document.getElementById('new-res-scorers-nera');
             const notesEl = document.getElementById('new-res-notes');
 
-            const t1 = (t1El?.value || "").trim();
-            const score = (scoreEl?.value || "").trim();
-            const t2 = (t2El?.value || "").trim();
-            if (!t1 || !score || !t2) {
-                alert("Inserisci almeno Squadra 1, Risultato e Squadra 2.");
+            const score = (scoreEl?.value || "").trim() || "0 - 0";
+            const rosaRoster = [...draftRosaPlayers];
+            const neraRoster = [...draftNeraPlayers];
+            const scorersRosa = (scorersRosaEl?.value || "").trim();
+            const scorersNera = (scorersNeraEl?.value || "").trim();
+            const notes = (notesEl?.value || "").trim();
+
+            if (!rosaRoster.length && !neraRoster.length && !scorersRosa && !scorersNera && !score) {
+                alert("Inserisci almeno qualche dettaglio della partita.");
                 return;
             }
 
             state.matchResults.unshift({
                 id: Date.now(),
                 date: (dateEl?.value || "").trim(),
-                team1: t1,
-                score: score,
-                team2: t2,
-                notes: (notesEl?.value || "").trim()
+                team1: "Squadra Rosa",
+                score,
+                team2: "Squadra Nera",
+                rosaRoster,
+                neraRoster,
+                scorersRosa,
+                scorersNera,
+                notes
             });
 
             if (dateEl) dateEl.value = '';
-            if (t1El) t1El.value = '';
             if (scoreEl) scoreEl.value = '';
-            if (t2El) t2El.value = '';
+            if (scorersRosaEl) scorersRosaEl.value = '';
+            if (scorersNeraEl) scorersNeraEl.value = '';
             if (notesEl) notesEl.value = '';
+            draftRosaPlayers = [];
+            draftNeraPlayers = [];
             saveState();
         }
 
@@ -1879,6 +2285,62 @@
             if (!isAdminUnlocked) return;
             state.matchResults = state.matchResults.filter(r => r.id !== resId);
             saveState();
+        }
+
+        function renderSingleMatchCard(r, showRemoveBtn = false) {
+            const rosaChips = (r.rosaRoster && r.rosaRoster.length)
+                ? r.rosaRoster.map(p => `<span class="roster-chip">🩷 ${p}</span>`).join('')
+                : `<span style="font-size:0.8em; color:#94a3b8;">Rosa non indicata</span>`;
+
+            const neraChips = (r.neraRoster && r.neraRoster.length)
+                ? r.neraRoster.map(p => `<span class="roster-chip">🖤 ${p}</span>`).join('')
+                : `<span style="font-size:0.8em; color:#94a3b8;">Rosa non indicata</span>`;
+
+            const rosaScorersText = r.scorersRosa ? r.scorersRosa : "Nessun marcatore segnato";
+            const neraScorersText = r.scorersNera ? r.scorersNera : "Nessun marcatore segnato";
+
+            return `
+                <div class="match-showcase-card">
+                    <div class="match-card-top-bar">
+                        <span class="result-date">📅 ${r.date ? r.date : "Data da definire"}</span>
+                        ${showRemoveBtn ? `<button type="button" class="admin-btn danger" onclick="removeMatchResult(${r.id})">Elimina</button>` : ""}
+                    </div>
+
+                    <div class="match-scoreboard-strip">
+                        <span class="scoreboard-team-label scoreboard-team-rosa">🩷 ${r.team1 || "Squadra Rosa"}</span>
+                        <span class="result-score-pill">${r.score || "0 - 0"}</span>
+                        <span class="scoreboard-team-label scoreboard-team-nera">${r.team2 || "Squadra Nera"} 🖤</span>
+                    </div>
+
+                    <div class="match-teams-grid">
+                        <div class="match-team-panel rosa">
+                            <div class="match-team-panel-title" style="color:#9d174d;">
+                                <span>🩷 Squadra Rosa</span>
+                                <span style="font-size:0.78em; opacity:0.8;">${(r.rosaRoster || []).length} gioc.</span>
+                            </div>
+                            <div class="match-roster-chips">${rosaChips}</div>
+                            <div class="match-scorers-subbox">
+                                <div class="match-scorers-label">⚽ Marcatori Squadra Rosa</div>
+                                <div class="match-scorers-text">${rosaScorersText}</div>
+                            </div>
+                        </div>
+
+                        <div class="match-team-panel nera">
+                            <div class="match-team-panel-title" style="color:#0f172a;">
+                                <span>🖤 Squadra Nera</span>
+                                <span style="font-size:0.78em; opacity:0.8;">${(r.neraRoster || []).length} gioc.</span>
+                            </div>
+                            <div class="match-roster-chips">${neraChips}</div>
+                            <div class="match-scorers-subbox">
+                                <div class="match-scorers-label">⚽ Marcatori Squadra Nera</div>
+                                <div class="match-scorers-text">${neraScorersText}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${r.notes ? `<div class="result-notes">📝 <strong>Note partita:</strong> ${r.notes}</div>` : ""}
+                </div>
+            `;
         }
 
         function renderResultsPublic() {
@@ -1889,38 +2351,22 @@
                 if (!items.length) {
                     return `<div style="text-align:center; padding: 14px; color: #64748b; font-size: 0.9em;">Nessun risultato ancora registrato.</div>`;
                 }
-                return items.map(r => `
-                    <div class="result-card">
-                        <div class="result-card-top">
-                            <div class="result-matchup">
-                                <span>${r.team1}</span>
-                                <span class="result-score-pill">${r.score}</span>
-                                <span>${r.team2}</span>
-                            </div>
-                            ${r.date ? `<span class="result-date">📅 ${r.date}</span>` : ""}
-                        </div>
-                        ${r.notes ? `<div class="result-notes">⚽ ${r.notes}</div>` : ""}
-                    </div>
-                `).join('');
+                return items.map(r => renderSingleMatchCard(r, false)).join('');
             };
 
             if (fullList) fullList.innerHTML = makeHtml(state.matchResults);
-            if (homeList) homeList.innerHTML = makeHtml(state.matchResults.slice(0, 3));
+            if (homeList) homeList.innerHTML = makeHtml(state.matchResults.slice(0, 2));
         }
 
         function renderResultsAdmin() {
+            renderMatchBuilderUI();
             const wrap = document.getElementById('admin-results-list');
             if (!wrap) return;
             if (!state.matchResults.length) {
                 wrap.innerHTML = `<p style="font-size:0.86em; color:#64748b; margin:6px 0 0;">Nessun risultato salvato.</p>`;
                 return;
             }
-            wrap.innerHTML = state.matchResults.map(r => `
-                <div class="video-item">
-                    <span><strong>${r.date ? r.date + " — " : ""}${r.team1}</strong> <span style="color:#15803d;font-weight:900;">${r.score}</span> <strong>${r.team2}</strong>${r.notes ? ` <small>(${r.notes})</small>` : ""}</span>
-                    <button type="button" class="admin-btn danger" onclick="removeMatchResult(${r.id})">Elimina</button>
-                </div>
-            `).join('');
+            wrap.innerHTML = state.matchResults.map(r => renderSingleMatchCard(r, true)).join('');
         }
 
         function updateCardPhotoLabel(input) {
@@ -1999,6 +2445,7 @@
             try {
                 localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
                 renderPlayerCardsPublic();
+                renderMatchBuilderUI();
             } catch (e) {}
         }
 

@@ -670,11 +670,22 @@
             flex-wrap: wrap;
             margin-bottom: 12px;
         }
+        .result-matchday-badge {
+            font-size: 0.78em;
+            font-weight: 900;
+            color: #ffffff;
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            padding: 4px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25);
+        }
         .result-date {
             font-size: 0.78em;
             font-weight: 800;
             color: #f8fafc;
-            background: #0f172a;
+            background: #050811;
             padding: 4px 12px;
             border-radius: 999px;
             letter-spacing: 0.03em;
@@ -684,7 +695,7 @@
             grid-template-columns: 1fr auto 1fr;
             align-items: center;
             gap: 10px;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            background: linear-gradient(135deg, #050811 0%, #090d16 100%);
             color: #ffffff;
             padding: 12px 14px;
             border-radius: 12px;
@@ -708,7 +719,7 @@
         .scoreboard-team-nera {
             justify-content: flex-end;
             text-align: right;
-            color: #e2e8f0;
+            color: #ffffff;
         }
         .match-team-logo-badge {
             width: 28px;
@@ -740,8 +751,9 @@
             box-shadow: 0 0 6px rgba(236, 72, 153, 0.7);
         }
         .team-tag-dot.nera {
-            background: #94a3b8;
-            box-shadow: 0 0 6px rgba(148, 163, 184, 0.6);
+            background: #050811;
+            border: 1.5px solid #ffffff;
+            box-shadow: 0 0 6px rgba(0, 0, 0, 0.85);
         }
         .result-score-pill {
             background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
@@ -761,7 +773,7 @@
         }
         .match-team-panel {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #cbd5e1;
             border-radius: 12px;
             padding: 12px;
             display: flex;
@@ -773,8 +785,11 @@
             background: linear-gradient(180deg, rgba(252, 231, 243, 0.35) 0%, #ffffff 35%);
         }
         .match-team-panel.nera {
-            border-top: 4px solid #1e293b;
-            background: linear-gradient(180deg, rgba(226, 232, 240, 0.45) 0%, #ffffff 35%);
+            border-top: 4px solid #050811;
+            border-color: #090d16;
+            background: linear-gradient(180deg, #050811 0%, #090d16 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(5, 8, 17, 0.28);
         }
         .match-team-panel-title {
             font-weight: 900;
@@ -808,6 +823,11 @@
             color: #0f172a;
             border: 1px solid #cbd5e1;
         }
+        .match-team-panel.nera .roster-chip {
+            background: #141b2d;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.22);
+        }
         .match-stats-split {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -819,11 +839,19 @@
             border-radius: 10px;
             padding: 9px 10px;
         }
+        .match-team-panel.nera .match-scorers-subbox {
+            background: #111827;
+            border-color: rgba(255, 255, 255, 0.16);
+        }
         .match-assists-subbox {
             background: #eff6ff;
             border: 1px solid #bfdbfe;
             border-radius: 10px;
             padding: 9px 10px;
+        }
+        .match-team-panel.nera .match-assists-subbox {
+            background: #0f1f3d;
+            border-color: rgba(96, 165, 250, 0.35);
         }
         .match-scorers-label {
             font-size: 0.72em;
@@ -833,6 +861,9 @@
             color: #475569;
             margin-bottom: 4px;
         }
+        .match-team-panel.nera .match-scorers-label {
+            color: #cbd5e1;
+        }
         .match-assists-label {
             font-size: 0.72em;
             font-weight: 900;
@@ -841,11 +872,17 @@
             color: #1e40af;
             margin-bottom: 4px;
         }
+        .match-team-panel.nera .match-assists-label {
+            color: #93c5fd;
+        }
         .match-scorers-text {
             font-size: 0.84em;
             font-weight: 700;
             color: #0f172a;
             line-height: 1.38;
+        }
+        .match-team-panel.nera .match-scorers-text {
+            color: #ffffff;
         }
         .result-notes {
             margin-top: 10px;
@@ -876,7 +913,26 @@
             border-top: 4px solid #ec4899;
         }
         .team-builder-box.nera {
-            border-top: 4px solid #1e293b;
+            border-top: 4px solid #050811;
+            border-color: #090d16;
+            background: linear-gradient(180deg, #050811 0%, #090d16 100%);
+            color: #ffffff;
+        }
+        .team-builder-box.nera .builder-selected-list {
+            background: #111827;
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+        .team-builder-box.nera .participants-quick-picker {
+            background: #111827;
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+        .team-builder-box.nera .scorer-box-editor {
+            background: #111827;
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+        .team-builder-box.nera .assist-box-editor {
+            background: #0f1f3d;
+            border-color: rgba(96, 165, 250, 0.35);
         }
         .builder-selected-list {
             display: flex;
@@ -892,8 +948,9 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            background: #0f172a;
+            background: #050811;
             color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             font-size: 0.78em;
             font-weight: 700;
             padding: 4px 8px;
@@ -1048,8 +1105,8 @@
             background: linear-gradient(180deg, rgba(252, 231, 243, 0.45) 0%, #ffffff 35%);
         }
         .team-nera-box {
-            border-top: 4px solid #1e293b;
-            background: linear-gradient(180deg, rgba(226, 232, 240, 0.55) 0%, #ffffff 35%);
+            border-top: 4px solid #050811;
+            background: linear-gradient(180deg, rgba(5, 8, 17, 0.14) 0%, #ffffff 35%);
         }
         .formation-photo-frame {
             width: 100%;
@@ -1377,7 +1434,7 @@
                         <div id="formation-photo-box-1" class="formation-photo-frame">Nessuna foto caricata</div>
                     </div>
                     <div class="media-sub-box team-nera-box">
-                        <h3 id="formation-title-2" style="margin: 0; color: #0f172a;">Pagella squadra Nera</h3>
+                        <h3 id="formation-title-2" style="margin: 0; color: #050811;">Pagella squadra Nera</h3>
                         <div id="formation-photo-box-2" class="formation-photo-frame">Nessuna foto caricata</div>
                     </div>
                 </div>
@@ -1475,6 +1532,7 @@
                 <div class="admin-box">
                     <h3 style="margin-top: 0;">🗓️ Gestione Risultati Ultime Partite</h3>
                     <div class="input-group">
+                        <input type="text" id="new-res-matchday" placeholder="Giornata (es. 1ª Giornata)" style="max-width: 190px;">
                         <input type="text" id="new-res-date" placeholder="Data partita (es. 09/12/2026)" style="max-width: 190px;">
                         <input type="text" id="new-res-score" placeholder="Risultato finale (es. 7 - 5)" style="max-width: 180px;">
                         <input type="text" id="new-res-notes" placeholder="Note / Arbitro / Dettagli (opzionale)">
@@ -1524,11 +1582,11 @@
                         <!-- BOX SQUADRA NERA -->
                         <div class="team-builder-box nera">
                             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-                                <span class="match-team-title-left" style="color:#0f172a; font-weight:900;">
+                                <span class="match-team-title-left" style="color:#ffffff; font-weight:900;">
                                     <span id="builder-logo-nera"></span>
                                     <span>Squadra Nera</span>
                                 </span>
-                                <span style="font-size:0.75em; color:#64748b;">Clicca partecipanti per aggiungerli</span>
+                                <span style="font-size:0.75em; color:#cbd5e1;">Clicca partecipanti per aggiungerli</span>
                             </div>
 
                             <div id="nera-selected-roster" class="builder-selected-list"></div>
@@ -1541,7 +1599,7 @@
                             </div>
 
                             <div class="scorer-box-editor">
-                                <strong style="font-size:0.8em; color:#0f172a;">⚽ Marcatori Squadra Nera</strong>
+                                <strong style="font-size:0.8em; color:#ffffff;">⚽ Marcatori Squadra Nera</strong>
                                 <div class="input-group" style="margin-bottom:0;">
                                     <select id="nera-scorer-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
                                     <input type="number" id="nera-scorer-goals" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Gol">
@@ -1551,7 +1609,7 @@
                             </div>
 
                             <div class="assist-box-editor">
-                                <strong style="font-size:0.8em; color:#1e40af;">🎯 Assist Squadra Nera</strong>
+                                <strong style="font-size:0.8em; color:#93c5fd;">🎯 Assist Squadra Nera</strong>
                                 <div class="input-group" style="margin-bottom:0;">
                                     <select id="nera-assist-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
                                     <input type="number" id="nera-assist-count" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Assist">
@@ -1986,6 +2044,7 @@
                 })),
                 matchResults: (state.matchResults || []).map(r => ({
                     id: r.id,
+                    matchday: r.matchday || "",
                     date: r.date || "",
                     team1: r.team1 || "Squadra Rosa",
                     score: r.score || "0 - 0",
@@ -2162,6 +2221,7 @@
             });
             state.matchResults = state.matchResults.map((r, idx) => ({
                 id: r.id || (Date.now() + idx),
+                matchday: typeof r.matchday === 'string' ? r.matchday : "",
                 date: typeof r.date === 'string' ? r.date : "",
                 team1: typeof r.team1 === 'string' && r.team1.trim() ? r.team1 : "Squadra Rosa",
                 score: typeof r.score === 'string' && r.score.trim() ? r.score : "0 - 0",
@@ -2379,6 +2439,7 @@
 
         function addMatchResult() {
             if (!isAdminUnlocked) return;
+            const matchdayEl = document.getElementById('new-res-matchday');
             const dateEl = document.getElementById('new-res-date');
             const scoreEl = document.getElementById('new-res-score');
             const scorersRosaEl = document.getElementById('new-res-scorers-rosa');
@@ -2387,6 +2448,7 @@
             const assistsNeraEl = document.getElementById('new-res-assists-nera');
             const notesEl = document.getElementById('new-res-notes');
 
+            const matchday = (matchdayEl?.value || "").trim();
             const score = (scoreEl?.value || "").trim() || "0 - 0";
             const rosaRoster = [...draftRosaPlayers];
             const neraRoster = [...draftNeraPlayers];
@@ -2396,13 +2458,14 @@
             const assistsNera = (assistsNeraEl?.value || "").trim();
             const notes = (notesEl?.value || "").trim();
 
-            if (!rosaRoster.length && !neraRoster.length && !scorersRosa && !scorersNera && !assistsRosa && !assistsNera && !score) {
+            if (!matchday && !rosaRoster.length && !neraRoster.length && !scorersRosa && !scorersNera && !assistsRosa && !assistsNera && !score) {
                 alert("Inserisci almeno qualche dettaglio della partita.");
                 return;
             }
 
             state.matchResults.unshift({
                 id: Date.now(),
+                matchday,
                 date: (dateEl?.value || "").trim(),
                 team1: "Squadra Rosa",
                 score,
@@ -2416,6 +2479,7 @@
                 notes
             });
 
+            if (matchdayEl) matchdayEl.value = '';
             if (dateEl) dateEl.value = '';
             if (scoreEl) scoreEl.value = '';
             if (scorersRosaEl) scorersRosaEl.value = '';
@@ -2444,7 +2508,7 @@
 
             const neraChips = (r.neraRoster && r.neraRoster.length)
                 ? r.neraRoster.map(p => `<span class="roster-chip"><span class="team-tag-dot nera"></span> ${p}</span>`).join('')
-                : `<span style="font-size:0.8em; color:#94a3b8;">Rosa non indicata</span>`;
+                : `<span style="font-size:0.8em; color:#cbd5e1;">Rosa non indicata</span>`;
 
             const rosaScorersText = r.scorersRosa ? r.scorersRosa : "Nessun marcatore segnato";
             const neraScorersText = r.scorersNera ? r.scorersNera : "Nessun marcatore segnato";
@@ -2454,6 +2518,7 @@
             return `
                 <div class="match-showcase-card">
                     <div class="match-card-top-bar">
+                        <span class="result-matchday-badge">🏅 ${r.matchday ? r.matchday : "Giornata da indicare"}</span>
                         <span class="result-date">📅 ${r.date ? r.date : "Data da definire"}</span>
                         ${showRemoveBtn ? `<button type="button" class="admin-btn danger" onclick="removeMatchResult(${r.id})">Elimina</button>` : ""}
                     </div>
@@ -2484,9 +2549,9 @@
                         </div>
 
                         <div class="match-team-panel nera">
-                            <div class="match-team-panel-title" style="color:#0f172a;">
+                            <div class="match-team-panel-title" style="color:#ffffff;">
                                 <span class="match-team-title-left">${neraLogo}<span>Squadra Nera</span></span>
-                                <span style="font-size:0.78em; opacity:0.8;">${(r.neraRoster || []).length} gioc.</span>
+                                <span style="font-size:0.78em; color:#e2e8f0;">${(r.neraRoster || []).length} gioc.</span>
                             </div>
                             <div class="match-roster-chips">${neraChips}</div>
                             <div class="match-stats-split">

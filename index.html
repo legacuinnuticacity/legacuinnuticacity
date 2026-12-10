@@ -692,18 +692,56 @@
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
         }
         .scoreboard-team-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             font-weight: 900;
-            font-size: 1em;
+            font-size: 0.98em;
             letter-spacing: 0.03em;
             text-transform: uppercase;
         }
         .scoreboard-team-rosa {
+            justify-content: flex-start;
             text-align: left;
             color: #f9a8d4;
         }
         .scoreboard-team-nera {
+            justify-content: flex-end;
             text-align: right;
             color: #e2e8f0;
+        }
+        .match-team-logo-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .match-team-logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .team-tag-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .team-tag-dot.rosa {
+            background: #ec4899;
+            box-shadow: 0 0 6px rgba(236, 72, 153, 0.7);
+        }
+        .team-tag-dot.nera {
+            background: #94a3b8;
+            box-shadow: 0 0 6px rgba(148, 163, 184, 0.6);
         }
         .result-score-pill {
             background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
@@ -748,6 +786,11 @@
             justify-content: space-between;
             gap: 6px;
         }
+        .match-team-title-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
         .match-roster-chips {
             display: flex;
             flex-wrap: wrap;
@@ -756,7 +799,7 @@
         .roster-chip {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
             padding: 4px 9px;
             border-radius: 999px;
             font-size: 0.8em;
@@ -1189,6 +1232,7 @@
             }
             .scoreboard-team-rosa,
             .scoreboard-team-nera {
+                justify-content: center;
                 text-align: center;
             }
             .profile-card-body {
@@ -1440,7 +1484,10 @@
                         <!-- BOX SQUADRA ROSA -->
                         <div class="team-builder-box rosa">
                             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-                                <strong style="color:#9d174d;">🩷 Squadra Rosa</strong>
+                                <span class="match-team-title-left" style="color:#9d174d; font-weight:900;">
+                                    <span id="builder-logo-rosa"></span>
+                                    <span>Squadra Rosa</span>
+                                </span>
                                 <span style="font-size:0.75em; color:#64748b;">Clicca partecipanti per aggiungerli</span>
                             </div>
 
@@ -1477,7 +1524,10 @@
                         <!-- BOX SQUADRA NERA -->
                         <div class="team-builder-box nera">
                             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-                                <strong style="color:#0f172a;">🖤 Squadra Nera</strong>
+                                <span class="match-team-title-left" style="color:#0f172a; font-weight:900;">
+                                    <span id="builder-logo-nera"></span>
+                                    <span>Squadra Nera</span>
+                                </span>
                                 <span style="font-size:0.75em; color:#64748b;">Clicca partecipanti per aggiungerli</span>
                             </div>
 
@@ -1836,6 +1886,23 @@
                 return localImagePreviewMap.get(cleanName);
             }
             return `./${encodeURI(cleanName)}`;
+        }
+
+        function renderMatchTeamLogo(teamTone) {
+            const logoSrc = resolveImageSrc(state.logoImage);
+            const dotClass = teamTone === 'nera' ? 'nera' : 'rosa';
+            const innerLogo = logoSrc ? `<img src="${logoSrc}" alt="Logo">` : `<span>⚽</span>`;
+            return `
+                <span class="match-team-logo-badge">${innerLogo}</span>
+                <span class="team-tag-dot ${dotClass}"></span>
+            `;
+        }
+
+        function applyMatchBuilderLogos() {
+            const rEl = document.getElementById('builder-logo-rosa');
+            const nEl = document.getElementById('builder-logo-nera');
+            if (rEl) rEl.innerHTML = renderMatchTeamLogo('rosa');
+            if (nEl) nEl.innerHTML = renderMatchTeamLogo('nera');
         }
 
         function sanitizeExternalUrl(rawUrl, fallback = "https://www.tiktok.com") {
@@ -2245,6 +2312,7 @@
         }
 
         function renderMatchBuilderUI() {
+            applyMatchBuilderLogos();
             const allParticipants = getAllAvailableParticipants();
             const teams = [
                 {
@@ -2367,12 +2435,15 @@
         }
 
         function renderSingleMatchCard(r, showRemoveBtn = false) {
+            const rosaLogo = renderMatchTeamLogo('rosa');
+            const neraLogo = renderMatchTeamLogo('nera');
+
             const rosaChips = (r.rosaRoster && r.rosaRoster.length)
-                ? r.rosaRoster.map(p => `<span class="roster-chip">🩷 ${p}</span>`).join('')
+                ? r.rosaRoster.map(p => `<span class="roster-chip"><span class="team-tag-dot rosa"></span> ${p}</span>`).join('')
                 : `<span style="font-size:0.8em; color:#94a3b8;">Rosa non indicata</span>`;
 
             const neraChips = (r.neraRoster && r.neraRoster.length)
-                ? r.neraRoster.map(p => `<span class="roster-chip">🖤 ${p}</span>`).join('')
+                ? r.neraRoster.map(p => `<span class="roster-chip"><span class="team-tag-dot nera"></span> ${p}</span>`).join('')
                 : `<span style="font-size:0.8em; color:#94a3b8;">Rosa non indicata</span>`;
 
             const rosaScorersText = r.scorersRosa ? r.scorersRosa : "Nessun marcatore segnato";
@@ -2388,15 +2459,15 @@
                     </div>
 
                     <div class="match-scoreboard-strip">
-                        <span class="scoreboard-team-label scoreboard-team-rosa">🩷 ${r.team1 || "Squadra Rosa"}</span>
+                        <span class="scoreboard-team-label scoreboard-team-rosa">${rosaLogo}<span>${r.team1 || "Squadra Rosa"}</span></span>
                         <span class="result-score-pill">${r.score || "0 - 0"}</span>
-                        <span class="scoreboard-team-label scoreboard-team-nera">${r.team2 || "Squadra Nera"} 🖤</span>
+                        <span class="scoreboard-team-label scoreboard-team-nera"><span>${r.team2 || "Squadra Nera"}</span>${neraLogo}</span>
                     </div>
 
                     <div class="match-teams-grid">
                         <div class="match-team-panel rosa">
                             <div class="match-team-panel-title" style="color:#9d174d;">
-                                <span>🩷 Squadra Rosa</span>
+                                <span class="match-team-title-left">${rosaLogo}<span>Squadra Rosa</span></span>
                                 <span style="font-size:0.78em; opacity:0.8;">${(r.rosaRoster || []).length} gioc.</span>
                             </div>
                             <div class="match-roster-chips">${rosaChips}</div>
@@ -2414,7 +2485,7 @@
 
                         <div class="match-team-panel nera">
                             <div class="match-team-panel-title" style="color:#0f172a;">
-                                <span>🖤 Squadra Nera</span>
+                                <span class="match-team-title-left">${neraLogo}<span>Squadra Nera</span></span>
                                 <span style="font-size:0.78em; opacity:0.8;">${(r.neraRoster || []).length} gioc.</span>
                             </div>
                             <div class="match-roster-chips">${neraChips}</div>

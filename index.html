@@ -240,6 +240,7 @@
         }
         button.danger { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
         button.success { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+        button.edit-btn { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); }
         .btn-youtube {
             background: linear-gradient(135deg, #ff0000 0%, #c80000 100%);
             box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25);
@@ -868,6 +869,42 @@
             border-radius: 8px;
         }
 
+        /* MODIFICA INLINE RISULTATO ESISTENTE (SOLO ADMIN) */
+        .match-inline-editor {
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            border: 2px solid #2563eb;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .match-inline-editor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .match-inline-editor input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: var(--font-family);
+            font-size: 0.88em;
+            background: #ffffff;
+            color: var(--secondary);
+            min-height: 38px;
+        }
+        .match-inline-editor label {
+            display: block;
+            font-size: 0.75em;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #334155;
+            margin-bottom: 3px;
+        }
+
         /* EDITOR RISULTATI ADMIN */
         .match-builder-grid {
             display: grid;
@@ -1234,7 +1271,8 @@
             }
             .match-builder-grid,
             .match-teams-grid,
-            .match-stats-split {
+            .match-stats-split,
+            .match-inline-editor-grid {
                 grid-template-columns: 1fr;
             }
             .match-scoreboard-strip {
@@ -1864,6 +1902,7 @@
         let dbInstance = null;
         const localImagePreviewMap = new Map();
         const fifaCardToggleMap = new Map();
+        let editingMatchId = null;
 
         let draftRosaPlayers = [];
         let draftNeraPlayers = [];
@@ -2447,15 +2486,67 @@
             saveState();
         }
 
+        function startEditingMatch(resId) {
+            if (!isAdminUnlocked) return;
+            editingMatchId = resId;
+            renderResultsAdmin();
+        }
+
+        function cancelEditingMatch() {
+            editingMatchId = null;
+            renderResultsAdmin();
+        }
+
+        function saveEditedMatch(resId) {
+            if (!isAdminUnlocked) return;
+            const match = state.matchResults.find(r => r.id === resId);
+            if (!match) return;
+
+            const getVal = (suffix) => {
+                const el = document.getElementById(`edit-adm-${suffix}-${resId}`);
+                return el ? el.value : "";
+            };
+
+            const parseRoster = (txt) => txt
+                .split(",")
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            match.matchday = getVal("matchday").trim();
+            match.date = getVal("date").trim();
+            match.score = getVal("score").trim() || "0 - 0";
+            match.rosaRoster = parseRoster(getVal("rosa-roster"));
+            match.neraRoster = parseRoster(getVal("nera-roster"));
+            match.scorersRosa = getVal("scorers-rosa").trim();
+            match.scorersNera = getVal("scorers-nera").trim();
+            match.assistsRosa = getVal("assists-rosa").trim();
+            match.assistsNera = getVal("assists-nera").trim();
+            match.notes = getVal("notes").trim();
+
+            editingMatchId = null;
+            saveState();
+        }
+
         function removeMatchResult(resId) {
             if (!isAdminUnlocked) return;
+            if (editingMatchId === resId) editingMatchId = null;
             state.matchResults = state.matchResults.filter(r => r.id !== resId);
             saveState();
         }
 
-        function renderSingleMatchCard(r, showRemoveBtn = false) {
+        function escapeAttr(val) {
+            return String(val || "")
+                .replace(/&/g, "&amp;")
+                .replace(/"/g, "&quot;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function renderSingleMatchCard(r, options = {}) {
+            const { showRemoveBtn = false, allowEdit = false } = options;
             const rosaLogo = renderMatchTeamLogo('rosa');
             const neraLogo = renderMatchTeamLogo('nera');
+            const isEditing = allowEdit && isAdminUnlocked && editingMatchId === r.id;
 
             const rosaChips = (r.rosaRoster && r.rosaRoster.length)
                 ? r.rosaRoster.map(p => `<span class="roster-chip"><span class="team-tag-dot rosa"></span> ${p}</span>`).join('')
@@ -2470,12 +2561,71 @@
             const rosaAssistsText = r.assistsRosa ? r.assistsRosa : "Nessun assist segnato";
             const neraAssistsText = r.assistsNera ? r.assistsNera : "Nessun assist segnato";
 
+            const actionButtonsHtml = allowEdit && isAdminUnlocked
+                ? `
+                    <button type="button" class="admin-btn edit-btn" onclick="startEditingMatch(${r.id})">✏️ Modifica</button>
+                    ${showRemoveBtn ? `<button type="button" class="admin-btn danger" onclick="removeMatchResult(${r.id})">Elimina</button>` : ""}
+                  `
+                : "";
+
+            const editorHtml = isEditing ? `
+                <div class="match-inline-editor">
+                    <strong style="font-size:0.9em; color:#1e3a8a;">✏️ Modifica Partita</strong>
+                    <div class="match-inline-editor-grid">
+                        <div>
+                            <label for="edit-adm-matchday-${r.id}">Giornata</label>
+                            <input type="text" id="edit-adm-matchday-${r.id}" value="${escapeAttr(r.matchday)}" placeholder="Es. 1ª Giornata">
+                        </div>
+                        <div>
+                            <label for="edit-adm-date-${r.id}">Data</label>
+                            <input type="text" id="edit-adm-date-${r.id}" value="${escapeAttr(r.date)}" placeholder="Es. 09/12/2026">
+                        </div>
+                        <div>
+                            <label for="edit-adm-score-${r.id}">Risultato finale</label>
+                            <input type="text" id="edit-adm-score-${r.id}" value="${escapeAttr(r.score)}" placeholder="Es. 7 - 5">
+                        </div>
+                        <div>
+                            <label for="edit-adm-notes-${r.id}">Note partita</label>
+                            <input type="text" id="edit-adm-notes-${r.id}" value="${escapeAttr(r.notes)}" placeholder="Arbitro o dettagli">
+                        </div>
+                        <div>
+                            <label for="edit-adm-rosa-roster-${r.id}">Giocatori Squadra Rosa (separati da virgola)</label>
+                            <input type="text" id="edit-adm-rosa-roster-${r.id}" value="${escapeAttr((r.rosaRoster || []).join(', '))}">
+                        </div>
+                        <div>
+                            <label for="edit-adm-nera-roster-${r.id}">Giocatori Squadra Nera (separati da virgola)</label>
+                            <input type="text" id="edit-adm-nera-roster-${r.id}" value="${escapeAttr((r.neraRoster || []).join(', '))}">
+                        </div>
+                        <div>
+                            <label for="edit-adm-scorers-rosa-${r.id}">⚽ Marcatori Squadra Rosa</label>
+                            <input type="text" id="edit-adm-scorers-rosa-${r.id}" value="${escapeAttr(r.scorersRosa)}">
+                        </div>
+                        <div>
+                            <label for="edit-adm-scorers-nera-${r.id}">⚽ Marcatori Squadra Nera</label>
+                            <input type="text" id="edit-adm-scorers-nera-${r.id}" value="${escapeAttr(r.scorersNera)}">
+                        </div>
+                        <div>
+                            <label for="edit-adm-assists-rosa-${r.id}">🎯 Assist Squadra Rosa</label>
+                            <input type="text" id="edit-adm-assists-rosa-${r.id}" value="${escapeAttr(r.assistsRosa)}">
+                        </div>
+                        <div>
+                            <label for="edit-adm-assists-nera-${r.id}">🎯 Assist Squadra Nera</label>
+                            <input type="text" id="edit-adm-assists-nera-${r.id}" value="${escapeAttr(r.assistsNera)}">
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:4px;">
+                        <button type="button" class="admin-btn success" onclick="saveEditedMatch(${r.id})">💾 Salva modifiche</button>
+                        <button type="button" class="admin-btn" onclick="cancelEditingMatch()">Annulla</button>
+                    </div>
+                </div>
+            ` : "";
+
             return `
                 <div class="match-showcase-card">
                     <div class="match-card-top-bar">
                         <span class="result-matchday-badge">🏅 ${r.matchday ? r.matchday : "Giornata da indicare"}</span>
                         <span class="result-date">📅 ${r.date ? r.date : "Data da definire"}</span>
-                        ${showRemoveBtn ? `<button type="button" class="admin-btn danger" onclick="removeMatchResult(${r.id})">Elimina</button>` : ""}
+                        ${actionButtonsHtml}
                     </div>
 
                     <div class="match-scoreboard-strip">
@@ -2523,6 +2673,7 @@
                     </div>
 
                     ${r.notes ? `<div class="result-notes">📝 <strong>Note partita:</strong> ${r.notes}</div>` : ""}
+                    ${editorHtml}
                 </div>
             `;
         }
@@ -2534,7 +2685,7 @@
                 fullList.innerHTML = `<div style="text-align:center; padding: 14px; color: #64748b; font-size: 0.9em;">Nessun risultato ancora registrato.</div>`;
                 return;
             }
-            fullList.innerHTML = state.matchResults.map(r => renderSingleMatchCard(r, false)).join('');
+            fullList.innerHTML = state.matchResults.map(r => renderSingleMatchCard(r, { showRemoveBtn: false, allowEdit: false })).join('');
         }
 
         function renderResultsAdmin() {
@@ -2545,7 +2696,7 @@
                 wrap.innerHTML = `<p style="font-size:0.86em; color:#64748b; margin:6px 0 0;">Nessun risultato salvato.</p>`;
                 return;
             }
-            wrap.innerHTML = state.matchResults.map(r => renderSingleMatchCard(r, true)).join('');
+            wrap.innerHTML = state.matchResults.map(r => renderSingleMatchCard(r, { showRemoveBtn: true, allowEdit: true })).join('');
         }
 
         function updateCardPhotoLabel(input) {
@@ -3317,6 +3468,7 @@
                 renderCustomCategoryVideo();
                 renderPlayerCardsAdmin();
                 renderResultsAdmin();
+                renderResultsPublic();
             } else {
                 errorMsg.classList.remove('hidden');
             }
@@ -3324,11 +3476,14 @@
 
         function lockAdmin() {
             isAdminUnlocked = false;
+            editingMatchId = null;
             document.getElementById('admin-content').classList.add('hidden');
             document.getElementById('admin-login').classList.remove('hidden');
             hideJsonPreview();
             const fb = document.getElementById('json-copy-feedback');
             if (fb) fb.innerText = "";
+            renderResultsAdmin();
+            renderResultsPublic();
         }
 
         function updateFileLabel(input) {

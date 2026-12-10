@@ -9,15 +9,18 @@
     <link id="apple-touch-icon" rel="apple-touch-icon" href="./1024x1024.png">
     <style>
         :root {
-            --primary: #27ae60;
-            --secondary: #2c3e50;
-            --danger: #e74c3c;
+            --primary: #22c55e;
+            --primary-dark: #15803d;
+            --secondary: #0f172a;
+            --surface: rgba(255, 255, 255, 0.94);
+            --surface-strong: rgba(255, 255, 255, 0.98);
+            --danger: #ef4444;
             --youtube: #ff0000;
             --tiktok: #111827;
-            --light: #ecf0f1;
-            --title-bg: #1e293b;
+            --light: #e2e8f0;
+            --title-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             --title-color: #ffffff;
-            --title-border: #27ae60;
+            --title-border: #22c55e;
             --font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             --base-font-size: 16px;
         }
@@ -51,22 +54,23 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            background: rgba(255, 255, 255, 0.96);
-            padding: 6px 12px;
-            border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
-            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 6px 13px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.14);
         }
         .brand-logo-box {
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
             border-radius: 8px;
-            background: #e9ecef;
+            background: rgba(255, 255, 255, 0.12);
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            font-size: 22px;
+            font-size: 21px;
             flex-shrink: 0;
         }
         .brand-logo-box img {
@@ -75,10 +79,11 @@
             object-fit: contain;
         }
         .brand-title-text {
-            font-weight: bold;
-            font-size: 0.95em;
-            color: var(--secondary);
+            font-weight: 800;
+            font-size: 0.92em;
+            color: #f8fafc;
             white-space: nowrap;
+            letter-spacing: 0.02em;
         }
 
         .main-wrapper {
@@ -89,23 +94,47 @@
         }
 
         h1, h2, h3 { text-align: center; font-family: var(--font-family); }
-        h1 { font-size: 1.9em; margin: 0; }
-        h2 { font-size: 1.45em; }
-        h3 { font-size: 1.15em; }
+        h1 { font-size: 1.9em; margin: 0; letter-spacing: 0.03em; }
+        h2 { font-size: 1.42em; margin-top: 0; }
+        h3 { font-size: 1.12em; }
 
         .title-banner-wrapper {
             text-align: center;
             margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
         }
         .page-title {
             display: inline-block;
             background: var(--title-bg);
             color: var(--title-color);
-            padding: 10px 24px;
-            border-radius: 12px;
+            padding: 11px 26px;
+            border-radius: 14px;
             border-bottom: 4px solid var(--title-border);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
             max-width: 100%;
+        }
+        .league-meta-strip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: rgba(15, 23, 42, 0.84);
+            backdrop-filter: blur(8px);
+            color: #e2e8f0;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.78em;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+        }
+        .league-meta-dot {
+            color: var(--primary);
         }
 
         .nav {
@@ -117,39 +146,62 @@
             max-width: 1050px;
             margin-left: auto;
             margin-right: auto;
+            padding: 6px;
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
         }
         button, .btn-link, .file-label, select {
             font-family: var(--font-family);
             padding: 10px 14px;
             border: none;
-            border-radius: 6px;
-            background: var(--secondary);
-            color: white;
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.92);
+            color: #f8fafc;
             cursor: pointer;
-            font-weight: bold;
+            font-weight: 700;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            font-size: 0.9em;
+            font-size: 0.88em;
             min-height: 40px;
             text-align: center;
+            transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
         }
-        select { background: white; color: var(--secondary); border: 1px solid #ccc; }
-        button:hover, .btn-link:hover, .file-label:hover { opacity: 0.92; }
-        button.active { background: var(--primary); }
-        button.danger { background: var(--danger); }
-        button.success { background: var(--primary); }
-        .btn-youtube { background: var(--youtube); }
-        .btn-tiktok { background: var(--tiktok); border-bottom: 3px solid #fe2c55; }
-        .social-links-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
+        select { background: #ffffff; color: var(--secondary); border: 1px solid #cbd5e1; }
+        button:hover, .btn-link:hover, .file-label:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+        }
+        button.active {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+        }
+        button.danger { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+        button.success { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+        .btn-youtube {
+            background: linear-gradient(135deg, #ff0000 0%, #c80000 100%);
+            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25);
+        }
+        .btn-tiktok {
+            background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+            border-bottom: 3px solid #fe2c55;
+            box-shadow: 0 4px 12px rgba(17, 24, 39, 0.25);
+        }
+        .social-links-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 
         .card {
-            background: rgba(255, 255, 255, 0.96);
-            padding: 15px;
-            border-radius: 10px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            padding: 18px;
+            border-radius: 14px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.7);
             margin-bottom: 20px;
             max-width: 1050px;
             margin-left: auto;
@@ -158,36 +210,111 @@
             -webkit-overflow-scrolling: touch;
         }
 
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92em; min-width: 320px; }
-        th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #ddd; vertical-align: middle; }
-        th { background-color: #f8f9fa; white-space: nowrap; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.94em; min-width: 340px; }
+        th, td { padding: 10px 9px; text-align: left; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+        th {
+            background: #0f172a;
+            color: #f8fafc;
+            font-size: 0.84em;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+        th:first-child { border-top-left-radius: 8px; }
+        th:last-child { border-top-right-radius: 8px; }
+        tbody tr:hover { background: rgba(241, 245, 249, 0.85); }
+
+        .rank-pos {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 6px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 0.85em;
+            background: #e2e8f0;
+            color: #0f172a;
+            margin-right: 6px;
+        }
+        .rank-row-1 { background: linear-gradient(90deg, rgba(250, 204, 21, 0.22) 0%, rgba(255, 255, 255, 0) 100%); }
+        .rank-row-1 .rank-pos { background: linear-gradient(135deg, #fde047 0%, #eab308 100%); color: #422006; box-shadow: 0 2px 8px rgba(234, 179, 8, 0.45); }
+        .rank-row-2 { background: linear-gradient(90deg, rgba(148, 163, 184, 0.22) 0%, rgba(255, 255, 255, 0) 100%); }
+        .rank-row-2 .rank-pos { background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 100%); color: #0f172a; }
+        .rank-row-3 { background: linear-gradient(90deg, rgba(217, 119, 6, 0.18) 0%, rgba(255, 255, 255, 0) 100%); }
+        .rank-row-3 .rank-pos { background: linear-gradient(135deg, #fdba74 0%, #c2410c 100%); color: #ffffff; }
+
+        .stat-pill {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92em;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        .stat-pill-goal {
+            background: rgba(34, 197, 94, 0.16);
+            color: #15803d;
+        }
+        .stat-pill-assist {
+            background: rgba(59, 130, 246, 0.14);
+            color: #1d4ed8;
+        }
+
         .admin-controls { display: flex; align-items: center; gap: 5px; }
         .admin-btn { padding: 5px 9px; font-size: 0.85em; min-height: 34px; }
         .hidden { display: none !important; }
         .pin-box { max-width: 320px; margin: 16px auto; text-align: center; }
-        .pin-input { font-family: var(--font-family); padding: 10px; font-size: 1.15em; width: 150px; text-align: center; border: 2px solid #ccc; border-radius: 6px; margin-bottom: 10px; }
-        .error-msg { color: var(--danger); font-size: 0.9em; margin-top: 8px; }
+        .pin-input { font-family: var(--font-family); padding: 10px; font-size: 1.15em; width: 150px; text-align: center; border: 2px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; }
+        .error-msg { color: var(--danger); font-size: 0.9em; margin-top: 8px; font-weight: 700; }
 
-        .avatar-col { width: 52px; text-align: center; }
-        .player-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); background: #e0e0e0; display: inline-flex; align-items: center; justify-content: center; font-size: 19px; color: #7f8c8d; overflow: hidden; }
+        .avatar-col { width: 54px; text-align: center; }
+        .player-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            background: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            color: #475569;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+        }
         .avatar-edit-wrapper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .photo-upload-btn { font-size: 0.75em; padding: 5px 8px; background: #34495e; color: white; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 32px; }
+        .photo-upload-btn { font-size: 0.75em; padding: 5px 8px; background: #334155; color: white; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 32px; }
 
         .profiles-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
             gap: 16px;
             margin-top: 12px;
         }
         .player-profile-card {
-            background: linear-gradient(145deg, #1b211e 0%, #141816 100%);
+            background: linear-gradient(155deg, #1e293b 0%, #0f172a 65%, #090d16 100%);
             color: #ffffff;
-            border-radius: 16px;
+            border-radius: 18px;
             padding: 15px 16px 16px;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-top: 4px solid #22c55e;
             text-align: left;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
+        .player-profile-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.36);
+        }
+        .player-profile-card.role-att { border-top-color: #f97316; }
+        .player-profile-card.role-cen { border-top-color: #38bdf8; }
+        .player-profile-card.role-dif { border-top-color: #22c55e; }
+        .player-profile-card.role-por { border-top-color: #facc15; }
+
         .profile-card-header {
             display: flex;
             justify-content: space-between;
@@ -197,19 +324,20 @@
             flex-wrap: wrap;
         }
         .profile-card-heading {
-            font-size: 0.9em;
+            font-size: 0.84em;
             font-weight: 800;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #f1f5f9;
+            color: #94a3b8;
         }
         .profile-season-badge {
-            background: rgba(34, 197, 94, 0.16);
+            background: rgba(34, 197, 94, 0.18);
             color: #4ade80;
-            font-size: 0.7em;
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            font-size: 0.68em;
             font-weight: 800;
             letter-spacing: 0.06em;
-            padding: 4px 9px;
+            padding: 4px 10px;
             border-radius: 999px;
             text-transform: uppercase;
         }
@@ -220,16 +348,17 @@
         }
         .profile-photo-box {
             width: 112px;
-            min-height: 146px;
-            border-radius: 12px;
-            background: linear-gradient(180deg, #1e3a8a 0%, #166534 100%);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            min-height: 148px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #1d4ed8 0%, #15803d 100%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
             font-size: 38px;
+            box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25);
         }
         .profile-photo-box img {
             width: 100%;
@@ -255,16 +384,24 @@
             word-break: break-word;
         }
         .profile-jersey-number {
-            font-size: 1.15em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            padding: 2px 10px;
+            font-size: 1.05em;
             font-weight: 900;
-            color: #ffffff;
-            line-height: 1.2;
-            margin-bottom: 4px;
+            color: #f8fafc;
+            line-height: 1.25;
+            margin: 2px 0 4px;
         }
         .profile-meta-line {
             font-size: 0.86em;
             color: #cbd5e1;
-            line-height: 1.38;
+            line-height: 1.4;
             word-break: break-word;
         }
         .profile-meta-line strong {
@@ -274,7 +411,7 @@
         .profile-meta-underline {
             display: inline-block;
             min-width: 64px;
-            border-bottom: 1px solid #94a3b8;
+            border-bottom: 1px solid #64748b;
             padding: 0 4px;
             color: #e2e8f0;
         }
@@ -303,23 +440,54 @@
         }
 
         .badge-config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 10px; }
-        .badge-config-card { background: white; border: 1px solid #dcdcdc; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+        .badge-config-card { background: white; border: 1px solid #dcdcdc; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
         .badge-config-card input[type="text"] { font-family: var(--font-family); width: 100%; padding: 6px 7px; border: 1px solid #ccc; border-radius: 5px; font-size: 0.85em; text-align: center; font-weight: bold; }
 
-        .badges-row { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
-        .badge-slot-box { min-width: 72px; background: #fffdf5; border: 1px solid #f0e2b6; border-radius: 8px; padding: 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
-        .badge-img-box { width: 42px; height: 42px; border-radius: 6px; background: #fff3cd; border: 1px solid #ffe69c; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 20px; }
+        .badges-row { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; padding: 4px 2px 6px; -webkit-overflow-scrolling: touch; }
+        .badge-slot-box {
+            min-width: 76px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 7px 6px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+            opacity: 0.72;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+        .badge-slot-box.badge-earned {
+            opacity: 1;
+            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+            border-color: #f59e0b;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.24);
+        }
+        .badge-img-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid #fde68a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 21px;
+        }
         .badge-img-box img { width: 100%; height: 100%; object-fit: contain; }
-        .badge-slot-label { font-size: 0.68em; font-weight: bold; color: #6c5200; white-space: nowrap; max-width: 68px; overflow: hidden; text-overflow: ellipsis; }
-        .badge-counter-val { font-size: 0.92em; font-weight: bold; color: var(--secondary); }
+        .badge-slot-label { font-size: 0.68em; font-weight: 800; color: #78350f; white-space: nowrap; max-width: 70px; overflow: hidden; text-overflow: ellipsis; }
+        .badge-counter-val { font-size: 0.96em; font-weight: 900; color: var(--secondary); }
         .badge-admin-steps { display: flex; gap: 4px; }
-        .badge-step-btn { padding: 3px 8px; font-size: 0.85em; border-radius: 4px; min-height: 30px; }
+        .badge-step-btn { padding: 3px 8px; font-size: 0.85em; border-radius: 5px; min-height: 30px; }
 
         .section-outer-box {
-            background: #f8f9fa;
-            border: 1px solid #dce1e7;
-            border-radius: 10px;
-            padding: 12px;
+            background: rgba(248, 250, 252, 0.9);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
             margin-top: 12px;
         }
         .formations-two-grid {
@@ -329,21 +497,30 @@
         }
         .media-sub-box {
             background: #ffffff;
-            border: 1px solid #e2e6ea;
-            border-radius: 8px;
-            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 10px;
             text-align: center;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .team-rosa-box {
+            border-top: 4px solid #ec4899;
+            background: linear-gradient(180deg, rgba(252, 231, 243, 0.45) 0%, #ffffff 35%);
+        }
+        .team-nera-box {
+            border-top: 4px solid #1e293b;
+            background: linear-gradient(180deg, rgba(226, 232, 240, 0.55) 0%, #ffffff 35%);
         }
         .formation-photo-frame {
             width: 100%;
             min-height: 190px;
             max-height: 380px;
-            border-radius: 8px;
-            background: #eef2f5;
+            border-radius: 10px;
+            background: #f1f5f9;
             border: 1px dashed #cbd5e1;
             display: flex;
             align-items: center;
@@ -361,17 +538,18 @@
         }
         .pagelle-single-box {
             background: #ffffff;
-            border: 1px solid #e2e6ea;
-            border-radius: 8px;
-            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #eab308;
+            border-radius: 12px;
+            padding: 14px;
             text-align: center;
         }
 
-        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; background: #000; margin-top: 12px; }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; background: #000; margin-top: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
         .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-        .local-video-player { width: 100%; max-height: 460px; border-radius: 8px; background: #000; margin-top: 10px; display: block; }
+        .local-video-player { width: 100%; max-height: 460px; border-radius: 10px; background: #000; margin-top: 10px; display: block; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); }
         .video-list { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
-        .video-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px; background: #f8f9fa; border-radius: 6px; border: 1px solid #e0e0e0; }
+        .video-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; }
         .input-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
         .input-group input[type="text"], .input-group input[type="url"], .input-group input[type="number"] {
             font-family: var(--font-family);
@@ -379,16 +557,16 @@
             padding: 9px 10px;
             flex: 1 1 160px;
             min-width: 0;
-            border: 1px solid #ccc;
-            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
             min-height: 40px;
         }
-        .admin-box { margin: 16px 0; padding: 12px; background: #f8f9fa; border-radius: 8px; border: 1px solid #e0e0e0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .admin-box { margin: 16px 0; padding: 14px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .bg-preview-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .bg-thumb { width: 88px; height: 50px; border-radius: 6px; border: 1px solid #ccc; background: #e9ecef; object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 0.75em; color: #666; overflow: hidden; flex-shrink: 0; }
+        .bg-thumb { width: 88px; height: 50px; border-radius: 8px; border: 1px solid #cbd5e1; background: #e2e8f0; object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 0.75em; color: #475569; overflow: hidden; flex-shrink: 0; }
         .font-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .font-size-group { display: flex; align-items: center; gap: 8px; }
-        .sync-feedback { font-size: 0.85em; font-weight: bold; color: var(--primary); }
+        .sync-feedback { font-size: 0.85em; font-weight: bold; color: var(--primary-dark); }
         .json-box {
             margin-top: 12px;
             padding: 12px;
@@ -436,23 +614,28 @@
                 margin-bottom: 12px;
             }
             h1 {
-                font-size: 1.35em;
+                font-size: 1.32em;
             }
             h2 {
-                font-size: 1.2em;
+                font-size: 1.18em;
             }
             h3 {
                 font-size: 1.02em;
             }
             .page-title {
                 padding: 8px 14px;
-                border-radius: 10px;
+                border-radius: 12px;
+            }
+            .league-meta-strip {
+                font-size: 0.72em;
+                padding: 4px 10px;
             }
             .nav {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 6px;
                 margin-bottom: 14px;
+                padding: 6px;
             }
             .nav button {
                 width: 100%;
@@ -464,8 +647,8 @@
                 grid-column: 1 / -1;
             }
             .card {
-                padding: 11px;
-                border-radius: 8px;
+                padding: 12px;
+                border-radius: 12px;
                 margin-bottom: 14px;
             }
             .social-links-row {
@@ -480,6 +663,12 @@
             }
             th, td {
                 padding: 7px 5px;
+            }
+            .rank-pos {
+                min-width: 24px;
+                height: 24px;
+                font-size: 0.78em;
+                margin-right: 4px;
             }
             .avatar-col {
                 width: 42px;
@@ -497,6 +686,9 @@
                 flex-direction: column;
                 align-items: center;
                 text-align: center;
+            }
+            .profile-jersey-number {
+                align-self: center;
             }
             .profile-photo-box {
                 width: 118px;
@@ -542,6 +734,13 @@
     <div class="main-wrapper">
         <div class="title-banner-wrapper">
             <h1 class="page-title">LEGA CUINNUTI CA CITY</h1>
+            <div class="league-meta-strip">
+                <span>⚽ CALCIO A 5</span>
+                <span class="league-meta-dot">•</span>
+                <span>STAGIONE 2026/27</span>
+                <span class="league-meta-dot">•</span>
+                <span>EDIZIONE UFFICIALE</span>
+            </div>
         </div>
 
         <div class="nav">
@@ -602,12 +801,12 @@
             <h2>Pagelle</h2>
             <div class="section-outer-box">
                 <div class="formations-two-grid">
-                    <div class="media-sub-box">
-                        <h3 id="formation-title-1" style="margin: 0;">Pagella squadra Rosa</h3>
+                    <div class="media-sub-box team-rosa-box">
+                        <h3 id="formation-title-1" style="margin: 0; color: #9d174d;">Pagella squadra Rosa</h3>
                         <div id="formation-photo-box-1" class="formation-photo-frame">Nessuna foto caricata</div>
                     </div>
-                    <div class="media-sub-box">
-                        <h3 id="formation-title-2" style="margin: 0;">Pagella squadra Nera</h3>
+                    <div class="media-sub-box team-nera-box">
+                        <h3 id="formation-title-2" style="margin: 0; color: #0f172a;">Pagella squadra Nera</h3>
                         <div id="formation-photo-box-2" class="formation-photo-frame">Nessuna foto caricata</div>
                     </div>
                 </div>
@@ -620,7 +819,7 @@
                 <div class="pagelle-single-box">
                     <h3 id="pagelle-video-title" style="margin: 0 0 8px 0;">Nessun video MVP caricato</h3>
                     <video id="pagelle-video-player" class="local-video-player hidden" controls playsinline></video>
-                    <div id="pagelle-video-empty" style="padding: 36px 12px; color: #64748b; background: #eef2f5; border-radius: 8px; border: 1px dashed #cbd5e1;">
+                    <div id="pagelle-video-empty" style="padding: 36px 12px; color: #64748b; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1;">
                         Nessun video caricato in MVP
                     </div>
                 </div>
@@ -692,7 +891,7 @@
                         </select>
                         <input type="text" id="new-card-skill" placeholder="Skill (es. Tiro / Dribbling)">
                         <input type="text" id="new-card-team" placeholder="Soprannome">
-                        <label class="file-label" for="new-card-photo" style="background: #34495e;">Carica foto giocatore 📷</label>
+                        <label class="file-label" for="new-card-photo" style="background: #334155;">Carica foto giocatore 📷</label>
                         <input type="file" id="new-card-photo" accept="image/*" class="hidden" onchange="updateCardPhotoLabel(this)">
                         <button type="button" class="success" onclick="addPlayerCard()">+ Aggiungi Membro</button>
                     </div>
@@ -703,7 +902,7 @@
                 <div class="admin-box">
                     <h3 style="margin-top: 0;">Gestione Pagelle</h3>
                     <div class="formations-two-grid">
-                        <div class="media-sub-box">
+                        <div class="media-sub-box team-rosa-box">
                             <input type="text" id="formation-title-input-1" placeholder="Titolo Box Foto 1" onchange="renameFormationSlot(1, this.value)" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
                             <div id="admin-formation-thumb-1" class="formation-photo-frame" style="min-height: 150px; max-height: 220px;">Nessuna foto</div>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
@@ -713,7 +912,7 @@
                             </div>
                         </div>
 
-                        <div class="media-sub-box">
+                        <div class="media-sub-box team-nera-box">
                             <input type="text" id="formation-title-input-2" placeholder="Titolo Box Foto 2" onchange="renameFormationSlot(2, this.value)" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
                             <div id="admin-formation-thumb-2" class="formation-photo-frame" style="min-height: 150px; max-height: 220px;">Nessuna foto</div>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
@@ -731,7 +930,7 @@
                     <div class="input-group">
                         <input type="text" id="pagelle-video-title-input" placeholder="Titolo video MVP" onchange="renamePagelleVideo(this.value)">
                         <input type="text" id="pagelle-video-filename-input" placeholder="Nome file su GitHub (es. mvp5.mp4)" onchange="renamePagelleFileName(this.value)">
-                        <label class="file-label" for="pagelle-video-file-input" style="background: #34495e;">🎬 Carica Video MVP</label>
+                        <label class="file-label" for="pagelle-video-file-input" style="background: #334155;">🎬 Carica Video MVP</label>
                         <input type="file" id="pagelle-video-file-input" accept="video/*" class="hidden" onchange="handlePagelleVideoFile(this)">
                         <button type="button" class="admin-btn danger" onclick="clearPagelleVideo()">Rimuovi</button>
                     </div>
@@ -751,7 +950,7 @@
                     <div class="input-group" style="margin-top: 4px;">
                         <input type="text" id="custom-cat-title-input" placeholder="Titolo del video" onchange="renameCustomCategoryTitle(this.value)">
                         <input type="text" id="custom-cat-filename-input" placeholder="Nome file su GitHub (es. formazioni5.mp4)" onchange="renameCustomCategoryFileName(this.value)">
-                        <label class="file-label" for="custom-cat-video-file" style="background: #34495e;">🎬 Carica Video Formazioni</label>
+                        <label class="file-label" for="custom-cat-video-file" style="background: #334155;">🎬 Carica Video Formazioni</label>
                         <input type="file" id="custom-cat-video-file" accept="video/*" class="hidden" onchange="handleCustomVideoFile(this)">
                         <button type="button" class="danger" onclick="clearCustomCategoryVideo()">Rimuovi</button>
                     </div>
@@ -763,7 +962,7 @@
                     <h3 style="margin-top: 0;">Logo in Alto a Sinistra</h3>
                     <div class="bg-preview-box">
                         <div id="logo-thumb" class="bg-thumb">⚽</div>
-                        <label class="file-label" for="logo-image-input" style="background: #34495e;">📷 Carica Logo</label>
+                        <label class="file-label" for="logo-image-input" style="background: #334155;">📷 Carica Logo</label>
                         <input type="file" id="logo-image-input" accept="image/*" class="hidden" onchange="changeLogoImage(this)">
                         <button type="button" class="admin-btn danger" onclick="resetLogoImage()">Rimuovi Logo</button>
                     </div>
@@ -797,7 +996,7 @@
                     <h3 style="margin-top: 0;">Sfondo Pagina Personalizzato</h3>
                     <div class="bg-preview-box">
                         <div id="bg-thumb" class="bg-thumb">Default</div>
-                        <label class="file-label" for="bg-image-input" style="background: #34495e;">📷 Carica Sfondo</label>
+                        <label class="file-label" for="bg-image-input" style="background: #334155;">📷 Carica Sfondo</label>
                         <input type="file" id="bg-image-input" accept="image/*" class="hidden" onchange="changeBackgroundImage(this)">
                         <button type="button" class="admin-btn danger" onclick="resetBackgroundImage()">Ripristina Sfondo</button>
                     </div>
@@ -840,7 +1039,7 @@
                     <h3 style="margin-top: 0;">Gestione Giocatori e Statistiche</h3>
                     <div class="input-group">
                         <input type="text" id="new-player-name" placeholder="Nome nuovo giocatore">
-                        <label class="file-label" for="new-player-photo" style="background: #34495e;">📷 Carica Foto</label>
+                        <label class="file-label" for="new-player-photo" style="background: #334155;">📷 Carica Foto</label>
                         <input type="file" id="new-player-photo" accept="image/*" class="hidden" onchange="updateFileLabel(this)">
                         <button type="button" onclick="addPlayer()">Aggiungi Giocatore</button>
                     </div>
@@ -1237,6 +1436,15 @@
             }
         }
 
+        function getRoleAccentClass(roleText) {
+            const r = (roleText || "").toLowerCase();
+            if (r.includes("port")) return "role-por";
+            if (r.includes("dif")) return "role-dif";
+            if (r.includes("cen")) return "role-cen";
+            if (r.includes("att") || r.includes("pun")) return "role-att";
+            return "";
+        }
+
         function renderPlayerCardsPublic() {
             const grid = document.getElementById('player-profiles-grid');
             if (!grid) return;
@@ -1252,11 +1460,12 @@
                     ? `<img src="${resolvedPhoto}" alt="${c.fullName}">`
                     : `<span>⚽</span>`;
                 const teamDisplay = c.team
-                    ? `<span>${c.team}</span>`
+                    ? `<span style="color:#fde047; font-weight:700;">"${c.team}"</span>`
                     : `<span class="profile-meta-underline"></span>`;
+                const roleClass = getRoleAccentClass(c.role);
 
                 return `
-                    <div class="player-profile-card">
+                    <div class="player-profile-card ${roleClass}">
                         <div class="profile-card-header">
                             <span class="profile-card-heading">Statistiche Giocatori</span>
                             <span class="profile-season-badge">STAGIONE 2026/27</span>
@@ -1265,7 +1474,7 @@
                             <div class="profile-photo-box">${photoHtml}</div>
                             <div class="profile-details-col">
                                 <div class="profile-name-title">${c.fullName || "NOME COGNOME"}</div>
-                                <div class="profile-jersey-number">${c.number || "-"}</div>
+                                <div class="profile-jersey-number">#${c.number || "-"}</div>
                                 <div class="profile-meta-line"><strong>Soprannome:</strong> ${teamDisplay}</div>
                                 <div class="profile-meta-line"><strong>Ruolo:</strong> ${c.role || "-"}</div>
                                 <div class="profile-meta-line"><strong>Età:</strong> ${c.age || "-"}</div>
@@ -2126,14 +2335,17 @@
                     if ((b.assists || 0) !== (a.assists || 0)) return (b.assists || 0) - (a.assists || 0);
                     return (b.matches || 0) - (a.matches || 0);
                 });
-                sortedPlayers.forEach(p => {
+                sortedPlayers.forEach((p, idx) => {
+                    const pos = idx + 1;
+                    const rowClass = pos === 1 ? "rank-row-1" : pos === 2 ? "rank-row-2" : pos === 3 ? "rank-row-3" : "";
+                    const medalOrPos = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : `${pos}°`;
                     rankingBody.innerHTML += `
-                        <tr>
+                        <tr class="${rowClass}">
                             <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
-                            <td><strong>${p.name}</strong></td>
-                            <td>${p.matches || 0}</td>
-                            <td>${p.goals || 0}</td>
-                            <td>${p.assists || 0}</td>
+                            <td><span class="rank-pos">${medalOrPos}</span><strong>${p.name}</strong></td>
+                            <td><span class="stat-pill">${p.matches || 0}</span></td>
+                            <td><span class="stat-pill stat-pill-goal">${p.goals || 0}</span></td>
+                            <td><span class="stat-pill stat-pill-assist">${p.assists || 0}</span></td>
                         </tr>
                     `;
                 });
@@ -2146,8 +2358,9 @@
                 sortedByBadges.forEach(p => {
                     const slotsHtml = state.badges.map(slot => {
                         const count = (p.badgeCounts && p.badgeCounts[slot.key]) || 0;
+                        const earnedClass = count > 0 ? "badge-earned" : "";
                         return `
-                            <div class="badge-slot-box">
+                            <div class="badge-slot-box ${earnedClass}">
                                 <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
                                 <div class="badge-slot-label">${slot.label}</div>
                                 <div class="badge-counter-val">${count}</div>
@@ -2173,8 +2386,9 @@
                 state.players.forEach(p => {
                     const badgeCountersHtml = state.badges.map(slot => {
                         const count = (p.badgeCounts && p.badgeCounts[slot.key]) || 0;
+                        const earnedClass = count > 0 ? "badge-earned" : "";
                         return `
-                            <div class="badge-slot-box">
+                            <div class="badge-slot-box ${earnedClass}">
                                 <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
                                 <div class="badge-slot-label">${slot.label}</div>
                                 <div class="badge-counter-val">${count}</div>

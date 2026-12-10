@@ -200,147 +200,293 @@
     {
       "id": 1796564649010,
       "fullName": "CARDINALE PAOLO",
+      "surname": "PAOLO",
       "number": "27",
       "role": "DIFENSORE",
+      "ovr": "80",
       "age": "27",
       "foot": "Destro",
       "skill": "MURO/PASSAGGIO LUNGO",
       "team": "/",
-      "photo": "paolossw.png"
+      "photo": "paolossw.png",
+      "fifaStats": {
+        "pac": 75,
+        "sho": 75,
+        "pas": 75,
+        "dri": 75,
+        "def": 75,
+        "phy": 75
+      }
     },
     {
       "id": 1796564738196,
       "fullName": "RIZZUTO FRANCESCO",
+      "surname": "FRANCESCO",
       "number": "7",
       "role": "ATTACCANTE",
+      "ovr": "80",
       "age": "",
       "foot": "Destro",
       "skill": "POTENZA TIRO/PRECISIONE/ DRIBBLING",
       "team": "/",
-      "photo": "ciccioq.png"
+      "photo": "ciccioq.png",
+      "fifaStats": {
+        "pac": 75,
+        "sho": 75,
+        "pas": 75,
+        "dri": 75,
+        "def": 75,
+        "phy": 75
+      }
     },
     {
       "id": 1796564821837,
       "fullName": "SMANNO NICOLAS",
+      "surname": "NICOLAS",
       "number": "69",
       "role": "ATTACCANTE",
+      "ovr": "80",
       "age": "",
       "foot": "Destro",
       "skill": "DRIBBLING/VISIONE DI GIOCO",
       "team": "/",
-      "photo": "nicosss.png"
+      "photo": "nicosss.png",
+      "fifaStats": {
+        "pac": 75,
+        "sho": 75,
+        "pas": 75,
+        "dri": 75,
+        "def": 75,
+        "phy": 75
+      }
     },
     {
       "id": 1796564898650,
       "fullName": "CACIOPPO RICCARDO",
+      "surname": "RICCARDO",
       "number": "1",
       "role": "ALA/ESTERNO",
+      "ovr": "80",
       "age": "16",
       "foot": "Destro",
       "skill": "VELOCITA'",
       "team": "/",
-      "photo": "rikwsa.png"
+      "photo": "rikwsa.png",
+      "fifaStats": {
+        "pac": 75,
+        "sho": 75,
+        "pas": 75,
+        "dri": 75,
+        "def": 75,
+        "phy": 75
+      }
     },
     {
       "id": 1796565393556,
       "fullName": "LA ROSA CRISTIAN",
+      "surname": "CRISTIAN",
       "number": "9",
       "role": "ESTERNO/ATTACCANTE",
+      "ovr": "80",
       "age": "",
       "foot": "Destro",
       "skill": "DOPPIO PASSO",
       "team": "/",
-      "photo": "crip.png"
+      "photo": "crip.png",
+      "fifaStats": {
+        "pac": 75,
+        "sho": 75,
+        "pas": 75,
+        "dri": 75,
+        "def": 75,
+        "phy": 75
+      }
     },
     {
       "id": 1796565434502,
       "fullName": "VIRZI' CRISTIAN",
+      "surname": "CRISTIAN",
       "number": "13",
       "role": "DIFENSORE",
+      "ovr": "80",
       "age": "",
       "foot": "Destro",
       "skill": "GRINTA/PRESSING",
       "team": "/",
-      "photo": "cricc.png"
+      "photo": "cricc.png",
+      "fifaStats": {
+        "pac": 75,
+        "sho": 75,
+        "pas": 75,
+        "dri": 75,
+        "def": 75,
+        "phy": 75
+      }
     },
     {
       "id": 1796565545943,
       "fullName": "BELLI KARIM",
+      "surname": "KARIM",
       "number": "26",
       "role": "DIFENSORE",
+      "ovr": "80",
       "age": "",
       "foot": "Destro",
       "skill": "GRINTA/VELOCITA'",
       "team": "/",
-      "photo": "Karimws.png"
+      "photo": "Karimws.png",
+      "fifaStats": {
+        "pac": 75,
+        "sho": 75,
+        "pas": 75,
+        "dri": 75,
+        "def": 75,
+        "phy": 75
+      }
     },
     {
       "id": 1796565767011,
       "fullName": "MARTINEZ JOSE'",
+      "surname": "JOSE'",
       "number": "20",
       "role": "DIFENSORE",
+      "ovr": "80",
       "age": "",
       "foot": "Destro",
       "skill": "/",
       "team": "/",
-      "photo": "josews.png"
+      "photo": "josews.png",
+      "fifaStats": {
+        "pac": 75,
+        "sho": 75,
+        "pas": 75,
+        "dri": 75,
+        "def": 75,
+        "phy": 75
+      }
     },
     {
       "id": 1796565837873,
       "fullName": "PICCIURRO GABRIEL",
+      "surname": "GABRIEL",
       "number": "10",
       "role": "ALA",
+      "ovr": "80",
       "age": "",
       "foot": "Destro",
       "skill": "SCIVOLATA",
       "team": "/",
-      "photo": "gabrya.png"
+      "photo": "gabrya.png",
+      "fifaStats": {
+        "pac": 75,
+        "sho": 75,
+        "pas": 75,
+        "dri": 75,
+        "def": 75,
+        "phy": 75
+      }
     },
     {
       "id": 1796565904772,
       "fullName": "MANISCALCO GIUSEPPE",
+      "surname": "GIUSEPPE",
       "number": "30",
       "role": "ALA",
+      "ovr": "80",
       "age": "",
       "foot": "Destro",
       "skill": "VELOCITA'/ACROBAZIE",
       "team": "/",
-      "photo": "Giuseppeww.png"
+      "photo": "Giuseppeww.png",
+      "fifaStats": {
+        "pac": 75,
+        "sho": 75,
+        "pas": 75,
+        "dri": 75,
+        "def": 75,
+        "phy": 75
+      }
     },
     {
       "id": 1796565957180,
       "fullName": "NASTESE GIUSEPPE",
+      "surname": "GIUSEPPE",
       "number": "15",
       "role": "ESTERNO",
+      "ovr": "80",
       "age": "",
       "foot": "Destro",
       "skill": "GRINTA/PRESSING/VENTOLIN",
       "team": "/",
-      "photo": "nastysw.png"
+      "photo": "nastysw.png",
+      "fifaStats": {
+        "pac": 75,
+        "sho": 75,
+        "pas": 75,
+        "dri": 75,
+        "def": 75,
+        "phy": 75
+      }
     },
     {
       "id": 1796566027534,
       "fullName": "PECORA GIACOMO",
+      "surname": "GIACOMO",
       "number": "23",
       "role": "ATTACCANTE",
+      "ovr": "80",
       "age": "26",
       "foot": "Destro",
       "skill": "FUNAMBOLO",
       "team": "/",
-      "photo": "giacomoaw.png"
+      "photo": "giacomoaw.png",
+      "fifaStats": {
+        "pac": 75,
+        "sho": 75,
+        "pas": 75,
+        "dri": 75,
+        "def": 75,
+        "phy": 75
+      }
     },
     {
       "id": 1796566248517,
       "fullName": "LO PICCOLO FRANCESCO",
+      "surname": "FRANCESCO",
       "number": "11",
       "role": "ATTACCANTE",
+      "ovr": "80",
       "age": "",
       "foot": "Destro",
       "skill": "",
       "team": "KEKKO JR",
-      "photo": "Pilusoaaa.png"
+      "photo": "Pilusoaaa.png",
+      "fifaStats": {
+        "pac": 75,
+        "sho": 75,
+        "pas": 75,
+        "dri": 75,
+        "def": 75,
+        "phy": 75
+      }
     }
   ],
+  "matchResults": [
+    {
+      "id": 1796895423001,
+      "date": "30/10/2026",
+      "team1": "Belli - Nastese - Cacioppo - Maniscalco - Rizzuto",
+      "score": "4.3",
+      "team2": "Cardinale - Virzì - Josè - La Rosa - Smanno",
+      "notes": "Smanno - Smanno - Smanno - Smanno - Rizzuto - Rizzuto - Rizzuto"
+    }
+  ],
+  "liveAlert": {
+    "active": false,
+    "text": "Siamo in diretta sui canali YouTube e TikTok!",
+    "youtubeUrl": "",
+    "tiktokUrl": ""
+  },
   "badges": [
     {
       "key": "b1",

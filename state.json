@@ -473,12 +473,28 @@
   ],
   "matchResults": [
     {
-      "id": 1796896132142,
+      "id": 1796897559810,
       "date": "23/10/2026",
-      "team1": "Rizzuto - Maniscalco - La Rosa - Belli - Kekko",
-      "score": "8 - 15",
-      "team2": "Cardinale - Cacioppo - Virzì - Josè - Smanno",
-      "notes": "Rizzuto x4 - Maniscalco x3 - La Rosa | Smanno x7 - Virzì x3 - Josè x2 - Cacioppo x2 - Cardinale"
+      "team1": "Squadra Rosa",
+      "score": "9 - 13",
+      "team2": "Squadra Nera",
+      "rosaRoster": [
+        "RIZZUTO",
+        "MANISCALCO",
+        "CACIOPPO",
+        "BELLI",
+        "KEKKO JR"
+      ],
+      "neraRoster": [
+        "CARDINALE",
+        "LA ROSA",
+        "VIRZI'",
+        "JOSE'",
+        "SMANNO"
+      ],
+      "scorersRosa": "RIZZUTO (4), MANISCALCO (3), CACIOPPO (2)",
+      "scorersNera": "SMANNO (7), VIRZI' (3), JOSE' (2), CARDINALE",
+      "notes": ""
     }
   ],
   "liveAlert": {

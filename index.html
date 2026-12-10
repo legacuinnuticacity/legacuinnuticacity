@@ -1265,11 +1265,6 @@
             </div>
 
             <div id="video-history" class="video-list"></div>
-
-            <div class="section-outer-box" style="margin-top: 18px;">
-                <h3 style="margin-top: 0;">🗓️ Ultime Partite</h3>
-                <div id="home-recent-results" class="results-list"></div>
-            </div>
         </div>
 
         <div id="custom-video-cat" class="section card hidden">
@@ -2345,17 +2340,12 @@
 
         function renderResultsPublic() {
             const fullList = document.getElementById('results-list-public');
-            const homeList = document.getElementById('home-recent-results');
-
-            const makeHtml = (items) => {
-                if (!items.length) {
-                    return `<div style="text-align:center; padding: 14px; color: #64748b; font-size: 0.9em;">Nessun risultato ancora registrato.</div>`;
-                }
-                return items.map(r => renderSingleMatchCard(r, false)).join('');
-            };
-
-            if (fullList) fullList.innerHTML = makeHtml(state.matchResults);
-            if (homeList) homeList.innerHTML = makeHtml(state.matchResults.slice(0, 2));
+            if (!fullList) return;
+            if (!state.matchResults.length) {
+                fullList.innerHTML = `<div style="text-align:center; padding: 14px; color: #64748b; font-size: 0.9em;">Nessun risultato ancora registrato.</div>`;
+                return;
+            }
+            fullList.innerHTML = state.matchResults.map(r => renderSingleMatchCard(r, false)).join('');
         }
 
         function renderResultsAdmin() {

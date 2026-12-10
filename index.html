@@ -313,17 +313,6 @@
             color: #0f172a;
             flex-shrink: 0;
         }
-        .podium-tag {
-            display: inline-block;
-            margin-left: 6px;
-            padding: 2px 7px;
-            border-radius: 999px;
-            font-size: 0.7em;
-            font-weight: 900;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            vertical-align: middle;
-        }
         .rank-row-1 {
             background: linear-gradient(90deg, rgba(250, 204, 21, 0.34) 0%, rgba(254, 240, 138, 0.14) 55%, rgba(255, 255, 255, 0) 100%);
             box-shadow: inset 4px 0 0 #eab308, 0 0 16px rgba(234, 179, 8, 0.25);
@@ -332,11 +321,6 @@
             background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
             color: #422006;
             box-shadow: 0 0 12px rgba(245, 158, 11, 0.75);
-        }
-        .rank-row-1 .podium-tag {
-            background: #fef08a;
-            color: #713f12;
-            border: 1px solid #eab308;
         }
         .rank-row-2 {
             background: linear-gradient(90deg, rgba(148, 163, 184, 0.32) 0%, rgba(226, 232, 240, 0.14) 55%, rgba(255, 255, 255, 0) 100%);
@@ -347,11 +331,6 @@
             color: #0f172a;
             box-shadow: 0 0 10px rgba(148, 163, 184, 0.6);
         }
-        .rank-row-2 .podium-tag {
-            background: #e2e8f0;
-            color: #1e293b;
-            border: 1px solid #94a3b8;
-        }
         .rank-row-3 {
             background: linear-gradient(90deg, rgba(217, 119, 6, 0.28) 0%, rgba(253, 186, 116, 0.12) 55%, rgba(255, 255, 255, 0) 100%);
             box-shadow: inset 4px 0 0 #d97706, 0 0 12px rgba(217, 119, 6, 0.2);
@@ -360,11 +339,6 @@
             background: linear-gradient(135deg, #fdba74 0%, #c2410c 100%);
             color: #ffffff;
             box-shadow: 0 0 10px rgba(194, 65, 12, 0.55);
-        }
-        .rank-row-3 .podium-tag {
-            background: #ffedd5;
-            color: #9a3412;
-            border: 1px solid #fb923c;
         }
 
         .stat-pill {
@@ -982,9 +956,6 @@
                 min-width: 24px;
                 height: 24px;
                 font-size: 0.78em;
-            }
-            .podium-tag {
-                display: none;
             }
             .avatar-col {
                 width: 48px;
@@ -3049,18 +3020,11 @@
                     const pos = idx + 1;
                     const rowClass = pos === 1 ? "rank-row-1" : pos === 2 ? "rank-row-2" : pos === 3 ? "rank-row-3" : "";
                     const medalOrPos = pos === 1 ? "🏆" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : `${pos}°`;
-                    const podiumBadge = pos === 1
-                        ? `<span class="podium-tag">1° Trofeo</span>`
-                        : pos === 2
-                            ? `<span class="podium-tag">2° Podio</span>`
-                            : pos === 3
-                                ? `<span class="podium-tag">3° Podio</span>`
-                                : "";
                     rankingBody.innerHTML += `
                         <tr class="${rowClass}">
                             <td class="pos-col"><span class="rank-pos">${medalOrPos}</span></td>
                             <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
-                            <td><strong>${p.name}</strong>${podiumBadge}</td>
+                            <td><strong>${p.name}</strong></td>
                             <td><span class="stat-pill">${p.matches || 0}</span></td>
                             <td><span class="stat-pill stat-pill-goal">${p.goals || 0}</span></td>
                             <td><span class="stat-pill stat-pill-assist">${p.assists || 0}</span></td>

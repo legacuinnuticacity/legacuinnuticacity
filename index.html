@@ -137,6 +137,62 @@
             color: var(--primary);
         }
 
+        /* AVVISO LIVE */
+        .live-alert-banner {
+            max-width: 1050px;
+            margin: 0 auto 16px auto;
+            background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 55%, #1e1b4b 100%);
+            color: #ffffff;
+            border: 1px solid rgba(248, 113, 113, 0.6);
+            box-shadow: 0 10px 28px rgba(220, 38, 38, 0.35), 0 0 22px rgba(239, 68, 68, 0.25);
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .live-alert-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ef4444;
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 0.78em;
+            letter-spacing: 0.08em;
+            padding: 4px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            animation: livePulse 1.6s infinite;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffffff;
+        }
+        @keyframes livePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+            50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+        }
+        .live-alert-text {
+            font-weight: 800;
+            font-size: 0.94em;
+        }
+        .live-alert-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .nav {
             display: flex;
             justify-content: center;
@@ -230,7 +286,7 @@
             text-align: center;
         }
         .pos-col {
-            width: 58px;
+            width: 68px;
             text-align: center;
         }
 
@@ -242,26 +298,74 @@
             justify-content: center;
         }
 
+        /* EFFETTO TROFEO / PODIO CLASSIFICA */
         .rank-pos {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 30px;
-            height: 30px;
-            padding: 0 6px;
+            min-width: 32px;
+            height: 32px;
+            padding: 0 7px;
             border-radius: 999px;
             font-weight: 900;
-            font-size: 0.88em;
+            font-size: 0.9em;
             background: #e2e8f0;
             color: #0f172a;
             flex-shrink: 0;
         }
-        .rank-row-1 { background: linear-gradient(90deg, rgba(250, 204, 21, 0.22) 0%, rgba(255, 255, 255, 0) 100%); }
-        .rank-row-1 .rank-pos { background: linear-gradient(135deg, #fde047 0%, #eab308 100%); color: #422006; box-shadow: 0 2px 8px rgba(234, 179, 8, 0.45); }
-        .rank-row-2 { background: linear-gradient(90deg, rgba(148, 163, 184, 0.22) 0%, rgba(255, 255, 255, 0) 100%); }
-        .rank-row-2 .rank-pos { background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 100%); color: #0f172a; }
-        .rank-row-3 { background: linear-gradient(90deg, rgba(217, 119, 6, 0.18) 0%, rgba(255, 255, 255, 0) 100%); }
-        .rank-row-3 .rank-pos { background: linear-gradient(135deg, #fdba74 0%, #c2410c 100%); color: #ffffff; }
+        .podium-tag {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 0.7em;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            vertical-align: middle;
+        }
+        .rank-row-1 {
+            background: linear-gradient(90deg, rgba(250, 204, 21, 0.34) 0%, rgba(254, 240, 138, 0.14) 55%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: inset 4px 0 0 #eab308, 0 0 16px rgba(234, 179, 8, 0.25);
+        }
+        .rank-row-1 .rank-pos {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+            color: #422006;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.75);
+        }
+        .rank-row-1 .podium-tag {
+            background: #fef08a;
+            color: #713f12;
+            border: 1px solid #eab308;
+        }
+        .rank-row-2 {
+            background: linear-gradient(90deg, rgba(148, 163, 184, 0.32) 0%, rgba(226, 232, 240, 0.14) 55%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: inset 4px 0 0 #94a3b8, 0 0 12px rgba(148, 163, 184, 0.22);
+        }
+        .rank-row-2 .rank-pos {
+            background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 100%);
+            color: #0f172a;
+            box-shadow: 0 0 10px rgba(148, 163, 184, 0.6);
+        }
+        .rank-row-2 .podium-tag {
+            background: #e2e8f0;
+            color: #1e293b;
+            border: 1px solid #94a3b8;
+        }
+        .rank-row-3 {
+            background: linear-gradient(90deg, rgba(217, 119, 6, 0.28) 0%, rgba(253, 186, 116, 0.12) 55%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: inset 4px 0 0 #d97706, 0 0 12px rgba(217, 119, 6, 0.2);
+        }
+        .rank-row-3 .rank-pos {
+            background: linear-gradient(135deg, #fdba74 0%, #c2410c 100%);
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(194, 65, 12, 0.55);
+        }
+        .rank-row-3 .podium-tag {
+            background: #ffedd5;
+            color: #9a3412;
+            border: 1px solid #fb923c;
+        }
 
         .stat-pill {
             display: inline-block;
@@ -308,6 +412,29 @@
         .avatar-edit-wrapper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .photo-upload-btn { font-size: 0.75em; padding: 5px 8px; background: #334155; color: white; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 32px; }
 
+        /* FILTRO & RICERCA PARTECIPANTI */
+        .profiles-toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            margin-bottom: 12px;
+        }
+        .profiles-search-input {
+            flex: 1 1 220px;
+            max-width: 340px;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: var(--font-family);
+            font-size: 0.92em;
+            min-height: 40px;
+            background: #ffffff;
+            color: var(--secondary);
+        }
+
         /* PARTECIPANTI: STILE COMPATTO COME SU TELEFONO ANCHE SU DESKTOP */
         .profiles-grid {
             display: grid;
@@ -324,6 +451,8 @@
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-top: 4px solid #22c55e;
             text-align: center;
+            cursor: pointer;
+            user-select: none;
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .player-profile-card:hover {
@@ -344,7 +473,7 @@
             flex-wrap: wrap;
         }
         .profile-card-heading {
-            font-size: 0.8em;
+            font-size: 0.78em;
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -439,6 +568,164 @@
             padding: 0 4px;
             color: #e2e8f0;
         }
+        .card-switch-hint {
+            margin-top: 10px;
+            font-size: 0.72em;
+            color: #94a3b8;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        /* CARTA FIFA AL CLICK */
+        .player-profile-card.fifa-mode {
+            background: linear-gradient(160deg, #422006 0%, #1e1b4b 52%, #090d16 100%);
+            border: 2px solid #facc15;
+            border-top: 5px solid #fde047;
+            box-shadow: 0 14px 30px rgba(234, 179, 8, 0.25);
+        }
+        .fifa-top-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 0 4px;
+        }
+        .fifa-rating-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+            background: rgba(250, 204, 21, 0.14);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            border-radius: 10px;
+            padding: 6px 9px;
+        }
+        .fifa-ovr-val {
+            font-size: 1.35em;
+            font-weight: 900;
+            color: #fde047;
+        }
+        .fifa-pos-val {
+            font-size: 0.76em;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        .fifa-crest-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(253, 224, 71, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 20px;
+        }
+        .fifa-crest-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .fifa-surname-banner {
+            width: 100%;
+            margin-top: 6px;
+            padding: 5px 8px;
+            border-radius: 8px;
+            background: rgba(250, 204, 21, 0.16);
+            border-top: 1px solid rgba(253, 224, 71, 0.45);
+            border-bottom: 1px solid rgba(253, 224, 71, 0.45);
+            font-size: 1.05em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #fef08a;
+        }
+        .fifa-stats-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px 10px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            font-size: 0.84em;
+        }
+        .fifa-stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.65);
+            padding: 5px 8px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .fifa-stat-label {
+            color: #cbd5e1;
+            font-weight: 800;
+            font-size: 0.85em;
+        }
+        .fifa-stat-num {
+            color: #fde047;
+            font-weight: 900;
+            font-size: 0.96em;
+        }
+
+        /* STORICO RISULTATI */
+        .results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .result-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid var(--primary);
+            border-radius: 12px;
+            padding: 12px 14px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+        .result-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .result-date {
+            font-size: 0.78em;
+            font-weight: 800;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .result-matchup {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-weight: 900;
+            font-size: 1.02em;
+            color: #0f172a;
+        }
+        .result-score-pill {
+            background: #0f172a;
+            color: #4ade80;
+            padding: 4px 11px;
+            border-radius: 8px;
+            font-size: 0.98em;
+            letter-spacing: 0.04em;
+        }
+        .result-notes {
+            margin-top: 6px;
+            font-size: 0.86em;
+            color: #475569;
+        }
 
         .admin-profile-editor-card {
             background: #ffffff;
@@ -449,7 +736,7 @@
         }
         .admin-profile-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
             gap: 8px;
             margin-top: 8px;
         }
@@ -689,12 +976,15 @@
                 padding: 7px 5px;
             }
             .pos-col {
-                width: 44px;
+                width: 52px;
             }
             .rank-pos {
                 min-width: 24px;
                 height: 24px;
                 font-size: 0.78em;
+            }
+            .podium-tag {
+                display: none;
             }
             .avatar-col {
                 width: 48px;
@@ -758,6 +1048,17 @@
     </div>
 
     <div class="main-wrapper">
+        <div id="live-alert-banner" class="live-alert-banner hidden">
+            <div class="live-alert-left">
+                <span class="live-pill"><span class="live-dot"></span> IN DIRETTA</span>
+                <span id="live-alert-text" class="live-alert-text">Partita in diretta sui nostri canali!</span>
+            </div>
+            <div class="live-alert-actions">
+                <a id="live-yt-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube" style="min-height: 34px; padding: 6px 12px; font-size: 0.82em;">▶ Live YouTube</a>
+                <a id="live-tt-link" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-tiktok" style="min-height: 34px; padding: 6px 12px; font-size: 0.82em;">🎵 Live TikTok</a>
+            </div>
+        </div>
+
         <div class="title-banner-wrapper">
             <h1 class="page-title">LEGA CUINNUTI CA CITY</h1>
             <div class="league-meta-strip">
@@ -773,6 +1074,7 @@
             <button type="button" class="nav-btn active" onclick="showSection('home', this)">Youtube & TikTok</button>
             <button type="button" id="custom-cat-nav-btn" class="nav-btn" onclick="showSection('custom-video-cat', this)">Formazioni</button>
             <button type="button" class="nav-btn" onclick="showSection('ranking', this)">Classifica</button>
+            <button type="button" class="nav-btn" onclick="showSection('results', this)">Risultati</button>
             <button type="button" class="nav-btn" onclick="showSection('formations', this)">Pagelle</button>
             <button type="button" class="nav-btn" onclick="showSection('pagelle', this)">MVP</button>
             <button type="button" class="nav-btn" onclick="showSection('profiles', this)">Partecipanti</button>
@@ -799,6 +1101,11 @@
             </div>
 
             <div id="video-history" class="video-list"></div>
+
+            <div class="section-outer-box" style="margin-top: 18px;">
+                <h3 style="margin-top: 0;">🗓️ Ultime Partite</h3>
+                <div id="home-recent-results" class="results-list"></div>
+            </div>
         </div>
 
         <div id="custom-video-cat" class="section card hidden">
@@ -822,6 +1129,11 @@
                 </thead>
                 <tbody id="ranking-body"></tbody>
             </table>
+        </div>
+
+        <div id="results" class="section card hidden">
+            <h2>Storico Risultati Ultime Partite</h2>
+            <div id="results-list-public" class="results-list"></div>
         </div>
 
         <div id="formations" class="section card hidden">
@@ -855,6 +1167,16 @@
 
         <div id="profiles" class="section card hidden">
             <h2>Partecipanti</h2>
+            <div class="profiles-toolbar">
+                <input type="text" id="profiles-search-input" class="profiles-search-input" placeholder="🔍 Cerca giocatore o soprannome..." oninput="renderPlayerCardsPublic()">
+                <select id="profiles-role-filter" onchange="renderPlayerCardsPublic()">
+                    <option value="ALL">Tutti i ruoli</option>
+                    <option value="PORTIERE">Portiere</option>
+                    <option value="DIFENSORE">Difensore</option>
+                    <option value="CENTROCAMPISTA">Centrocampista</option>
+                    <option value="ATTACCANTE">Attaccante</option>
+                </select>
+            </div>
             <div id="player-profiles-grid" class="profiles-grid"></div>
         </div>
 
@@ -900,17 +1222,50 @@
                     <textarea id="json-preview-textarea" class="json-textarea" readonly></textarea>
                 </div>
 
-                <!-- GESTIONE SCHEDE GIOCATORI -->
+                <!-- AVVISO LIVE YOUTUBE / TIKTOK -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Schede Giocatori</h3>
+                    <h3 style="margin-top: 0;">🔴 Avviso In Diretta (YouTube & TikTok)</h3>
+                    <div class="input-group">
+                        <select id="live-active-select" onchange="toggleLiveStatus(this.value)">
+                            <option value="false">Stato: Offline (Spento)</option>
+                            <option value="true">Stato: IN DIRETTA (Attivo)</option>
+                        </select>
+                        <input type="text" id="live-text-input" placeholder="Messaggio live (es. Siamo in diretta su YouTube e TikTok!)" onchange="updateLiveConfig()">
+                        <button type="button" onclick="syncLiveLinksFromChannels()">Usa link canali YouTube & TikTok</button>
+                    </div>
+                    <div class="input-group">
+                        <input type="url" id="live-yt-url-input" placeholder="Link diretta YouTube (lascia vuoto per usare il canale)" onchange="updateLiveConfig()">
+                        <input type="url" id="live-tt-url-input" placeholder="Link diretta TikTok (lascia vuoto per usare il profilo)" onchange="updateLiveConfig()">
+                    </div>
+                </div>
+
+                <!-- GESTIONE STORICO RISULTATI -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">🗓️ Gestione Risultati Ultime Partite</h3>
+                    <div class="input-group">
+                        <input type="text" id="new-res-date" placeholder="Data (es. 09/12/2026)" style="max-width: 150px;">
+                        <input type="text" id="new-res-team1" placeholder="Squadra 1 (es. Squadra Rosa)">
+                        <input type="text" id="new-res-score" placeholder="Risultato (es. 7 - 5)" style="max-width: 130px;">
+                        <input type="text" id="new-res-team2" placeholder="Squadra 2 (es. Squadra Nera)">
+                        <input type="text" id="new-res-notes" placeholder="Marcatori / Note (opzionale)">
+                        <button type="button" class="success" onclick="addMatchResult()">+ Aggiungi Risultato</button>
+                    </div>
+                    <div id="admin-results-list" class="results-list"></div>
+                </div>
+
+                <!-- GESTIONE SCHEDE GIOCATORI + CARTA FIFA -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">Gestione Schede Giocatori & Carta FIFA</h3>
                     <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
-                        Caricando una foto dal PC viene salvato solo il nome del file (es. <code>mario.jpg</code>): carica lo stesso file nella cartella del repository su GitHub.
+                        Caricando una foto dal PC viene salvato solo il nome del file (es. <code>mario.jpg</code>): carica lo stesso file nella cartella del repository su GitHub. Cliccando su una card in <strong>Partecipanti</strong> si passa alla Carta FIFA.
                     </p>
                     <div class="input-group">
                         <input type="text" id="new-card-name" placeholder="Nome Cognome">
-                        <input type="text" id="new-card-number" placeholder="Numero (es. 10)" style="max-width: 120px;">
+                        <input type="text" id="new-card-surname" placeholder="Cognome su FIFA (es. CARDINALE)">
+                        <input type="text" id="new-card-number" placeholder="Numero (es. 10)" style="max-width: 110px;">
                         <input type="text" id="new-card-role" placeholder="Ruolo (es. Attaccante)">
-                        <input type="number" id="new-card-age" placeholder="Età" min="5" max="99" style="max-width: 95px;">
+                        <input type="number" id="new-card-ovr" placeholder="OVR (es. 84)" min="1" max="99" style="max-width: 100px;">
+                        <input type="number" id="new-card-age" placeholder="Età" min="5" max="99" style="max-width: 90px;">
                         <select id="new-card-foot">
                             <option value="Destro">Piede: Destro</option>
                             <option value="Sinistro">Piede: Sinistro</option>
@@ -1129,15 +1484,25 @@
                 {
                     id: 101,
                     fullName: "NOME COGNOME",
+                    surname: "COGNOME",
                     number: "10",
                     role: "Attaccante",
+                    ovr: "80",
                     age: "27",
                     foot: "Destro",
                     skill: "Tiro & Dribbling",
                     team: "",
-                    photo: ""
+                    photo: "",
+                    fifaStats: { pac: 82, sho: 81, pas: 77, dri: 84, def: 45, phy: 72 }
                 }
             ],
+            matchResults: [],
+            liveAlert: {
+                active: false,
+                text: "Siamo in diretta sui canali YouTube e TikTok!",
+                youtubeUrl: "",
+                tiktokUrl: ""
+            },
             badges: DEFAULT_BADGES.map(b => ({ ...b })),
             bgImage: "",
             logoImage: "",
@@ -1169,6 +1534,7 @@
         let currentPagelleVideoObjectUrl = null;
         let dbInstance = null;
         const localImagePreviewMap = new Map();
+        const fifaCardToggleMap = new Map();
 
         function sanitizeRepoFileName(rawName) {
             if (!rawName || typeof rawName !== "string") return "";
@@ -1211,6 +1577,21 @@
             return `https://${trimmed}`;
         }
 
+        function clampStat(val, fallback = 75) {
+            const n = parseInt(val, 10);
+            if (Number.isNaN(n)) return fallback;
+            return Math.max(1, Math.min(99, n));
+        }
+
+        function getShortPositionCode(roleText) {
+            const r = (roleText || "").toLowerCase();
+            if (r.includes("port")) return "POR";
+            if (r.includes("dif")) return "DIF";
+            if (r.includes("cen")) return "CEN";
+            if (r.includes("att") || r.includes("pun")) return "ATT";
+            return (roleText || "JO").slice(0, 3).toUpperCase();
+        }
+
         function buildSharedStateObject() {
             return {
                 players: state.players.map(p => ({
@@ -1231,14 +1612,38 @@
                 playerCards: (state.playerCards || []).map(c => ({
                     id: c.id,
                     fullName: c.fullName || "NOME COGNOME",
+                    surname: c.surname || "",
                     number: String(c.number ?? ""),
                     role: c.role || "",
+                    ovr: String(c.ovr ?? "80"),
                     age: String(c.age ?? ""),
                     foot: c.foot || "",
                     skill: c.skill || "",
                     team: c.team || "",
-                    photo: sanitizeRepoFileName(c.photo)
+                    photo: sanitizeRepoFileName(c.photo),
+                    fifaStats: {
+                        pac: clampStat(c.fifaStats?.pac, 75),
+                        sho: clampStat(c.fifaStats?.sho, 75),
+                        pas: clampStat(c.fifaStats?.pas, 75),
+                        dri: clampStat(c.fifaStats?.dri, 75),
+                        def: clampStat(c.fifaStats?.def, 75),
+                        phy: clampStat(c.fifaStats?.phy, 75)
+                    }
                 })),
+                matchResults: (state.matchResults || []).map(r => ({
+                    id: r.id,
+                    date: r.date || "",
+                    team1: r.team1 || "Squadra 1",
+                    score: r.score || "0 - 0",
+                    team2: r.team2 || "Squadra 2",
+                    notes: r.notes || ""
+                })),
+                liveAlert: {
+                    active: Boolean(state.liveAlert?.active),
+                    text: state.liveAlert?.text || "Siamo in diretta sui canali YouTube e TikTok!",
+                    youtubeUrl: state.liveAlert?.youtubeUrl || "",
+                    tiktokUrl: state.liveAlert?.tiktokUrl || ""
+                },
                 badges: state.badges.map(b => ({
                     key: b.key,
                     label: b.label,
@@ -1314,9 +1719,22 @@
         function normalizeState() {
             if (!Array.isArray(state.players)) state.players = [];
             if (!Array.isArray(state.playerCards)) state.playerCards = [];
+            if (!Array.isArray(state.matchResults)) state.matchResults = [];
             if (!Array.isArray(state.videos)) state.videos = [];
             if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
             state.tiktokUrl = sanitizeExternalUrl(state.tiktokUrl, "https://www.tiktok.com");
+
+            if (!state.liveAlert || typeof state.liveAlert !== "object") {
+                state.liveAlert = { active: false, text: "Siamo in diretta sui canali YouTube e TikTok!", youtubeUrl: "", tiktokUrl: "" };
+            } else {
+                state.liveAlert.active = Boolean(state.liveAlert.active);
+                if (typeof state.liveAlert.text !== "string" || !state.liveAlert.text.trim()) {
+                    state.liveAlert.text = "Siamo in diretta sui canali YouTube e TikTok!";
+                }
+                if (typeof state.liveAlert.youtubeUrl !== "string") state.liveAlert.youtubeUrl = "";
+                if (typeof state.liveAlert.tiktokUrl !== "string") state.liveAlert.tiktokUrl = "";
+            }
+
             if (!state.customCategory || typeof state.customCategory !== "object") {
                 state.customCategory = { name: "Formazioni", videoTitle: "", fileName: "" };
             } else {
@@ -1357,17 +1775,181 @@
                     if (typeof p.badgeCounts[slot.key] !== 'number') p.badgeCounts[slot.key] = 0;
                 });
             });
-            state.playerCards = state.playerCards.map((c, idx) => ({
-                id: c.id || (Date.now() + idx),
-                fullName: typeof c.fullName === 'string' && c.fullName.trim() ? c.fullName : "NOME COGNOME",
-                number: c.number !== undefined && c.number !== null ? String(c.number) : "",
-                role: typeof c.role === 'string' ? c.role : "",
-                age: c.age !== undefined && c.age !== null ? String(c.age) : "",
-                foot: typeof c.foot === 'string' ? c.foot : "",
-                skill: typeof c.skill === 'string' ? c.skill : "",
-                team: typeof c.team === 'string' ? c.team : "",
-                photo: sanitizeRepoFileName(c.photo)
+            state.playerCards = state.playerCards.map((c, idx) => {
+                const nameParts = (c.fullName || "").trim().split(/\s+/).filter(Boolean);
+                const inferredSurname = nameParts.length > 1 ? nameParts[nameParts.length - 1] : (c.fullName || "GIOCATORE");
+                return {
+                    id: c.id || (Date.now() + idx),
+                    fullName: typeof c.fullName === 'string' && c.fullName.trim() ? c.fullName : "NOME COGNOME",
+                    surname: typeof c.surname === 'string' && c.surname.trim() ? c.surname.trim() : inferredSurname,
+                    number: c.number !== undefined && c.number !== null ? String(c.number) : "",
+                    role: typeof c.role === 'string' ? c.role : "",
+                    ovr: c.ovr !== undefined && c.ovr !== null && String(c.ovr).trim() !== "" ? String(c.ovr) : "80",
+                    age: c.age !== undefined && c.age !== null ? String(c.age) : "",
+                    foot: typeof c.foot === 'string' ? c.foot : "",
+                    skill: typeof c.skill === 'string' ? c.skill : "",
+                    team: typeof c.team === 'string' ? c.team : "",
+                    photo: sanitizeRepoFileName(c.photo),
+                    fifaStats: {
+                        pac: clampStat(c.fifaStats?.pac, 75),
+                        sho: clampStat(c.fifaStats?.sho, 75),
+                        pas: clampStat(c.fifaStats?.pas, 75),
+                        dri: clampStat(c.fifaStats?.dri, 75),
+                        def: clampStat(c.fifaStats?.def, 75),
+                        phy: clampStat(c.fifaStats?.phy, 75)
+                    }
+                };
+            });
+            state.matchResults = state.matchResults.map((r, idx) => ({
+                id: r.id || (Date.now() + idx),
+                date: typeof r.date === 'string' ? r.date : "",
+                team1: typeof r.team1 === 'string' && r.team1.trim() ? r.team1 : "Squadra Rosa",
+                score: typeof r.score === 'string' && r.score.trim() ? r.score : "0 - 0",
+                team2: typeof r.team2 === 'string' && r.team2.trim() ? r.team2 : "Squadra Nera",
+                notes: typeof r.notes === 'string' ? r.notes : ""
             }));
+        }
+
+        function applyLiveBannerUI() {
+            const banner = document.getElementById('live-alert-banner');
+            const textEl = document.getElementById('live-alert-text');
+            const ytLink = document.getElementById('live-yt-link');
+            const ttLink = document.getElementById('live-tt-link');
+
+            const activeSelect = document.getElementById('live-active-select');
+            const textInput = document.getElementById('live-text-input');
+            const ytInput = document.getElementById('live-yt-url-input');
+            const ttInput = document.getElementById('live-tt-url-input');
+
+            if (activeSelect && document.activeElement !== activeSelect) {
+                activeSelect.value = state.liveAlert.active ? "true" : "false";
+            }
+            if (textInput && document.activeElement !== textInput) {
+                textInput.value = state.liveAlert.text || "";
+            }
+            if (ytInput && document.activeElement !== ytInput) {
+                ytInput.value = state.liveAlert.youtubeUrl || "";
+            }
+            if (ttInput && document.activeElement !== ttInput) {
+                ttInput.value = state.liveAlert.tiktokUrl || "";
+            }
+
+            if (!banner) return;
+            if (state.liveAlert.active) {
+                banner.classList.remove('hidden');
+                if (textEl) textEl.innerText = state.liveAlert.text || "Siamo in diretta sui canali YouTube e TikTok!";
+                const finalYt = sanitizeExternalUrl(state.liveAlert.youtubeUrl || state.channelUrl, "https://www.youtube.com");
+                const finalTt = sanitizeExternalUrl(state.liveAlert.tiktokUrl || state.tiktokUrl, "https://www.tiktok.com");
+                if (ytLink) ytLink.href = finalYt;
+                if (ttLink) ttLink.href = finalTt;
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function toggleLiveStatus(val) {
+            if (!isAdminUnlocked) return;
+            state.liveAlert.active = (val === "true");
+            saveState();
+        }
+
+        function updateLiveConfig() {
+            if (!isAdminUnlocked) return;
+            const textInput = document.getElementById('live-text-input');
+            const ytInput = document.getElementById('live-yt-url-input');
+            const ttInput = document.getElementById('live-tt-url-input');
+            if (textInput) state.liveAlert.text = textInput.value.trim() || "Siamo in diretta sui canali YouTube e TikTok!";
+            if (ytInput) state.liveAlert.youtubeUrl = ytInput.value.trim();
+            if (ttInput) state.liveAlert.tiktokUrl = ttInput.value.trim();
+            saveState();
+        }
+
+        function syncLiveLinksFromChannels() {
+            if (!isAdminUnlocked) return;
+            state.liveAlert.youtubeUrl = state.channelUrl || "https://www.youtube.com";
+            state.liveAlert.tiktokUrl = state.tiktokUrl || "https://www.tiktok.com";
+            saveState();
+        }
+
+        function addMatchResult() {
+            if (!isAdminUnlocked) return;
+            const dateEl = document.getElementById('new-res-date');
+            const t1El = document.getElementById('new-res-team1');
+            const scoreEl = document.getElementById('new-res-score');
+            const t2El = document.getElementById('new-res-team2');
+            const notesEl = document.getElementById('new-res-notes');
+
+            const t1 = (t1El?.value || "").trim();
+            const score = (scoreEl?.value || "").trim();
+            const t2 = (t2El?.value || "").trim();
+            if (!t1 || !score || !t2) {
+                alert("Inserisci almeno Squadra 1, Risultato e Squadra 2.");
+                return;
+            }
+
+            state.matchResults.unshift({
+                id: Date.now(),
+                date: (dateEl?.value || "").trim(),
+                team1: t1,
+                score: score,
+                team2: t2,
+                notes: (notesEl?.value || "").trim()
+            });
+
+            if (dateEl) dateEl.value = '';
+            if (t1El) t1El.value = '';
+            if (scoreEl) scoreEl.value = '';
+            if (t2El) t2El.value = '';
+            if (notesEl) notesEl.value = '';
+            saveState();
+        }
+
+        function removeMatchResult(resId) {
+            if (!isAdminUnlocked) return;
+            state.matchResults = state.matchResults.filter(r => r.id !== resId);
+            saveState();
+        }
+
+        function renderResultsPublic() {
+            const fullList = document.getElementById('results-list-public');
+            const homeList = document.getElementById('home-recent-results');
+
+            const makeHtml = (items) => {
+                if (!items.length) {
+                    return `<div style="text-align:center; padding: 14px; color: #64748b; font-size: 0.9em;">Nessun risultato ancora registrato.</div>`;
+                }
+                return items.map(r => `
+                    <div class="result-card">
+                        <div class="result-card-top">
+                            <div class="result-matchup">
+                                <span>${r.team1}</span>
+                                <span class="result-score-pill">${r.score}</span>
+                                <span>${r.team2}</span>
+                            </div>
+                            ${r.date ? `<span class="result-date">📅 ${r.date}</span>` : ""}
+                        </div>
+                        ${r.notes ? `<div class="result-notes">⚽ ${r.notes}</div>` : ""}
+                    </div>
+                `).join('');
+            };
+
+            if (fullList) fullList.innerHTML = makeHtml(state.matchResults);
+            if (homeList) homeList.innerHTML = makeHtml(state.matchResults.slice(0, 3));
+        }
+
+        function renderResultsAdmin() {
+            const wrap = document.getElementById('admin-results-list');
+            if (!wrap) return;
+            if (!state.matchResults.length) {
+                wrap.innerHTML = `<p style="font-size:0.86em; color:#64748b; margin:6px 0 0;">Nessun risultato salvato.</p>`;
+                return;
+            }
+            wrap.innerHTML = state.matchResults.map(r => `
+                <div class="video-item">
+                    <span><strong>${r.date ? r.date + " — " : ""}${r.team1}</strong> <span style="color:#15803d;font-weight:900;">${r.score}</span> <strong>${r.team2}</strong>${r.notes ? ` <small>(${r.notes})</small>` : ""}</span>
+                    <button type="button" class="admin-btn danger" onclick="removeMatchResult(${r.id})">Elimina</button>
+                </div>
+            `).join('');
         }
 
         function updateCardPhotoLabel(input) {
@@ -1380,8 +1962,10 @@
         function addPlayerCard() {
             if (!isAdminUnlocked) return;
             const nameEl = document.getElementById('new-card-name');
+            const surnameEl = document.getElementById('new-card-surname');
             const numEl = document.getElementById('new-card-number');
             const roleEl = document.getElementById('new-card-role');
+            const ovrEl = document.getElementById('new-card-ovr');
             const ageEl = document.getElementById('new-card-age');
             const footEl = document.getElementById('new-card-foot');
             const skillEl = document.getElementById('new-card-skill');
@@ -1389,8 +1973,11 @@
             const photoInput = document.getElementById('new-card-photo');
 
             const fullName = (nameEl?.value || "").trim() || "NOME COGNOME";
+            const parts = fullName.split(/\s+/).filter(Boolean);
+            const surname = (surnameEl?.value || "").trim() || (parts.length > 1 ? parts[parts.length - 1] : fullName);
             const number = (numEl?.value || "").trim();
             const role = (roleEl?.value || "").trim() || "Attaccante";
+            const ovr = (ovrEl?.value || "").trim() || "80";
             const age = (ageEl?.value || "").trim();
             const foot = (footEl?.value || "").trim() || "Destro";
             const skill = (skillEl?.value || "").trim();
@@ -1406,18 +1993,23 @@
             state.playerCards.push({
                 id: Date.now(),
                 fullName,
+                surname,
                 number,
                 role,
+                ovr,
                 age,
                 foot,
                 skill,
                 team,
-                photo: photoFileName
+                photo: photoFileName,
+                fifaStats: { pac: 78, sho: 78, pas: 76, dri: 80, def: 60, phy: 74 }
             });
 
             if (nameEl) nameEl.value = '';
+            if (surnameEl) surnameEl.value = '';
             if (numEl) numEl.value = '';
             if (roleEl) roleEl.value = '';
+            if (ovrEl) ovrEl.value = '';
             if (ageEl) ageEl.value = '';
             if (skillEl) skillEl.value = '';
             if (teamEl) teamEl.value = '';
@@ -1433,6 +2025,18 @@
             const card = state.playerCards.find(c => c.id === cardId);
             if (!card) return;
             card[field] = value;
+            try {
+                localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
+                renderPlayerCardsPublic();
+            } catch (e) {}
+        }
+
+        function updateCardFifaStat(cardId, statKey, value) {
+            if (!isAdminUnlocked) return;
+            const card = state.playerCards.find(c => c.id === cardId);
+            if (!card) return;
+            if (!card.fifaStats) card.fifaStats = { pac: 75, sho: 75, pas: 75, dri: 75, def: 75, phy: 75 };
+            card.fifaStats[statKey] = clampStat(value, 75);
             try {
                 localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
                 renderPlayerCardsPublic();
@@ -1472,27 +2076,90 @@
             return "";
         }
 
+        function toggleFifaCardMode(cardId) {
+            const current = Boolean(fifaCardToggleMap.get(cardId));
+            fifaCardToggleMap.set(cardId, !current);
+            renderPlayerCardsPublic();
+        }
+
         function renderPlayerCardsPublic() {
             const grid = document.getElementById('player-profiles-grid');
             if (!grid) return;
 
-            if (!state.playerCards.length) {
-                grid.innerHTML = `<div style="text-align:center; padding: 24px; color:#64748b;">Nessuna scheda giocatore inserita. Aggiungila dal pannello Admin.</div>`;
+            const searchVal = (document.getElementById('profiles-search-input')?.value || "").trim().toLowerCase();
+            const roleFilter = document.getElementById('profiles-role-filter')?.value || "ALL";
+
+            const filtered = state.playerCards.filter(c => {
+                const matchesSearch = !searchVal
+                    || (c.fullName || "").toLowerCase().includes(searchVal)
+                    || (c.surname || "").toLowerCase().includes(searchVal)
+                    || (c.team || "").toLowerCase().includes(searchVal)
+                    || (c.role || "").toLowerCase().includes(searchVal);
+
+                const shortPos = getShortPositionCode(c.role);
+                const matchesRole = roleFilter === "ALL"
+                    || (roleFilter === "PORTIERE" && shortPos === "POR")
+                    || (roleFilter === "DIFENSORE" && shortPos === "DIF")
+                    || (roleFilter === "CENTROCAMPISTA" && shortPos === "CEN")
+                    || (roleFilter === "ATTACCANTE" && shortPos === "ATT");
+
+                return matchesSearch && matchesRole;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding: 24px; color:#64748b;">Nessun giocatore trovato con i filtri selezionati.</div>`;
                 return;
             }
 
-            grid.innerHTML = state.playerCards.map(c => {
+            const logoSrc = resolveImageSrc(state.logoImage);
+            const crestHtml = logoSrc ? `<img src="${logoSrc}" alt="Logo">` : `<span>⚽</span>`;
+
+            grid.innerHTML = filtered.map(c => {
                 const resolvedPhoto = resolveImageSrc(c.photo);
                 const photoHtml = resolvedPhoto
                     ? `<img src="${resolvedPhoto}" alt="${c.fullName}">`
                     : `<span>⚽</span>`;
+                const roleClass = getRoleAccentClass(c.role);
+                const isFifa = Boolean(fifaCardToggleMap.get(c.id));
+
+                if (isFifa) {
+                    const fs = c.fifaStats || { pac: 75, sho: 75, pas: 75, dri: 75, def: 75, phy: 75 };
+                    const posCode = getShortPositionCode(c.role);
+                    const ovrNum = clampStat(c.ovr, 80);
+                    const surnameDisplay = (c.surname || c.fullName || "GIOCATORE").toUpperCase();
+
+                    return `
+                        <div class="player-profile-card fifa-mode ${roleClass}" onclick="toggleFifaCardMode(${c.id})" title="Clicca per tornare alla scheda classica">
+                            <div class="fifa-top-row">
+                                <div class="fifa-rating-box">
+                                    <span class="fifa-ovr-val">${ovrNum}</span>
+                                    <span class="fifa-pos-val">${posCode}</span>
+                                </div>
+                                <div class="fifa-crest-badge">${crestHtml}</div>
+                            </div>
+                            <div class="profile-card-body" style="margin-top: 6px;">
+                                <div class="profile-photo-box">${photoHtml}</div>
+                                <div class="fifa-surname-banner">${surnameDisplay}</div>
+                                <div class="fifa-stats-grid">
+                                    <div class="fifa-stat-item"><span class="fifa-stat-label">VEL</span><span class="fifa-stat-num">${fs.pac}</span></div>
+                                    <div class="fifa-stat-item"><span class="fifa-stat-label">TIR</span><span class="fifa-stat-num">${fs.sho}</span></div>
+                                    <div class="fifa-stat-item"><span class="fifa-stat-label">PAS</span><span class="fifa-stat-num">${fs.pas}</span></div>
+                                    <div class="fifa-stat-item"><span class="fifa-stat-label">DRI</span><span class="fifa-stat-num">${fs.dri}</span></div>
+                                    <div class="fifa-stat-item"><span class="fifa-stat-label">DIF</span><span class="fifa-stat-num">${fs.def}</span></div>
+                                    <div class="fifa-stat-item"><span class="fifa-stat-label">FIS</span><span class="fifa-stat-num">${fs.phy}</span></div>
+                                </div>
+                            </div>
+                            <div class="card-switch-hint">🔄 Clicca per scheda classica</div>
+                        </div>
+                    `;
+                }
+
                 const teamDisplay = c.team
                     ? `<span style="color:#fde047; font-weight:700;">"${c.team}"</span>`
                     : `<span class="profile-meta-underline"></span>`;
-                const roleClass = getRoleAccentClass(c.role);
 
                 return `
-                    <div class="player-profile-card ${roleClass}">
+                    <div class="player-profile-card ${roleClass}" onclick="toggleFifaCardMode(${c.id})" title="Clicca per passare alla Carta FIFA">
                         <div class="profile-card-header">
                             <span class="profile-card-heading">Statistiche Giocatori</span>
                             <span class="profile-season-badge">STAGIONE 2026/27</span>
@@ -1509,6 +2176,7 @@
                                 <div class="profile-meta-line"><strong>Skill:</strong> ${c.skill || "-"}</div>
                             </div>
                         </div>
+                        <div class="card-switch-hint">🔄 Clicca per Carta FIFA</div>
                     </div>
                 `;
             }).join('');
@@ -1525,6 +2193,7 @@
 
             wrap.innerHTML = state.playerCards.map(c => {
                 const resolvedPhoto = resolveImageSrc(c.photo);
+                const fs = c.fifaStats || { pac: 75, sho: 75, pas: 75, dri: 75, def: 75, phy: 75 };
                 return `
                     <div class="admin-profile-editor-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -1541,12 +2210,22 @@
                         </div>
                         <div class="admin-profile-grid">
                             <input type="text" value="${c.fullName}" placeholder="Nome Cognome" onchange="updateCardField(${c.id}, 'fullName', this.value)">
+                            <input type="text" value="${c.surname || ''}" placeholder="Cognome FIFA" onchange="updateCardField(${c.id}, 'surname', this.value)">
                             <input type="text" value="${c.number}" placeholder="Numero" onchange="updateCardField(${c.id}, 'number', this.value)">
                             <input type="text" value="${c.role}" placeholder="Ruolo" onchange="updateCardField(${c.id}, 'role', this.value)">
+                            <input type="number" min="1" max="99" value="${c.ovr || '80'}" placeholder="Overall (OVR)" onchange="updateCardField(${c.id}, 'ovr', this.value)">
                             <input type="text" value="${c.age}" placeholder="Età" onchange="updateCardField(${c.id}, 'age', this.value)">
                             <input type="text" value="${c.foot}" placeholder="Piede preferito" onchange="updateCardField(${c.id}, 'foot', this.value)">
                             <input type="text" value="${c.skill}" placeholder="Skill" onchange="updateCardField(${c.id}, 'skill', this.value)">
-                            <input type="text" value="${c.team}" placeholder="Squadra (opzionale)" onchange="updateCardField(${c.id}, 'team', this.value)">
+                            <input type="text" value="${c.team}" placeholder="Soprannome" onchange="updateCardField(${c.id}, 'team', this.value)">
+                        </div>
+                        <div class="admin-profile-grid" style="margin-top: 6px;">
+                            <input type="number" min="1" max="99" value="${fs.pac}" placeholder="VEL" title="Velocità" onchange="updateCardFifaStat(${c.id}, 'pac', this.value)">
+                            <input type="number" min="1" max="99" value="${fs.sho}" placeholder="TIR" title="Tiro" onchange="updateCardFifaStat(${c.id}, 'sho', this.value)">
+                            <input type="number" min="1" max="99" value="${fs.pas}" placeholder="PAS" title="Passaggi" onchange="updateCardFifaStat(${c.id}, 'pas', this.value)">
+                            <input type="number" min="1" max="99" value="${fs.dri}" placeholder="DRI" title="Dribbling" onchange="updateCardFifaStat(${c.id}, 'dri', this.value)">
+                            <input type="number" min="1" max="99" value="${fs.def}" placeholder="DIF" title="Difesa" onchange="updateCardFifaStat(${c.id}, 'def', this.value)">
+                            <input type="number" min="1" max="99" value="${fs.phy}" placeholder="FIS" title="Fisico" onchange="updateCardFifaStat(${c.id}, 'phy', this.value)">
                         </div>
                     </div>
                 `;
@@ -2033,12 +2712,14 @@
                 document.getElementById('custom-cat-filename-input').value = state.customCategory.fileName || "";
                 document.getElementById('pagelle-video-title-input').value = state.pagelle.videoTitle || "";
                 document.getElementById('pagelle-video-filename-input').value = state.pagelle.fileName || "";
+                applyLiveBannerUI();
                 applyFontUI();
                 applyLogoUI();
                 applyFormationsUI();
                 renderPagelleVideo();
                 renderCustomCategoryVideo();
                 renderPlayerCardsAdmin();
+                renderResultsAdmin();
             } else {
                 errorMsg.classList.remove('hidden');
             }
@@ -2292,6 +2973,7 @@
         function refreshPublicAndTables() {
             normalizeState();
 
+            try { applyLiveBannerUI(); } catch (err) { console.error("Live:", err); }
             try { applyLogoUI(); } catch (err) { console.error("Logo:", err); }
             try { applyFontUI(); } catch (err) { console.error("Font:", err); }
             try { applyBackgroundUI(); } catch (err) { console.error("Sfondo:", err); }
@@ -2299,7 +2981,8 @@
             try { renderPagelleVideo(); } catch (err) { console.error("Pagelle:", err); }
             try { renderCustomCategoryVideo(); } catch (err) { console.error("Categoria video:", err); }
             try { renderPlayerCardsPublic(); } catch (err) { console.error("Schede:", err); }
-            try { if (isAdminUnlocked) renderPlayerCardsAdmin(); } catch (err) { console.error("Schede admin:", err); }
+            try { renderResultsPublic(); } catch (err) { console.error("Risultati:", err); }
+            try { if (isAdminUnlocked) { renderPlayerCardsAdmin(); renderResultsAdmin(); } } catch (err) { console.error("Admin:", err); }
 
             const channelBtn = document.getElementById('channel-btn');
             if (channelBtn) channelBtn.href = state.channelUrl || "https://www.youtube.com";
@@ -2365,12 +3048,19 @@
                 sortedPlayers.forEach((p, idx) => {
                     const pos = idx + 1;
                     const rowClass = pos === 1 ? "rank-row-1" : pos === 2 ? "rank-row-2" : pos === 3 ? "rank-row-3" : "";
-                    const medalOrPos = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : `${pos}°`;
+                    const medalOrPos = pos === 1 ? "🏆" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : `${pos}°`;
+                    const podiumBadge = pos === 1
+                        ? `<span class="podium-tag">1° Trofeo</span>`
+                        : pos === 2
+                            ? `<span class="podium-tag">2° Podio</span>`
+                            : pos === 3
+                                ? `<span class="podium-tag">3° Podio</span>`
+                                : "";
                     rankingBody.innerHTML += `
                         <tr class="${rowClass}">
                             <td class="pos-col"><span class="rank-pos">${medalOrPos}</span></td>
                             <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
-                            <td><strong>${p.name}</strong></td>
+                            <td><strong>${p.name}</strong>${podiumBadge}</td>
                             <td><span class="stat-pill">${p.matches || 0}</span></td>
                             <td><span class="stat-pill stat-pill-goal">${p.goals || 0}</span></td>
                             <td><span class="stat-pill stat-pill-assist">${p.assists || 0}</span></td>

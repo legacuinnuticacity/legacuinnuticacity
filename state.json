@@ -473,15 +473,119 @@
   ],
   "matchResults": [
     {
-      "id": 1796897559810,
-      "date": "23/10/2026",
+      "id": 1796908920780,
+      "date": "04/12/2026",
       "team1": "Squadra Rosa",
-      "score": "9 - 13",
+      "score": "19 - 12",
+      "team2": "Squadra Nera",
+      "rosaRoster": [
+        "MANISCALCO",
+        "NASTESE",
+        "JOSE'",
+        "SMANNO",
+        "KEKKO JR"
+      ],
+      "neraRoster": [
+        "CARDINALE",
+        "RIZZUTO",
+        "CACIOPPO",
+        "BELLI",
+        "LA ROSA"
+      ],
+      "scorersRosa": "MANISCALCO (2), NASTESE, SMANNO (9), KEKKO JR (6)",
+      "scorersNera": "RIZZUTO (4), CACIOPPO, BELLI (2), LA ROSA (5)",
+      "assistsRosa": "MANISCALCO (2), NASTESE, JOSE', SMANNO (3), KEKKO JR",
+      "assistsNera": "CARDINALE (4), RIZZUTO (2), CACIOPPO (3), LA ROSA",
+      "notes": ""
+    },
+    {
+      "id": 1796908737660,
+      "date": "28/11/2026",
+      "team1": "Squadra Rosa",
+      "score": "14 - 17",
+      "team2": "Squadra Nera",
+      "rosaRoster": [
+        "VIRZI'",
+        "BELLI",
+        "SMANNO",
+        "RIZZUTO",
+        "NASTESE"
+      ],
+      "neraRoster": [
+        "CARDINALE",
+        "Ingrassia",
+        "KEKKO JR",
+        "LA ROSA",
+        "JOSE'"
+      ],
+      "scorersRosa": "VIRZI' (2), SMANNO (3), RIZZUTO (4), NASTESE (5)",
+      "scorersNera": "CARDINALE (4), KEKKO JR (6), LA ROSA (5)",
+      "assistsRosa": "VIRZI' (2), SMANNO (3), RIZZUTO (4), NASTESE (2)",
+      "assistsNera": "CARDINALE (4), KEKKO JR (2), LA ROSA (3), JOSE' (2)",
+      "notes": ""
+    },
+    {
+      "id": 1796908511323,
+      "date": "20/11/2026",
+      "team1": "Squadra Rosa",
+      "score": "12 - 12",
+      "team2": "Squadra Nera",
+      "rosaRoster": [
+        "CARDINALE",
+        "NASTESE",
+        "Cerniglia",
+        "Fidanz.Sorella.Nasty",
+        "KEKKO JR"
+      ],
+      "neraRoster": [
+        "RIZZUTO",
+        "SMANNO",
+        "VIRZI'",
+        "Vicè",
+        "CACIOPPO"
+      ],
+      "scorersRosa": "NASTESE (3), Cerniglia (2), Fidanz.Sorella.Nasty (2), KEKKO JR (5)",
+      "scorersNera": "RIZZUTO (7), SMANNO (4), CACIOPPO",
+      "assistsRosa": "CARDINALE (2), NASTESE, Cerniglia (6)",
+      "assistsNera": "SMANNO (4), CACIOPPO",
+      "notes": ""
+    },
+    {
+      "id": 1796908272692,
+      "date": "06/11/2026",
+      "team1": "Squadra Rosa",
+      "score": "19 - 10",
+      "team2": "Squadra Nera",
+      "rosaRoster": [
+        "VIRZI'",
+        "CACIOPPO",
+        "PICCIURRO",
+        "NASTESE",
+        "SMANNO"
+      ],
+      "neraRoster": [
+        "CARDINALE",
+        "BELLI",
+        "LA ROSA",
+        "RIZZUTO",
+        "JOSE'"
+      ],
+      "scorersRosa": "CACIOPPO (2), NASTESE (5), SMANNO (12)",
+      "scorersNera": "CARDINALE, LA ROSA (3), RIZZUTO (4), JOSE' (2)",
+      "assistsRosa": "NASTESE, SMANNO (3)",
+      "assistsNera": "CARDINALE (3), LA ROSA (3), JOSE' (3)",
+      "notes": ""
+    },
+    {
+      "id": 1796908081790,
+      "date": "23/12/2026",
+      "team1": "Squadra Rosa",
+      "score": "9 - 14",
       "team2": "Squadra Nera",
       "rosaRoster": [
         "RIZZUTO",
-        "MANISCALCO",
         "CACIOPPO",
+        "MANISCALCO",
         "BELLI",
         "KEKKO JR"
       ],
@@ -492,8 +596,10 @@
         "JOSE'",
         "SMANNO"
       ],
-      "scorersRosa": "RIZZUTO (4), MANISCALCO (3), CACIOPPO (2)",
-      "scorersNera": "SMANNO (7), VIRZI' (3), JOSE' (2), CARDINALE",
+      "scorersRosa": "RIZZUTO (4), CACIOPPO (2), MANISCALCO (3)",
+      "scorersNera": "CARDINALE, LA ROSA, VIRZI' (3), JOSE' (2), SMANNO (7)",
+      "assistsRosa": "RIZZUTO, CACIOPPO (7), MANISCALCO",
+      "assistsNera": "CARDINALE (2), LA ROSA (5), VIRZI', SMANNO (4)",
       "notes": ""
     }
   ],

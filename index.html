@@ -765,25 +765,44 @@
             color: #0f172a;
             border: 1px solid #cbd5e1;
         }
+        .match-stats-split {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
         .match-scorers-subbox {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 10px;
             padding: 9px 10px;
         }
+        .match-assists-subbox {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 9px 10px;
+        }
         .match-scorers-label {
-            font-size: 0.74em;
+            font-size: 0.72em;
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
             color: #475569;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
+        }
+        .match-assists-label {
+            font-size: 0.72em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #1e40af;
+            margin-bottom: 4px;
         }
         .match-scorers-text {
-            font-size: 0.86em;
+            font-size: 0.84em;
             font-weight: 700;
             color: #0f172a;
-            line-height: 1.4;
+            line-height: 1.38;
         }
         .result-notes {
             margin-top: 10px;
@@ -874,6 +893,15 @@
         .scorer-box-editor {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .assist-box-editor {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
             border-radius: 10px;
             padding: 9px;
             display: flex;
@@ -1150,7 +1178,8 @@
                 gap: 12px;
             }
             .match-builder-grid,
-            .match-teams-grid {
+            .match-teams-grid,
+            .match-stats-split {
                 grid-template-columns: 1fr;
             }
             .match-scoreboard-strip {
@@ -1429,9 +1458,19 @@
                                 <div class="input-group" style="margin-bottom:0;">
                                     <select id="rosa-scorer-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
                                     <input type="number" id="rosa-scorer-goals" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Gol">
-                                    <button type="button" class="admin-btn" onclick="appendScorerToTeam('rosa')">+ Gol</button>
+                                    <button type="button" class="admin-btn" onclick="appendStatToTeam('rosa', 'goal')">+ Gol</button>
                                 </div>
                                 <input type="text" id="new-res-scorers-rosa" placeholder="Es. Cardinale (3), Rizzuto (2), Smanno (2)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
+                            </div>
+
+                            <div class="assist-box-editor">
+                                <strong style="font-size:0.8em; color:#1e40af;">🎯 Assist Squadra Rosa</strong>
+                                <div class="input-group" style="margin-bottom:0;">
+                                    <select id="rosa-assist-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
+                                    <input type="number" id="rosa-assist-count" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Assist">
+                                    <button type="button" class="admin-btn" onclick="appendStatToTeam('rosa', 'assist')">+ Assist</button>
+                                </div>
+                                <input type="text" id="new-res-assists-rosa" placeholder="Es. Cardinale (2), Picciurro (2)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
                             </div>
                         </div>
 
@@ -1456,9 +1495,19 @@
                                 <div class="input-group" style="margin-bottom:0;">
                                     <select id="nera-scorer-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
                                     <input type="number" id="nera-scorer-goals" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Gol">
-                                    <button type="button" class="admin-btn" onclick="appendScorerToTeam('nera')">+ Gol</button>
+                                    <button type="button" class="admin-btn" onclick="appendStatToTeam('nera', 'goal')">+ Gol</button>
                                 </div>
                                 <input type="text" id="new-res-scorers-nera" placeholder="Es. Belli (2), Pecora (2), Virzì (1)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
+                            </div>
+
+                            <div class="assist-box-editor">
+                                <strong style="font-size:0.8em; color:#1e40af;">🎯 Assist Squadra Nera</strong>
+                                <div class="input-group" style="margin-bottom:0;">
+                                    <select id="nera-assist-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
+                                    <input type="number" id="nera-assist-count" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Assist">
+                                    <button type="button" class="admin-btn" onclick="appendStatToTeam('nera', 'assist')">+ Assist</button>
+                                </div>
+                                <input type="text" id="new-res-assists-nera" placeholder="Es. Pecora (2), Belli (1)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
                             </div>
                         </div>
                     </div>
@@ -1878,6 +1927,8 @@
                     neraRoster: Array.isArray(r.neraRoster) ? r.neraRoster : [],
                     scorersRosa: r.scorersRosa || "",
                     scorersNera: r.scorersNera || "",
+                    assistsRosa: r.assistsRosa || "",
+                    assistsNera: r.assistsNera || "",
                     notes: r.notes || ""
                 })),
                 liveAlert: {
@@ -2052,6 +2103,8 @@
                 neraRoster: Array.isArray(r.neraRoster) ? r.neraRoster.filter(Boolean) : [],
                 scorersRosa: typeof r.scorersRosa === 'string' ? r.scorersRosa : "",
                 scorersNera: typeof r.scorersNera === 'string' ? r.scorersNera : "",
+                assistsRosa: typeof r.assistsRosa === 'string' ? r.assistsRosa : "",
+                assistsNera: typeof r.assistsNera === 'string' ? r.assistsNera : "",
                 notes: typeof r.notes === 'string' ? r.notes : ""
             }));
         }
@@ -2164,37 +2217,59 @@
             renderMatchBuilderUI();
         }
 
-        function appendScorerToTeam(teamKey) {
+        function appendStatToTeam(teamKey, statType) {
             if (!isAdminUnlocked) return;
-            const selId = teamKey === 'rosa' ? 'rosa-scorer-select' : 'nera-scorer-select';
-            const goalsId = teamKey === 'rosa' ? 'rosa-scorer-goals' : 'nera-scorer-goals';
-            const inputId = teamKey === 'rosa' ? 'new-res-scorers-rosa' : 'new-res-scorers-nera';
+            const isGoal = statType === 'goal';
+            const selId = isGoal
+                ? (teamKey === 'rosa' ? 'rosa-scorer-select' : 'nera-scorer-select')
+                : (teamKey === 'rosa' ? 'rosa-assist-select' : 'nera-assist-select');
+            const countId = isGoal
+                ? (teamKey === 'rosa' ? 'rosa-scorer-goals' : 'nera-scorer-goals')
+                : (teamKey === 'rosa' ? 'rosa-assist-count' : 'nera-assist-count');
+            const inputId = isGoal
+                ? (teamKey === 'rosa' ? 'new-res-scorers-rosa' : 'new-res-scorers-nera')
+                : (teamKey === 'rosa' ? 'new-res-assists-rosa' : 'new-res-assists-nera');
 
             const sel = document.getElementById(selId);
-            const goalsEl = document.getElementById(goalsId);
+            const countEl = document.getElementById(countId);
             const targetInput = document.getElementById(inputId);
 
             const playerName = (sel?.value || "").trim();
-            const goalsCount = Math.max(1, parseInt(goalsEl?.value || "1", 10) || 1);
+            const countVal = Math.max(1, parseInt(countEl?.value || "1", 10) || 1);
             if (!playerName || !targetInput) return;
 
-            const entry = goalsCount > 1 ? `${playerName} (${goalsCount})` : playerName;
+            const entry = countVal > 1 ? `${playerName} (${countVal})` : playerName;
             const current = targetInput.value.trim();
             targetInput.value = current ? `${current}, ${entry}` : entry;
-            if (goalsEl) goalsEl.value = "1";
+            if (countEl) countEl.value = "1";
         }
 
         function renderMatchBuilderUI() {
             const allParticipants = getAllAvailableParticipants();
             const teams = [
-                { key: 'rosa', listId: 'rosa-selected-roster', pickerId: 'rosa-participants-picker', selectId: 'rosa-scorer-select', arr: draftRosaPlayers },
-                { key: 'nera', listId: 'nera-selected-roster', pickerId: 'nera-participants-picker', selectId: 'nera-scorer-select', arr: draftNeraPlayers }
+                {
+                    key: 'rosa',
+                    listId: 'rosa-selected-roster',
+                    pickerId: 'rosa-participants-picker',
+                    scorerSelectId: 'rosa-scorer-select',
+                    assistSelectId: 'rosa-assist-select',
+                    arr: draftRosaPlayers
+                },
+                {
+                    key: 'nera',
+                    listId: 'nera-selected-roster',
+                    pickerId: 'nera-participants-picker',
+                    scorerSelectId: 'nera-scorer-select',
+                    assistSelectId: 'nera-assist-select',
+                    arr: draftNeraPlayers
+                }
             ];
 
             teams.forEach(t => {
                 const listEl = document.getElementById(t.listId);
                 const pickerEl = document.getElementById(t.pickerId);
-                const selectEl = document.getElementById(t.selectId);
+                const scorerSelectEl = document.getElementById(t.scorerSelectId);
+                const assistSelectEl = document.getElementById(t.assistSelectId);
 
                 if (listEl) {
                     if (!t.arr.length) {
@@ -2224,12 +2299,13 @@
                     }
                 }
 
-                if (selectEl) {
-                    const optionsSource = t.arr.length ? t.arr : allParticipants;
-                    selectEl.innerHTML = optionsSource.length
-                        ? optionsSource.map(name => `<option value="${name.replace(/"/g, '&quot;')}">${name}</option>`).join('')
-                        : `<option value="">-- Giocatore --</option>`;
-                }
+                const optionsSource = t.arr.length ? t.arr : allParticipants;
+                const optionsHtml = optionsSource.length
+                    ? optionsSource.map(name => `<option value="${name.replace(/"/g, '&quot;')}">${name}</option>`).join('')
+                    : `<option value="">-- Giocatore --</option>`;
+
+                if (scorerSelectEl) scorerSelectEl.innerHTML = optionsHtml;
+                if (assistSelectEl) assistSelectEl.innerHTML = optionsHtml;
             });
         }
 
@@ -2239,6 +2315,8 @@
             const scoreEl = document.getElementById('new-res-score');
             const scorersRosaEl = document.getElementById('new-res-scorers-rosa');
             const scorersNeraEl = document.getElementById('new-res-scorers-nera');
+            const assistsRosaEl = document.getElementById('new-res-assists-rosa');
+            const assistsNeraEl = document.getElementById('new-res-assists-nera');
             const notesEl = document.getElementById('new-res-notes');
 
             const score = (scoreEl?.value || "").trim() || "0 - 0";
@@ -2246,9 +2324,11 @@
             const neraRoster = [...draftNeraPlayers];
             const scorersRosa = (scorersRosaEl?.value || "").trim();
             const scorersNera = (scorersNeraEl?.value || "").trim();
+            const assistsRosa = (assistsRosaEl?.value || "").trim();
+            const assistsNera = (assistsNeraEl?.value || "").trim();
             const notes = (notesEl?.value || "").trim();
 
-            if (!rosaRoster.length && !neraRoster.length && !scorersRosa && !scorersNera && !score) {
+            if (!rosaRoster.length && !neraRoster.length && !scorersRosa && !scorersNera && !assistsRosa && !assistsNera && !score) {
                 alert("Inserisci almeno qualche dettaglio della partita.");
                 return;
             }
@@ -2263,6 +2343,8 @@
                 neraRoster,
                 scorersRosa,
                 scorersNera,
+                assistsRosa,
+                assistsNera,
                 notes
             });
 
@@ -2270,6 +2352,8 @@
             if (scoreEl) scoreEl.value = '';
             if (scorersRosaEl) scorersRosaEl.value = '';
             if (scorersNeraEl) scorersNeraEl.value = '';
+            if (assistsRosaEl) assistsRosaEl.value = '';
+            if (assistsNeraEl) assistsNeraEl.value = '';
             if (notesEl) notesEl.value = '';
             draftRosaPlayers = [];
             draftNeraPlayers = [];
@@ -2293,6 +2377,8 @@
 
             const rosaScorersText = r.scorersRosa ? r.scorersRosa : "Nessun marcatore segnato";
             const neraScorersText = r.scorersNera ? r.scorersNera : "Nessun marcatore segnato";
+            const rosaAssistsText = r.assistsRosa ? r.assistsRosa : "Nessun assist segnato";
+            const neraAssistsText = r.assistsNera ? r.assistsNera : "Nessun assist segnato";
 
             return `
                 <div class="match-showcase-card">
@@ -2314,9 +2400,15 @@
                                 <span style="font-size:0.78em; opacity:0.8;">${(r.rosaRoster || []).length} gioc.</span>
                             </div>
                             <div class="match-roster-chips">${rosaChips}</div>
-                            <div class="match-scorers-subbox">
-                                <div class="match-scorers-label">⚽ Marcatori Squadra Rosa</div>
-                                <div class="match-scorers-text">${rosaScorersText}</div>
+                            <div class="match-stats-split">
+                                <div class="match-scorers-subbox">
+                                    <div class="match-scorers-label">⚽ Marcatori</div>
+                                    <div class="match-scorers-text">${rosaScorersText}</div>
+                                </div>
+                                <div class="match-assists-subbox">
+                                    <div class="match-assists-label">🎯 Assist</div>
+                                    <div class="match-scorers-text">${rosaAssistsText}</div>
+                                </div>
                             </div>
                         </div>
 
@@ -2326,9 +2418,15 @@
                                 <span style="font-size:0.78em; opacity:0.8;">${(r.neraRoster || []).length} gioc.</span>
                             </div>
                             <div class="match-roster-chips">${neraChips}</div>
-                            <div class="match-scorers-subbox">
-                                <div class="match-scorers-label">⚽ Marcatori Squadra Nera</div>
-                                <div class="match-scorers-text">${neraScorersText}</div>
+                            <div class="match-stats-split">
+                                <div class="match-scorers-subbox">
+                                    <div class="match-scorers-label">⚽ Marcatori</div>
+                                    <div class="match-scorers-text">${neraScorersText}</div>
+                                </div>
+                                <div class="match-assists-subbox">
+                                    <div class="match-assists-label">🎯 Assist</div>
+                                    <div class="match-scorers-text">${neraAssistsText}</div>
+                                </div>
                             </div>
                         </div>
                     </div>

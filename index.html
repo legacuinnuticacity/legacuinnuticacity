@@ -229,11 +229,9 @@
         .ranking-table td {
             text-align: center;
         }
-        .photo-rank-cell {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+        .pos-col {
+            width: 58px;
+            text-align: center;
         }
 
         .badges-table th,
@@ -248,12 +246,12 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 28px;
-            height: 28px;
+            min-width: 30px;
+            height: 30px;
             padding: 0 6px;
             border-radius: 999px;
             font-weight: 900;
-            font-size: 0.85em;
+            font-size: 0.88em;
             background: #e2e8f0;
             color: #0f172a;
             flex-shrink: 0;
@@ -290,8 +288,7 @@
         .pin-input { font-family: var(--font-family); padding: 10px; font-size: 1.15em; width: 150px; text-align: center; border: 2px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; }
         .error-msg { color: var(--danger); font-size: 0.9em; margin-top: 8px; font-weight: 700; }
 
-        .avatar-col { width: 54px; text-align: center; }
-        .ranking-table .avatar-col { width: auto; min-width: 82px; }
+        .avatar-col { width: 64px; text-align: center; }
         .player-avatar {
             width: 44px;
             height: 44px;
@@ -686,20 +683,16 @@
             th, td {
                 padding: 7px 5px;
             }
+            .pos-col {
+                width: 44px;
+            }
             .rank-pos {
                 min-width: 24px;
                 height: 24px;
                 font-size: 0.78em;
             }
-            .photo-rank-cell {
-                gap: 5px;
-            }
             .avatar-col {
-                width: 42px;
-            }
-            .ranking-table .avatar-col {
-                width: auto;
-                min-width: 68px;
+                width: 48px;
             }
             .player-avatar {
                 width: 34px;
@@ -814,6 +807,7 @@
             <table class="ranking-table">
                 <thead>
                     <tr>
+                        <th class="pos-col">Pos.</th>
                         <th class="avatar-col">Foto</th>
                         <th>Giocatore</th>
                         <th>Partite giocate</th>
@@ -2369,12 +2363,8 @@
                     const medalOrPos = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : `${pos}°`;
                     rankingBody.innerHTML += `
                         <tr class="${rowClass}">
-                            <td class="avatar-col">
-                                <div class="photo-rank-cell">
-                                    <span class="rank-pos">${medalOrPos}</span>
-                                    ${renderAvatar(p.photo, p.name)}
-                                </div>
-                            </td>
+                            <td class="pos-col"><span class="rank-pos">${medalOrPos}</span></td>
+                            <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
                             <td><strong>${p.name}</strong></td>
                             <td><span class="stat-pill">${p.matches || 0}</span></td>
                             <td><span class="stat-pill stat-pill-goal">${p.goals || 0}</span></td>

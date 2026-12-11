@@ -2,1244 +2,580 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lega Cuinnuti Ca City</title>
-    <!-- ICONA SCHEDA BROWSER (FAVICON) E SCHERMATA HOME IPHONE -->
-    <link id="site-favicon" rel="icon" type="image/png" href="./1024x1024.png">
-    <link id="apple-touch-icon" rel="apple-touch-icon" href="./1024x1024.png">
+    <link id="site-favicon" rel="icon" href="">
+    <link id="apple-touch-icon" rel="apple-touch-icon" href="">
     <style>
         :root {
-            --primary: #22c55e;
-            --primary-dark: #15803d;
-            --secondary: #0f172a;
-            --surface: rgba(255, 255, 255, 0.94);
-            --surface-strong: rgba(255, 255, 255, 0.98);
-            --danger: #ef4444;
-            --youtube: #ff0000;
-            --tiktok: #111827;
-            --light: #e2e8f0;
-            --title-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            --title-color: #ffffff;
-            --title-border: #22c55e;
+            --primary: #0f172a;
+            --accent: #16a34a;
+            --accent-hover: #15803d;
+            --bg-overlay: rgba(241, 245, 249, 0.90);
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #cbd5e1;
             --font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             --base-font-size: 16px;
         }
 
         * { box-sizing: border-box; }
 
-        html, body {
-            max-width: 100%;
-            overflow-x: hidden;
-        }
-
         body {
             font-family: var(--font-family);
             font-size: var(--base-font-size);
             margin: 0;
-            padding: 18px;
-            background-color: var(--light);
+            padding: 0;
+            background-color: #0f172a;
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-            background-repeat: no-repeat;
-            color: var(--secondary);
+            color: var(--text);
             min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .top-brand-bar {
-            position: fixed;
-            top: 12px;
-            left: 12px;
-            z-index: 50;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(15, 23, 42, 0.92);
-            backdrop-filter: blur(8px);
-            padding: 6px 13px;
-            border-radius: 12px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+        .page-backdrop {
+            min-height: 100vh;
+            background: var(--bg-overlay);
+            padding-bottom: 50px;
         }
-        .brand-logo-box {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.12);
-            display: flex;
+
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 16px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .header-title-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .top-logo-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.22);
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            font-size: 21px;
+            font-size: 24px;
             flex-shrink: 0;
         }
-        .brand-logo-box img {
+
+        .top-logo-box img {
             width: 100%;
             height: 100%;
             object-fit: contain;
         }
-        .brand-title-text {
-            font-weight: 800;
-            font-size: 0.92em;
-            color: #f8fafc;
-            white-space: nowrap;
-            letter-spacing: 0.02em;
+
+        header h1 {
+            margin: 0;
+            font-size: 1.65em;
+            letter-spacing: 0.5px;
         }
 
-        .main-wrapper {
-            padding-top: 56px;
-            position: relative;
-            z-index: 1;
-            width: 100%;
-        }
-
-        h1, h2, h3 { text-align: center; font-family: var(--font-family); }
-        h1 { font-size: 1.9em; margin: 0; letter-spacing: 0.03em; }
-        h2 { font-size: 1.42em; margin-top: 0; }
-        h3 { font-size: 1.12em; }
-
-        .title-banner-wrapper {
-            text-align: center;
-            margin-bottom: 18px;
+        nav {
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-        .page-title {
-            display: inline-block;
-            background: var(--title-bg);
-            color: var(--title-color);
-            padding: 11px 26px;
-            border-radius: 14px;
-            border-bottom: 4px solid var(--title-border);
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
-            max-width: 100%;
-        }
-        .league-meta-strip {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
             justify-content: center;
-            background: rgba(15, 23, 42, 0.84);
+            gap: 8px;
+            padding: 12px;
+            background: rgba(255,255,255,0.88);
             backdrop-filter: blur(8px);
-            color: #e2e8f0;
-            padding: 5px 14px;
-            border-radius: 999px;
-            font-size: 0.78em;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
         }
-        .league-meta-dot {
+
+        .nav-btn {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 8px;
+            background: #e2e8f0;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 0.88em;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 38px;
+        }
+
+        .nav-btn:hover { background: #cbd5e1; }
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 22px auto;
+            padding: 0 14px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        h2, h3 {
+            margin-top: 0;
             color: var(--primary);
         }
 
-        .nav {
+        .hidden { display: none !important; }
+
+        .channel-banner {
             display: flex;
-            justify-content: center;
-            gap: 8px;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 12px;
             margin-bottom: 18px;
             flex-wrap: wrap;
-            max-width: 1050px;
-            margin-left: auto;
-            margin-right: auto;
-            padding: 6px;
-            border-radius: 14px;
-            background: rgba(15, 23, 42, 0.78);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+            gap: 10px;
         }
-        button, .btn-link, .file-label, select {
-            font-family: var(--font-family);
-            padding: 10px 14px;
-            border: none;
-            border-radius: 8px;
-            background: rgba(30, 41, 59, 0.92);
-            color: #f8fafc;
-            cursor: pointer;
-            font-weight: 700;
+
+        .social-banner-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .channel-btn {
+            background: white;
+            color: #dc2626;
             text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.9em;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 6px;
-            font-size: 0.88em;
-            min-height: 40px;
-            text-align: center;
-            transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
         }
-        select { background: #ffffff; color: var(--secondary); border: 1px solid #cbd5e1; }
-        button:hover, .btn-link:hover, .file-label:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-        }
-        button.active {
-            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-            color: #ffffff;
-            box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
-        }
-        button.danger { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
-        button.success { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
-        button.edit-btn { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); }
-        .btn-youtube {
-            background: linear-gradient(135deg, #ff0000 0%, #c80000 100%);
-            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25);
-        }
-        .btn-tiktok {
-            background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
-            border-bottom: 3px solid #fe2c55;
-            box-shadow: 0 4px 12px rgba(17, 24, 39, 0.25);
-        }
-        .social-links-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 
-        .card {
-            background: var(--surface);
-            backdrop-filter: blur(10px);
-            padding: 18px;
-            border-radius: 14px;
-            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.7);
-            margin-bottom: 20px;
-            max-width: 1050px;
-            margin-left: auto;
-            margin-right: auto;
+        .tiktok-btn {
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.35);
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.9em;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #000;
+            margin-top: 10px;
+        }
+
+        .video-wrapper iframe,
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-top: 8px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .table-responsive {
+            width: 100%;
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
         }
 
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.94em; min-width: 340px; }
-        th, td { padding: 10px 9px; text-align: left; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            min-width: 560px;
+        }
+
+        th, td {
+            padding: 11px 10px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
         th {
-            background: #0f172a;
-            color: #f8fafc;
-            font-size: 0.84em;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            white-space: nowrap;
-        }
-        th:first-child { border-top-left-radius: 8px; }
-        th:last-child { border-top-right-radius: 8px; }
-        tbody tr:hover { background: rgba(241, 245, 249, 0.85); }
-
-        /* ALLINEAMENTO SPECIFICO CLASSIFICA GIOCATORI E CLASSIFICA BADGE */
-        .ranking-table th,
-        .ranking-table td {
-            text-align: center;
-        }
-        .ranking-player-cell {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .pos-col {
-            width: 68px;
-            text-align: center;
-        }
-
-        /* BADGE TREND DI FORMA IN CLASSIFICA */
-        .form-trend-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 2px 9px;
-            border-radius: 999px;
-            font-size: 0.75em;
-            font-weight: 800;
-            line-height: 1.3;
-            white-space: nowrap;
-            border: 1px solid transparent;
-        }
-        .trend-hot {
-            background: rgba(239, 68, 68, 0.14);
-            color: #b91c1c;
-            border-color: rgba(239, 68, 68, 0.35);
-        }
-        .trend-rising {
-            background: rgba(34, 197, 94, 0.15);
-            color: #15803d;
-            border-color: rgba(34, 197, 94, 0.35);
-        }
-        .trend-dip {
-            background: rgba(245, 158, 11, 0.16);
-            color: #b45309;
-            border-color: rgba(245, 158, 11, 0.35);
-        }
-        .trend-cold {
-            background: rgba(14, 165, 233, 0.15);
-            color: #0369a1;
-            border-color: rgba(14, 165, 233, 0.35);
-        }
-        .trend-neutral {
             background: #f1f5f9;
-            color: #475569;
-            border-color: #cbd5e1;
+            font-weight: 800;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            color: #334155;
         }
 
-        .badges-table th,
-        .badges-table td {
-            text-align: center;
-        }
-        .badges-table .badges-row {
-            justify-content: center;
-        }
+        td:nth-child(2), th:nth-child(2) { text-align: left; }
 
-        /* EFFETTO TROFEO / PODIO CLASSIFICA */
+        .pos-col { width: 58px; font-weight: 900; }
         .rank-pos {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 32px;
-            height: 32px;
-            padding: 0 7px;
-            border-radius: 999px;
+            min-width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #f1f5f9;
             font-weight: 900;
-            font-size: 0.9em;
-            background: #e2e8f0;
-            color: #0f172a;
-            flex-shrink: 0;
         }
-        .rank-row-1 {
-            background: linear-gradient(90deg, rgba(250, 204, 21, 0.34) 0%, rgba(254, 240, 138, 0.14) 55%, rgba(255, 255, 255, 0) 100%);
-            box-shadow: inset 4px 0 0 #eab308, 0 0 16px rgba(234, 179, 8, 0.25);
-        }
-        .rank-row-1 .rank-pos {
-            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
-            color: #422006;
-            box-shadow: 0 0 12px rgba(245, 158, 11, 0.75);
-        }
-        .rank-row-2 {
-            background: linear-gradient(90deg, rgba(148, 163, 184, 0.32) 0%, rgba(226, 232, 240, 0.14) 55%, rgba(255, 255, 255, 0) 100%);
-            box-shadow: inset 4px 0 0 #94a3b8, 0 0 12px rgba(148, 163, 184, 0.22);
-        }
-        .rank-row-2 .rank-pos {
-            background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 100%);
-            color: #0f172a;
-            box-shadow: 0 0 10px rgba(148, 163, 184, 0.6);
-        }
-        .rank-row-3 {
-            background: linear-gradient(90deg, rgba(217, 119, 6, 0.28) 0%, rgba(253, 186, 116, 0.12) 55%, rgba(255, 255, 255, 0) 100%);
-            box-shadow: inset 4px 0 0 #d97706, 0 0 12px rgba(217, 119, 6, 0.2);
-        }
-        .rank-row-3 .rank-pos {
-            background: linear-gradient(135deg, #fdba74 0%, #c2410c 100%);
-            color: #ffffff;
-            box-shadow: 0 0 10px rgba(194, 65, 12, 0.55);
-        }
+        .rank-row-1 { background: rgba(250, 204, 21, 0.14); }
+        .rank-row-1 .rank-pos { background: #fef08a; color: #854d0e; }
+        .rank-row-2 { background: rgba(148, 163, 184, 0.12); }
+        .rank-row-2 .rank-pos { background: #e2e8f0; color: #334155; }
+        .rank-row-3 { background: rgba(251, 146, 60, 0.12); }
+        .rank-row-3 .rank-pos { background: #fed7aa; color: #9a3412; }
 
         .stat-pill {
             display: inline-block;
-            padding: 3px 9px;
+            padding: 4px 10px;
             border-radius: 999px;
-            font-weight: 800;
-            font-size: 0.92em;
             background: #f1f5f9;
-            color: #0f172a;
+            font-weight: 800;
+            font-size: 0.9em;
         }
-        .stat-pill-goal {
-            background: rgba(34, 197, 94, 0.16);
-            color: #15803d;
-        }
-        .stat-pill-assist {
-            background: rgba(59, 130, 246, 0.14);
-            color: #1d4ed8;
-        }
+        .stat-pill-goal { background: #dcfce7; color: #166534; }
+        .stat-pill-assist { background: #e0f2fe; color: #075985; }
 
-        .admin-controls { display: flex; align-items: center; gap: 5px; }
-        .admin-btn { padding: 5px 9px; font-size: 0.85em; min-height: 34px; }
-        .hidden { display: none !important; }
-        .pin-box { max-width: 320px; margin: 16px auto; text-align: center; }
-        .pin-input { font-family: var(--font-family); padding: 10px; font-size: 1.15em; width: 150px; text-align: center; border: 2px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; }
-        .error-msg { color: var(--danger); font-size: 0.9em; margin-top: 8px; font-weight: 700; }
-
-        .avatar-col { width: 64px; text-align: center; }
+        .avatar-col { width: 64px; text-align: center !important; }
         .player-avatar {
             width: 44px;
             height: 44px;
             border-radius: 50%;
             object-fit: cover;
             object-position: top center;
-            border: 2px solid var(--primary);
+            border: 2px solid var(--border);
             background: #e2e8f0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 19px;
-            color: #475569;
-            overflow: hidden;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
-            flex-shrink: 0;
-        }
-        .avatar-edit-wrapper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .photo-upload-btn { font-size: 0.75em; padding: 5px 8px; background: #334155; color: white; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 32px; }
-
-        /* FILTRO & RICERCA PARTECIPANTI */
-        .profiles-toolbar {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            margin-top: 10px;
-            margin-bottom: 12px;
-        }
-        .profiles-search-input {
-            flex: 1 1 220px;
-            max-width: 340px;
-            padding: 9px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-family: var(--font-family);
-            font-size: 0.92em;
-            min-height: 40px;
-            background: #ffffff;
-            color: var(--secondary);
-        }
-
-        /* PARTECIPANTI */
-        .profiles-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-            margin-top: 12px;
-        }
-        .player-profile-card {
-            background: linear-gradient(155deg, #1e293b 0%, #0f172a 65%, #090d16 100%);
-            color: #ffffff;
-            border-radius: 18px;
-            padding: 15px 16px 16px;
-            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.28);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-top: 4px solid #22c55e;
-            text-align: center;
-            cursor: pointer;
-            user-select: none;
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
-        }
-        .player-profile-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.36);
-        }
-        .player-profile-card.role-att { border-top-color: #f97316; }
-        .player-profile-card.role-cen { border-top-color: #38bdf8; }
-        .player-profile-card.role-dif { border-top-color: #22c55e; }
-        .player-profile-card.role-por { border-top-color: #facc15; }
-
-        .profile-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-        }
-        .profile-card-heading {
-            font-size: 0.78em;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #94a3b8;
-        }
-        .profile-season-badge {
-            background: rgba(34, 197, 94, 0.18);
-            color: #4ade80;
-            border: 1px solid rgba(74, 222, 128, 0.3);
-            font-size: 0.66em;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            padding: 4px 10px;
-            border-radius: 999px;
-            text-transform: uppercase;
-        }
-        .profile-card-body {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            align-items: center;
-            text-align: center;
-        }
-        .profile-photo-box {
-            width: 100%;
-            height: 215px;
-            border-radius: 14px;
-            background: linear-gradient(180deg, #1d4ed8 0%, #15803d 100%);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-size: 42px;
-            box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25);
-        }
-        .profile-photo-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-            display: block;
-        }
-        .profile-details-col {
-            flex: 1;
-            width: 100%;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-        }
-        .profile-name-title {
-            font-size: 1.15em;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            color: #ffffff;
-            line-height: 1.15;
-            word-break: break-word;
-        }
-        .profile-jersey-number {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            align-self: center;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 8px;
-            padding: 2px 10px;
-            font-size: 1.05em;
-            font-weight: 900;
-            color: #f8fafc;
-            line-height: 1.25;
-            margin: 2px 0 4px;
-        }
-        .profile-meta-line {
-            font-size: 0.86em;
-            color: #cbd5e1;
-            line-height: 1.4;
-            word-break: break-word;
-        }
-        .profile-meta-line strong {
-            color: #f8fafc;
-            font-weight: 700;
-        }
-        .profile-meta-underline {
-            display: inline-block;
-            min-width: 64px;
-            border-bottom: 1px solid #64748b;
-            padding: 0 4px;
-            color: #e2e8f0;
-        }
-        .card-actions-bar {
-            display: flex;
-            gap: 6px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 10px;
-        }
-        .card-action-mini-btn {
-            min-height: 30px;
-            padding: 4px 9px;
-            font-size: 0.74em;
-            border-radius: 7px;
-            background: rgba(255, 255, 255, 0.12);
-            color: #f8fafc;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-        }
-        .card-action-mini-btn:hover {
-            background: rgba(34, 197, 94, 0.28);
-            border-color: #4ade80;
-        }
-
-        /* MODALE DETTAGLIO GIOCATORE */
-        .player-detail-modal-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 200;
-            background: rgba(2, 6, 23, 0.78);
-            backdrop-filter: blur(6px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 14px;
-        }
-        .player-detail-modal {
-            width: 100%;
-            max-width: 560px;
-            max-height: 90vh;
-            overflow-y: auto;
-            background: linear-gradient(160deg, #1e293b 0%, #0f172a 70%, #090d16 100%);
-            color: #ffffff;
-            border-radius: 20px;
-            padding: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
-        }
-        .detail-top-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-        .detail-hero-row {
-            display: flex;
-            gap: 14px;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-bottom: 14px;
-        }
-        .detail-avatar-box {
-            width: 108px;
-            height: 132px;
-            border-radius: 14px;
-            overflow: hidden;
-            background: linear-gradient(180deg, #1d4ed8 0%, #15803d 100%);
-            border: 2px solid rgba(250, 204, 21, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 34px;
-            flex-shrink: 0;
-        }
-        .detail-avatar-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-        }
-        .detail-kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-        .detail-kpi-card {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 12px;
-            padding: 9px 6px;
-            text-align: center;
-        }
-        .detail-kpi-val {
-            font-size: 1.15em;
-            font-weight: 900;
-            color: #fde047;
-        }
-        .detail-kpi-lbl {
-            font-size: 0.72em;
-            color: #cbd5e1;
-            text-transform: uppercase;
-            font-weight: 700;
-            margin-top: 2px;
-        }
-        .detail-attrs-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-            margin-bottom: 14px;
-            font-size: 0.86em;
-        }
-        .detail-attr-item {
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 10px;
-            padding: 8px 10px;
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .detail-badges-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 8px;
-        }
-        .detail-badge-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(250, 204, 21, 0.16);
-            color: #fef08a;
-            border: 1px solid rgba(250, 204, 21, 0.4);
-            padding: 5px 10px;
-            border-radius: 999px;
-            font-size: 0.82em;
-            font-weight: 800;
-        }
-        .detail-badge-chip img {
-            width: 22px;
-            height: 22px;
-            border-radius: 5px;
-            object-fit: contain;
-            background: #ffffff;
-        }
-
-        /* CARTA FIFA AL CLICK */
-        .player-profile-card.fifa-mode {
-            background: linear-gradient(160deg, #422006 0%, #1e1b4b 52%, #090d16 100%);
-            border: 2px solid #facc15;
-            border-top: 5px solid #fde047;
-            box-shadow: 0 14px 30px rgba(234, 179, 8, 0.25);
-        }
-        .fifa-top-row {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 0 4px;
-        }
-        .fifa-rating-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            line-height: 1;
-            background: rgba(250, 204, 21, 0.14);
-            border: 1px solid rgba(250, 204, 21, 0.45);
-            border-radius: 10px;
-            padding: 6px 9px;
-        }
-        .fifa-ovr-val {
-            font-size: 1.35em;
-            font-weight: 900;
-            color: #fde047;
-        }
-        .fifa-pos-val {
-            font-size: 0.76em;
-            font-weight: 900;
-            color: #ffffff;
-            text-transform: uppercase;
-            margin-top: 2px;
-        }
-        .fifa-crest-badge {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(253, 224, 71, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
             font-size: 20px;
         }
-        .fifa-crest-badge img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-        .fifa-surname-banner {
-            width: 100%;
-            margin-top: 6px;
-            padding: 5px 8px;
-            border-radius: 8px;
-            background: rgba(250, 204, 21, 0.16);
-            border-top: 1px solid rgba(253, 224, 71, 0.45);
-            border-bottom: 1px solid rgba(253, 224, 71, 0.45);
-            font-size: 1.05em;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #fef08a;
-        }
-        .fifa-stats-grid {
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 6px 10px;
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px solid rgba(255, 255, 255, 0.16);
-            font-size: 0.84em;
-        }
-        .fifa-stat-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(15, 23, 42, 0.65);
-            padding: 5px 8px;
-            border-radius: 7px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .fifa-stat-label {
-            color: #cbd5e1;
-            font-weight: 800;
-            font-size: 0.85em;
-        }
-        .fifa-stat-num {
-            color: #fde047;
-            font-weight: 900;
-            font-size: 0.96em;
-        }
 
-        /* STORICO RISULTATI RESTYLING */
-        .results-list {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            margin-top: 10px;
-        }
-        .match-showcase-card {
-            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            border: 1px solid #cbd5e1;
-            border-radius: 16px;
-            padding: 15px 16px;
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-        }
-        .match-card-top-bar {
-            display: flex;
-            justify-content: center;
+        .ranking-player-cell {
+            display: inline-flex;
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 12px;
         }
-        .result-matchday-badge {
-            font-size: 0.78em;
-            font-weight: 900;
-            color: #ffffff;
-            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-            padding: 4px 12px;
+
+        .form-trend-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
             border-radius: 999px;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25);
-        }
-        .result-date {
-            font-size: 0.78em;
+            font-size: 0.74em;
             font-weight: 800;
-            color: #334155;
-            background: #e2e8f0;
-            padding: 4px 12px;
-            border-radius: 999px;
-            letter-spacing: 0.03em;
+            border: 1px solid transparent;
         }
-        .match-scoreboard-strip {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #ffffff;
-            padding: 12px 14px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-        }
-        .scoreboard-team-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 900;
-            font-size: 0.98em;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-        }
-        .scoreboard-team-rosa {
-            justify-content: flex-start;
-            text-align: left;
-            color: #f9a8d4;
-        }
-        .scoreboard-team-nera {
-            justify-content: flex-end;
-            text-align: right;
-            color: #f1f5f9;
-        }
-        .match-team-logo-badge {
-            width: 28px;
-            height: 28px;
-            border-radius: 7px;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            font-size: 14px;
-            flex-shrink: 0;
-        }
-        .match-team-logo-badge img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-        .team-tag-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            display: inline-block;
-            flex-shrink: 0;
-        }
-        .team-tag-dot.rosa {
-            background: #ec4899;
-            box-shadow: 0 0 6px rgba(236, 72, 153, 0.7);
-        }
-        .team-tag-dot.nera {
-            background: #050811;
-            border: 1px solid #020617;
-            box-shadow: 0 0 6px rgba(5, 8, 17, 0.65);
-        }
-        .result-score-pill {
-            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-            color: #ffffff;
-            padding: 5px 14px;
-            border-radius: 10px;
-            font-size: 1.08em;
-            font-weight: 900;
-            letter-spacing: 0.06em;
-            white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
-        }
-        .match-teams-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-        .match-team-panel {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .match-team-panel.rosa {
-            border-top: 4px solid #ec4899;
-            background: linear-gradient(180deg, rgba(252, 231, 243, 0.35) 0%, #ffffff 35%);
-        }
-        .match-team-panel.nera {
-            border-top: 4px solid #334155;
-            background: linear-gradient(180deg, rgba(241, 245, 249, 0.65) 0%, #ffffff 35%);
-        }
-        .match-team-panel-title {
-            font-weight: 900;
-            font-size: 0.92em;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-        }
-        .match-team-title-left {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-        }
-        .match-roster-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-        .roster-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 4px 9px;
-            border-radius: 999px;
-            font-size: 0.8em;
-            font-weight: 800;
-            background: #f1f5f9;
-            color: #0f172a;
-            border: 1px solid #e2e8f0;
-        }
-        .match-stats-split {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-        }
-        .match-scorers-subbox {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 9px 10px;
-        }
-        .match-assists-subbox {
-            background: #eff6ff;
-            border: 1px solid #dbeafe;
-            border-radius: 10px;
-            padding: 9px 10px;
-        }
-        .match-scorers-label {
-            font-size: 0.72em;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: #475569;
-            margin-bottom: 4px;
-        }
-        .match-assists-label {
-            font-size: 0.72em;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: #1e40af;
-            margin-bottom: 4px;
-        }
-        .match-scorers-text {
-            font-size: 0.84em;
-            font-weight: 700;
-            color: #0f172a;
-            line-height: 1.38;
-        }
-        .result-notes {
-            margin-top: 10px;
-            font-size: 0.84em;
-            color: #475569;
-            background: #f1f5f9;
-            padding: 8px 11px;
-            border-radius: 8px;
-        }
+        .trend-hot { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+        .trend-rising { background: #dcfce7; color: #166534; border-color: #86efac; }
+        .trend-dip { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+        .trend-cold { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+        .trend-neutral { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
 
-        /* MODIFICA INLINE RISULTATO ESISTENTE (SOLO ADMIN) */
-        .match-inline-editor {
-            margin-top: 12px;
-            padding: 14px;
-            border-radius: 12px;
-            background: #f1f5f9;
-            border: 2px solid #2563eb;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .match-inline-editor-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-        }
-        .match-inline-editor input {
-            width: 100%;
-            padding: 8px 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-family: var(--font-family);
-            font-size: 0.88em;
-            background: #ffffff;
-            color: var(--secondary);
-            min-height: 38px;
-        }
-        .match-inline-editor label {
-            display: block;
-            font-size: 0.75em;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: #334155;
-            margin-bottom: 3px;
-        }
-
-        /* EDITOR RISULTATI ADMIN */
-        .match-builder-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            margin-top: 10px;
-        }
-        .team-builder-box {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .team-builder-box.rosa {
-            border-top: 4px solid #ec4899;
-        }
-        .team-builder-box.nera {
-            border-top: 4px solid #334155;
-        }
-        .builder-selected-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            min-height: 34px;
-            padding: 8px;
-            background: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            border-radius: 8px;
-        }
-        .removable-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: #0f172a;
-            color: #ffffff;
-            font-size: 0.78em;
-            font-weight: 700;
-            padding: 4px 8px;
-            border-radius: 999px;
-        }
-        .removable-chip button {
-            background: #ef4444;
-            color: #ffffff;
-            border-radius: 50%;
-            width: 18px;
-            height: 18px;
-            min-height: 18px;
-            padding: 0;
-            font-size: 0.75em;
-            line-height: 1;
-        }
-        .participants-quick-picker {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            max-height: 120px;
-            overflow-y: auto;
-            padding: 6px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-        }
-        .picker-pill-btn {
-            padding: 4px 8px;
-            min-height: 28px;
-            font-size: 0.76em;
-            border-radius: 6px;
-            background: #e2e8f0;
-            color: #0f172a;
-        }
-        .picker-pill-btn.is-picked {
-            background: #22c55e;
-            color: #ffffff;
-        }
-        .scorer-box-editor {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 9px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .assist-box-editor {
-            background: #eff6ff;
-            border: 1px solid #dbeafe;
-            border-radius: 10px;
-            padding: 9px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .admin-profile-editor-card {
-            background: #ffffff;
-            border: 1px solid #dbe2e8;
-            border-radius: 10px;
-            padding: 12px;
-            margin-top: 12px;
-        }
-        .admin-profile-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-            gap: 8px;
-            margin-top: 8px;
-        }
-        .admin-profile-grid input, .admin-profile-grid select, .admin-profile-grid textarea {
-            width: 100%;
-            padding: 8px 9px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-family: var(--font-family);
-            font-size: 0.9em;
-            min-height: 38px;
-        }
-        .admin-profile-grid textarea {
-            min-height: 54px;
-            resize: vertical;
-        }
-
-        .badge-config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 10px; }
-        .badge-config-card { background: white; border: 1px solid #dcdcdc; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
-        .badge-config-card input[type="text"] { font-family: var(--font-family); width: 100%; padding: 6px 7px; border: 1px solid #ccc; border-radius: 5px; font-size: 0.85em; text-align: center; font-weight: bold; }
-
-        .badges-row { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; padding: 4px 2px 6px; -webkit-overflow-scrolling: touch; }
-        .badge-slot-box {
-            min-width: 76px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 7px 6px;
-            text-align: center;
+        .avatar-edit-wrapper {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 4px;
-            flex-shrink: 0;
-            opacity: 0.72;
-            transition: transform 0.14s ease, box-shadow 0.14s ease;
         }
+
+        .photo-upload-btn {
+            background: #334155;
+            color: #fff;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 0.74em;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .badges-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge-slot-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 6px 8px;
+            min-width: 72px;
+        }
+
         .badge-slot-box.badge-earned {
-            opacity: 1;
-            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
-            border-color: #f59e0b;
-            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.24);
+            background: #fefce8;
+            border-color: #eab308;
         }
+
         .badge-img-box {
-            width: 44px;
-            height: 44px;
+            width: 34px;
+            height: 34px;
             border-radius: 8px;
-            background: #ffffff;
-            border: 1px solid #fde68a;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            font-size: 21px;
-        }
-        .badge-img-box img { width: 100%; height: 100%; object-fit: contain; }
-        .badge-slot-label { font-size: 0.68em; font-weight: 800; color: #78350f; white-space: nowrap; max-width: 70px; overflow: hidden; text-overflow: ellipsis; }
-        .badge-counter-val { font-size: 0.96em; font-weight: 900; color: var(--secondary); }
-        .badge-admin-steps { display: flex; gap: 4px; }
-        .badge-step-btn { padding: 3px 8px; font-size: 0.85em; border-radius: 5px; min-height: 30px; }
-
-        .section-outer-box {
-            background: rgba(248, 250, 252, 0.9);
+            font-size: 20px;
+            background: #fff;
             border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px;
+        }
+
+        .badge-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge-slot-label {
+            font-size: 0.7em;
+            font-weight: 700;
+            color: #334155;
+            margin-top: 3px;
+            max-width: 76px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .badge-counter-val {
+            font-size: 0.88em;
+            font-weight: 800;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .badge-admin-steps {
+            display: flex;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .badge-step-btn {
+            width: 24px;
+            height: 24px;
+            border: none;
+            border-radius: 5px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 0.85em;
+        }
+
+        .badge-config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .badge-config-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-config-card input[type="text"] {
+            width: 100%;
+            text-align: center;
+            font-size: 0.82em;
+            padding: 6px;
+            min-height: 34px;
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .admin-btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            background: var(--primary);
+            color: white;
+            font-size: 0.84em;
+            min-height: 34px;
+        }
+
+        .admin-btn.success { background: var(--accent); }
+        .admin-btn.danger { background: #dc2626; }
+        .admin-btn.edit-btn { background: #2563eb; }
+        .admin-btn.secondary { background: #475569; }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="password"],
+        select,
+        textarea {
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.92em;
+            font-family: inherit;
+            background: #fff;
+            color: var(--text);
+            min-height: 40px;
+        }
+
+        .file-label {
+            background: #475569;
+            color: white;
+            padding: 9px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.88em;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 40px;
+        }
+
+        button[type="submit"], .primary-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9em;
+            min-height: 40px;
+        }
+
+        button[type="submit"]:hover, .primary-btn:hover { background: var(--accent-hover); }
+
+        .admin-box-section {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 2px dashed var(--border);
+        }
+
+        .bg-preview-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 8px;
+        }
+
+        .bg-thumb {
+            width: 76px;
+            height: 48px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            object-fit: cover;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72em;
+            color: #475569;
+            overflow: hidden;
+        }
+
+        .formations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
             margin-top: 12px;
         }
-        .formations-two-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 14px;
-        }
-        .media-sub-box {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+
+        .formation-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
             border-radius: 12px;
             padding: 14px;
             display: flex;
             flex-direction: column;
-            align-items: center;
             gap: 10px;
+        }
+
+        .formation-title {
+            margin: 0;
+            font-size: 1.05em;
+            color: var(--primary);
             text-align: center;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
         }
-        .team-rosa-box {
-            border-top: 4px solid #ec4899;
-            background: linear-gradient(180deg, rgba(252, 231, 243, 0.45) 0%, #ffffff 35%);
-        }
-        .team-nera-box {
-            border-top: 4px solid #334155;
-            background: linear-gradient(180deg, rgba(241, 245, 249, 0.7) 0%, #ffffff 35%);
-        }
-        .formation-photo-frame {
+
+        .formation-photo-box {
             width: 100%;
-            min-height: 190px;
-            max-height: 380px;
+            min-height: 210px;
             border-radius: 10px;
-            background: #f1f5f9;
-            border: 1px dashed #cbd5e1;
+            border: 1px solid var(--border);
+            background: #e2e8f0;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1247,692 +583,1491 @@
             color: #64748b;
             font-size: 0.9em;
         }
-        .formation-photo-frame img {
+
+        .formation-photo-box img {
             width: 100%;
-            height: 100%;
-            max-height: 380px;
-            object-fit: contain;
+            height: auto;
             display: block;
         }
-        .pagelle-single-box {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-top: 4px solid #eab308;
-            border-radius: 12px;
+
+        .admin-formation-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .admin-formation-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .profiles-filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 14px;
+            background: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .player-profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .player-profile-card {
+            background: linear-gradient(155deg, #0b1936 0%, #102a5c 58%, #0a162e 100%);
+            color: #ffffff;
+            border-radius: 16px;
             padding: 14px;
+            box-shadow: 0 10px 22px rgba(11, 25, 54, 0.24);
+            border: 2px solid #facc15;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .player-profile-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 26px rgba(11, 25, 54, 0.34);
+        }
+
+        .player-profile-card.role-por { border-color: #f59e0b; }
+        .player-profile-card.role-dif { border-color: #38bdf8; }
+        .player-profile-card.role-cen { border-color: #4ade80; }
+        .player-profile-card.role-att { border-color: #f87171; }
+
+        .profile-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+            padding-bottom: 8px;
+        }
+
+        .profile-card-heading {
+            font-size: 0.92em;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            color: #ffffff;
+        }
+
+        .profile-season-badge {
+            background: #facc15;
+            color: #0f172a;
+            font-size: 0.68em;
+            font-weight: 900;
+            padding: 3px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .profile-card-body {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .profile-photo-box {
+            width: 96px;
+            height: 122px;
+            border-radius: 10px;
+            border: 2px solid #facc15;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 34px;
+        }
+
+        .profile-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .profile-details-col {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .profile-name-title {
+            font-size: 1.02em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .profile-jersey-number {
+            font-size: 1.22em;
+            font-weight: 900;
+            color: #facc15;
+            line-height: 1.15;
+            margin: 1px 0 3px 0;
+        }
+
+        .profile-meta-line {
+            font-size: 0.78em;
+            line-height: 1.32;
+            color: #e2e8f0;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .profile-meta-line strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .profile-meta-underline {
+            display: inline-block;
+            min-width: 66px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+            height: 0.9em;
+        }
+
+        .player-profile-card.fifa-mode {
+            background: linear-gradient(155deg, #1e1b4b 0%, #312e81 45%, #0f172a 100%);
+            border: 2px solid #fbbf24;
+            box-shadow: 0 12px 24px rgba(30, 27, 75, 0.34);
+        }
+
+        .player-profile-card.fifa-mode.holo-star {
+            background: linear-gradient(145deg, #2a1803 0%, #6b4407 34%, #1e1b4b 72%, #090d16 100%);
+            border: 2px solid #fde047;
+            box-shadow: 0 0 22px rgba(250, 204, 21, 0.45), 0 12px 26px rgba(15, 23, 42, 0.42);
+        }
+
+        .player-profile-card.fifa-mode.holo-star::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle at var(--holo-x, 50%) var(--holo-y, 50%),
+                rgba(255, 255, 255, 0.42) 0%,
+                rgba(250, 204, 21, 0.24) 24%,
+                rgba(56, 189, 248, 0.16) 44%,
+                rgba(244, 114, 182, 0.14) 60%,
+                transparent 76%
+            );
+            mix-blend-mode: screen;
+            pointer-events: none;
+            z-index: 2;
+            transition: background 0.08s ease-out;
+        }
+
+        .player-profile-card.fifa-mode > * {
+            position: relative;
+            z-index: 3;
+        }
+
+        .holo-pill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            background: linear-gradient(90deg, #fde047, #f59e0b);
+            color: #0f172a;
+            font-size: 0.64em;
+            font-weight: 900;
+            padding: 2px 7px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+        }
+
+        .fifa-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+            padding-bottom: 8px;
+        }
+
+        .fifa-rating-box {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .fifa-ovr-val {
+            font-size: 1.55em;
+            font-weight: 900;
+            color: #fde047;
+            line-height: 1;
+        }
+
+        .fifa-pos-val {
+            font-size: 0.82em;
+            font-weight: 900;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.14);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        .fifa-crest-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 15px;
+        }
+
+        .fifa-crest-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .fifa-surname-banner {
+            text-align: center;
+            font-weight: 900;
+            font-size: 1.02em;
+            letter-spacing: 0.8px;
+            color: #fde047;
+            text-transform: uppercase;
+            margin-top: 6px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .fifa-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .fifa-stat-item {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            padding: 5px 6px;
             text-align: center;
         }
 
-        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; background: #000; margin-top: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
-        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-        .local-video-player { width: 100%; max-height: 460px; border-radius: 10px; background: #000; margin-top: 10px; display: block; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); }
-        .video-list { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
-        .video-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; }
-        .input-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
-        .input-group input[type="text"], .input-group input[type="url"], .input-group input[type="number"] {
-            font-family: var(--font-family);
+        .fifa-stat-num {
+            display: block;
+            font-weight: 900;
             font-size: 0.95em;
-            padding: 9px 10px;
-            flex: 1 1 160px;
-            min-width: 0;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            min-height: 40px;
-        }
-        .admin-box { margin: 16px 0; padding: 14px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        .bg-preview-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .bg-thumb { width: 88px; height: 50px; border-radius: 8px; border: 1px solid #cbd5e1; background: #e2e8f0; object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 0.75em; color: #475569; overflow: hidden; flex-shrink: 0; }
-        .font-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-        .font-size-group { display: flex; align-items: center; gap: 8px; }
-        .sync-feedback { font-size: 0.85em; font-weight: bold; color: var(--primary-dark); }
-        .json-box {
-            margin-top: 12px;
-            padding: 12px;
-            background: #eef2f7;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-        }
-        .json-textarea {
-            width: 100%;
-            min-height: 170px;
-            font-family: "Courier New", Courier, monospace;
-            font-size: 0.8em;
-            padding: 10px;
-            border: 1px solid #94a3b8;
-            border-radius: 6px;
-            background: #ffffff;
-            color: #0f172a;
-            resize: vertical;
+            color: #ffffff;
         }
 
-        /* OTTIMIZZAZIONE SPECIFICA PER SMARTPHONE / CELLULARE */
+        .fifa-stat-label {
+            display: block;
+            font-size: 0.66em;
+            font-weight: 800;
+            color: #cbd5e1;
+            letter-spacing: 0.4px;
+        }
+
+        .card-actions-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .card-action-mini-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 7px;
+            padding: 5px 8px;
+            font-size: 0.74em;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .card-action-mini-btn:hover {
+            background: rgba(250, 204, 21, 0.25);
+            border-color: #facc15;
+            color: #fde047;
+        }
+
+        .player-detail-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .player-detail-modal {
+            background: linear-gradient(155deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            border: 2px solid #facc15;
+            border-radius: 18px;
+            max-width: 620px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        .detail-top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        .detail-hero-row {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .detail-avatar-box {
+            width: 92px;
+            height: 112px;
+            border-radius: 12px;
+            border: 2px solid #facc15;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            flex-shrink: 0;
+        }
+
+        .detail-avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        .detail-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .detail-kpi-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 9px 6px;
+            text-align: center;
+        }
+
+        .detail-kpi-val {
+            font-size: 1.2em;
+            font-weight: 900;
+            color: #fde047;
+        }
+
+        .detail-kpi-lbl {
+            font-size: 0.72em;
+            color: #cbd5e1;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .detail-attrs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin-bottom: 14px;
+            font-size: 0.85em;
+        }
+
+        .detail-attr-item {
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .detail-badges-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .detail-badge-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(250, 204, 21, 0.16);
+            border: 1px solid rgba(250, 204, 21, 0.5);
+            color: #fde047;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.8em;
+            font-weight: 800;
+        }
+
+        .detail-badge-chip img {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .admin-profile-editor-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        .admin-profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .match-showcase-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-top: 12px;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .match-card-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .result-matchday-badge {
+            background: #dcfce7;
+            color: #166534;
+            font-weight: 800;
+            font-size: 0.8em;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .result-date {
+            font-size: 0.8em;
+            color: #475569;
+            font-weight: 700;
+            background: #f1f5f9;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .match-scoreboard-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            flex-wrap: wrap;
+        }
+
+        .scoreboard-team-label {
+            font-weight: 900;
+            font-size: 1em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scoreboard-team-rosa { color: #9d174d; }
+        .scoreboard-team-nera { color: #0f172a; }
+
+        .match-team-logo-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .match-team-logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .match-team-title-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .result-score-pill {
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 1.08em;
+            padding: 5px 14px;
+            border-radius: 999px;
+            letter-spacing: 0.6px;
+        }
+
+        .match-teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .match-team-panel {
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .match-team-panel.rosa {
+            background: #fdf2f8;
+            border-color: #f9a8d4;
+        }
+
+        .match-team-panel.nera {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        .match-team-panel-title {
+            font-weight: 900;
+            font-size: 0.92em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .team-tag-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .team-tag-dot.rosa { background: #ec4899; }
+        .team-tag-dot.nera { background: #0f172a; }
+
+        .match-roster-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .roster-chip {
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            color: #1e293b;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .match-stats-split {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .match-scorers-subbox {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            border-radius: 8px;
+            padding: 7px 9px;
+        }
+
+        .match-assists-subbox {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(2, 132, 199, 0.22);
+            border-radius: 8px;
+            padding: 7px 9px;
+        }
+
+        .match-scorers-label {
+            font-size: 0.74em;
+            font-weight: 800;
+            color: #475569;
+            margin-bottom: 2px;
+        }
+
+        .match-assists-label {
+            font-size: 0.74em;
+            font-weight: 800;
+            color: #0369a1;
+            margin-bottom: 2px;
+        }
+
+        .match-scorers-text {
+            font-size: 0.83em;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .result-notes {
+            font-size: 0.84em;
+            color: #334155;
+            background: #f8fafc;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .match-inline-editor {
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .match-inline-editor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 8px;
+        }
+
+        .match-inline-editor label {
+            display: block;
+            font-size: 0.74em;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin-bottom: 3px;
+        }
+
+        .match-inline-editor input {
+            width: 100%;
+        }
+
+        .match-builder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .match-builder-team-box {
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .match-builder-team-box.rosa {
+            background: #fdf2f8;
+            border-color: #f9a8d4;
+        }
+
+        .match-builder-team-box.nera {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        .selected-roster-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 32px;
+            padding: 6px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 8px;
+            border: 1px dashed rgba(15, 23, 42, 0.2);
+        }
+
+        .removable-chip {
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .removable-chip button {
+            background: none;
+            border: none;
+            color: #fca5a5;
+            font-weight: 900;
+            cursor: pointer;
+            padding: 0;
+            font-size: 1em;
+            line-height: 1;
+            min-height: auto;
+        }
+
+        .participants-picker-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .picker-pill-btn {
+            background: #ffffff;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 4px 9px;
+            font-size: 0.76em;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .picker-pill-btn.is-picked {
+            background: #16a34a;
+            color: #ffffff;
+            border-color: #15803d;
+        }
+
+        .quick-stat-adder {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+        }
+
+        .quick-stat-adder select {
+            flex: 1;
+            min-width: 120px;
+            min-height: 34px;
+            padding: 5px 8px;
+            font-size: 0.82em;
+        }
+
+        .quick-stat-adder input[type="number"] {
+            width: 62px;
+            min-height: 34px;
+            padding: 5px 6px;
+            font-size: 0.82em;
+            text-align: center;
+        }
+
+        /* CONFRONTO 1 VS 1 */
+        .h2h-controls-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .h2h-players-banner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .h2h-player-box {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid #38bdf8;
+        }
+
+        .h2h-player-box.right {
+            border-color: #f97316;
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+
+        .h2h-stat-row {
+            margin-bottom: 10px;
+        }
+
+        .h2h-stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.84em;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .h2h-bars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            padding: 2px;
+        }
+
+        .h2h-bar-left-wrap {
+            display: flex;
+            justify-content: flex-end;
+            height: 100%;
+        }
+
+        .h2h-bar-right-wrap {
+            display: flex;
+            justify-content: flex-start;
+            height: 100%;
+        }
+
+        .h2h-bar-left {
+            background: #0284c7;
+            border-radius: 999px;
+            height: 100%;
+            transition: width 0.25s ease;
+        }
+
+        .h2h-bar-right {
+            background: #ea580c;
+            border-radius: 999px;
+            height: 100%;
+            transition: width 0.25s ease;
+        }
+
+        .h2h-verdict-box {
+            margin-top: 12px;
+            background: #fefce8;
+            border: 1px solid #facc15;
+            color: #713f12;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-weight: 800;
+            font-size: 0.9em;
+            text-align: center;
+        }
+
+        /* PRONOSTICI & SCOMMESSE SIMBOLICHE */
+        .bet-market-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+        }
+
+        .bet-options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .bet-option-btn {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 9px 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            text-align: left;
+            transition: all 0.15s ease;
+        }
+
+        .bet-option-btn:hover {
+            border-color: #0284c7;
+            background: #f0f9ff;
+        }
+
+        .bet-option-btn.selected {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #facc15;
+        }
+
+        .bet-option-btn.is-winner-market {
+            box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.35);
+        }
+
+        .bet-odds-pill {
+            background: #e2e8f0;
+            color: #0f172a;
+            font-weight: 900;
+            font-size: 0.78em;
+            padding: 2px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .bet-option-btn.selected .bet-odds-pill {
+            background: #facc15;
+            color: #0f172a;
+        }
+
+        .bet-slip-summary {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
         @media (max-width: 768px) {
-            body {
-                padding: 10px;
-                background-attachment: scroll;
-            }
-            .top-brand-bar {
-                position: static;
-                margin-bottom: 10px;
-                justify-content: center;
-                padding: 6px 10px;
-            }
-            .brand-logo-box {
-                width: 34px;
-                height: 34px;
-                font-size: 18px;
-            }
-            .brand-title-text {
-                font-size: 0.9em;
-            }
-            .main-wrapper {
-                padding-top: 0;
-            }
-            .title-banner-wrapper {
-                margin-bottom: 12px;
-            }
-            h1 {
-                font-size: 1.32em;
-            }
-            h2 {
-                font-size: 1.18em;
-            }
-            h3 {
-                font-size: 1.02em;
-            }
-            .page-title {
-                padding: 8px 14px;
-                border-radius: 12px;
-            }
-            .league-meta-strip {
-                font-size: 0.72em;
-                padding: 4px 10px;
-            }
-            .nav {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 6px;
-                margin-bottom: 14px;
-                padding: 6px;
-            }
-            .nav button {
-                width: 100%;
-                padding: 9px 8px;
-                font-size: 0.82em;
-                min-height: 38px;
-            }
-            .nav button:last-child {
-                grid-column: 1 / -1;
-            }
-            .card {
-                padding: 12px;
-                border-radius: 12px;
-                margin-bottom: 14px;
-            }
-            .social-links-row {
-                flex-direction: column;
-                gap: 8px;
-            }
-            .social-links-row .btn-link {
-                width: 100%;
-            }
-            table {
-                font-size: 0.82em;
-            }
-            th, td {
-                padding: 7px 5px;
-            }
-            .pos-col {
-                width: 52px;
-            }
-            .rank-pos {
-                min-width: 24px;
-                height: 24px;
-                font-size: 0.78em;
-            }
-            .avatar-col {
-                width: 48px;
-            }
-            .player-avatar {
-                width: 34px;
-                height: 34px;
-                font-size: 16px;
-            }
-            .profiles-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-            .detail-kpi-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-            .detail-attrs-grid {
-                grid-template-columns: 1fr;
-            }
-            .match-builder-grid,
-            .match-teams-grid,
-            .match-stats-split,
-            .match-inline-editor-grid {
-                grid-template-columns: 1fr;
-            }
-            .match-scoreboard-strip {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 6px;
-            }
-            .scoreboard-team-rosa,
-            .scoreboard-team-nera {
-                justify-content: center;
-                text-align: center;
-            }
-            .profile-card-body {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-            }
-            .profile-jersey-number {
-                align-self: center;
-            }
-            .profile-photo-box {
-                width: 100%;
-                height: 220px;
-            }
-            .profile-details-col {
-                align-items: center;
-                width: 100%;
-            }
-            .formations-two-grid {
-                grid-template-columns: 1fr;
-            }
-            .formation-photo-frame {
-                min-height: 165px;
-                max-height: 290px;
-            }
-            .input-group {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .input-group input,
-            .input-group select,
-            .input-group button,
-            .input-group .file-label {
-                width: 100%;
-                max-width: none !important;
-            }
-            .video-item {
-                flex-direction: column;
-                align-items: stretch;
-                text-align: center;
-            }
+            header h1 { font-size: 1.35em; }
+            .top-logo-box { width: 40px; height: 40px; }
+            .container { margin: 14px auto; padding: 0 10px; }
+            .card { padding: 14px; border-radius: 12px; }
+            .nav-btn { padding: 8px 10px; font-size: 0.8em; flex: 1 1 auto; text-align: center; }
+            .channel-banner { padding: 12px 14px; }
+            .channel-btn, .tiktok-btn { width: 100%; justify-content: center; }
+            .player-profiles-grid { grid-template-columns: 1fr; }
+            .profile-photo-box { width: 84px; height: 108px; }
+            .detail-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .h2h-players-banner { grid-template-columns: 1fr; }
+            .h2h-player-box.right { flex-direction: row; text-align: left; }
+            th, td { padding: 9px 7px; font-size: 0.88em; }
         }
     </style>
 </head>
 <body>
-
-    <div class="top-brand-bar">
-        <div id="top-logo-box" class="brand-logo-box">⚽</div>
-        <span class="brand-title-text">Lega Cuinnuti Ca City</span>
-    </div>
-
-    <div class="main-wrapper">
-        <div class="title-banner-wrapper">
-            <h1 class="page-title">LEGA CUINNUTI CA CITY</h1>
-            <div class="league-meta-strip">
-                <span>⚽ CALCIO A 5</span>
-                <span class="league-meta-dot">•</span>
-                <span>STAGIONE 2026/27</span>
-                <span class="league-meta-dot">•</span>
-                <span>EDIZIONE UFFICIALE</span>
+    <div class="page-backdrop">
+        <header>
+            <div class="header-title-row">
+                <div id="top-logo-box" class="top-logo-box">⚽</div>
+                <h1>Lega Cuinnuti Ca City</h1>
             </div>
-        </div>
+        </header>
 
-        <div class="nav">
-            <button type="button" class="nav-btn active" onclick="showSection('ranking', this)">Classifica</button>
-            <button type="button" id="custom-cat-nav-btn" class="nav-btn" onclick="showSection('custom-video-cat', this)">Formazioni</button>
-            <button type="button" class="nav-btn" onclick="showSection('results', this)">Risultati</button>
-            <button type="button" class="nav-btn" onclick="showSection('formations', this)">Pagelle</button>
-            <button type="button" class="nav-btn" onclick="showSection('pagelle', this)">MVP</button>
-            <button type="button" class="nav-btn" onclick="showSection('badges', this)">Badge</button>
-            <button type="button" class="nav-btn" onclick="showSection('profiles', this)">Partecipanti</button>
-            <button type="button" class="nav-btn" onclick="showSection('home', this)">YouTube & TikTok</button>
-            <button type="button" class="nav-btn" onclick="showSection('admin', this)">Pannello Amministrazione🔒</button>
-        </div>
+        <nav>
+            <button type="button" class="nav-btn active" onclick="showSection('home', this)">🏠 Home & Video</button>
+            <button type="button" class="nav-btn" onclick="showSection('ranking', this)">🏆 Classifica</button>
+            <button type="button" class="nav-btn" onclick="showSection('results', this)">📋 Risultati</button>
+            <button type="button" class="nav-btn" onclick="showSection('profiles', this)">🪪 Partecipanti</button>
+            <button type="button" class="nav-btn" onclick="showSection('h2h', this)">⚔️ Confronto 1v1</button>
+            <button type="button" class="nav-btn" onclick="showSection('bets', this)">🎲 Pronostici</button>
+            <button type="button" class="nav-btn" onclick="showSection('formations', this)">🧩 Pagelle</button>
+            <button type="button" id="custom-cat-nav-btn" class="nav-btn" onclick="showSection('custom-category', this)">Formazioni</button>
+            <button type="button" class="nav-btn" onclick="showSection('admin', this)">⚙️ Admin</button>
+        </nav>
 
-        <div id="ranking" class="section card">
-            <h2>Classifica Giocatori</h2>
-            <table class="ranking-table">
-                <thead>
-                    <tr>
-                        <th class="pos-col">Pos.</th>
-                        <th class="avatar-col">Foto</th>
-                        <th>Giocatore</th>
-                        <th>Partite giocate</th>
-                        <th>Goal</th>
-                        <th>Assist</th>
-                    </tr>
-                </thead>
-                <tbody id="ranking-body"></tbody>
-            </table>
-        </div>
-
-        <div id="custom-video-cat" class="section card hidden">
-            <h2 id="custom-cat-heading">Formazioni</h2>
-            <h3 id="custom-cat-video-title" style="margin-bottom: 5px;">ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE!</h3>
-            <video id="custom-cat-video-player" class="local-video-player hidden" controls playsinline></video>
-        </div>
-
-        <div id="results" class="section card hidden">
-            <h2>Storico Risultati Ultime Partite</h2>
-            <div id="results-list-public" class="results-list"></div>
-        </div>
-
-        <div id="formations" class="section card hidden">
-            <h2>Pagelle</h2>
-            <div class="section-outer-box">
-                <div class="formations-two-grid">
-                    <div class="media-sub-box team-rosa-box">
-                        <h3 id="formation-title-1" style="margin: 0; color: #9d174d;">Pagella squadra Rosa</h3>
-                        <div id="formation-photo-box-1" class="formation-photo-frame">Nessuna foto caricata</div>
+        <div class="container">
+            <!-- SEZIONE HOME & VIDEO -->
+            <div id="home" class="section">
+                <div class="channel-banner">
+                    <div>
+                        <strong>🎥 Canale Ufficiale della Lega</strong>
+                        <div style="font-size: 0.85em; opacity: 0.9;">Guarda le partite, i gol e gli highlights</div>
                     </div>
-                    <div class="media-sub-box team-nera-box">
-                        <h3 id="formation-title-2" style="margin: 0; color: #1e293b;">Pagella squadra Nera</h3>
-                        <div id="formation-photo-box-2" class="formation-photo-frame">Nessuna foto caricata</div>
+                    <div class="social-banner-group">
+                        <a id="channel-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="channel-btn">
+                            ▶ Vai al Canale YouTube
+                        </a>
+                        <a id="tiktok-btn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="tiktok-btn">
+                            🎵 Vai su TikTok
+                        </a>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <div id="pagelle" class="section card hidden">
-            <h2>MVP</h2>
-            <div class="section-outer-box">
-                <div class="pagelle-single-box">
-                    <h3 id="pagelle-video-title" style="margin: 0 0 8px 0;">Nessun video MVP caricato</h3>
-                    <video id="pagelle-video-player" class="local-video-player hidden" controls playsinline></video>
-                    <div id="pagelle-video-empty" style="padding: 36px 12px; color: #64748b; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1;">
-                        Nessun video caricato in MVP
+                <div class="card">
+                    <h2 id="featured-video-title">ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE</h2>
+                    <div id="video-player-box" class="video-wrapper hidden">
+                        <iframe id="youtube-iframe" src="" allowfullscreen></iframe>
                     </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="badges" class="section card hidden">
-            <h2>🏆 Classifica Badge 🏆</h2>
-            <table class="badges-table">
-                <thead>
-                    <tr>
-                        <th class="avatar-col">Foto</th>
-                        <th>Giocatore</th>
-                        <th>Badge</th>
-                    </tr>
-                </thead>
-                <tbody id="badges-ranking-body"></tbody>
-            </table>
-        </div>
-
-        <div id="profiles" class="section card hidden">
-            <h2>Partecipanti</h2>
-            <div class="profiles-toolbar">
-                <input type="text" id="profiles-search-input" class="profiles-search-input" placeholder="🔍 Cerca giocatore o soprannome..." oninput="renderPlayerCardsPublic()">
-                <select id="profiles-role-filter" onchange="renderPlayerCardsPublic()">
-                    <option value="ALL">Tutti i ruoli</option>
-                    <option value="PORTIERE">Portiere</option>
-                    <option value="DIFENSORE">Difensore</option>
-                    <option value="CENTROCAMPISTA">Centrocampista</option>
-                    <option value="ATTACCANTE">Attaccante</option>
-                </select>
-            </div>
-            <div id="player-profiles-grid" class="profiles-grid"></div>
-        </div>
-
-        <div id="home" class="section card hidden">
-            <h2>SEGUICI SUI NOSTRI CANALI</h2>
-            <div class="social-links-row">
-                <a id="channel-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube">
-                    ▶ Vai al Canale YouTube
-                </a>
-                <a id="tiktok-btn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-tiktok">
-                    🎵 Vai al profilo TikTok
-                </a>
-            </div>
-
-            <div id="featured-video-container">
-                <h3 id="featured-video-title" style="margin-bottom: 5px;">Nessun video caricato</h3>
-                <div id="video-player-box" class="video-wrapper hidden">
-                    <iframe id="youtube-iframe" src="" allowfullscreen></iframe>
+                    <div id="video-history" style="margin-top: 15px;"></div>
                 </div>
             </div>
 
-            <div id="video-history" class="video-list"></div>
-        </div>
+            <!-- SEZIONE CLASSIFICA -->
+            <div id="ranking" class="section hidden">
+                <div class="card">
+                    <h2>🏆 Classifica Marcatori & Giocatori</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="pos-col">Pos</th>
+                                    <th class="avatar-col">Foto</th>
+                                    <th>Giocatore</th>
+                                    <th>Partite giocate</th>
+                                    <th>Goal</th>
+                                    <th>Assist</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ranking-body"></tbody>
+                        </table>
+                    </div>
+                </div>
 
-        <div id="admin" class="section card hidden">
-            <div id="admin-login" class="pin-box">
-                <h3>Accesso Riservato Admin</h3>
-                <p>Inserisci il PIN per gestire i dati:</p>
-                <input type="password" id="pin-input" class="pin-input" placeholder="PIN" maxlength="8" onkeyup="if(event.key==='Enter') checkPin()">
-                <br>
-                <button type="button" onclick="checkPin()">Invio</button>
-                <div id="pin-error" class="error-msg hidden">PIN errato. Riprova.</div>
+                <div class="card">
+                    <h2>🎖️ Classifica Badge</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="avatar-col">Foto</th>
+                                    <th>Giocatore</th>
+                                    <th>Badge (5 Slot)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="badges-ranking-body"></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
 
-            <div id="admin-content" class="hidden">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                    <h2 style="margin: 0;">Pannello Gestione</h2>
-                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                        <button type="button" class="success" onclick="copyStateJson()">📋 Copia JSON</button>
-                        <button type="button" class="danger" onclick="lockAdmin()">Esci</button>
+            <!-- SEZIONE RISULTATI PARTITE -->
+            <div id="results" class="section hidden">
+                <div class="card">
+                    <h2>📋 Risultati Partite</h2>
+                    <div id="results-list-public"></div>
+                </div>
+            </div>
+
+            <!-- SEZIONE PARTECIPANTI (SCHEDE GIOCATORI) -->
+            <div id="profiles" class="section hidden">
+                <div class="card">
+                    <h2>🪪 Partecipanti — Schede Giocatori</h2>
+                    <div class="profiles-filter-bar">
+                        <input type="text" id="profiles-search-input" placeholder="🔍 Cerca giocatore o soprannome..." oninput="renderPlayerCardsPublic()" style="flex:1; min-width:180px;">
+                        <select id="profiles-role-filter" onchange="renderPlayerCardsPublic()">
+                            <option value="ALL">Tutti i ruoli</option>
+                            <option value="PORTIERE">Portieri (POR)</option>
+                            <option value="DIFENSORE">Difensori (DIF)</option>
+                            <option value="CENTROCAMPISTA">Centrocampisti (CEN)</option>
+                            <option value="ATTACCANTE">Attaccanti (ATT)</option>
+                        </select>
+                    </div>
+                    <div id="player-profiles-grid" class="player-profiles-grid"></div>
+                </div>
+            </div>
+
+            <!-- SEZIONE CONFRONTO 1 VS 1 -->
+            <div id="h2h" class="section hidden">
+                <div class="card">
+                    <h2>⚔️ Confronto Diretto 1 vs 1</h2>
+                    <div class="h2h-controls-bar">
+                        <select id="h2h-player-1" onchange="renderHeadToHead()" style="flex:1; min-width:140px;"></select>
+                        <button type="button" class="admin-btn secondary" onclick="swapH2HPlayers()">⇄ Scambia</button>
+                        <select id="h2h-player-2" onchange="renderHeadToHead()" style="flex:1; min-width:140px;"></select>
+                        <button type="button" class="admin-btn" onclick="randomizeH2HPlayers()">🎲 Casuale</button>
+                    </div>
+                    <div id="h2h-comparison-body"></div>
+                </div>
+            </div>
+
+            <!-- SEZIONE PRONOSTICI -->
+            <div id="bets" class="section hidden">
+                <div class="card">
+                    <h2>🎲 Pronostici & Schedina della Lega</h2>
+                    <div class="form-row">
+                        <input type="text" id="bettor-name-input" placeholder="Il tuo nome o soprannome..." oninput="updateBettorName(this.value)" style="flex:1; min-width:200px;">
+                        <button type="button" class="primary-btn" onclick="saveAndConfirmBetSlip()">💾 Salva Schedina</button>
+                        <button type="button" class="admin-btn secondary" onclick="copyBetSlipText()">📋 Copia Schedina</button>
+                        <button type="button" class="admin-btn success" onclick="shareBetSlipWhatsApp()">💬 Invia su WhatsApp</button>
+                        <button type="button" class="admin-btn danger" onclick="clearUserBetSlip()">🗑️ Svuota</button>
+                    </div>
+                    <div id="bet-slip-feedback" style="font-size:0.84em; color:#166534; font-weight:700; margin-bottom:10px;"></div>
+                    <div id="bets-markets-list"></div>
+                    <div class="bet-slip-summary">
+                        <div>
+                            <div style="font-size:0.78em; color:#cbd5e1; text-transform:uppercase; font-weight:800;">Riepilogo Schedina Simbolica</div>
+                            <div id="bet-points-summary" style="font-size:0.9em; margin-top:2px;">Selezioni attive: 0</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-size:0.75em; color:#fde047; font-weight:800;">QUOTA TOTALE</div>
+                            <div id="bet-total-odds" style="font-size:1.35em; font-weight:900; color:#fde047;">1.00x</div>
+                        </div>
                     </div>
                 </div>
-                <div id="json-copy-feedback" class="sync-feedback" style="text-align: right; margin-top: 6px;"></div>
+            </div>
 
-                <div id="json-preview-wrap" class="json-box hidden">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap;">
-                        <strong style="font-size: 0.85em;">Contenuto JSON pronto da incollare in <code>state.json</code> su GitHub:</strong>
-                        <button type="button" class="admin-btn" onclick="hideJsonPreview()">Chiudi box</button>
+            <!-- SEZIONE PAGELLE -->
+            <div id="formations" class="section hidden">
+                <div class="card">
+                    <h2>🧩 Pagelle Squadre</h2>
+                    <div class="formations-grid">
+                        <div class="formation-card">
+                            <h3 id="formation-title-1" class="formation-title">Pagella squadra Rosa</h3>
+                            <div id="formation-photo-box-1" class="formation-photo-box">Nessuna foto caricata</div>
+                        </div>
+                        <div class="formation-card">
+                            <h3 id="formation-title-2" class="formation-title">Pagella squadra Nera</h3>
+                            <div id="formation-photo-box-2" class="formation-photo-box">Nessuna foto caricata</div>
+                        </div>
                     </div>
-                    <textarea id="json-preview-textarea" class="json-textarea" readonly></textarea>
                 </div>
 
-                <!-- GESTIONE STORICO RISULTATI -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">🗓️ Gestione Risultati Ultime Partite</h3>
-                    <div class="input-group">
-                        <input type="text" id="new-res-matchday" placeholder="Giornata (es. 1ª Giornata)" style="max-width: 190px;">
-                        <input type="text" id="new-res-date" placeholder="Data partita (es. 09/12/2026)" style="max-width: 190px;">
-                        <input type="text" id="new-res-score" placeholder="Risultato finale (es. 7 - 5)" style="max-width: 180px;">
-                        <input type="text" id="new-res-notes" placeholder="Note / Arbitro / Dettagli (opzionale)">
+                <div class="card">
+                    <h3 id="pagelle-video-title">Video MVP</h3>
+                    <div id="pagelle-video-empty" style="color:#64748b; font-size:0.9em;">Nessun video MVP caricato al momento.</div>
+                    <div id="pagelle-video-player" class="video-wrapper hidden">
+                        <video controls playsinline></video>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE CATEGORIA PERSONALIZZATA (FORMAZIONI) -->
+            <div id="custom-category" class="section hidden">
+                <div class="card">
+                    <h2 id="custom-cat-heading">Formazioni</h2>
+                    <h3 id="custom-cat-video-title">ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE!</h3>
+                    <div id="custom-cat-video-player" class="video-wrapper hidden">
+                        <video controls playsinline></video>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE ADMIN -->
+            <div id="admin" class="section hidden">
+                <div id="admin-login" class="card" style="max-width: 400px; margin: 30px auto; text-align: center;">
+                    <h2>🔒 Area Admin</h2>
+                    <p style="font-size: 0.9em; color: #64748b;">Inserisci il PIN per gestire lega, risultati, schede e pronostici</p>
+                    <input type="password" id="pin-input" placeholder="Codice PIN" style="width: 100%; margin-bottom: 10px; text-align: center;">
+                    <button type="button" class="primary-btn" style="width: 100%;" onclick="checkPin()">Sblocca</button>
+                    <p id="pin-error" class="hidden" style="color: #dc2626; font-size: 0.85em; margin-top: 8px;">PIN errato!</p>
+                </div>
+
+                <div id="admin-content" class="card hidden">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <h2 style="margin:0;">⚙️ Pannello Admin</h2>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" class="admin-btn success" onclick="copyStateJson()">📋 Esporta JSON per state.json</button>
+                            <button type="button" class="admin-btn danger" onclick="lockAdmin()">Blocca</button>
+                        </div>
+                    </div>
+                    <div id="json-copy-feedback" style="font-size:0.84em; color:#166534; font-weight:700; margin-top:8px;"></div>
+                    <div id="json-preview-wrap" class="hidden" style="margin-top:10px;">
+                        <textarea id="json-preview-textarea" rows="8" style="width:100%; font-family:monospace; font-size:0.8em;" readonly></textarea>
+                        <button type="button" class="admin-btn secondary" style="margin-top:6px;" onclick="hideJsonPreview()">Chiudi anteprima JSON</button>
                     </div>
 
-                    <div class="match-builder-grid">
-                        <!-- BOX SQUADRA ROSA -->
-                        <div class="team-builder-box rosa">
-                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-                                <span class="match-team-title-left" style="color:#9d174d; font-weight:900;">
-                                    <span id="builder-logo-rosa"></span>
+                    <!-- LOGO, SFONDO E FONT -->
+                    <div class="admin-box-section">
+                        <h3>🎨 Stile, Logo, Sfondo e Font</h3>
+                        <div class="admin-formation-row">
+                            <div class="admin-formation-box">
+                                <strong>Logo Lega</strong>
+                                <div id="logo-thumb" class="bg-thumb">⚽</div>
+                                <label class="photo-upload-btn" for="logo-image-input">📷 Carica Logo</label>
+                                <input type="file" id="logo-image-input" accept="image/*" class="hidden" onchange="changeLogoImage(this)">
+                                <button type="button" class="admin-btn secondary" onclick="resetLogoImage()">Ripristina</button>
+                            </div>
+                            <div class="admin-formation-box">
+                                <strong>Sfondo Pagina</strong>
+                                <div id="bg-thumb" class="bg-thumb">Default</div>
+                                <label class="photo-upload-btn" for="bg-image-input">📷 Carica Sfondo</label>
+                                <input type="file" id="bg-image-input" accept="image/*" class="hidden" onchange="changeBackgroundImage(this)">
+                                <button type="button" class="admin-btn secondary" onclick="resetBackgroundImage()">Ripristina</button>
+                            </div>
+                            <div class="admin-formation-box">
+                                <strong>Font & Dimensione (<span id="font-size-label">16px</span>)</strong>
+                                <select id="font-family-select" onchange="changeFontFamily(this.value)">
+                                    <option value='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'>System Sans</option>
+                                    <option value='Georgia, serif'>Georgia Serif</option>
+                                    <option value='"Trebuchet MS", sans-serif'>Trebuchet MS</option>
+                                    <option value='"Courier New", monospace'>Courier Mono</option>
+                                </select>
+                                <input type="range" id="font-size-range" min="13" max="22" value="16" oninput="changeFontSize(this.value)">
+                                <button type="button" class="admin-btn secondary" onclick="resetFontSettings()">Reset Font</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LINK SOCIAL & VIDEO YOUTUBE -->
+                    <div class="admin-box-section">
+                        <h3>🎥 Canali Social & Video YouTube</h3>
+                        <div class="form-row">
+                            <input type="text" id="channel-url-input" placeholder="Link YouTube..." style="flex:1; min-width:200px;">
+                            <button type="button" class="admin-btn success" onclick="saveChannelUrl()">Salva YouTube</button>
+                        </div>
+                        <div class="form-row">
+                            <input type="text" id="tiktok-url-input" placeholder="Link TikTok..." style="flex:1; min-width:200px;">
+                            <button type="button" class="admin-btn success" onclick="saveTikTokUrl()">Salva TikTok</button>
+                        </div>
+                        <div class="form-row">
+                            <input type="text" id="new-video-title" placeholder="Titolo video..." style="flex:1; min-width:160px;">
+                            <input type="text" id="new-video-url" placeholder="Link video YouTube..." style="flex:1; min-width:200px;">
+                            <button type="button" class="primary-btn" onclick="addVideo()">Aggiungi Video</button>
+                        </div>
+                        <div id="admin-video-list"></div>
+                    </div>
+
+                    <!-- PAGELLE & VIDEO MVP -->
+                    <div class="admin-box-section">
+                        <h3>🧩 Pagelle Squadre & Video MVP</h3>
+                        <div class="admin-formation-row">
+                            <div class="admin-formation-box">
+                                <input type="text" id="formation-title-input-1" placeholder="Titolo Pagella 1" onchange="renameFormationSlot(1, this.value)">
+                                <div id="admin-formation-thumb-1" class="formation-photo-box" style="min-height:110px;">Nessuna foto</div>
+                                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                    <label class="photo-upload-btn" for="formation-photo-1">📷 Foto 1</label>
+                                    <input type="file" id="formation-photo-1" accept="image/*" class="hidden" onchange="changeFormationPhoto(1, this)">
+                                    <button type="button" class="admin-btn danger" onclick="clearFormationPhoto(1)">Rimuovi</button>
+                                </div>
+                            </div>
+                            <div class="admin-formation-box">
+                                <input type="text" id="formation-title-input-2" placeholder="Titolo Pagella 2" onchange="renameFormationSlot(2, this.value)">
+                                <div id="admin-formation-thumb-2" class="formation-photo-box" style="min-height:110px;">Nessuna foto</div>
+                                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                    <label class="photo-upload-btn" for="formation-photo-2">📷 Foto 2</label>
+                                    <input type="file" id="formation-photo-2" accept="image/*" class="hidden" onchange="changeFormationPhoto(2, this)">
+                                    <button type="button" class="admin-btn danger" onclick="clearFormationPhoto(2)">Rimuovi</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row" style="margin-top:12px;">
+                            <input type="text" id="pagelle-video-title-input" placeholder="Titolo Video MVP..." onchange="renamePagelleVideo(this.value)" style="flex:1; min-width:160px;">
+                            <input type="text" id="pagelle-video-filename-input" placeholder="Nome file video su repo (es. mvp.mp4)" onchange="renamePagelleFileName(this.value)" style="flex:1; min-width:180px;">
+                            <label class="file-label" for="pagelle-video-file">🎬 Carica Video Locale</label>
+                            <input type="file" id="pagelle-video-file" accept="video/*" class="hidden" onchange="handlePagelleVideoFile(this)">
+                            <button type="button" class="admin-btn danger" onclick="clearPagelleVideo()">Rimuovi Video</button>
+                        </div>
+                        <div id="pagelle-video-status" style="font-size:0.8em; color:#475569;"></div>
+                    </div>
+
+                    <!-- CATEGORIA PERSONALIZZATA -->
+                    <div class="admin-box-section">
+                        <h3>📂 Categoria Personalizzata (Formazioni)</h3>
+                        <div class="form-row">
+                            <input type="text" id="custom-cat-name-input" placeholder="Nome scheda menu...">
+                            <button type="button" class="admin-btn success" onclick="saveCustomCategoryName()">Salva Nome</button>
+                        </div>
+                        <div class="form-row">
+                            <input type="text" id="custom-cat-title-input" placeholder="Titolo video categoria..." onchange="renameCustomCategoryTitle(this.value)" style="flex:1; min-width:160px;">
+                            <input type="text" id="custom-cat-filename-input" placeholder="Nome file video su repo..." onchange="renameCustomCategoryFileName(this.value)" style="flex:1; min-width:160px;">
+                            <label class="file-label" for="custom-cat-video-file">🎬 Carica Video</label>
+                            <input type="file" id="custom-cat-video-file" accept="video/*" class="hidden" onchange="handleCustomVideoFile(this)">
+                            <button type="button" class="admin-btn danger" onclick="clearCustomCategoryVideo()">Rimuovi Video</button>
+                        </div>
+                        <div id="custom-cat-status" style="font-size:0.8em; color:#475569;"></div>
+                    </div>
+
+                    <!-- RISULTATI PARTITE BUILDER -->
+                    <div class="admin-box-section">
+                        <h3>📋 Risultati Partite (Squadra Rosa vs Squadra Nera)</h3>
+                        <div class="form-row">
+                            <input type="text" id="new-res-matchday" placeholder="Giornata (es. 6ª Giornata)">
+                            <input type="text" id="new-res-date" placeholder="Data (es. 11/12/2026)">
+                            <input type="text" id="new-res-score" placeholder="Risultato (es. 6 - 5)">
+                            <input type="text" id="new-res-notes" placeholder="Note partita..." style="flex:1; min-width:160px;">
+                        </div>
+
+                        <div class="match-builder-grid">
+                            <div class="match-builder-team-box rosa">
+                                <div class="match-team-panel-title" style="color:#9d174d;">
+                                    <span id="builder-logo-rosa" class="match-team-title-left"></span>
                                     <span>Squadra Rosa</span>
-                                </span>
-                                <span style="font-size:0.75em; color:#64748b;">Clicca partecipanti per aggiungerli</span>
-                            </div>
-
-                            <div id="rosa-selected-roster" class="builder-selected-list"></div>
-
-                            <div id="rosa-participants-picker" class="participants-quick-picker"></div>
-
-                            <div class="input-group" style="margin-bottom:0;">
-                                <input type="text" id="rosa-custom-member-input" placeholder="Aggiungi nome libero in Squadra Rosa...">
-                                <button type="button" class="admin-btn success" onclick="addCustomTeamMember('rosa')">+ Aggiungi</button>
-                            </div>
-
-                            <div class="scorer-box-editor">
-                                <strong style="font-size:0.8em; color:#9d174d;">⚽ Marcatori Squadra Rosa</strong>
-                                <div class="input-group" style="margin-bottom:0;">
-                                    <select id="rosa-scorer-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
-                                    <input type="number" id="rosa-scorer-goals" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Gol">
-                                    <button type="button" class="admin-btn" onclick="appendStatToTeam('rosa', 'goal')">+ Gol</button>
                                 </div>
-                                <input type="text" id="new-res-scorers-rosa" placeholder="Es. Cardinale (3), Rizzuto (2), Smanno (2)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
-                            </div>
-
-                            <div class="assist-box-editor">
-                                <strong style="font-size:0.8em; color:#1e40af;">🎯 Assist Squadra Rosa</strong>
-                                <div class="input-group" style="margin-bottom:0;">
-                                    <select id="rosa-assist-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
-                                    <input type="number" id="rosa-assist-count" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Assist">
-                                    <button type="button" class="admin-btn" onclick="appendStatToTeam('rosa', 'assist')">+ Assist</button>
+                                <div id="rosa-selected-roster" class="selected-roster-list"></div>
+                                <div id="rosa-participants-picker" class="participants-picker-grid"></div>
+                                <div class="form-row" style="margin-bottom:0;">
+                                    <input type="text" id="rosa-custom-member-input" placeholder="Aggiungi nome extra Rosa..." style="flex:1; min-width:120px; min-height:34px; padding:5px 8px; font-size:0.82em;">
+                                    <button type="button" class="admin-btn" onclick="addCustomTeamMember('rosa')">+ Rosa</button>
                                 </div>
-                                <input type="text" id="new-res-assists-rosa" placeholder="Es. Cardinale (2), Picciurro (2)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
+                                <div class="quick-stat-adder">
+                                    <select id="rosa-scorer-select"></select>
+                                    <input type="number" id="rosa-scorer-goals" min="1" max="30" value="1">
+                                    <button type="button" class="admin-btn success" onclick="appendStatToTeam('rosa', 'goal')">+ Gol</button>
+                                </div>
+                                <input type="text" id="new-res-scorers-rosa" placeholder="Marcatori Rosa (es. Cardinale (2), Belli)">
+                                <div class="quick-stat-adder">
+                                    <select id="rosa-assist-select"></select>
+                                    <input type="number" id="rosa-assist-count" min="1" max="30" value="1">
+                                    <button type="button" class="admin-btn edit-btn" onclick="appendStatToTeam('rosa', 'assist')">+ Assist</button>
+                                </div>
+                                <input type="text" id="new-res-assists-rosa" placeholder="Assist Rosa (es. Rizzuto, Smanno)">
                             </div>
-                        </div>
 
-                        <!-- BOX SQUADRA NERA -->
-                        <div class="team-builder-box nera">
-                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-                                <span class="match-team-title-left" style="color:#1e293b; font-weight:900;">
-                                    <span id="builder-logo-nera"></span>
+                            <div class="match-builder-team-box nera">
+                                <div class="match-team-panel-title" style="color:#0f172a;">
+                                    <span id="builder-logo-nera" class="match-team-title-left"></span>
                                     <span>Squadra Nera</span>
-                                </span>
-                                <span style="font-size:0.75em; color:#64748b;">Clicca partecipanti per aggiungerli</span>
-                            </div>
-
-                            <div id="nera-selected-roster" class="builder-selected-list"></div>
-
-                            <div id="nera-participants-picker" class="participants-quick-picker"></div>
-
-                            <div class="input-group" style="margin-bottom:0;">
-                                <input type="text" id="nera-custom-member-input" placeholder="Aggiungi nome libero in Squadra Nera...">
-                                <button type="button" class="admin-btn success" onclick="addCustomTeamMember('nera')">+ Aggiungi</button>
-                            </div>
-
-                            <div class="scorer-box-editor">
-                                <strong style="font-size:0.8em; color:#334155;">⚽ Marcatori Squadra Nera</strong>
-                                <div class="input-group" style="margin-bottom:0;">
-                                    <select id="nera-scorer-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
-                                    <input type="number" id="nera-scorer-goals" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Gol">
-                                    <button type="button" class="admin-btn" onclick="appendStatToTeam('nera', 'goal')">+ Gol</button>
                                 </div>
-                                <input type="text" id="new-res-scorers-nera" placeholder="Es. Belli (2), Pecora (2), Virzì (1)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
-                            </div>
-
-                            <div class="assist-box-editor">
-                                <strong style="font-size:0.8em; color:#1e40af;">🎯 Assist Squadra Nera</strong>
-                                <div class="input-group" style="margin-bottom:0;">
-                                    <select id="nera-assist-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
-                                    <input type="number" id="nera-assist-count" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Assist">
-                                    <button type="button" class="admin-btn" onclick="appendStatToTeam('nera', 'assist')">+ Assist</button>
+                                <div id="nera-selected-roster" class="selected-roster-list"></div>
+                                <div id="nera-participants-picker" class="participants-picker-grid"></div>
+                                <div class="form-row" style="margin-bottom:0;">
+                                    <input type="text" id="nera-custom-member-input" placeholder="Aggiungi nome extra Nera..." style="flex:1; min-width:120px; min-height:34px; padding:5px 8px; font-size:0.82em;">
+                                    <button type="button" class="admin-btn" onclick="addCustomTeamMember('nera')">+ Nera</button>
                                 </div>
-                                <input type="text" id="new-res-assists-nera" placeholder="Es. Pecora (2), Belli (1)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div style="margin-top:12px; text-align:center;">
-                        <button type="button" class="success" onclick="addMatchResult()">💾 Salva Risultato Partita</button>
-                    </div>
-
-                    <div id="admin-results-list" class="results-list" style="margin-top:14px;"></div>
-                </div>
-
-                <!-- GESTIONE SCHEDE GIOCATORI + CARTA FIFA -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Schede Giocatori & Carta FIFA</h3>
-                    <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
-                        Caricando una foto dal PC viene salvato solo il nome del file (es. <code>mario.jpg</code>): carica lo stesso file nella cartella del repository su GitHub. In <strong>Partecipanti</strong> il click sulla card apre il <strong>Dettaglio Giocatore</strong> (e il pulsante <em>Carta FIFA</em> alterna la vista FIFA).
-                    </p>
-                    <div class="input-group">
-                        <input type="text" id="new-card-name" placeholder="Nome Cognome">
-                        <input type="text" id="new-card-surname" placeholder="Cognome su FIFA (es. CARDINALE)">
-                        <input type="text" id="new-card-number" placeholder="Numero (es. 10)" style="max-width: 110px;">
-                        <input type="text" id="new-card-role" placeholder="Ruolo (es. Attaccante)">
-                        <input type="number" id="new-card-ovr" placeholder="OVR (es. 84)" min="1" max="99" style="max-width: 100px;">
-                        <input type="number" id="new-card-age" placeholder="Età" min="5" max="99" style="max-width: 90px;">
-                        <select id="new-card-foot">
-                            <option value="Destro">Piede: Destro</option>
-                            <option value="Sinistro">Piede: Sinistro</option>
-                            <option value="Ambidestro">Piede: Ambidestro</option>
-                        </select>
-                        <input type="text" id="new-card-skill" placeholder="Skill (es. Tiro / Dribbling)">
-                        <input type="text" id="new-card-team" placeholder="Soprannome">
-                        <input type="text" id="new-card-bio" placeholder="Descrizione / Note giocatore">
-                        <label class="file-label" for="new-card-photo" style="background: #334155;">Carica foto giocatore 📷</label>
-                        <input type="file" id="new-card-photo" accept="image/*" class="hidden" onchange="updateCardPhotoLabel(this)">
-                        <button type="button" class="success" onclick="addPlayerCard()">+ Aggiungi Membro</button>
-                    </div>
-                    <div id="admin-profiles-list"></div>
-                </div>
-
-                <!-- GESTIONE PAGELLE (2 BOX FOTO) -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Pagelle</h3>
-                    <div class="formations-two-grid">
-                        <div class="media-sub-box team-rosa-box">
-                            <input type="text" id="formation-title-input-1" placeholder="Titolo Box Foto 1" onchange="renameFormationSlot(1, this.value)" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
-                            <div id="admin-formation-thumb-1" class="formation-photo-frame" style="min-height: 150px; max-height: 220px;">Nessuna foto</div>
-                            <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
-                                <label class="photo-upload-btn" for="formation-photo-input-1">📷 Carica Pagella Rosa</label>
-                                <input type="file" id="formation-photo-input-1" accept="image/*" class="hidden" onchange="changeFormationPhoto(1, this)">
-                                <button type="button" class="admin-btn danger" onclick="clearFormationPhoto(1)">Rimuovi</button>
+                                <div class="quick-stat-adder">
+                                    <select id="nera-scorer-select"></select>
+                                    <input type="number" id="nera-scorer-goals" min="1" max="30" value="1">
+                                    <button type="button" class="admin-btn success" onclick="appendStatToTeam('nera', 'goal')">+ Gol</button>
+                                </div>
+                                <input type="text" id="new-res-scorers-nera" placeholder="Marcatori Nera">
+                                <div class="quick-stat-adder">
+                                    <select id="nera-assist-select"></select>
+                                    <input type="number" id="nera-assist-count" min="1" max="30" value="1">
+                                    <button type="button" class="admin-btn edit-btn" onclick="appendStatToTeam('nera', 'assist')">+ Assist</button>
+                                </div>
+                                <input type="text" id="new-res-assists-nera" placeholder="Assist Nera">
                             </div>
                         </div>
 
-                        <div class="media-sub-box team-nera-box">
-                            <input type="text" id="formation-title-input-2" placeholder="Titolo Box Foto 2" onchange="renameFormationSlot(2, this.value)" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
-                            <div id="admin-formation-thumb-2" class="formation-photo-frame" style="min-height: 150px; max-height: 220px;">Nessuna foto</div>
-                            <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
-                                <label class="photo-upload-btn" for="formation-photo-input-2">📷 Carica Pagella Nero</label>
-                                <input type="file" id="formation-photo-input-2" accept="image/*" class="hidden" onchange="changeFormationPhoto(2, this)">
-                                <button type="button" class="admin-btn danger" onclick="clearFormationPhoto(2)">Rimuovi</button>
-                            </div>
+                        <button type="button" class="primary-btn" onclick="addMatchResult()">💾 Salva Risultato Partita</button>
+                        <div id="admin-results-list" style="margin-top:12px;"></div>
+                    </div>
+
+                    <!-- PRONOSTICI ADMIN -->
+                    <div class="admin-box-section">
+                        <h3>🎲 Gestione Pronostici & Esiti</h3>
+                        <div class="form-row">
+                            <input type="text" id="new-bet-question" placeholder="Domanda pronostico (es. Chi segna il primo gol?)" style="flex:1; min-width:200px;">
+                            <input type="text" id="new-bet-options" placeholder="Opzioni @quota (es. Rosa @1.85, Nera @2.05)" style="flex:1; min-width:220px;">
+                            <button type="button" class="primary-btn" onclick="addBetMarket()">Aggiungi Pronostico</button>
                         </div>
-                    </div>
-                </div>
-
-                <!-- GESTIONE MVP (1 SOLO BOX VIDEO) -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione MVP</h3>
-                    <div class="input-group">
-                        <input type="text" id="pagelle-video-title-input" placeholder="Titolo video MVP" onchange="renamePagelleVideo(this.value)">
-                        <input type="text" id="pagelle-video-filename-input" placeholder="Nome file su GitHub (es. mvp5.mp4)" onchange="renamePagelleFileName(this.value)">
-                        <label class="file-label" for="pagelle-video-file-input" style="background: #334155;">🎬 Carica Video MVP</label>
-                        <input type="file" id="pagelle-video-file-input" accept="video/*" class="hidden" onchange="handlePagelleVideoFile(this)">
-                        <button type="button" class="admin-btn danger" onclick="clearPagelleVideo()">Rimuovi</button>
-                    </div>
-                    <div id="pagelle-video-status" style="font-size: 0.85em; color: #555;"></div>
-                </div>
-
-                <!-- GESTIONE FORMAZI0NI (CATEGORIA VIDEO) -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Formazioni</h3>
-                    <label style="font-size: 0.85em; font-weight: bold;">Nome della categoria nella barra in alto:</label>
-                    <div class="input-group" style="margin-top: 4px;">
-                        <input type="text" id="custom-cat-name-input" placeholder="Es. Formazioni 1° Giornata / Extra">
-                        <button type="button" onclick="saveCustomCategoryName()">Salva Nome Categoria</button>
+                        <div id="admin-bets-list"></div>
                     </div>
 
-                    <label style="font-size: 0.85em; font-weight: bold;">Titolo, nome file su GitHub (es. formazioni5.mp4) oppure file video dal PC:</label>
-                    <div class="input-group" style="margin-top: 4px;">
-                        <input type="text" id="custom-cat-title-input" placeholder="Titolo del video" onchange="renameCustomCategoryTitle(this.value)">
-                        <input type="text" id="custom-cat-filename-input" placeholder="Nome file su GitHub (es. formazioni5.mp4)" onchange="renameCustomCategoryFileName(this.value)">
-                        <label class="file-label" for="custom-cat-video-file" style="background: #334155;">🎬 Carica Video Formazioni</label>
-                        <input type="file" id="custom-cat-video-file" accept="video/*" class="hidden" onchange="handleCustomVideoFile(this)">
-                        <button type="button" class="danger" onclick="clearCustomCategoryVideo()">Rimuovi</button>
+                    <!-- SCHEDE GIOCATORI ADMIN -->
+                    <div class="admin-box-section">
+                        <h3>🪪 Schede Giocatori (Classica & FIFA)</h3>
+                        <div class="form-row">
+                            <input type="text" id="new-card-name" placeholder="Nome Cognome">
+                            <input type="text" id="new-card-surname" placeholder="Cognome FIFA">
+                            <input type="text" id="new-card-number" placeholder="N° maglia" style="width:95px;">
+                            <input type="text" id="new-card-role" placeholder="Ruolo (es. Attaccante)">
+                            <input type="number" id="new-card-ovr" placeholder="OVR" min="1" max="99" style="width:80px;">
+                            <input type="text" id="new-card-age" placeholder="Età" style="width:75px;">
+                            <input type="text" id="new-card-foot" placeholder="Piede (Destro/Sinistro)">
+                            <input type="text" id="new-card-skill" placeholder="Skill">
+                            <input type="text" id="new-card-team" placeholder="Soprannome">
+                            <input type="text" id="new-card-bio" placeholder="Bio / Note">
+                            <label class="file-label" for="new-card-photo">Carica foto giocatore 📷</label>
+                            <input type="file" id="new-card-photo" accept="image/*" class="hidden" onchange="updateCardPhotoLabel(this)">
+                            <button type="button" class="primary-btn" onclick="addPlayerCard()">Crea Scheda</button>
+                        </div>
+                        <div id="admin-profiles-list"></div>
                     </div>
-                    <div id="custom-cat-status" style="font-size: 0.85em; color: #555;"></div>
-                </div>
 
-                <!-- LOGO PERSONALIZZATO -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Logo in Alto a Sinistra</h3>
-                    <div class="bg-preview-box">
-                        <div id="logo-thumb" class="bg-thumb">⚽</div>
-                        <label class="file-label" for="logo-image-input" style="background: #334155;">📷 Carica Logo</label>
-                        <input type="file" id="logo-image-input" accept="image/*" class="hidden" onchange="changeLogoImage(this)">
-                        <button type="button" class="admin-btn danger" onclick="resetLogoImage()">Rimuovi Logo</button>
+                    <!-- BADGE CONFIG -->
+                    <div class="admin-box-section">
+                        <h3>🎖️ Configurazione 5 Badge</h3>
+                        <div id="badge-config-grid" class="badge-config-grid"></div>
                     </div>
-                </div>
 
-                <!-- FONT E DIMENSIONE TESTO -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Font e Dimensione Testo</h3>
-                    <div class="font-controls">
-                        <label for="font-family-select" style="font-size: 0.9em; font-weight: bold;">Font:</label>
-                        <select id="font-family-select" onchange="changeFontFamily(this.value)">
-                            <option value='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'>Sans Pulito (Predefinito)</option>
-                            <option value='"Trebuchet MS", "Segoe UI", sans-serif'>Sportivo / Bold</option>
-                            <option value='Verdana, Geneva, sans-serif'>Largo / Leggibile</option>
-                            <option value='Georgia, "Times New Roman", serif'>Classico / Editoriale</option>
-                            <option value='"Courier New", Courier, monospace'>Tabellare / Monospace</option>
-                        </select>
-
-                        <div class="font-size-group">
-                            <label for="font-size-range" style="font-size: 0.9em; font-weight: bold;">Dimensione:</label>
-                            <input type="range" id="font-size-range" min="14" max="20" step="1" value="16" oninput="changeFontSize(this.value)">
-                            <span id="font-size-label" style="font-weight: bold; min-width: 42px;">16px</span>
+                    <!-- GIOCATORI & CLASSIFICA ADMIN -->
+                    <div class="admin-box-section">
+                        <h3>⚽ Giocatori, Trend Forma, Statistiche e Badge</h3>
+                        <div class="form-row">
+                            <input type="text" id="new-player-name" placeholder="Nome giocatore...">
+                            <select id="new-player-trend">
+                                <option value="neutral">➖ Stabile</option>
+                                <option value="hot">🔥 In striscia positiva</option>
+                                <option value="rising">📈 In crescita</option>
+                                <option value="dip">📉 In calo</option>
+                                <option value="cold">🧊 Freddo</option>
+                            </select>
+                            <label class="file-label" for="new-player-photo" style="background: #334155;">📷 Carica Foto</label>
+                            <input type="file" id="new-player-photo" accept="image/*" class="hidden" onchange="updateFileLabel(this)">
+                            <button type="button" class="primary-btn" onclick="addPlayer()">Aggiungi Giocatore</button>
                         </div>
 
-                        <button type="button" class="admin-btn" onclick="resetFontSettings()">Ripristina</button>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th class="avatar-col">Foto</th>
+                                        <th>Giocatore</th>
+                                        <th>Trend Forma</th>
+                                        <th>Partite giocate</th>
+                                        <th>Goal</th>
+                                        <th>Assist</th>
+                                        <th>Badge</th>
+                                        <th>Rimuovi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-body"></tbody>
+                            </table>
+                        </div>
                     </div>
-                </div>
-
-                <!-- SFONDO PAGINA -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Sfondo Pagina Personalizzato</h3>
-                    <div class="bg-preview-box">
-                        <div id="bg-thumb" class="bg-thumb">Default</div>
-                        <label class="file-label" for="bg-image-input" style="background: #334155;">📷 Carica Sfondo</label>
-                        <input type="file" id="bg-image-input" accept="image/*" class="hidden" onchange="changeBackgroundImage(this)">
-                        <button type="button" class="admin-btn danger" onclick="resetBackgroundImage()">Ripristina Sfondo</button>
-                    </div>
-                </div>
-
-                <!-- GESTIONE FOTO E NOMI DEI 5 BADGE -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Badge</h3>
-                    <div id="badge-config-grid" class="badge-config-grid"></div>
-                </div>
-
-                <!-- GESTIONE YOUTUBE & TIKTOK -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Canale YouTube e TikTok</h3>
-
-                    <label style="font-size: 0.85em; font-weight: bold;">Link del tuo Canale YouTube:</label>
-                    <div class="input-group" style="margin-top: 4px;">
-                        <input type="url" id="channel-url-input" placeholder="https://www.youtube.com/@TuoCanale">
-                        <button type="button" onclick="saveChannelUrl()">Salva</button>
-                    </div>
-
-                    <label style="font-size: 0.85em; font-weight: bold;">Link del tuo profilo TikTok:</label>
-                    <div class="input-group" style="margin-top: 4px;">
-                        <input type="url" id="tiktok-url-input" placeholder="https://www.tiktok.com/@TuoProfilo">
-                        <button type="button" onclick="saveTikTokUrl()">Salva</button>
-                    </div>
-
-                    <label style="font-size: 0.85em; font-weight: bold;">Pubblica nuovo video partita:</label>
-                    <div class="input-group" style="margin-top: 4px;">
-                        <input type="text" id="new-video-title" placeholder="Titolo (es. Partita 03/12 - Gol e Azioni)">
-                        <input type="url" id="new-video-url" placeholder="Incolla link video YouTube">
-                        <button type="button" onclick="addVideo()">Pubblica Video</button>
-                    </div>
-
-                    <div id="admin-video-list" class="video-list"></div>
-                </div>
-
-                <!-- GESTIONE GIOCATORI, TREND DI FORMA E COUNTER BADGE -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Giocatori, Trend di Forma e Statistiche</h3>
-                    <div class="input-group">
-                        <input type="text" id="new-player-name" placeholder="Nome nuovo giocatore">
-                        <select id="new-player-trend">
-                            <option value="neutral">➖ Stabile</option>
-                            <option value="hot">🔥 In striscia positiva</option>
-                            <option value="rising">📈 In crescita</option>
-                            <option value="dip">📉 In calo</option>
-                            <option value="cold">🧊 Freddo</option>
-                        </select>
-                        <label class="file-label" for="new-player-photo" style="background: #334155;">📷 Carica Foto</label>
-                        <input type="file" id="new-player-photo" accept="image/*" class="hidden" onchange="updateFileLabel(this)">
-                        <button type="button" onclick="addPlayer()">Aggiungi Giocatore</button>
-                    </div>
-
-                    <table>
-                        <thead>
-                            <tr>
-                                <th class="avatar-col">Foto</th>
-                                <th>Giocatore</th>
-                                <th>Trend Forma</th>
-                                <th>Partite giocate</th>
-                                <th>Goal</th>
-                                <th>Assist</th>
-                                <th>Badge</th>
-                                <th>Rimuovi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-body"></tbody>
-                    </table>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- MODALE DETTAGLIO GIOCATORE AL CLICK IN PARTECIPANTI -->
+    <!-- MODALE DETTAGLIO GIOCATORE -->
     <div id="player-detail-modal-backdrop" class="player-detail-modal-backdrop hidden" onclick="if(event.target===this) closePlayerDetailModal()">
         <div id="player-detail-modal-content" class="player-detail-modal"></div>
     </div>
@@ -1943,11 +2078,12 @@
 
         const DEFAULT_FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
         const DEFAULT_FONT_SIZE = 16;
+        const USER_BET_STORAGE_KEY = 'legaCuinnutiUserBetSlip_v1';
 
         const FORM_TRENDS = {
             hot:     { label: "🔥 In striscia positiva", cssClass: "trend-hot" },
             rising:  { label: "📈 In crescita",         cssClass: "trend-rising" },
-            dip:     { label: "📉 In calo",         cssClass: "trend-dip" },
+            dip:     { label: "📉 In calo",             cssClass: "trend-dip" },
             cold:    { label: "🧊 Freddo",              cssClass: "trend-cold" },
             neutral: { label: "➖ Stabile",             cssClass: "trend-neutral" }
         };
@@ -1958,6 +2094,39 @@
             { key: "b3", label: "Best Goal", icon: "🔥", img: "" },
             { key: "b4", label: "Portiere", icon: "🧤", img: "" },
             { key: "b5", label: "Goleador", icon: "👑", img: "" }
+        ];
+
+        const DEFAULT_BET_MARKETS = [
+            {
+                id: "m1",
+                question: "Chi vince la partita?",
+                winningOptionId: "",
+                options: [
+                    { id: "m1_o1", label: "Squadra Rosa", odds: 1.90 },
+                    { id: "m1_o2", label: "Pareggio", odds: 3.30 },
+                    { id: "m1_o3", label: "Squadra Nera", odds: 1.95 }
+                ]
+            },
+            {
+                id: "m2",
+                question: "Totale gol nel match (Over / Under)",
+                winningOptionId: "",
+                options: [
+                    { id: "m2_o1", label: "Under 10.5 Gol", odds: 1.80 },
+                    { id: "m2_o2", label: "Over 10.5 Gol", odds: 1.95 }
+                ]
+            },
+            {
+                id: "m3",
+                question: "Chi prende il badge MVP della serata?",
+                winningOptionId: "",
+                options: [
+                    { id: "m3_o1", label: "Cardinale", odds: 2.60 },
+                    { id: "m3_o2", label: "Rizzuto", odds: 3.00 },
+                    { id: "m3_o3", label: "Belli", odds: 3.20 },
+                    { id: "m3_o4", label: "Altro giocatore", odds: 2.20 }
+                ]
+            }
         ];
 
         function defaultBadgeCounts() {
@@ -1998,6 +2167,7 @@
                 }
             ],
             matchResults: [],
+            betMarkets: JSON.parse(JSON.stringify(DEFAULT_BET_MARKETS)),
             badges: DEFAULT_BADGES.map(b => ({ ...b })),
             bgImage: "",
             logoImage: "",
@@ -2024,6 +2194,7 @@
         };
 
         let state = JSON.parse(JSON.stringify(INITIAL_STATE));
+        let userBetSlip = { bettorName: "", picks: {}, savedAt: "" };
         let selectedVideoIndex = 0;
         let currentCustomVideoObjectUrl = null;
         let currentPagelleVideoObjectUrl = null;
@@ -2190,6 +2361,16 @@
                     assistsNera: r.assistsNera || "",
                     notes: r.notes || ""
                 })),
+                betMarkets: (state.betMarkets || []).map(m => ({
+                    id: m.id,
+                    question: m.question || "Pronostico",
+                    winningOptionId: m.winningOptionId || "",
+                    options: (m.options || []).map(o => ({
+                        id: o.id,
+                        label: o.label || "Opzione",
+                        odds: Number(o.odds) || 1.50
+                    }))
+                })),
                 badges: state.badges.map(b => ({
                     key: b.key,
                     label: b.label,
@@ -2267,6 +2448,23 @@
             if (!Array.isArray(state.playerCards)) state.playerCards = [];
             if (!Array.isArray(state.matchResults)) state.matchResults = [];
             if (!Array.isArray(state.videos)) state.videos = [];
+            if (!Array.isArray(state.betMarkets) || !state.betMarkets.length) {
+                state.betMarkets = JSON.parse(JSON.stringify(DEFAULT_BET_MARKETS));
+            } else {
+                state.betMarkets = state.betMarkets.map((m, idx) => ({
+                    id: m.id || `m_${idx + 1}`,
+                    question: typeof m.question === "string" && m.question.trim() ? m.question : "Pronostico",
+                    winningOptionId: typeof m.winningOptionId === "string" ? m.winningOptionId : "",
+                    options: Array.isArray(m.options) && m.options.length
+                        ? m.options.map((o, oIdx) => ({
+                            id: o.id || `${m.id || idx}_o${oIdx + 1}`,
+                            label: typeof o.label === "string" && o.label.trim() ? o.label : "Opzione",
+                            odds: Math.max(1.01, Number(o.odds) || 1.50)
+                        }))
+                        : [{ id: `m_${idx}_o1`, label: "Opzione 1", odds: 1.80 }]
+                }));
+            }
+
             if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
             state.tiktokUrl = sanitizeExternalUrl(state.tiktokUrl, "https://www.tiktok.com");
 
@@ -2352,6 +2550,435 @@
                 assistsNera: typeof r.assistsNera === 'string' ? r.assistsNera : "",
                 notes: typeof r.notes === 'string' ? r.notes : ""
             }));
+        }
+
+        function populateH2HSelects() {
+            const s1 = document.getElementById('h2h-player-1');
+            const s2 = document.getElementById('h2h-player-2');
+            if (!s1 || !s2) return;
+
+            const names = getAllAvailableParticipants();
+            if (!names.length) {
+                s1.innerHTML = `<option value="">Nessun giocatore</option>`;
+                s2.innerHTML = `<option value="">Nessun giocatore</option>`;
+                return;
+            }
+
+            const prev1 = s1.value || names[0];
+            const prev2 = s2.value || (names[1] || names[0]);
+
+            const opts = names.map(n => `<option value="${escapeAttr(n)}">${escapeAttr(n)}</option>`).join('');
+            s1.innerHTML = opts;
+            s2.innerHTML = opts;
+
+            s1.value = names.includes(prev1) ? prev1 : names[0];
+            s2.value = names.includes(prev2) ? prev2 : (names[1] || names[0]);
+        }
+
+        function swapH2HPlayers() {
+            const s1 = document.getElementById('h2h-player-1');
+            const s2 = document.getElementById('h2h-player-2');
+            if (!s1 || !s2) return;
+            const tmp = s1.value;
+            s1.value = s2.value;
+            s2.value = tmp;
+            renderHeadToHead();
+        }
+
+        function randomizeH2HPlayers() {
+            const s1 = document.getElementById('h2h-player-1');
+            const s2 = document.getElementById('h2h-player-2');
+            const names = getAllAvailableParticipants();
+            if (!s1 || !s2 || names.length < 2) return;
+            const i1 = Math.floor(Math.random() * names.length);
+            let i2 = Math.floor(Math.random() * (names.length - 1));
+            if (i2 >= i1) i2 += 1;
+            s1.value = names[i1];
+            s2.value = names[i2];
+            renderHeadToHead();
+        }
+
+        function buildPlayerComparisonBundle(name) {
+            const upper = (name || "").trim().toUpperCase();
+            const rankP = (state.players || []).find(p => (p.name || "").trim().toUpperCase() === upper) || null;
+            const cardP = (state.playerCards || []).find(c =>
+                (c.fullName || "").trim().toUpperCase() === upper ||
+                (c.surname || "").trim().toUpperCase() === upper ||
+                (c.team || "").trim().toUpperCase() === upper
+            ) || null;
+
+            const fs = cardP?.fifaStats || { pac: 75, sho: 75, pas: 75, dri: 75, def: 75, phy: 75 };
+            const totalBadges = rankP ? getTotalBadges(rankP) : 0;
+
+            return {
+                name: name || "Giocatore",
+                photo: resolveImageSrc(cardP?.photo || rankP?.photo || ""),
+                role: cardP?.role || "Calciatore",
+                number: cardP?.number ? `#${cardP.number}` : "",
+                trendHtml: rankP ? renderFormTrendBadge(rankP.formTrend) : "",
+                matches: rankP ? (rankP.matches || 0) : 0,
+                goals: rankP ? (rankP.goals || 0) : 0,
+                assists: rankP ? (rankP.assists || 0) : 0,
+                badges: totalBadges,
+                ovr: clampStat(cardP?.ovr, 80),
+                pac: clampStat(fs.pac, 75),
+                sho: clampStat(fs.sho, 75),
+                pas: clampStat(fs.pas, 75),
+                dri: clampStat(fs.dri, 75),
+                def: clampStat(fs.def, 75),
+                phy: clampStat(fs.phy, 75)
+            };
+        }
+
+        function renderHeadToHead() {
+            const wrap = document.getElementById('h2h-comparison-body');
+            const s1 = document.getElementById('h2h-player-1');
+            const s2 = document.getElementById('h2h-player-2');
+            if (!wrap || !s1 || !s2) return;
+
+            const a = buildPlayerComparisonBundle(s1.value);
+            const b = buildPlayerComparisonBundle(s2.value);
+
+            const avatarHtml = (p) => p.photo
+                ? `<img src="${p.photo}" alt="${escapeAttr(p.name)}" class="player-avatar" style="width:54px;height:54px;">`
+                : `<div class="player-avatar" style="width:54px;height:54px;">👤</div>`;
+
+            const metrics = [
+                { key: "goals", label: "⚽ Goal" },
+                { key: "assists", label: "🎯 Assist" },
+                { key: "matches", label: "🏟️ Partite Giocate" },
+                { key: "badges", label: "🏆 Badge Vinti" },
+                { key: "ovr", label: "⭐ Overall (OVR)" },
+                { key: "pac", label: "⚡ Velocità" },
+                { key: "sho", label: "🎯 Tiro" },
+                { key: "dri", label: "🌀 Dribbling" },
+                { key: "def", label: "🛡️ Difesa" },
+                { key: "phy", label: "💪 Fisico" }
+            ];
+
+            let scoreA = 0;
+            let scoreB = 0;
+
+            const rowsHtml = metrics.map(m => {
+                const va = Number(a[m.key]) || 0;
+                const vb = Number(b[m.key]) || 0;
+                if (va > vb) scoreA += 1;
+                else if (vb > va) scoreB += 1;
+
+                const maxVal = Math.max(va, vb, 1);
+                const pctA = Math.round((va / maxVal) * 100);
+                const pctB = Math.round((vb / maxVal) * 100);
+
+                return `
+                    <div class="h2h-stat-row">
+                        <div class="h2h-stat-header">
+                            <span style="color:${va >= vb ? '#0284c7' : '#334155'};">${va}</span>
+                            <span>${m.label}</span>
+                            <span style="color:${vb >= va ? '#ea580c' : '#334155'};">${vb}</span>
+                        </div>
+                        <div class="h2h-bars">
+                            <div class="h2h-bar-left-wrap">
+                                <div class="h2h-bar-left" style="width:${pctA}%;"></div>
+                            </div>
+                            <div class="h2h-bar-right-wrap">
+                                <div class="h2h-bar-right" style="width:${pctB}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            let verdictText = `Parità assoluta ${scoreA} - ${scoreB} tra ${a.name} e ${b.name}!`;
+            if (scoreA > scoreB) verdictText = `🏆 ${a.name} davanti ${scoreA} a ${scoreB} su ${b.name} nei parametri analizzati!`;
+            else if (scoreB > scoreA) verdictText = `🏆 ${b.name} davanti ${scoreB} a ${scoreA} su ${a.name} nei parametri analizzati!`;
+
+            wrap.innerHTML = `
+                <div class="h2h-players-banner">
+                    <div class="h2h-player-box">
+                        ${avatarHtml(a)}
+                        <div>
+                            <div style="font-weight:900; font-size:1.05em;">${escapeAttr(a.name)} ${a.number}</div>
+                            <div style="font-size:0.8em; color:#cbd5e1; margin:2px 0;">${escapeAttr(a.role)} • OVR ${a.ovr}</div>
+                            <div>${a.trendHtml}</div>
+                        </div>
+                    </div>
+                    <div class="h2h-player-box right">
+                        ${avatarHtml(b)}
+                        <div>
+                            <div style="font-weight:900; font-size:1.05em;">${escapeAttr(b.name)} ${b.number}</div>
+                            <div style="font-size:0.8em; color:#cbd5e1; margin:2px 0;">${escapeAttr(b.role)} • OVR ${b.ovr}</div>
+                            <div>${b.trendHtml}</div>
+                        </div>
+                    </div>
+                </div>
+                ${rowsHtml}
+                <div class="h2h-verdict-box">${verdictText}</div>
+            `;
+        }
+
+        function loadUserBetSlipFromStorage() {
+            try {
+                const raw = localStorage.getItem(USER_BET_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object") {
+                        userBetSlip = {
+                            bettorName: typeof parsed.bettorName === "string" ? parsed.bettorName : "",
+                            picks: parsed.picks && typeof parsed.picks === "object" ? parsed.picks : {},
+                            savedAt: typeof parsed.savedAt === "string" ? parsed.savedAt : ""
+                        };
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function persistUserBetSlip(showSavedStamp = false) {
+            if (showSavedStamp) {
+                userBetSlip.savedAt = new Date().toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' });
+            }
+            try {
+                localStorage.setItem(USER_BET_STORAGE_KEY, JSON.stringify(userBetSlip));
+            } catch (e) {}
+        }
+
+        function updateBettorName(val) {
+            userBetSlip.bettorName = val;
+            persistUserBetSlip(false);
+        }
+
+        function selectBetOption(marketId, optionId) {
+            if (!userBetSlip.picks) userBetSlip.picks = {};
+            if (userBetSlip.picks[marketId] === optionId) {
+                delete userBetSlip.picks[marketId];
+            } else {
+                userBetSlip.picks[marketId] = optionId;
+            }
+            persistUserBetSlip(false);
+            renderBetMarketsPublic();
+            const fb = document.getElementById('bet-slip-feedback');
+            if (fb) fb.innerText = "Pronostico aggiornato (ricordati di premere Salva Schedina per fissarlo).";
+        }
+
+        function saveAndConfirmBetSlip() {
+            persistUserBetSlip(true);
+            renderBetMarketsPublic();
+            const fb = document.getElementById('bet-slip-feedback');
+            if (fb) {
+                fb.innerText = `✅ Schedina salvata sul dispositivo (${userBetSlip.savedAt})!`;
+            }
+        }
+
+        function clearUserBetSlip() {
+            userBetSlip.picks = {};
+            userBetSlip.savedAt = "";
+            persistUserBetSlip(false);
+            renderBetMarketsPublic();
+            const fb = document.getElementById('bet-slip-feedback');
+            if (fb) fb.innerText = "Schedina svuotata.";
+        }
+
+        function formatBetSlipSummaryText() {
+            const name = (userBetSlip.bettorName || "").trim() || "Giocatore";
+            const lines = [`🎲 *PRONOSTICI LEGA CUINNUTI CA CITY* — *${name}*`];
+            let totalOdds = 1;
+            let count = 0;
+
+            (state.betMarkets || []).forEach(m => {
+                const chosenId = userBetSlip.picks?.[m.id];
+                const opt = (m.options || []).find(o => o.id === chosenId);
+                if (opt) {
+                    count += 1;
+                    const oddNum = Math.max(1.01, Number(opt.odds) || 1.50);
+                    totalOdds *= oddNum;
+                    lines.push(`• ${m.question}: *${opt.label}* (@${oddNum.toFixed(2)})`);
+                }
+            });
+
+            if (!count) {
+                return `🎲 *PRONOSTICI LEGA CUINNUTI CA CITY* — *${name}*\nNessuna selezione ancora effettuata.`;
+            }
+            lines.push(`📊 Quota Totale Simbolica: *${totalOdds.toFixed(2)}x*`);
+            return lines.join("\n");
+        }
+
+        function copyBetSlipText() {
+            const txt = formatBetSlipSummaryText();
+            const fb = document.getElementById('bet-slip-feedback');
+            const done = () => {
+                if (fb) fb.innerText = "📋 Schedina copiata! Ora puoi incollarla dove vuoi per conservarla o inviarla.";
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(done).catch(() => {
+                    prompt("Copia la tua schedina:", txt);
+                });
+            } else {
+                prompt("Copia la tua schedina:", txt);
+            }
+        }
+
+        function shareBetSlipWhatsApp() {
+            const txt = formatBetSlipSummaryText();
+            const url = `https://wa.me/?text=${encodeURIComponent(txt)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        function renderBetMarketsPublic() {
+            const listEl = document.getElementById('bets-markets-list');
+            const oddsEl = document.getElementById('bet-total-odds');
+            const summaryEl = document.getElementById('bet-points-summary');
+            const nameInput = document.getElementById('bettor-name-input');
+            if (!listEl) return;
+
+            if (nameInput && document.activeElement !== nameInput) {
+                nameInput.value = userBetSlip.bettorName || "";
+            }
+
+            let totalOdds = 1;
+            let pickedCount = 0;
+            let wonCount = 0;
+            let evaluatedCount = 0;
+
+            listEl.innerHTML = (state.betMarkets || []).map(m => {
+                const chosenId = userBetSlip.picks?.[m.id] || "";
+                const chosenOpt = (m.options || []).find(o => o.id === chosenId);
+                if (chosenOpt) {
+                    pickedCount += 1;
+                    totalOdds *= Math.max(1.01, Number(chosenOpt.odds) || 1.50);
+                }
+
+                let marketStatusBadge = `<span class="result-date">⏳ In attesa esito</span>`;
+                if (m.winningOptionId) {
+                    evaluatedCount += 1;
+                    const winOpt = (m.options || []).find(o => o.id === m.winningOptionId);
+                    if (chosenId && chosenId === m.winningOptionId) {
+                        wonCount += 1;
+                        marketStatusBadge = `<span class="result-matchday-badge">✅ Preso! (${escapeAttr(winOpt?.label || "")})</span>`;
+                    } else {
+                        marketStatusBadge = `<span class="result-date" style="background:#fee2e2; color:#991b1b;">Esito: ${escapeAttr(winOpt?.label || "Chiuso")}</span>`;
+                    }
+                }
+
+                const optsHtml = (m.options || []).map(o => {
+                    const isSelected = chosenId === o.id;
+                    const isWinner = m.winningOptionId === o.id;
+                    return `
+                        <button type="button" class="bet-option-btn ${isSelected ? 'selected' : ''} ${isWinner ? 'is-winner-market' : ''}" onclick="selectBetOption('${escapeAttr(m.id)}', '${escapeAttr(o.id)}')">
+                            <span style="font-weight:800; font-size:0.9em;">${isSelected ? '✓ ' : ''}${escapeAttr(o.label)} ${isWinner ? '🏆' : ''}</span>
+                            <span class="bet-odds-pill">@${Number(o.odds || 1.5).toFixed(2)}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="bet-market-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <strong style="font-size:1em; color:#0f172a;">${escapeAttr(m.question)}</strong>
+                            ${marketStatusBadge}
+                        </div>
+                        <div class="bet-options-grid">${optsHtml}</div>
+                    </div>
+                `;
+            }).join('');
+
+            if (oddsEl) oddsEl.innerText = `${(pickedCount ? totalOdds : 1).toFixed(2)}x`;
+            if (summaryEl) {
+                const savedTxt = userBetSlip.savedAt ? ` • Ultimo salvataggio: ${userBetSlip.savedAt}` : "";
+                const resTxt = evaluatedCount ? ` • Pronostici presi: ${wonCount}/${evaluatedCount}` : "";
+                summaryEl.innerText = `Selezioni attive: ${pickedCount}/${(state.betMarkets || []).length}${resTxt}${savedTxt}`;
+            }
+        }
+
+        function parseOptionsWithOddsText(rawText) {
+            const parts = String(rawText || "").split(",").map(s => s.trim()).filter(Boolean);
+            if (!parts.length) {
+                return [{ id: `o_${Date.now()}_1`, label: "Opzione 1", odds: 1.80 }];
+            }
+            return parts.map((chunk, idx) => {
+                const match = chunk.match(/^(.*?)\s*@?\s*(\d+(?:[.,]\d+)?)$/);
+                if (match && match[1].trim()) {
+                    const odd = Math.max(1.01, parseFloat(match[2].replace(",", ".")) || 1.50);
+                    return { id: `o_${Date.now()}_${idx + 1}`, label: match[1].trim(), odds: odd };
+                }
+                return { id: `o_${Date.now()}_${idx + 1}`, label: chunk, odds: 1.80 };
+            });
+        }
+
+        function formatOptionsWithOddsText(options) {
+            return (options || []).map(o => `${o.label} @${Number(o.odds || 1.5).toFixed(2)}`).join(", ");
+        }
+
+        function addBetMarket() {
+            if (!isAdminUnlocked) return;
+            const qEl = document.getElementById('new-bet-question');
+            const oEl = document.getElementById('new-bet-options');
+            const question = (qEl?.value || "").trim();
+            if (!question) {
+                alert("Inserisci la domanda del pronostico.");
+                return;
+            }
+            const options = parseOptionsWithOddsText(oEl?.value || "Opzione A @1.80, Opzione B @2.00");
+            state.betMarkets.push({
+                id: `m_${Date.now()}`,
+                question,
+                winningOptionId: "",
+                options
+            });
+            if (qEl) qEl.value = "";
+            if (oEl) oEl.value = "";
+            saveState();
+        }
+
+        function updateBetMarketField(marketId, field, value) {
+            if (!isAdminUnlocked) return;
+            const m = (state.betMarkets || []).find(item => item.id === marketId);
+            if (!m) return;
+            if (field === "question") {
+                m.question = value.trim() || "Pronostico";
+            } else if (field === "optionsText") {
+                m.options = parseOptionsWithOddsText(value);
+                if (m.winningOptionId && !m.options.some(o => o.id === m.winningOptionId)) {
+                    m.winningOptionId = "";
+                }
+            } else if (field === "winningOptionId") {
+                m.winningOptionId = value;
+            }
+            saveState();
+        }
+
+        function removeBetMarket(marketId) {
+            if (!isAdminUnlocked) return;
+            state.betMarkets = (state.betMarkets || []).filter(item => item.id !== marketId);
+            saveState();
+        }
+
+        function renderBetsAdmin() {
+            const wrap = document.getElementById('admin-bets-list');
+            if (!wrap) return;
+            if (!(state.betMarkets || []).length) {
+                wrap.innerHTML = `<p style="font-size:0.85em; color:#64748b;">Nessun pronostico configurato.</p>`;
+                return;
+            }
+
+            wrap.innerHTML = state.betMarkets.map(m => {
+                const winSelectOpts = [`<option value="">-- Esito non ancora assegnato --</option>`]
+                    .concat((m.options || []).map(o =>
+                        `<option value="${escapeAttr(o.id)}" ${m.winningOptionId === o.id ? "selected" : ""}>🏆 ${escapeAttr(o.label)} (@${Number(o.odds || 1.5).toFixed(2)})</option>`
+                    )).join("");
+
+                return `
+                    <div class="admin-profile-editor-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                            <strong>${escapeAttr(m.question)}</strong>
+                            <button type="button" class="admin-btn danger" onclick="removeBetMarket('${escapeAttr(m.id)}')">Elimina Pronostico</button>
+                        </div>
+                        <div class="admin-profile-grid">
+                            <input type="text" value="${escapeAttr(m.question)}" placeholder="Domanda pronostico" onchange="updateBetMarketField('${escapeAttr(m.id)}', 'question', this.value)">
+                            <input type="text" value="${escapeAttr(formatOptionsWithOddsText(m.options))}" placeholder="Opzioni @quota separate da virgola" onchange="updateBetMarketField('${escapeAttr(m.id)}', 'optionsText', this.value)">
+                            <select onchange="updateBetMarketField('${escapeAttr(m.id)}', 'winningOptionId', this.value)">${winSelectOpts}</select>
+                        </div>
+                    </div>
+                `;
+            }).join("");
         }
 
         function getDraftArray(teamKey) {
@@ -2843,6 +3470,8 @@
                 localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
                 renderPlayerCardsPublic();
                 renderMatchBuilderUI();
+                populateH2HSelects();
+                renderHeadToHead();
             } catch (e) {}
         }
 
@@ -2855,6 +3484,7 @@
             try {
                 localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
                 renderPlayerCardsPublic();
+                renderHeadToHead();
             } catch (e) {}
         }
 
@@ -2896,6 +3526,18 @@
             const current = Boolean(fifaCardToggleMap.get(cardId));
             fifaCardToggleMap.set(cardId, !current);
             renderPlayerCardsPublic();
+        }
+
+        function handleHoloPointerMove(e, cardEl) {
+            const rect = cardEl.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const clientX = e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY;
+            if (typeof clientX !== "number" || typeof clientY !== "number") return;
+            const px = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+            const py = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+            cardEl.style.setProperty('--holo-x', `${px.toFixed(1)}%`);
+            cardEl.style.setProperty('--holo-y', `${py.toFixed(1)}%`);
         }
 
         function findMatchingRankingPlayer(card) {
@@ -3069,15 +3711,19 @@
                     const fs = c.fifaStats || { pac: 75, sho: 75, pas: 75, dri: 75, def: 75, phy: 75 };
                     const posCode = getShortPositionCode(c.role);
                     const ovrNum = clampStat(c.ovr, 80);
+                    const rankMatch = findMatchingRankingPlayer(c);
+                    const hasBadges = rankMatch ? getTotalBadges(rankMatch) > 0 : false;
+                    const holoStarClass = (ovrNum >= 84 || hasBadges) ? "holo-star" : "";
                     const surnameDisplay = (c.surname || c.fullName || "GIOCATORE").toUpperCase();
 
                     return `
-                        <div class="player-profile-card fifa-mode ${roleClass}" onclick="openPlayerDetailModal(${c.id})" title="Clicca per aprire il dettaglio completo">
+                        <div class="player-profile-card fifa-mode ${holoStarClass} ${roleClass}" onpointermove="handleHoloPointerMove(event, this)" ontouchmove="handleHoloPointerMove(event, this)" onclick="openPlayerDetailModal(${c.id})" title="Clicca per aprire il dettaglio completo">
                             <div class="fifa-top-row">
                                 <div class="fifa-rating-box">
                                     <span class="fifa-ovr-val">${ovrNum}</span>
                                     <span class="fifa-pos-val">${posCode}</span>
                                 </div>
+                                <span class="holo-pill-tag">✨ HOLO</span>
                                 <div class="fifa-crest-badge">${crestHtml}</div>
                             </div>
                             <div class="profile-card-body" style="margin-top: 6px;">
@@ -3183,6 +3829,7 @@
         }
 
         async function loadInitialData() {
+            loadUserBetSlipFromStorage();
             let loadedFromRemote = false;
 
             try {
@@ -3386,13 +4033,14 @@
 
         async function renderPagelleVideo() {
             const titleEl = document.getElementById('pagelle-video-title');
-            const playerEl = document.getElementById('pagelle-video-player');
+            const playerWrap = document.getElementById('pagelle-video-player');
+            const videoEl = playerWrap ? playerWrap.querySelector('video') : null;
             const emptyEl = document.getElementById('pagelle-video-empty');
             const statusEl = document.getElementById('pagelle-video-status');
             const titleInput = document.getElementById('pagelle-video-title-input');
             const fnInput = document.getElementById('pagelle-video-filename-input');
 
-            if (!titleEl || !playerEl) return;
+            if (!titleEl || !playerWrap || !videoEl) return;
 
             if (titleInput && document.activeElement !== titleInput) {
                 titleInput.value = state.pagelle.videoTitle || "";
@@ -3410,10 +4058,10 @@
                 }
                 currentPagelleVideoObjectUrl = URL.createObjectURL(blob);
                 titleEl.innerText = state.pagelle.videoTitle || repoFile || "Video MVP";
-                playerEl.classList.remove('hidden');
+                playerWrap.classList.remove('hidden');
                 if (emptyEl) emptyEl.classList.add('hidden');
-                if (playerEl.getAttribute('src') !== currentPagelleVideoObjectUrl) {
-                    playerEl.src = currentPagelleVideoObjectUrl;
+                if (videoEl.getAttribute('src') !== currentPagelleVideoObjectUrl) {
+                    videoEl.src = currentPagelleVideoObjectUrl;
                 }
                 if (statusEl) {
                     statusEl.innerText = `Video locale attivo: ${repoFile || "caricato"}`;
@@ -3421,10 +4069,10 @@
             } else if (repoFile) {
                 const repoSrc = `./${encodeURI(repoFile)}`;
                 titleEl.innerText = state.pagelle.videoTitle || repoFile;
-                playerEl.classList.remove('hidden');
+                playerWrap.classList.remove('hidden');
                 if (emptyEl) emptyEl.classList.add('hidden');
-                if (playerEl.getAttribute('src') !== repoSrc) {
-                    playerEl.src = repoSrc;
+                if (videoEl.getAttribute('src') !== repoSrc) {
+                    videoEl.src = repoSrc;
                 }
                 if (statusEl) {
                     statusEl.innerText = `Video collegato al file su GitHub: ${repoFile}`;
@@ -3434,12 +4082,12 @@
                     URL.revokeObjectURL(currentPagelleVideoObjectUrl);
                     currentPagelleVideoObjectUrl = null;
                 }
-                titleEl.innerText = state.pagelle.videoTitle || "Nessun video MVP caricato";
-                playerEl.classList.add('hidden');
+                titleEl.innerText = state.pagelle.videoTitle || "Video MVP";
+                playerWrap.classList.add('hidden');
                 if (emptyEl) emptyEl.classList.remove('hidden');
-                playerEl.pause();
-                playerEl.removeAttribute('src');
-                playerEl.load();
+                videoEl.pause();
+                videoEl.removeAttribute('src');
+                videoEl.load();
                 if (statusEl) {
                     statusEl.innerText = "Nessun video impostato.";
                 }
@@ -3510,12 +4158,13 @@
             if (heading) heading.innerText = catName;
 
             const titleEl = document.getElementById('custom-cat-video-title');
-            const playerEl = document.getElementById('custom-cat-video-player');
+            const playerWrap = document.getElementById('custom-cat-video-player');
+            const videoEl = playerWrap ? playerWrap.querySelector('video') : null;
             const statusEl = document.getElementById('custom-cat-status');
             const tInp = document.getElementById('custom-cat-title-input');
             const fInp = document.getElementById('custom-cat-filename-input');
 
-            if (!titleEl || !playerEl) return;
+            if (!titleEl || !playerWrap || !videoEl) return;
 
             if (tInp && document.activeElement !== tInp) {
                 tInp.value = state.customCategory.videoTitle || "";
@@ -3533,9 +4182,9 @@
                 }
                 currentCustomVideoObjectUrl = URL.createObjectURL(blob);
                 titleEl.innerText = state.customCategory.videoTitle || repoFile || "Video caricato";
-                playerEl.classList.remove('hidden');
-                if (playerEl.getAttribute('src') !== currentCustomVideoObjectUrl) {
-                    playerEl.src = currentCustomVideoObjectUrl;
+                playerWrap.classList.remove('hidden');
+                if (videoEl.getAttribute('src') !== currentCustomVideoObjectUrl) {
+                    videoEl.src = currentCustomVideoObjectUrl;
                 }
                 if (statusEl) {
                     statusEl.innerText = `Video locale attivo: ${repoFile || "caricato"}`;
@@ -3543,9 +4192,9 @@
             } else if (repoFile) {
                 const repoSrc = `./${encodeURI(repoFile)}`;
                 titleEl.innerText = state.customCategory.videoTitle || repoFile;
-                playerEl.classList.remove('hidden');
-                if (playerEl.getAttribute('src') !== repoSrc) {
-                    playerEl.src = repoSrc;
+                playerWrap.classList.remove('hidden');
+                if (videoEl.getAttribute('src') !== repoSrc) {
+                    videoEl.src = repoSrc;
                 }
                 if (statusEl) {
                     statusEl.innerText = `Video collegato al file su GitHub: ${repoFile}`;
@@ -3556,10 +4205,10 @@
                     currentCustomVideoObjectUrl = null;
                 }
                 titleEl.innerText = state.customCategory.videoTitle || "ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE!";
-                playerEl.classList.add('hidden');
-                playerEl.pause();
-                playerEl.removeAttribute('src');
-                playerEl.load();
+                playerWrap.classList.add('hidden');
+                videoEl.pause();
+                videoEl.removeAttribute('src');
+                videoEl.load();
                 if (statusEl) {
                     statusEl.innerText = "Nessun video impostato.";
                 }
@@ -3670,6 +4319,7 @@
                 renderPlayerCardsAdmin();
                 renderResultsAdmin();
                 renderResultsPublic();
+                renderBetsAdmin();
                 refreshPublicAndTables();
             } else {
                 errorMsg.classList.remove('hidden');
@@ -3949,7 +4599,9 @@
             try { renderCustomCategoryVideo(); } catch (err) { console.error("Categoria video:", err); }
             try { renderPlayerCardsPublic(); } catch (err) { console.error("Schede:", err); }
             try { renderResultsPublic(); } catch (err) { console.error("Risultati:", err); }
-            try { if (isAdminUnlocked) { renderPlayerCardsAdmin(); renderResultsAdmin(); } } catch (err) { console.error("Admin:", err); }
+            try { populateH2HSelects(); renderHeadToHead(); } catch (err) { console.error("H2H:", err); }
+            try { renderBetMarketsPublic(); } catch (err) { console.error("Bets:", err); }
+            try { if (isAdminUnlocked) { renderPlayerCardsAdmin(); renderResultsAdmin(); renderBetsAdmin(); } } catch (err) { console.error("Admin:", err); }
 
             const channelBtn = document.getElementById('channel-btn');
             if (channelBtn) channelBtn.href = state.channelUrl || "https://www.youtube.com";

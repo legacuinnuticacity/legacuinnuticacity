@@ -717,17 +717,27 @@
         .detail-badges-wrap {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 6px;
+            gap: 8px;
+            margin-top: 8px;
         }
         .detail-badge-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             background: rgba(250, 204, 21, 0.16);
             color: #fef08a;
-            border: 1px solid rgba(250, 204, 21, 0.35);
-            padding: 4px 9px;
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            padding: 5px 10px;
             border-radius: 999px;
-            font-size: 0.78em;
+            font-size: 0.82em;
             font-weight: 800;
+        }
+        .detail-badge-chip img {
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+            object-fit: contain;
+            background: #ffffff;
         }
 
         /* LAVAGNA TATTICA 5V5 INTERATTIVA */
@@ -3166,11 +3176,27 @@
         }
 
         function findMatchingRankingPlayer(card) {
-            const targetName = (card.surname || card.fullName || "").trim().toUpperCase();
+            const players = state.players || [];
+            const cardPhoto = sanitizeRepoFileName(card.photo).toLowerCase();
+            if (cardPhoto) {
+                const byPhoto = players.find(p => sanitizeRepoFileName(p.photo).toLowerCase() === cardPhoto);
+                if (byPhoto) return byPhoto;
+            }
+
             const fullUpper = (card.fullName || "").trim().toUpperCase();
-            return (state.players || []).find(p => {
+            const surnameUpper = (card.surname || "").trim().toUpperCase();
+            const teamUpper = (card.team || "").trim().toUpperCase();
+
+            return players.find(p => {
                 const pName = (p.name || "").trim().toUpperCase();
-                return pName === fullUpper || pName === targetName || (targetName && pName.includes(targetName));
+                if (!pName) return false;
+                if (pName === fullUpper || pName === surnameUpper || (teamUpper && teamUpper !== "/" && pName === teamUpper)) {
+                    return true;
+                }
+                if (fullUpper && fullUpper.includes(pName)) {
+                    return true;
+                }
+                return false;
             }) || null;
         }
 
@@ -3193,8 +3219,20 @@
             const earnedBadges = [];
             if (rankPlayer && rankPlayer.badgeCounts) {
                 state.badges.forEach(slot => {
-                    const cnt = rankPlayer.badgeCounts[slot.key] || 0;
-                    if (cnt > 0) earnedBadges.push(`${slot.icon || "🏅"} ${slot.label} ×${cnt}`);
+                    const cnt = Number(rankPlayer.badgeCounts[slot.key] || 0);
+                    if (cnt > 0) {
+                        const badgeImgSrc = resolveImageSrc(slot.img);
+                        const visualHtml = badgeImgSrc
+                            ? `<img src="${badgeImgSrc}" alt="${escapeAttr(slot.label)}">`
+                            : `<span>${slot.icon || "🏅"}</span>`;
+                        earnedBadges.push(`
+                            <span class="detail-badge-chip">
+                                ${visualHtml}
+                                <span>${escapeAttr(slot.label)}</span>
+                                <span style="color:#ffffff;">×${cnt}</span>
+                            </span>
+                        `);
+                    }
                 });
             }
 
@@ -3214,7 +3252,7 @@
                     <div style="flex:1; min-width:180px;">
                         <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:6px;">
                             <span class="profile-season-badge">${escapeAttr(card.role || "Giocatore")}</span>
-                            ${card.team ? `<span style="color:#fde047; font-weight:800; font-size:0.9em;">"${escapeAttr(card.team)}"</span>` : ""}
+                            ${card.team && card.team !== "/" ? `<span style="color:#fde047; font-weight:800; font-size:0.9em;">"${escapeAttr(card.team)}"</span>` : ""}
                             ${trendHtml}
                         </div>
                         <p style="margin:0; font-size:0.88em; color:#cbd5e1; line-height:1.45;">
@@ -3234,7 +3272,7 @@
                     <div class="detail-attr-item"><span style="color:#94a3b8;">Età</span><strong>${escapeAttr(card.age || "-")}</strong></div>
                     <div class="detail-attr-item"><span style="color:#94a3b8;">Piede preferito</span><strong>${escapeAttr(card.foot || "-")}</strong></div>
                     <div class="detail-attr-item"><span style="color:#94a3b8;">Skill</span><strong>${escapeAttr(card.skill || "-")}</strong></div>
-                    <div class="detail-attr-item"><span style="color:#94a3b8;">Posizione FIFA</span><strong>${getShortPositionCode(card.role)}</strong></div>
+                    <div class="detail-attr-item"><span style="color:#94a3b8;">Posizione</span><strong>${getShortPositionCode(card.role)}</strong></div>
                 </div>
 
                 <div class="fifa-stats-grid" style="margin-top:0; padding-top:0; border-top:none; margin-bottom:14px;">
@@ -3250,7 +3288,7 @@
                     <div style="font-size:0.78em; text-transform:uppercase; letter-spacing:0.06em; color:#94a3b8; font-weight:800;">Badge Conquistati</div>
                     <div class="detail-badges-wrap">
                         ${earnedBadges.length
-                            ? earnedBadges.map(b => `<span class="detail-badge-chip">${b}</span>`).join('')
+                            ? earnedBadges.join('')
                             : `<span style="font-size:0.84em; color:#94a3b8;">Nessun badge ancora assegnato in classifica badge.</span>`}
                     </div>
                 </div>
@@ -3443,8 +3481,8 @@
             return roster.map((p, idx) => {
                 const slot = coords[idx] || { x: 50, y: 50 };
                 const matchedCard = (state.playerCards || []).find(c =>
-                    (c.fullName || "").trim().toUpperCase() === (p.name || "").trim().toUpperCase()
-                    || (c.surname || "").trim().toUpperCase() === (p.name || "").trim().toUpperCase()
+                    sanitizeRepoFileName(c.photo).toLowerCase() === sanitizeRepoFileName(p.photo).toLowerCase()
+                    || (c.fullName || "").trim().toUpperCase().includes((p.name || "").trim().toUpperCase())
                 );
                 const ovrVal = matchedCard ? clampStat(matchedCard.ovr, 78) : 78;
                 return {
@@ -4269,7 +4307,6 @@
             const fileName = sanitizeRepoFileName(file.name);
             registerLocalImagePreview(fileName, file);
 
-            const player = state.playerCards ? state.playerCards.find(c => false) : null;
             const pObj = state.players.find(p => p.id === playerId);
             if (pObj) {
                 pObj.photo = fileName;

@@ -225,7 +225,6 @@
         th:last-child { border-top-right-radius: 8px; }
         tbody tr:hover { background: rgba(241, 245, 249, 0.85); }
 
-        /* ALLINEAMENTO SPECIFICO CLASSIFICA GIOCATORI E CLASSIFICA BADGE */
         .ranking-table th,
         .ranking-table td {
             text-align: center;
@@ -242,7 +241,6 @@
             text-align: center;
         }
 
-        /* BADGE TREND DI FORMA IN CLASSIFICA */
         .form-trend-pill {
             display: inline-flex;
             align-items: center;
@@ -289,7 +287,6 @@
             justify-content: center;
         }
 
-        /* EFFETTO TROFEO / PODIO CLASSIFICA */
         .rank-pos {
             display: inline-flex;
             align-items: center;
@@ -378,7 +375,6 @@
         .avatar-edit-wrapper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .photo-upload-btn { font-size: 0.75em; padding: 5px 8px; background: #334155; color: white; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 32px; }
 
-        /* FILTRO & RICERCA PARTECIPANTI */
         .profiles-toolbar {
             display: flex;
             gap: 10px;
@@ -401,7 +397,7 @@
             color: var(--secondary);
         }
 
-        /* PARTECIPANTI */
+        /* PARTECIPANTI + EFFETTO BRILLANTE OLOGRAFICO */
         .profiles-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -409,21 +405,75 @@
             margin-top: 12px;
         }
         .player-profile-card {
+            --holo-x: 50%;
+            --holo-y: 50%;
+            position: relative;
+            overflow: hidden;
             background: linear-gradient(155deg, #1e293b 0%, #0f172a 65%, #090d16 100%);
             color: #ffffff;
             border-radius: 18px;
             padding: 15px 16px 16px;
             box-shadow: 0 12px 26px rgba(15, 23, 42, 0.28);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             border-top: 4px solid #22c55e;
             text-align: center;
             cursor: pointer;
             user-select: none;
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .player-profile-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.42;
+            mix-blend-mode: color-dodge;
+            background: radial-gradient(
+                circle at var(--holo-x) var(--holo-y),
+                rgba(255, 255, 255, 0.65) 0%,
+                rgba(56, 189, 248, 0.36) 22%,
+                rgba(244, 114, 182, 0.34) 44%,
+                rgba(250, 204, 21, 0.28) 64%,
+                transparent 82%
+            );
+            transition: opacity 0.22s ease;
+        }
+        .player-profile-card::after {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            border-radius: inherit;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.26;
+            mix-blend-mode: screen;
+            background: linear-gradient(
+                115deg,
+                transparent 20%,
+                rgba(34, 211, 238, 0.32) 36%,
+                rgba(232, 121, 249, 0.32) 50%,
+                rgba(250, 204, 21, 0.32) 64%,
+                transparent 80%
+            );
+            transform: translate3d(calc((var(--holo-x) - 50%) * 0.28), calc((var(--holo-y) - 50%) * 0.28), 0);
+            transition: transform 0.14s ease, opacity 0.22s ease;
         }
         .player-profile-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.36);
+            transform: translateY(-4px) scale(1.01);
+            border-color: rgba(255, 255, 255, 0.45);
+            box-shadow: 0 18px 36px rgba(15, 23, 42, 0.42), 0 0 22px rgba(56, 189, 248, 0.24), 0 0 26px rgba(244, 114, 182, 0.2);
+        }
+        .player-profile-card:hover::before {
+            opacity: 0.88;
+        }
+        .player-profile-card:hover::after {
+            opacity: 0.56;
+        }
+        .player-profile-card > * {
+            position: relative;
+            z-index: 3;
         }
         .player-profile-card.role-att { border-top-color: #f97316; }
         .player-profile-card.role-cen { border-top-color: #38bdf8; }
@@ -468,7 +518,7 @@
             height: 215px;
             border-radius: 14px;
             background: linear-gradient(180deg, #1d4ed8 0%, #15803d 100%);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -554,6 +604,171 @@
         .card-action-mini-btn:hover {
             background: rgba(34, 197, 94, 0.28);
             border-color: #4ade80;
+        }
+
+        /* CONFRONTO 1V1 */
+        .h2h-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+        .h2h-picker-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .h2h-arena-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            gap: 12px;
+            align-items: center;
+            margin-top: 16px;
+        }
+        .h2h-fighter-card {
+            background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+        }
+        .h2h-fighter-photo {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 3px solid #22c55e;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 36px;
+            overflow: hidden;
+        }
+        .h2h-fighter-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+        .h2h-vs-badge {
+            background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 1.15em;
+            padding: 10px 14px;
+            border-radius: 999px;
+            box-shadow: 0 6px 16px rgba(34, 197, 94, 0.35);
+            text-align: center;
+        }
+        .h2h-compare-table-wrap {
+            margin-top: 16px;
+        }
+        .h2h-win-cell {
+            background: rgba(34, 197, 94, 0.18);
+            color: #15803d;
+            font-weight: 900;
+        }
+
+        /* PRONOSTICI / SCOMMESSE SIMBOLICHE */
+        .betting-layout-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+            gap: 16px;
+            margin-top: 12px;
+            align-items: start;
+        }
+        .market-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .market-card-title {
+            font-weight: 900;
+            font-size: 0.94em;
+            color: #0f172a;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .odds-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+            gap: 8px;
+        }
+        .odd-pick-btn {
+            background: #f8fafc;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 8px 10px;
+            min-height: 46px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-size: 0.8em;
+        }
+        .odd-pick-btn:hover {
+            background: #eff6ff;
+            border-color: #2563eb;
+        }
+        .odd-pick-btn.selected {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #ffffff;
+            border-color: #15803d;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+        }
+        .odd-val-tag {
+            font-weight: 900;
+            font-size: 1.05em;
+            color: #15803d;
+        }
+        .odd-pick-btn.selected .odd-val-tag {
+            color: #fef08a;
+        }
+        .slip-panel {
+            background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+        }
+        .slip-item-row {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.84em;
+        }
+        .saved-ticket-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            font-size: 0.82em;
         }
 
         /* MODALE DETTAGLIO GIOCATORE */
@@ -998,7 +1213,6 @@
             border-radius: 8px;
         }
 
-        /* MODIFICA INLINE RISULTATO ESISTENTE (SOLO ADMIN) */
         .match-inline-editor {
             margin-top: 12px;
             padding: 14px;
@@ -1034,7 +1248,6 @@
             margin-bottom: 3px;
         }
 
-        /* EDITOR RISULTATI ADMIN */
         .match-builder-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1398,9 +1611,15 @@
                 height: 34px;
                 font-size: 16px;
             }
-            .profiles-grid {
+            .profiles-grid,
+            .h2h-picker-grid,
+            .betting-layout-grid {
                 grid-template-columns: 1fr;
                 gap: 12px;
+            }
+            .h2h-arena-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
             }
             .detail-kpi-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1493,6 +1712,8 @@
             <button type="button" class="nav-btn" onclick="showSection('pagelle', this)">MVP</button>
             <button type="button" class="nav-btn" onclick="showSection('badges', this)">Badge</button>
             <button type="button" class="nav-btn" onclick="showSection('profiles', this)">Partecipanti</button>
+            <button type="button" class="nav-btn" onclick="showSection('h2h', this)">Confronto 1v1</button>
+            <button type="button" class="nav-btn" onclick="showSection('pronostici', this)">Pronostici</button>
             <button type="button" class="nav-btn" onclick="showSection('home', this)">YouTube & TikTok</button>
             <button type="button" class="nav-btn" onclick="showSection('admin', this)">Pannello Amministrazione🔒</button>
         </div>
@@ -1583,6 +1804,34 @@
             <div id="player-profiles-grid" class="profiles-grid"></div>
         </div>
 
+        <!-- NUOVA CATEGORIA: CONFRONTO DIRETTO 1V1 (LIBERO PER TUTTI) -->
+        <div id="h2h" class="section card hidden">
+            <h2>⚔️ Confronto Diretto 1 vs 1</h2>
+            <p style="text-align:center; font-size:0.88em; color:#475569; margin:0 0 10px 0;">
+                Scegli liberamente due giocatori della lega per confrontare statistiche, trend e attributi.
+            </p>
+            <div class="h2h-picker-grid">
+                <div class="h2h-picker-box">
+                    <label for="h2h-player-a" style="font-size:0.8em; font-weight:900; color:#0f172a;">GIOCATORE 1</label>
+                    <select id="h2h-player-a" onchange="renderHeadToHead()"></select>
+                </div>
+                <div class="h2h-picker-box">
+                    <label for="h2h-player-b" style="font-size:0.8em; font-weight:900; color:#0f172a;">GIOCATORE 2</label>
+                    <select id="h2h-player-b" onchange="renderHeadToHead()"></select>
+                </div>
+            </div>
+            <div id="h2h-arena-output"></div>
+        </div>
+
+        <!-- NUOVA CATEGORIA: PRONOSTICI & SCOMMESSE SIMBOLICHE -->
+        <div id="pronostici" class="section card hidden">
+            <h2>🎯 Pronostici & Scommesse Simboliche</h2>
+            <p style="text-align:center; font-size:0.88em; color:#475569; margin:0 0 10px 0;">
+                Clicca sulle quote per compilare la tua schedina simbolica, salvala nel browser e condividila con gli altri.
+            </p>
+            <div id="betting-board-output"></div>
+        </div>
+
         <div id="home" class="section card hidden">
             <h2>SEGUICI SUI NOSTRI CANALI</h2>
             <div class="social-links-row">
@@ -1632,6 +1881,28 @@
                     <textarea id="json-preview-textarea" class="json-textarea" readonly></textarea>
                 </div>
 
+                <!-- GESTIONE QUOTE & VOCI PRONOSTICI -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">🎯 Gestione Quote & Voci Pronostici</h3>
+                    <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
+                        Modifica nomi, quote o aggiungi nuove voci/quote nella categoria Pronostici.
+                    </p>
+                    <div class="input-group">
+                        <select id="admin-new-odd-market" style="max-width:220px;">
+                            <option value="1X2">1 / X / 2 (Esito Partita)</option>
+                            <option value="UNDER_OVER">Under / Over (1.5 - 20.5)</option>
+                            <option value="SCORER">Marcatore</option>
+                            <option value="ASSIST">Assistman</option>
+                            <option value="EXTRA">Special / Extra</option>
+                        </select>
+                        <input type="text" id="admin-new-odd-label" placeholder="Voce (es. Over 12.5 / Cardinale Marcatore)">
+                        <input type="number" id="admin-new-odd-value" step="0.05" min="1.01" max="100" placeholder="Quota (es. 1.85)" style="max-width:130px;">
+                        <button type="button" class="success" onclick="addBettingOddAdmin()">+ Aggiungi Quota</button>
+                        <button type="button" class="admin-btn" onclick="resetDefaultBettingOddsAdmin()">Ripristina Quote Default</button>
+                    </div>
+                    <div id="admin-betting-odds-list"></div>
+                </div>
+
                 <!-- GESTIONE STORICO RISULTATI -->
                 <div class="admin-box">
                     <h3 style="margin-top: 0;">🗓️ Gestione Risultati Ultime Partite</h3>
@@ -1643,7 +1914,6 @@
                     </div>
 
                     <div class="match-builder-grid">
-                        <!-- BOX SQUADRA ROSA -->
                         <div class="team-builder-box rosa">
                             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                                 <span class="match-team-title-left" style="color:#9d174d; font-weight:900;">
@@ -1654,7 +1924,6 @@
                             </div>
 
                             <div id="rosa-selected-roster" class="builder-selected-list"></div>
-
                             <div id="rosa-participants-picker" class="participants-quick-picker"></div>
 
                             <div class="input-group" style="margin-bottom:0;">
@@ -1683,7 +1952,6 @@
                             </div>
                         </div>
 
-                        <!-- BOX SQUADRA NERA -->
                         <div class="team-builder-box nera">
                             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                                 <span class="match-team-title-left" style="color:#1e293b; font-weight:900;">
@@ -1694,7 +1962,6 @@
                             </div>
 
                             <div id="nera-selected-roster" class="builder-selected-list"></div>
-
                             <div id="nera-participants-picker" class="participants-quick-picker"></div>
 
                             <div class="input-group" style="margin-bottom:0;">
@@ -1943,6 +2210,7 @@
 
         const DEFAULT_FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
         const DEFAULT_FONT_SIZE = 16;
+        const USER_SLIPS_STORAGE_KEY = 'legaCuinnutiUserSlips_v1';
 
         const FORM_TRENDS = {
             hot:     { label: "🔥 In striscia positiva", cssClass: "trend-hot" },
@@ -1960,26 +2228,77 @@
             { key: "b5", label: "Goleador", icon: "👑", img: "" }
         ];
 
+        const DEFAULT_PLAYERS_LIST = [
+            { id: 1796563926221, name: "CARDINALE", photo: "paolossw.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+            { id: 1796563957902, name: "RIZZUTO", photo: "ciccioq.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+            { id: 1796563986434, name: "SMANNO", photo: "nicosss.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+            { id: 1796564015878, name: "CACIOPPO", photo: "rikwsa.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+            { id: 1796564034152, name: "VIRZI'", photo: "cricc.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+            { id: 1796564052006, name: "LA ROSA", photo: "crip.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+            { id: 1796564064622, name: "PICCIURRO", photo: "gabrya.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+            { id: 1796564075910, name: "PECORA", photo: "giacomoaw.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+            { id: 1796564162861, name: "MANISCALCO", photo: "Giuseppeww.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+            { id: 1796564302547, name: "BELLI", photo: "Karimws.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+            { id: 1796564315736, name: "NASTESE", photo: "nastysw.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+            { id: 1796564329164, name: "JOSE'", photo: "josews.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } },
+            { id: 1796564634584, name: "KEKKO JR", photo: "Pilusoaaa.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 } }
+        ];
+
+        function buildDefaultBettingOdds() {
+            const items = [
+                { id: "1x2-1", market: "1X2", label: "1 — Vince Squadra Rosa", odd: 2.10 },
+                { id: "1x2-x", market: "1X2", label: "X — Pareggio", odd: 3.40 },
+                { id: "1x2-2", market: "1X2", label: "2 — Vince Squadra Nera", odd: 2.25 }
+            ];
+
+            for (let t = 1.5; t <= 20.5; t += 1) {
+                const tag = t.toFixed(1);
+                const underOdd = Math.max(1.15, Number((1.45 + (t - 1.5) * 0.14).toFixed(2)));
+                const overOdd = Math.max(1.15, Number((3.60 - (t - 1.5) * 0.11).toFixed(2)));
+                items.push({
+                    id: `u-${tag}`,
+                    market: "UNDER_OVER",
+                    label: `Under ${tag} Gol Totali`,
+                    odd: underOdd
+                });
+                items.push({
+                    id: `o-${tag}`,
+                    market: "UNDER_OVER",
+                    label: `Over ${tag} Gol Totali`,
+                    odd: overOdd
+                });
+            }
+
+            DEFAULT_PLAYERS_LIST.forEach((p, idx) => {
+                items.push({
+                    id: `marc-${p.id}`,
+                    market: "SCORER",
+                    label: `⚽ ${p.name} Marcatore`,
+                    odd: Number((1.65 + (idx % 5) * 0.35).toFixed(2))
+                });
+                items.push({
+                    id: `ass-${p.id}`,
+                    market: "ASSIST",
+                    label: `🎯 ${p.name} Assistman`,
+                    odd: Number((1.80 + ((idx + 2) % 5) * 0.35).toFixed(2))
+                });
+            });
+
+            items.push(
+                { id: "ext-rosa-10", market: "EXTRA", label: "Squadra Rosa segna almeno 10 gol", odd: 2.45 },
+                { id: "ext-nera-10", market: "EXTRA", label: "Squadra Nera segna almeno 10 gol", odd: 2.55 },
+                { id: "ext-gg", market: "EXTRA", label: "Goal / Goal (Entrambe segnano)", odd: 1.22 }
+            );
+
+            return items;
+        }
+
         function defaultBadgeCounts() {
             return { b1: 0, b2: 0, b3: 0, b4: 0, b5: 0 };
         }
 
         const INITIAL_STATE = {
-            players: [
-                { id: 1796563926221, name: "CARDINALE", photo: "paolossw.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796563957902, name: "RIZZUTO", photo: "ciccioq.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796563986434, name: "SMANNO", photo: "nicosss.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564015878, name: "CACIOPPO", photo: "rikwsa.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564034152, name: "VIRZI'", photo: "cricc.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564052006, name: "LA ROSA", photo: "crip.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564064622, name: "PICCIURRO", photo: "gabrya.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564075910, name: "PECORA", photo: "giacomoaw.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564162861, name: "MANISCALCO", photo: "Giuseppeww.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564302547, name: "BELLI", photo: "Karimws.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564315736, name: "NASTESE", photo: "nastysw.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564329164, name: "JOSE'", photo: "josews.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564634584, name: "KEKKO JR", photo: "Pilusoaaa.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() }
-            ],
+            players: DEFAULT_PLAYERS_LIST.map(p => ({ ...p, badgeCounts: defaultBadgeCounts() })),
             playerCards: [
                 {
                     id: 101,
@@ -1998,6 +2317,7 @@
                 }
             ],
             matchResults: [],
+            bettingOdds: buildDefaultBettingOdds(),
             badges: DEFAULT_BADGES.map(b => ({ ...b })),
             bgImage: "",
             logoImage: "",
@@ -2034,6 +2354,10 @@
 
         let draftRosaPlayers = [];
         let draftNeraPlayers = [];
+
+        let activeSlipPicks = [];
+        let activeBetMarketFilter = "ALL";
+        let activeBetSearchQuery = "";
 
         function sanitizeRepoFileName(rawName) {
             if (!rawName || typeof rawName !== "string") return "";
@@ -2135,6 +2459,562 @@
             return names;
         }
 
+        function getUnifiedComparisonRoster() {
+            const roster = [];
+            const seenKeys = new Set();
+
+            (state.players || []).forEach(p => {
+                const key = (p.name || "").trim().toUpperCase();
+                if (!key || seenKeys.has(key)) return;
+                seenKeys.add(key);
+                const card = (state.playerCards || []).find(c => {
+                    const f = (c.fullName || "").trim().toUpperCase();
+                    const s = (c.surname || "").trim().toUpperCase();
+                    return f === key || s === key || (f && f.includes(key));
+                }) || null;
+                roster.push({
+                    key,
+                    name: p.name,
+                    photo: p.photo || (card ? card.photo : ""),
+                    formTrend: p.formTrend || "neutral",
+                    matches: Number(p.matches) || 0,
+                    goals: Number(p.goals) || 0,
+                    assists: Number(p.assists) || 0,
+                    badgesTotal: getTotalBadges(p),
+                    role: card ? (card.role || "Giocatore") : "Giocatore",
+                    ovr: card ? clampStat(card.ovr, 80) : 80,
+                    fifaStats: card?.fifaStats || { pac: 75, sho: 75, pas: 75, dri: 75, def: 75, phy: 75 }
+                });
+            });
+
+            (state.playerCards || []).forEach(c => {
+                const label = (c.fullName || c.surname || "").trim();
+                const key = label.toUpperCase();
+                if (!key || seenKeys.has(key)) return;
+                seenKeys.add(key);
+                roster.push({
+                    key,
+                    name: label,
+                    photo: c.photo || "",
+                    formTrend: "neutral",
+                    matches: 0,
+                    goals: 0,
+                    assists: 0,
+                    badgesTotal: 0,
+                    role: c.role || "Giocatore",
+                    ovr: clampStat(c.ovr, 80),
+                    fifaStats: c.fifaStats || { pac: 75, sho: 75, pas: 75, dri: 75, def: 75, phy: 75 }
+                });
+            });
+
+            return roster;
+        }
+
+        function renderHeadToHead() {
+            const selA = document.getElementById('h2h-player-a');
+            const selB = document.getElementById('h2h-player-b');
+            const out = document.getElementById('h2h-arena-output');
+            if (!selA || !selB || !out) return;
+
+            const roster = getUnifiedComparisonRoster();
+            if (roster.length < 2) {
+                out.innerHTML = `<div style="text-align:center; padding:18px; color:#64748b;">Servono almeno 2 giocatori per il confronto 1v1.</div>`;
+                return;
+            }
+
+            const prevA = selA.value || roster[0].key;
+            const prevB = selB.value || (roster[1] ? roster[1].key : roster[0].key);
+
+            selA.innerHTML = roster.map(r => `<option value="${escapeAttr(r.key)}" ${r.key === prevA ? "selected" : ""}>${escapeAttr(r.name)} (${escapeAttr(r.role)})</option>`).join('');
+            selB.innerHTML = roster.map(r => `<option value="${escapeAttr(r.key)}" ${r.key === prevB ? "selected" : ""}>${escapeAttr(r.name)} (${escapeAttr(r.role)})</option>`).join('');
+
+            const pA = roster.find(r => r.key === selA.value) || roster[0];
+            const pB = roster.find(r => r.key === selB.value) || roster[1] || roster[0];
+
+            const renderFighter = (p) => {
+                const src = resolveImageSrc(p.photo);
+                const imgHtml = src ? `<img src="${src}" alt="${escapeAttr(p.name)}">` : `<span>⚽</span>`;
+                return `
+                    <div class="h2h-fighter-card">
+                        <div class="h2h-fighter-photo">${imgHtml}</div>
+                        <div style="font-size:1.15em; font-weight:900; text-transform:uppercase;">${escapeAttr(p.name)}</div>
+                        <div style="font-size:0.8em; color:#94a3b8; margin:3px 0 6px;">${escapeAttr(p.role)} • OVR ${p.ovr}</div>
+                        <div>${renderFormTrendBadge(p.formTrend)}</div>
+                    </div>
+                `;
+            };
+
+            const avgGoalsA = pA.matches > 0 ? (pA.goals / pA.matches) : 0;
+            const avgGoalsB = pB.matches > 0 ? (pB.goals / pB.matches) : 0;
+            const avgAssistsA = pA.matches > 0 ? (pA.assists / pA.matches) : 0;
+            const avgAssistsB = pB.matches > 0 ? (pB.assists / pB.matches) : 0;
+
+            const rows = [
+                { label: "OVR", a: pA.ovr, b: pB.ovr, fmt: v => v },
+                { label: "Partite giocate", a: pA.matches, b: pB.matches, fmt: v => v },
+                { label: "Goal", a: pA.goals, b: pB.goals, fmt: v => v },
+                { label: "Assist", a: pA.assists, b: pB.assists, fmt: v => v },
+                { label: "Media Goal / Partita", a: avgGoalsA, b: avgGoalsB, fmt: v => v.toFixed(2) },
+                { label: "Media Assist / Partita", a: avgAssistsA, b: avgAssistsB, fmt: v => v.toFixed(2) },
+                { label: "Badge totali", a: pA.badgesTotal, b: pB.badgesTotal, fmt: v => v },
+                { label: "Velocità (VEL)", a: pA.fifaStats.pac, b: pB.fifaStats.pac, fmt: v => v },
+                { label: "Tiro (TIR)", a: pA.fifaStats.sho, b: pB.fifaStats.sho, fmt: v => v },
+                { label: "Passaggi (PAS)", a: pA.fifaStats.pas, b: pB.fifaStats.pas, fmt: v => v },
+                { label: "Dribbling (DRI)", a: pA.fifaStats.dri, b: pB.fifaStats.dri, fmt: v => v },
+                { label: "Difesa (DIF)", a: pA.fifaStats.def, b: pB.fifaStats.def, fmt: v => v },
+                { label: "Fisico (FIS)", a: pA.fifaStats.phy, b: pB.fifaStats.phy, fmt: v => v }
+            ];
+
+            const rowsHtml = rows.map(row => {
+                const winA = row.a > row.b;
+                const winB = row.b > row.a;
+                return `
+                    <tr>
+                        <td style="text-align:center;" class="${winA ? "h2h-win-cell" : ""}">${row.fmt(row.a)} ${winA ? "▲" : ""}</td>
+                        <td style="text-align:center;"><strong>${row.label}</strong></td>
+                        <td style="text-align:center;" class="${winB ? "h2h-win-cell" : ""}">${row.fmt(row.b)} ${winB ? "▲" : ""}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            out.innerHTML = `
+                <div class="h2h-arena-grid">
+                    ${renderFighter(pA)}
+                    <div class="h2h-vs-badge">VS</div>
+                    ${renderFighter(pB)}
+                </div>
+                <div class="h2h-compare-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="text-align:center;">${escapeAttr(pA.name)}</th>
+                                <th style="text-align:center;">Parametro</th>
+                                <th style="text-align:center;">${escapeAttr(pB.name)}</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rowsHtml}</tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function getSavedUserSlips() {
+            try {
+                const raw = localStorage.getItem(USER_SLIPS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function setSavedUserSlips(list) {
+            try {
+                localStorage.setItem(USER_SLIPS_STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function toggleOddPick(oddId) {
+            const oddObj = (state.bettingOdds || []).find(o => o.id === oddId);
+            if (!oddObj) return;
+            const idx = activeSlipPicks.findIndex(p => p.id === oddId);
+            if (idx >= 0) {
+                activeSlipPicks.splice(idx, 1);
+            } else {
+                activeSlipPicks.push({
+                    id: oddObj.id,
+                    market: oddObj.market,
+                    label: oddObj.label,
+                    odd: Number(oddObj.odd) || 1.50
+                });
+            }
+            renderBettingBoard();
+        }
+
+        function clearCurrentSlip() {
+            activeSlipPicks = [];
+            renderBettingBoard();
+        }
+
+        function calculateTotalOdd() {
+            if (!activeSlipPicks.length) return 0;
+            const prod = activeSlipPicks.reduce((acc, item) => acc * (Number(item.odd) || 1), 1);
+            return Number(prod.toFixed(2));
+        }
+
+        function formatSlipSummaryText(authorName, stakeNum, picksArr) {
+            const totalOdd = picksArr.reduce((acc, item) => acc * (Number(item.odd) || 1), 1).toFixed(2);
+            const potWin = (stakeNum * Number(totalOdd)).toFixed(2);
+            const lines = [
+                `⚽ LEGA CUINNUTI CA CITY — SCHEDINA PRONOSTICI`,
+                `👤 Giocatore: ${authorName || "Anonimo"}`,
+                `💰 Puntata simbolica: ${stakeNum} crediti | Quota tot: ${totalOdd} | Pot. vincita: ${potWin}`,
+                `📌 Selezioni:`,
+                ...picksArr.map(p => `• ${p.label} @ ${Number(p.odd).toFixed(2)}`)
+            ];
+            return lines.join("\n");
+        }
+
+        function saveCurrentSlip() {
+            if (!activeSlipPicks.length) {
+                alert("Seleziona almeno una quota prima di salvare la schedina.");
+                return;
+            }
+            const nameInput = document.getElementById('slip-author-name');
+            const stakeInput = document.getElementById('slip-stake-input');
+            const author = (nameInput?.value || "").trim() || "Giocatore";
+            const stake = Math.max(1, parseInt(stakeInput?.value || "10", 10) || 10);
+            const totalOdd = calculateTotalOdd();
+            const potentialWin = Number((stake * totalOdd).toFixed(2));
+
+            const slips = getSavedUserSlips();
+            slips.unshift({
+                id: Date.now(),
+                createdAt: new Date().toLocaleString("it-IT"),
+                author,
+                stake,
+                totalOdd,
+                potentialWin,
+                picks: activeSlipPicks.map(p => ({ ...p }))
+            });
+            setSavedUserSlips(slips.slice(0, 25));
+            renderBettingBoard();
+        }
+
+        function deleteSavedSlip(slipId) {
+            const slips = getSavedUserSlips().filter(s => s.id !== slipId);
+            setSavedUserSlips(slips);
+            renderBettingBoard();
+        }
+
+        function shareSlipText(slipId) {
+            let author = (document.getElementById('slip-author-name')?.value || "").trim() || "Giocatore";
+            let stake = Math.max(1, parseInt(document.getElementById('slip-stake-input')?.value || "10", 10) || 10);
+            let picks = activeSlipPicks;
+
+            if (slipId) {
+                const found = getSavedUserSlips().find(s => s.id === slipId);
+                if (found) {
+                    author = found.author;
+                    stake = found.stake;
+                    picks = found.picks;
+                }
+            }
+            if (!picks.length) {
+                alert("Nessuna quota selezionata da condividere.");
+                return;
+            }
+            const summary = formatSlipSummaryText(author, stake, picks);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(summary).then(() => {
+                    alert("Schedina copiata negli appunti! Ora puoi incollarla dove vuoi.");
+                }).catch(() => {
+                    prompt("Copia il testo della tua schedina:", summary);
+                });
+            } else {
+                prompt("Copia il testo della tua schedina:", summary);
+            }
+        }
+
+        function shareSlipLink() {
+            if (!activeSlipPicks.length) {
+                alert("Seleziona almeno una quota per generare il link condivisibile.");
+                return;
+            }
+            const author = (document.getElementById('slip-author-name')?.value || "").trim() || "Giocatore";
+            const stake = Math.max(1, parseInt(document.getElementById('slip-stake-input')?.value || "10", 10) || 10);
+            const payload = JSON.stringify({ a: author, s: stake, p: activeSlipPicks });
+            const encoded = btoa(unescape(encodeURIComponent(payload)));
+            const shareUrl = `${window.location.origin}${window.location.pathname}#schedina=${encodeURIComponent(encoded)}`;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    alert("Link della schedina copiato negli appunti!");
+                }).catch(() => {
+                    prompt("Copia il link della tua schedina:", shareUrl);
+                });
+            } else {
+                prompt("Copia il link della tua schedina:", shareUrl);
+            }
+        }
+
+        function downloadSlipFile(slipId) {
+            let author = (document.getElementById('slip-author-name')?.value || "").trim() || "Giocatore";
+            let stake = Math.max(1, parseInt(document.getElementById('slip-stake-input')?.value || "10", 10) || 10);
+            let picks = activeSlipPicks;
+
+            if (slipId) {
+                const found = getSavedUserSlips().find(s => s.id === slipId);
+                if (found) {
+                    author = found.author;
+                    stake = found.stake;
+                    picks = found.picks;
+                }
+            }
+            if (!picks.length) {
+                alert("Nessuna quota nella schedina da scaricare.");
+                return;
+            }
+            const content = formatSlipSummaryText(author, stake, picks);
+            const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `schedina-${author.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function checkHashSharedSlip() {
+            const h = window.location.hash || "";
+            if (!h.startsWith("#schedina=")) return;
+            try {
+                const rawEnc = decodeURIComponent(h.slice("#schedina=".length));
+                const decodedStr = decodeURIComponent(escape(atob(rawEnc)));
+                const parsed = JSON.parse(decodedStr);
+                if (parsed && Array.isArray(parsed.p) && parsed.p.length) {
+                    activeSlipPicks = parsed.p.filter(x => x && x.label && x.odd);
+                    const slips = getSavedUserSlips();
+                    slips.unshift({
+                        id: Date.now(),
+                        createdAt: new Date().toLocaleString("it-IT"),
+                        author: parsed.a || "Condivisa",
+                        stake: Number(parsed.s) || 10,
+                        totalOdd: calculateTotalOdd(),
+                        potentialWin: Number(((Number(parsed.s) || 10) * calculateTotalOdd()).toFixed(2)),
+                        picks: [...activeSlipPicks]
+                    });
+                    setSavedUserSlips(slips.slice(0, 25));
+                }
+            } catch (e) {}
+        }
+
+        function renderBettingBoard() {
+            const container = document.getElementById('betting-board-output');
+            if (!container) return;
+
+            const marketLabels = {
+                "1X2": "🏁 1 / X / 2 (Esito Partita)",
+                "UNDER_OVER": "📊 Under / Over (1.5 - 20.5)",
+                "SCORER": "⚽ Marcatore",
+                "ASSIST": "🎯 Assistman",
+                "EXTRA": "⚡ Special & Extra"
+            };
+
+            const odds = Array.isArray(state.bettingOdds) ? state.bettingOdds : [];
+            const filteredOdds = odds.filter(o => {
+                const matchMarket = activeBetMarketFilter === "ALL" || o.market === activeBetMarketFilter;
+                const matchQuery = !activeBetSearchQuery || (o.label || "").toLowerCase().includes(activeBetSearchQuery.toLowerCase());
+                return matchMarket && matchQuery;
+            });
+
+            const grouped = {};
+            filteredOdds.forEach(o => {
+                if (!grouped[o.market]) grouped[o.market] = [];
+                grouped[o.market].push(o);
+            });
+
+            const marketsOrder = ["1X2", "UNDER_OVER", "SCORER", "ASSIST", "EXTRA"];
+            const marketsHtml = marketsOrder
+                .filter(m => grouped[m] && grouped[m].length)
+                .map(m => {
+                    const btns = grouped[m].map(o => {
+                        const isSelected = activeSlipPicks.some(p => p.id === o.id);
+                        return `
+                            <button type="button" class="odd-pick-btn ${isSelected ? "selected" : ""}" onclick="toggleOddPick('${escapeAttr(o.id)}')">
+                                <span>${escapeAttr(o.label)}</span>
+                                <span class="odd-val-tag">@ ${Number(o.odd || 1).toFixed(2)}</span>
+                            </button>
+                        `;
+                    }).join('');
+                    return `
+                        <div class="market-card">
+                            <div class="market-card-title">
+                                <span>${marketLabels[m] || m}</span>
+                                <span style="font-size:0.78em; color:#64748b;">${grouped[m].length} quote</span>
+                            </div>
+                            <div class="odds-buttons-grid">${btns}</div>
+                        </div>
+                    `;
+                }).join('') || `<div class="market-card" style="text-align:center; color:#64748b;">Nessuna quota trovata con questo filtro.</div>`;
+
+            const totalOdd = calculateTotalOdd();
+            const stakeVal = Math.max(1, parseInt(document.getElementById('slip-stake-input')?.value || "10", 10) || 10);
+            const potWin = (stakeVal * totalOdd).toFixed(2);
+
+            const slipItemsHtml = activeSlipPicks.length
+                ? activeSlipPicks.map(p => `
+                    <div class="slip-item-row">
+                        <div>
+                            <div style="font-weight:800;">${escapeAttr(p.label)}</div>
+                            <div style="font-size:0.75em; color:#94a3b8;">Quota: ${Number(p.odd).toFixed(2)}</div>
+                        </div>
+                        <button type="button" class="admin-btn danger" onclick="toggleOddPick('${escapeAttr(p.id)}')">✕</button>
+                    </div>
+                `).join('')
+                : `<div style="font-size:0.84em; color:#94a3b8; padding:10px 0;">Nessuna quota selezionata. Clicca su una quota a sinistra.</div>`;
+
+            const savedSlips = getSavedUserSlips();
+            const savedSlipsHtml = savedSlips.length
+                ? savedSlips.map(s => `
+                    <div class="saved-ticket-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                            <strong>👤 ${escapeAttr(s.author)}</strong>
+                            <span style="color:#4ade80; font-weight:800;">Quota ${Number(s.totalOdd).toFixed(2)} • Vinc. ${Number(s.potentialWin).toFixed(2)}</span>
+                        </div>
+                        <div style="font-size:0.74em; color:#94a3b8; margin-bottom:5px;">${escapeAttr(s.createdAt)} • Puntata: ${s.stake}</div>
+                        <div style="font-size:0.78em; color:#e2e8f0; margin-bottom:6px;">
+                            ${(s.picks || []).map(x => `${escapeAttr(x.label)} (@${Number(x.odd).toFixed(2)})`).join(" • ")}
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="admin-btn" onclick="shareSlipText(${s.id})">📋 Copia</button>
+                            <button type="button" class="admin-btn" onclick="downloadSlipFile(${s.id})">💾 .TXT</button>
+                            <button type="button" class="admin-btn danger" onclick="deleteSavedSlip(${s.id})">Elimina</button>
+                        </div>
+                    </div>
+                `).join('')
+                : `<div style="font-size:0.8em; color:#94a3b8; margin-top:8px;">Nessuna schedina salvata ancora in questo browser.</div>`;
+
+            const prevAuthor = document.getElementById('slip-author-name')?.value || "";
+
+            container.innerHTML = `
+                <div class="profiles-toolbar" style="margin-top:0;">
+                    <input type="text" id="bet-search-input" class="profiles-search-input" value="${escapeAttr(activeBetSearchQuery)}" placeholder="🔍 Cerca giocatore, Over 10.5, 1X2..." oninput="activeBetSearchQuery = this.value; renderBettingBoard();">
+                    <select id="bet-market-select" onchange="activeBetMarketFilter = this.value; renderBettingBoard();">
+                        <option value="ALL" ${activeBetMarketFilter === "ALL" ? "selected" : ""}>Tutti i mercati</option>
+                        <option value="1X2" ${activeBetMarketFilter === "1X2" ? "selected" : ""}>1 / X / 2</option>
+                        <option value="UNDER_OVER" ${activeBetMarketFilter === "UNDER_OVER" ? "selected" : ""}>Under / Over (1.5 - 20.5)</option>
+                        <option value="SCORER" ${activeBetMarketFilter === "SCORER" ? "selected" : ""}>Marcatori</option>
+                        <option value="ASSIST" ${activeBetMarketFilter === "ASSIST" ? "selected" : ""}>Assistman</option>
+                        <option value="EXTRA" ${activeBetMarketFilter === "EXTRA" ? "selected" : ""}>Special & Extra</option>
+                    </select>
+                </div>
+
+                <div class="betting-layout-grid">
+                    <div>${marketsHtml}</div>
+
+                    <div class="slip-panel">
+                        <h3 style="margin:0 0 10px 0; text-align:left;">🎟️ La Tua Schedina</h3>
+                        <div class="input-group" style="margin-bottom:8px;">
+                            <input type="text" id="slip-author-name" value="${escapeAttr(prevAuthor)}" placeholder="Il tuo nome o soprannome" style="background:#ffffff; color:#0f172a;">
+                            <input type="number" id="slip-stake-input" min="1" max="10000" value="${stakeVal}" placeholder="Puntata" oninput="renderBettingBoard()" style="max-width:105px; background:#ffffff; color:#0f172a;">
+                        </div>
+
+                        <div id="slip-picks-list">${slipItemsHtml}</div>
+
+                        <div style="border-top:1px solid rgba(255,255,255,0.16); padding-top:10px; margin-top:8px; font-size:0.9em;">
+                            <div style="display:flex; justify-content:space-between;"><span>Selezioni:</span><strong>${activeSlipPicks.length}</strong></div>
+                            <div style="display:flex; justify-content:space-between;"><span>Quota Totale:</span><strong style="color:#fde047;">${totalOdd > 0 ? totalOdd.toFixed(2) : "0.00"}</strong></div>
+                            <div style="display:flex; justify-content:space-between;"><span>Vincita Simbolica:</span><strong style="color:#4ade80;">${activeSlipPicks.length ? potWin : "0.00"}</strong></div>
+                        </div>
+
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
+                            <button type="button" class="admin-btn success" onclick="saveCurrentSlip()">💾 Salva Schedina</button>
+                            <button type="button" class="admin-btn edit-btn" onclick="shareSlipText()">📋 Copia Testo</button>
+                            <button type="button" class="admin-btn" onclick="shareSlipLink()">🔗 Link Condividi</button>
+                            <button type="button" class="admin-btn" onclick="downloadSlipFile()">⬇️ Scarica .TXT</button>
+                            <button type="button" class="admin-btn danger" onclick="clearCurrentSlip()">Svuota</button>
+                        </div>
+
+                        <div style="margin-top:14px; border-top:1px solid rgba(255,255,255,0.14); padding-top:10px;">
+                            <strong style="font-size:0.84em; color:#fde047;">📂 Schedine Salvate su Questo Dispositivo</strong>
+                            ${savedSlipsHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function addBettingOddAdmin() {
+            if (!isAdminUnlocked) return;
+            const marketEl = document.getElementById('admin-new-odd-market');
+            const labelEl = document.getElementById('admin-new-odd-label');
+            const valEl = document.getElementById('admin-new-odd-value');
+            const label = (labelEl?.value || "").trim();
+            const oddNum = Math.max(1.01, parseFloat(valEl?.value || "1.80") || 1.80);
+            if (!label) {
+                alert("Inserisci il nome della voce/quota.");
+                return;
+            }
+            if (!Array.isArray(state.bettingOdds)) state.bettingOdds = [];
+            state.bettingOdds.unshift({
+                id: `odd-${Date.now()}`,
+                market: marketEl?.value || "EXTRA",
+                label,
+                odd: Number(oddNum.toFixed(2))
+            });
+            if (labelEl) labelEl.value = "";
+            if (valEl) valEl.value = "";
+            saveState();
+        }
+
+        function updateBettingOddAdmin(oddId, field, rawValue) {
+            if (!isAdminUnlocked) return;
+            const item = (state.bettingOdds || []).find(o => o.id === oddId);
+            if (!item) return;
+            if (field === "label") {
+                item.label = String(rawValue || "").trim() || item.label;
+            } else if (field === "odd") {
+                const n = parseFloat(rawValue);
+                item.odd = Number.isNaN(n) ? item.odd : Number(Math.max(1.01, n).toFixed(2));
+            }
+            saveState();
+        }
+
+        function deleteBettingOddAdmin(oddId) {
+            if (!isAdminUnlocked) return;
+            state.bettingOdds = (state.bettingOdds || []).filter(o => o.id !== oddId);
+            saveState();
+        }
+
+        function resetDefaultBettingOddsAdmin() {
+            if (!isAdminUnlocked) return;
+            if (!confirm("Ripristinare tutte le quote predefinite (1X2, Under/Over 1.5-20.5, Marcatori, Assistman)?")) return;
+            state.bettingOdds = buildDefaultBettingOdds();
+            saveState();
+        }
+
+        function renderBettingOddsAdmin() {
+            const wrap = document.getElementById('admin-betting-odds-list');
+            if (!wrap) return;
+            const list = Array.isArray(state.bettingOdds) ? state.bettingOdds : [];
+            if (!list.length) {
+                wrap.innerHTML = `<p style="font-size:0.84em; color:#64748b;">Nessuna quota configurata.</p>`;
+                return;
+            }
+            wrap.innerHTML = `
+                <div style="max-height:280px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+                    ${list.map(o => `
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; background:#ffffff; padding:6px 8px; border-radius:8px; border:1px solid #e2e8f0;">
+                            <span style="font-size:0.75em; font-weight:800; padding:3px 7px; border-radius:6px; background:#e2e8f0; color:#0f172a;">${escapeAttr(o.market)}</span>
+                            <input type="text" value="${escapeAttr(o.label)}" onchange="updateBettingOddAdmin('${escapeAttr(o.id)}', 'label', this.value)" style="flex:1 1 200px; min-height:32px; padding:4px 8px; font-size:0.84em;">
+                            <input type="number" step="0.05" min="1.01" value="${Number(o.odd || 1.5).toFixed(2)}" onchange="updateBettingOddAdmin('${escapeAttr(o.id)}', 'odd', this.value)" style="max-width:95px; min-height:32px; padding:4px 6px; font-size:0.84em;">
+                            <button type="button" class="admin-btn danger" onclick="deleteBettingOddAdmin('${escapeAttr(o.id)}')">✕</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function attachHoloCardListeners() {
+            document.querySelectorAll('.player-profile-card').forEach(card => {
+                card.onpointermove = (e) => {
+                    const rect = card.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+                    const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+                    card.style.setProperty('--holo-x', `${xPct.toFixed(1)}%`);
+                    card.style.setProperty('--holo-y', `${yPct.toFixed(1)}%`);
+                };
+                card.onpointerleave = () => {
+                    card.style.setProperty('--holo-x', '50%');
+                    card.style.setProperty('--holo-y', '50%');
+                };
+            });
+        }
+
         function buildSharedStateObject() {
             return {
                 players: state.players.map(p => ({
@@ -2189,6 +3069,12 @@
                     assistsRosa: r.assistsRosa || "",
                     assistsNera: r.assistsNera || "",
                     notes: r.notes || ""
+                })),
+                bettingOdds: (state.bettingOdds || []).map(o => ({
+                    id: String(o.id),
+                    market: o.market || "EXTRA",
+                    label: o.label || "Voce",
+                    odd: Number(o.odd) || 1.50
                 })),
                 badges: state.badges.map(b => ({
                     key: b.key,
@@ -2266,6 +3152,16 @@
             if (!Array.isArray(state.players)) state.players = [];
             if (!Array.isArray(state.playerCards)) state.playerCards = [];
             if (!Array.isArray(state.matchResults)) state.matchResults = [];
+            if (!Array.isArray(state.bettingOdds) || !state.bettingOdds.length) {
+                state.bettingOdds = buildDefaultBettingOdds();
+            } else {
+                state.bettingOdds = state.bettingOdds.map((o, idx) => ({
+                    id: o.id || `odd-${idx}`,
+                    market: ["1X2", "UNDER_OVER", "SCORER", "ASSIST", "EXTRA"].includes(o.market) ? o.market : "EXTRA",
+                    label: typeof o.label === "string" && o.label.trim() ? o.label.trim() : "Voce Pronostico",
+                    odd: Number.isNaN(parseFloat(o.odd)) ? 1.50 : Number(Math.max(1.01, parseFloat(o.odd)).toFixed(2))
+                }));
+            }
             if (!Array.isArray(state.videos)) state.videos = [];
             if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
             state.tiktokUrl = sanitizeExternalUrl(state.tiktokUrl, "https://www.tiktok.com");
@@ -2843,6 +3739,7 @@
                 localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
                 renderPlayerCardsPublic();
                 renderMatchBuilderUI();
+                renderHeadToHead();
             } catch (e) {}
         }
 
@@ -2855,6 +3752,7 @@
             try {
                 localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
                 renderPlayerCardsPublic();
+                renderHeadToHead();
             } catch (e) {}
         }
 
@@ -3129,6 +4027,8 @@
                     </div>
                 `;
             }).join('');
+
+            attachHoloCardListeners();
         }
 
         function renderPlayerCardsAdmin() {
@@ -3212,6 +4112,7 @@
             }
 
             normalizeState();
+            checkHashSharedSlip();
             updateUI();
         }
 
@@ -3644,6 +4545,9 @@
             const target = document.getElementById(sectionId);
             if (target) target.classList.remove('hidden');
             if (btnElement) btnElement.classList.add('active');
+            if (sectionId === 'h2h') renderHeadToHead();
+            if (sectionId === 'pronostici') renderBettingBoard();
+            if (sectionId === 'profiles') attachHoloCardListeners();
         }
 
         function checkPin() {
@@ -3670,6 +4574,7 @@
                 renderPlayerCardsAdmin();
                 renderResultsAdmin();
                 renderResultsPublic();
+                renderBettingOddsAdmin();
                 refreshPublicAndTables();
             } else {
                 errorMsg.classList.remove('hidden');
@@ -3828,9 +4733,10 @@
             }
 
             const chosenTrend = FORM_TRENDS[trendSelect?.value] ? trendSelect.value : "neutral";
+            const newId = Date.now();
 
             state.players.push({
-                id: Date.now(),
+                id: newId,
                 name: name,
                 photo: photoFileName,
                 formTrend: chosenTrend,
@@ -3839,6 +4745,13 @@
                 assists: 0,
                 badgeCounts: defaultBadgeCounts()
             });
+
+            if (Array.isArray(state.bettingOdds)) {
+                state.bettingOdds.push(
+                    { id: `marc-${newId}`, market: "SCORER", label: `⚽ ${name} Marcatore`, odd: 2.10 },
+                    { id: `ass-${newId}`, market: "ASSIST", label: `🎯 ${name} Assistman`, odd: 2.25 }
+                );
+            }
 
             nameInput.value = '';
             if (trendSelect) trendSelect.value = 'neutral';
@@ -3948,8 +4861,10 @@
             try { renderPagelleVideo(); } catch (err) { console.error("Pagelle:", err); }
             try { renderCustomCategoryVideo(); } catch (err) { console.error("Categoria video:", err); }
             try { renderPlayerCardsPublic(); } catch (err) { console.error("Schede:", err); }
+            try { renderHeadToHead(); } catch (err) { console.error("1v1:", err); }
+            try { renderBettingBoard(); } catch (err) { console.error("Pronostici:", err); }
             try { renderResultsPublic(); } catch (err) { console.error("Risultati:", err); }
-            try { if (isAdminUnlocked) { renderPlayerCardsAdmin(); renderResultsAdmin(); } } catch (err) { console.error("Admin:", err); }
+            try { if (isAdminUnlocked) { renderPlayerCardsAdmin(); renderResultsAdmin(); renderBettingOddsAdmin(); } } catch (err) { console.error("Admin:", err); }
 
             const channelBtn = document.getElementById('channel-btn');
             if (channelBtn) channelBtn.href = state.channelUrl || "https://www.youtube.com";
@@ -4045,8 +4960,8 @@
                         return `
                             <div class="badge-slot-box ${earnedClass}">
                                 <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
-                                <div class="badge-slot-label">${slot.label}</div>
-                                <div class="badge-counter-val">${count}</div>
+                                <span class="badge-slot-label">${slot.label}</span>
+                                <span class="badge-counter-val">×${count}</span>
                             </div>
                         `;
                     }).join('');
@@ -4055,9 +4970,7 @@
                         <tr>
                             <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
                             <td><strong>${p.name}</strong></td>
-                            <td>
-                                <div class="badges-row">${slotsHtml}</div>
-                            </td>
+                            <td><div class="badges-row">${slotsHtml}</div></td>
                         </tr>
                     `;
                 });
@@ -4067,25 +4980,23 @@
             if (adminBody) {
                 adminBody.innerHTML = '';
                 state.players.forEach(p => {
-                    const badgeCountersHtml = state.badges.map(slot => {
+                    const badgeControlsHtml = state.badges.map(slot => {
                         const count = (p.badgeCounts && p.badgeCounts[slot.key]) || 0;
-                        const earnedClass = count > 0 ? "badge-earned" : "";
                         return `
-                            <div class="badge-slot-box ${earnedClass}">
+                            <div class="badge-slot-box ${count > 0 ? "badge-earned" : ""}">
                                 <div class="badge-img-box">${renderBadgeVisual(slot)}</div>
-                                <div class="badge-slot-label">${slot.label}</div>
-                                <div class="badge-counter-val">${count}</div>
+                                <span class="badge-slot-label">${slot.label}</span>
+                                <span class="badge-counter-val">×${count}</span>
                                 <div class="badge-admin-steps">
-                                    <button type="button" class="badge-step-btn" onclick="updateBadgeCount(${p.id}, '${slot.key}', -1)">-</button>
-                                    <button type="button" class="badge-step-btn" onclick="updateBadgeCount(${p.id}, '${slot.key}', 1)">+</button>
+                                    <button type="button" class="badge-step-btn danger" onclick="updateBadgeCount(${p.id}, '${slot.key}', -1)">-</button>
+                                    <button type="button" class="badge-step-btn success" onclick="updateBadgeCount(${p.id}, '${slot.key}', 1)">+</button>
                                 </div>
                             </div>
                         `;
                     }).join('');
 
-                    const currentTrend = FORM_TRENDS[p.formTrend] ? p.formTrend : "neutral";
-                    const trendOptionsHtml = Object.entries(FORM_TRENDS).map(([k, cfg]) =>
-                        `<option value="${k}" ${k === currentTrend ? "selected" : ""}>${cfg.label}</option>`
+                    const trendOptionsHtml = Object.entries(FORM_TRENDS).map(([k, obj]) =>
+                        `<option value="${k}" ${p.formTrend === k ? "selected" : ""}>${obj.label}</option>`
                     ).join('');
 
                     adminBody.innerHTML += `
@@ -4093,60 +5004,55 @@
                             <td class="avatar-col">
                                 <div class="avatar-edit-wrapper">
                                     ${renderAvatar(p.photo, p.name)}
-                                    <label class="photo-upload-btn" for="photo-${p.id}">Foto</label>
-                                    <input type="file" id="photo-${p.id}" accept="image/*" class="hidden" onchange="changePlayerPhoto(${p.id}, this)">
+                                    <label class="photo-upload-btn" for="photo-upload-${p.id}">📷 Foto</label>
+                                    <input type="file" id="photo-upload-${p.id}" accept="image/*" class="hidden" onchange="changePlayerPhoto(${p.id}, this)">
                                 </div>
                             </td>
                             <td><strong>${p.name}</strong></td>
                             <td>
-                                <select onchange="updatePlayerTrend(${p.id}, this.value)" style="min-height:34px; padding:4px 8px; font-size:0.82em;">
+                                <select onchange="updatePlayerTrend(${p.id}, this.value)" style="min-height:34px; padding:4px 6px; font-size:0.84em;">
                                     ${trendOptionsHtml}
                                 </select>
                             </td>
                             <td>
                                 <div class="admin-controls">
-                                    <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'matches', -1)">-</button>
-                                    <span>${p.matches || 0}</span>
-                                    <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'matches', 1)">+</button>
+                                    <button type="button" class="admin-btn danger" onclick="updateStat(${p.id}, 'matches', -1)">-</button>
+                                    <span><strong>${p.matches || 0}</strong></span>
+                                    <button type="button" class="admin-btn success" onclick="updateStat(${p.id}, 'matches', 1)">+</button>
                                 </div>
                             </td>
                             <td>
                                 <div class="admin-controls">
-                                    <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'goals', -1)">-</button>
-                                    <span>${p.goals || 0}</span>
-                                    <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'goals', 1)">+</button>
+                                    <button type="button" class="admin-btn danger" onclick="updateStat(${p.id}, 'goals', -1)">-</button>
+                                    <span><strong>${p.goals || 0}</strong></span>
+                                    <button type="button" class="admin-btn success" onclick="updateStat(${p.id}, 'goals', 1)">+</button>
                                 </div>
                             </td>
                             <td>
                                 <div class="admin-controls">
-                                    <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'assists', -1)">-</button>
-                                    <span>${p.assists || 0}</span>
-                                    <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'assists', 1)">+</button>
+                                    <button type="button" class="admin-btn danger" onclick="updateStat(${p.id}, 'assists', -1)">-</button>
+                                    <span><strong>${p.assists || 0}</strong></span>
+                                    <button type="button" class="admin-btn success" onclick="updateStat(${p.id}, 'assists', 1)">+</button>
                                 </div>
                             </td>
+                            <td><div class="badges-row">${badgeControlsHtml}</div></td>
                             <td>
-                                <div class="badges-row">${badgeCountersHtml}</div>
-                            </td>
-                            <td>
-                                <button type="button" class="admin-btn danger" onclick="removePlayer(${p.id})">✕</button>
+                                <button type="button" class="admin-btn danger" onclick="removePlayer(${p.id})" title="Rimuovi giocatore">🗑️</button>
                             </td>
                         </tr>
                     `;
                 });
             }
+
+            renderBadgeConfigGrid();
         }
 
         function updateUI() {
-            renderBadgeConfigGrid();
             refreshPublicAndTables();
         }
 
-        loadInitialData().then(() => {
-            openVideoDB().then(() => {
-                renderCustomCategoryVideo();
-                renderPagelleVideo();
-            });
-        });
+        openVideoDB();
+        loadInitialData();
     </script>
 </body>
 </html>

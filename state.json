@@ -216,7 +216,7 @@
       "surname": "PAOLO",
       "number": "27",
       "role": "DIFENSORE",
-      "ovr": "80",
+      "ovr": "74",
       "age": "27",
       "foot": "Destro",
       "skill": "MURO/PASSAGGIO LUNGO",
@@ -224,12 +224,12 @@
       "bio": "",
       "photo": "paolossw.png",
       "fifaStats": {
-        "pac": 75,
-        "sho": 75,
-        "pas": 75,
-        "dri": 75,
-        "def": 75,
-        "phy": 75
+        "pac": 65,
+        "sho": 70,
+        "pas": 85,
+        "dri": 60,
+        "def": 85,
+        "phy": 80
       }
     },
     {
@@ -238,7 +238,7 @@
       "surname": "FRANCESCO",
       "number": "7",
       "role": "ATTACCANTE",
-      "ovr": "80",
+      "ovr": "75",
       "age": "",
       "foot": "Destro",
       "skill": "POTENZA TIRO/PRECISIONE/ DRIBBLING",
@@ -246,11 +246,11 @@
       "bio": "",
       "photo": "ciccioq.png",
       "fifaStats": {
-        "pac": 75,
-        "sho": 75,
-        "pas": 75,
+        "pac": 65,
+        "sho": 90,
+        "pas": 60,
         "dri": 75,
-        "def": 75,
+        "def": 60,
         "phy": 75
       }
     },
@@ -269,11 +269,11 @@
       "photo": "nicosss.png",
       "fifaStats": {
         "pac": 75,
-        "sho": 75,
-        "pas": 75,
-        "dri": 75,
+        "sho": 80,
+        "pas": 85,
+        "dri": 90,
         "def": 75,
-        "phy": 75
+        "phy": 60
       }
     },
     {
@@ -282,7 +282,7 @@
       "surname": "RICCARDO",
       "number": "1",
       "role": "ALA/ESTERNO",
-      "ovr": "80",
+      "ovr": "73",
       "age": "16",
       "foot": "Destro",
       "skill": "VELOCITA'",
@@ -290,12 +290,12 @@
       "bio": "",
       "photo": "rikwsa.png",
       "fifaStats": {
-        "pac": 75,
-        "sho": 75,
+        "pac": 85,
+        "sho": 65,
         "pas": 75,
-        "dri": 75,
-        "def": 75,
-        "phy": 75
+        "dri": 70,
+        "def": 70,
+        "phy": 60
       }
     },
     {
@@ -304,7 +304,7 @@
       "surname": "CRISTIAN",
       "number": "9",
       "role": "ESTERNO/ATTACCANTE",
-      "ovr": "80",
+      "ovr": "70",
       "age": "",
       "foot": "Destro",
       "skill": "DOPPIO PASSO",
@@ -312,12 +312,12 @@
       "bio": "",
       "photo": "crip.png",
       "fifaStats": {
-        "pac": 75,
-        "sho": 75,
-        "pas": 75,
-        "dri": 75,
-        "def": 75,
-        "phy": 75
+        "pac": 60,
+        "sho": 70,
+        "pas": 65,
+        "dri": 70,
+        "def": 60,
+        "phy": 60
       }
     },
     {
@@ -326,7 +326,7 @@
       "surname": "CRISTIAN",
       "number": "13",
       "role": "DIFENSORE",
-      "ovr": "80",
+      "ovr": "68",
       "age": "",
       "foot": "Destro",
       "skill": "GRINTA/PRESSING",
@@ -334,11 +334,11 @@
       "bio": "",
       "photo": "cricc.png",
       "fifaStats": {
-        "pac": 75,
-        "sho": 75,
-        "pas": 75,
-        "dri": 75,
-        "def": 75,
+        "pac": 70,
+        "sho": 65,
+        "pas": 60,
+        "dri": 55,
+        "def": 70,
         "phy": 75
       }
     },
@@ -348,7 +348,7 @@
       "surname": "KARIM",
       "number": "26",
       "role": "DIFENSORE",
-      "ovr": "80",
+      "ovr": "69",
       "age": "",
       "foot": "Destro",
       "skill": "GRINTA/VELOCITA'",
@@ -356,12 +356,12 @@
       "bio": "",
       "photo": "Karimws.png",
       "fifaStats": {
-        "pac": 75,
-        "sho": 75,
-        "pas": 75,
-        "dri": 75,
+        "pac": 70,
+        "sho": 60,
+        "pas": 65,
+        "dri": 55,
         "def": 75,
-        "phy": 75
+        "phy": 80
       }
     },
     {
@@ -370,7 +370,7 @@
       "surname": "JOSE'",
       "number": "20",
       "role": "DIFENSORE",
-      "ovr": "80",
+      "ovr": "68",
       "age": "",
       "foot": "Destro",
       "skill": "/",
@@ -378,12 +378,12 @@
       "bio": "",
       "photo": "josews.png",
       "fifaStats": {
-        "pac": 75,
-        "sho": 75,
-        "pas": 75,
-        "dri": 75,
-        "def": 75,
-        "phy": 75
+        "pac": 65,
+        "sho": 65,
+        "pas": 70,
+        "dri": 65,
+        "def": 70,
+        "phy": 65
       }
     },
     {
@@ -392,7 +392,7 @@
       "surname": "GABRIEL",
       "number": "10",
       "role": "ALA",
-      "ovr": "80",
+      "ovr": "61",
       "age": "",
       "foot": "Destro",
       "skill": "SCIVOLATA",
@@ -400,12 +400,12 @@
       "bio": "",
       "photo": "gabrya.png",
       "fifaStats": {
-        "pac": 75,
-        "sho": 75,
-        "pas": 75,
-        "dri": 75,
-        "def": 75,
-        "phy": 75
+        "pac": 55,
+        "sho": 55,
+        "pas": 60,
+        "dri": 60,
+        "def": 60,
+        "phy": 60
       }
     },
     {
@@ -414,7 +414,7 @@
       "surname": "GIUSEPPE",
       "number": "30",
       "role": "ALA",
-      "ovr": "80",
+      "ovr": "74",
       "age": "",
       "foot": "Destro",
       "skill": "VELOCITA'/ACROBAZIE",
@@ -422,12 +422,12 @@
       "bio": "",
       "photo": "Giuseppeww.png",
       "fifaStats": {
-        "pac": 75,
-        "sho": 75,
-        "pas": 75,
+        "pac": 90,
+        "sho": 70,
+        "pas": 65,
         "dri": 75,
-        "def": 75,
-        "phy": 75
+        "def": 60,
+        "phy": 60
       }
     },
     {
@@ -436,7 +436,7 @@
       "surname": "GIUSEPPE",
       "number": "15",
       "role": "ESTERNO",
-      "ovr": "80",
+      "ovr": "74",
       "age": "",
       "foot": "Destro",
       "skill": "GRINTA/PRESSING/VENTOLIN",
@@ -445,11 +445,11 @@
       "photo": "nastysw.png",
       "fifaStats": {
         "pac": 75,
-        "sho": 75,
-        "pas": 75,
-        "dri": 75,
-        "def": 75,
-        "phy": 75
+        "sho": 70,
+        "pas": 65,
+        "dri": 65,
+        "def": 70,
+        "phy": 80
       }
     },
     {
@@ -458,7 +458,7 @@
       "surname": "GIACOMO",
       "number": "23",
       "role": "ATTACCANTE",
-      "ovr": "80",
+      "ovr": "70",
       "age": "26",
       "foot": "Destro",
       "skill": "FUNAMBOLO",
@@ -466,12 +466,12 @@
       "bio": "",
       "photo": "giacomoaw.png",
       "fifaStats": {
-        "pac": 75,
-        "sho": 75,
-        "pas": 75,
+        "pac": 65,
+        "sho": 65,
+        "pas": 70,
         "dri": 75,
-        "def": 75,
-        "phy": 75
+        "def": 60,
+        "phy": 70
       }
     },
     {
@@ -480,7 +480,7 @@
       "surname": "FRANCESCO",
       "number": "11",
       "role": "ATTACCANTE",
-      "ovr": "80",
+      "ovr": "70",
       "age": "",
       "foot": "Destro",
       "skill": "",
@@ -488,12 +488,12 @@
       "bio": "",
       "photo": "Pilusoaaa.png",
       "fifaStats": {
-        "pac": 75,
-        "sho": 75,
-        "pas": 75,
-        "dri": 75,
-        "def": 75,
-        "phy": 75
+        "pac": 70,
+        "sho": 70,
+        "pas": 65,
+        "dri": 65,
+        "def": 65,
+        "phy": 70
       }
     }
   ],

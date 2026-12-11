@@ -474,6 +474,7 @@
   "matchResults": [
     {
       "id": 1796908920780,
+      "matchday": "5° Giornata",
       "date": "04/12/2026",
       "team1": "Squadra Rosa",
       "score": "19 - 12",
@@ -500,6 +501,7 @@
     },
     {
       "id": 1796908737660,
+      "matchday": "4° Giornata",
       "date": "28/11/2026",
       "team1": "Squadra Rosa",
       "score": "14 - 17",
@@ -526,6 +528,7 @@
     },
     {
       "id": 1796908511323,
+      "matchday": "3° Giornata",
       "date": "20/11/2026",
       "team1": "Squadra Rosa",
       "score": "12 - 12",
@@ -552,6 +555,7 @@
     },
     {
       "id": 1796908272692,
+      "matchday": "2° Giornata",
       "date": "06/11/2026",
       "team1": "Squadra Rosa",
       "score": "19 - 10",
@@ -578,6 +582,7 @@
     },
     {
       "id": 1796908081790,
+      "matchday": "1° Giornata",
       "date": "23/12/2026",
       "team1": "Squadra Rosa",
       "score": "9 - 14",

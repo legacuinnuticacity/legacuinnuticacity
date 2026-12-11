@@ -184,6 +184,7 @@
         }
         button.danger { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
         button.success { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+        button.edit-btn { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); }
         .btn-youtube {
             background: linear-gradient(135deg, #ff0000 0%, #c80000 100%);
             box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25);
@@ -229,9 +230,55 @@
         .ranking-table td {
             text-align: center;
         }
+        .ranking-player-cell {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
         .pos-col {
-            width: 58px;
+            width: 68px;
             text-align: center;
+        }
+
+        /* BADGE TREND DI FORMA IN CLASSIFICA */
+        .form-trend-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.75em;
+            font-weight: 800;
+            line-height: 1.3;
+            white-space: nowrap;
+            border: 1px solid transparent;
+        }
+        .trend-hot {
+            background: rgba(239, 68, 68, 0.14);
+            color: #b91c1c;
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+        .trend-rising {
+            background: rgba(34, 197, 94, 0.15);
+            color: #15803d;
+            border-color: rgba(34, 197, 94, 0.35);
+        }
+        .trend-dip {
+            background: rgba(245, 158, 11, 0.16);
+            color: #b45309;
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+        .trend-cold {
+            background: rgba(14, 165, 233, 0.15);
+            color: #0369a1;
+            border-color: rgba(14, 165, 233, 0.35);
+        }
+        .trend-neutral {
+            background: #f1f5f9;
+            color: #475569;
+            border-color: #cbd5e1;
         }
 
         .badges-table th,
@@ -242,26 +289,48 @@
             justify-content: center;
         }
 
+        /* EFFETTO TROFEO / PODIO CLASSIFICA */
         .rank-pos {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 30px;
-            height: 30px;
-            padding: 0 6px;
+            min-width: 32px;
+            height: 32px;
+            padding: 0 7px;
             border-radius: 999px;
             font-weight: 900;
-            font-size: 0.88em;
+            font-size: 0.9em;
             background: #e2e8f0;
             color: #0f172a;
             flex-shrink: 0;
         }
-        .rank-row-1 { background: linear-gradient(90deg, rgba(250, 204, 21, 0.22) 0%, rgba(255, 255, 255, 0) 100%); }
-        .rank-row-1 .rank-pos { background: linear-gradient(135deg, #fde047 0%, #eab308 100%); color: #422006; box-shadow: 0 2px 8px rgba(234, 179, 8, 0.45); }
-        .rank-row-2 { background: linear-gradient(90deg, rgba(148, 163, 184, 0.22) 0%, rgba(255, 255, 255, 0) 100%); }
-        .rank-row-2 .rank-pos { background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 100%); color: #0f172a; }
-        .rank-row-3 { background: linear-gradient(90deg, rgba(217, 119, 6, 0.18) 0%, rgba(255, 255, 255, 0) 100%); }
-        .rank-row-3 .rank-pos { background: linear-gradient(135deg, #fdba74 0%, #c2410c 100%); color: #ffffff; }
+        .rank-row-1 {
+            background: linear-gradient(90deg, rgba(250, 204, 21, 0.34) 0%, rgba(254, 240, 138, 0.14) 55%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: inset 4px 0 0 #eab308, 0 0 16px rgba(234, 179, 8, 0.25);
+        }
+        .rank-row-1 .rank-pos {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+            color: #422006;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.75);
+        }
+        .rank-row-2 {
+            background: linear-gradient(90deg, rgba(148, 163, 184, 0.32) 0%, rgba(226, 232, 240, 0.14) 55%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: inset 4px 0 0 #94a3b8, 0 0 12px rgba(148, 163, 184, 0.22);
+        }
+        .rank-row-2 .rank-pos {
+            background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 100%);
+            color: #0f172a;
+            box-shadow: 0 0 10px rgba(148, 163, 184, 0.6);
+        }
+        .rank-row-3 {
+            background: linear-gradient(90deg, rgba(217, 119, 6, 0.28) 0%, rgba(253, 186, 116, 0.12) 55%, rgba(255, 255, 255, 0) 100%);
+            box-shadow: inset 4px 0 0 #d97706, 0 0 12px rgba(217, 119, 6, 0.2);
+        }
+        .rank-row-3 .rank-pos {
+            background: linear-gradient(135deg, #fdba74 0%, #c2410c 100%);
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(194, 65, 12, 0.55);
+        }
 
         .stat-pill {
             display: inline-block;
@@ -294,6 +363,7 @@
             height: 44px;
             border-radius: 50%;
             object-fit: cover;
+            object-position: top center;
             border: 2px solid var(--primary);
             background: #e2e8f0;
             display: inline-flex;
@@ -308,7 +378,30 @@
         .avatar-edit-wrapper { display: flex; flex-direction: column; align-items: center; gap: 4px; }
         .photo-upload-btn { font-size: 0.75em; padding: 5px 8px; background: #334155; color: white; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 32px; }
 
-        /* PARTECIPANTI: STILE COMPATTO COME SU TELEFONO ANCHE SU DESKTOP */
+        /* FILTRO & RICERCA PARTECIPANTI */
+        .profiles-toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            margin-bottom: 12px;
+        }
+        .profiles-search-input {
+            flex: 1 1 220px;
+            max-width: 340px;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: var(--font-family);
+            font-size: 0.92em;
+            min-height: 40px;
+            background: #ffffff;
+            color: var(--secondary);
+        }
+
+        /* PARTECIPANTI */
         .profiles-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -324,6 +417,8 @@
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-top: 4px solid #22c55e;
             text-align: center;
+            cursor: pointer;
+            user-select: none;
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
         .player-profile-card:hover {
@@ -344,7 +439,7 @@
             flex-wrap: wrap;
         }
         .profile-card-heading {
-            font-size: 0.8em;
+            font-size: 0.78em;
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -369,8 +464,8 @@
             text-align: center;
         }
         .profile-photo-box {
-            width: 118px;
-            min-height: 145px;
+            width: 100%;
+            height: 215px;
             border-radius: 14px;
             background: linear-gradient(180deg, #1d4ed8 0%, #15803d 100%);
             border: 1px solid rgba(255, 255, 255, 0.18);
@@ -379,13 +474,14 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            font-size: 38px;
+            font-size: 42px;
             box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25);
         }
         .profile-photo-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: top center;
             display: block;
         }
         .profile-details-col {
@@ -439,6 +535,600 @@
             padding: 0 4px;
             color: #e2e8f0;
         }
+        .card-actions-bar {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .card-action-mini-btn {
+            min-height: 30px;
+            padding: 4px 9px;
+            font-size: 0.74em;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .card-action-mini-btn:hover {
+            background: rgba(34, 197, 94, 0.28);
+            border-color: #4ade80;
+        }
+
+        /* MODALE DETTAGLIO GIOCATORE */
+        .player-detail-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+        .player-detail-modal {
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: linear-gradient(160deg, #1e293b 0%, #0f172a 70%, #090d16 100%);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+        }
+        .detail-top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .detail-hero-row {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .detail-avatar-box {
+            width: 108px;
+            height: 132px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #1d4ed8 0%, #15803d 100%);
+            border: 2px solid rgba(250, 204, 21, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            flex-shrink: 0;
+        }
+        .detail-avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+        .detail-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .detail-kpi-card {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 9px 6px;
+            text-align: center;
+        }
+        .detail-kpi-val {
+            font-size: 1.15em;
+            font-weight: 900;
+            color: #fde047;
+        }
+        .detail-kpi-lbl {
+            font-size: 0.72em;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+        .detail-attrs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 14px;
+            font-size: 0.86em;
+        }
+        .detail-attr-item {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .detail-badges-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .detail-badge-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(250, 204, 21, 0.16);
+            color: #fef08a;
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.82em;
+            font-weight: 800;
+        }
+        .detail-badge-chip img {
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+            object-fit: contain;
+            background: #ffffff;
+        }
+
+        /* CARTA FIFA AL CLICK */
+        .player-profile-card.fifa-mode {
+            background: linear-gradient(160deg, #422006 0%, #1e1b4b 52%, #090d16 100%);
+            border: 2px solid #facc15;
+            border-top: 5px solid #fde047;
+            box-shadow: 0 14px 30px rgba(234, 179, 8, 0.25);
+        }
+        .fifa-top-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 0 4px;
+        }
+        .fifa-rating-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+            background: rgba(250, 204, 21, 0.14);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            border-radius: 10px;
+            padding: 6px 9px;
+        }
+        .fifa-ovr-val {
+            font-size: 1.35em;
+            font-weight: 900;
+            color: #fde047;
+        }
+        .fifa-pos-val {
+            font-size: 0.76em;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        .fifa-crest-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(253, 224, 71, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 20px;
+        }
+        .fifa-crest-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .fifa-surname-banner {
+            width: 100%;
+            margin-top: 6px;
+            padding: 5px 8px;
+            border-radius: 8px;
+            background: rgba(250, 204, 21, 0.16);
+            border-top: 1px solid rgba(253, 224, 71, 0.45);
+            border-bottom: 1px solid rgba(253, 224, 71, 0.45);
+            font-size: 1.05em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #fef08a;
+        }
+        .fifa-stats-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px 10px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            font-size: 0.84em;
+        }
+        .fifa-stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.65);
+            padding: 5px 8px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .fifa-stat-label {
+            color: #cbd5e1;
+            font-weight: 800;
+            font-size: 0.85em;
+        }
+        .fifa-stat-num {
+            color: #fde047;
+            font-weight: 900;
+            font-size: 0.96em;
+        }
+
+        /* STORICO RISULTATI RESTYLING */
+        .results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .match-showcase-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 15px 16px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+        }
+        .match-card-top-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .result-matchday-badge {
+            font-size: 0.78em;
+            font-weight: 900;
+            color: #ffffff;
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            padding: 4px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25);
+        }
+        .result-date {
+            font-size: 0.78em;
+            font-weight: 800;
+            color: #334155;
+            background: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
+        }
+        .match-scoreboard-strip {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+        .scoreboard-team-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 900;
+            font-size: 0.98em;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .scoreboard-team-rosa {
+            justify-content: flex-start;
+            text-align: left;
+            color: #f9a8d4;
+        }
+        .scoreboard-team-nera {
+            justify-content: flex-end;
+            text-align: right;
+            color: #f1f5f9;
+        }
+        .match-team-logo-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .match-team-logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .team-tag-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .team-tag-dot.rosa {
+            background: #ec4899;
+            box-shadow: 0 0 6px rgba(236, 72, 153, 0.7);
+        }
+        .team-tag-dot.nera {
+            background: #050811;
+            border: 1px solid #020617;
+            box-shadow: 0 0 6px rgba(5, 8, 17, 0.65);
+        }
+        .result-score-pill {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: #ffffff;
+            padding: 5px 14px;
+            border-radius: 10px;
+            font-size: 1.08em;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+        }
+        .match-teams-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .match-team-panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .match-team-panel.rosa {
+            border-top: 4px solid #ec4899;
+            background: linear-gradient(180deg, rgba(252, 231, 243, 0.35) 0%, #ffffff 35%);
+        }
+        .match-team-panel.nera {
+            border-top: 4px solid #334155;
+            background: linear-gradient(180deg, rgba(241, 245, 249, 0.65) 0%, #ffffff 35%);
+        }
+        .match-team-panel-title {
+            font-weight: 900;
+            font-size: 0.92em;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .match-team-title-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .match-roster-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .roster-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 0.8em;
+            font-weight: 800;
+            background: #f1f5f9;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
+        }
+        .match-stats-split {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .match-scorers-subbox {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 9px 10px;
+        }
+        .match-assists-subbox {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 10px;
+            padding: 9px 10px;
+        }
+        .match-scorers-label {
+            font-size: 0.72em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+        .match-assists-label {
+            font-size: 0.72em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #1e40af;
+            margin-bottom: 4px;
+        }
+        .match-scorers-text {
+            font-size: 0.84em;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.38;
+        }
+        .result-notes {
+            margin-top: 10px;
+            font-size: 0.84em;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 8px 11px;
+            border-radius: 8px;
+        }
+
+        /* MODIFICA INLINE RISULTATO ESISTENTE (SOLO ADMIN) */
+        .match-inline-editor {
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: 12px;
+            background: #f1f5f9;
+            border: 2px solid #2563eb;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .match-inline-editor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .match-inline-editor input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: var(--font-family);
+            font-size: 0.88em;
+            background: #ffffff;
+            color: var(--secondary);
+            min-height: 38px;
+        }
+        .match-inline-editor label {
+            display: block;
+            font-size: 0.75em;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #334155;
+            margin-bottom: 3px;
+        }
+
+        /* EDITOR RISULTATI ADMIN */
+        .match-builder-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .team-builder-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .team-builder-box.rosa {
+            border-top: 4px solid #ec4899;
+        }
+        .team-builder-box.nera {
+            border-top: 4px solid #334155;
+        }
+        .builder-selected-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 34px;
+            padding: 8px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+        }
+        .removable-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 0.78em;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 999px;
+        }
+        .removable-chip button {
+            background: #ef4444;
+            color: #ffffff;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            min-height: 18px;
+            padding: 0;
+            font-size: 0.75em;
+            line-height: 1;
+        }
+        .participants-quick-picker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            max-height: 120px;
+            overflow-y: auto;
+            padding: 6px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        .picker-pill-btn {
+            padding: 4px 8px;
+            min-height: 28px;
+            font-size: 0.76em;
+            border-radius: 6px;
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+        .picker-pill-btn.is-picked {
+            background: #22c55e;
+            color: #ffffff;
+        }
+        .scorer-box-editor {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .assist-box-editor {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 10px;
+            padding: 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
 
         .admin-profile-editor-card {
             background: #ffffff;
@@ -449,11 +1139,11 @@
         }
         .admin-profile-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
             gap: 8px;
             margin-top: 8px;
         }
-        .admin-profile-grid input, .admin-profile-grid select {
+        .admin-profile-grid input, .admin-profile-grid select, .admin-profile-grid textarea {
             width: 100%;
             padding: 8px 9px;
             border: 1px solid #cbd5e1;
@@ -461,6 +1151,10 @@
             font-family: var(--font-family);
             font-size: 0.9em;
             min-height: 38px;
+        }
+        .admin-profile-grid textarea {
+            min-height: 54px;
+            resize: vertical;
         }
 
         .badge-config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 10px; }
@@ -536,8 +1230,8 @@
             background: linear-gradient(180deg, rgba(252, 231, 243, 0.45) 0%, #ffffff 35%);
         }
         .team-nera-box {
-            border-top: 4px solid #1e293b;
-            background: linear-gradient(180deg, rgba(226, 232, 240, 0.55) 0%, #ffffff 35%);
+            border-top: 4px solid #334155;
+            background: linear-gradient(180deg, rgba(241, 245, 249, 0.7) 0%, #ffffff 35%);
         }
         .formation-photo-frame {
             width: 100%;
@@ -689,7 +1383,7 @@
                 padding: 7px 5px;
             }
             .pos-col {
-                width: 44px;
+                width: 52px;
             }
             .rank-pos {
                 min-width: 24px;
@@ -708,6 +1402,28 @@
                 grid-template-columns: 1fr;
                 gap: 12px;
             }
+            .detail-kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .detail-attrs-grid {
+                grid-template-columns: 1fr;
+            }
+            .match-builder-grid,
+            .match-teams-grid,
+            .match-stats-split,
+            .match-inline-editor-grid {
+                grid-template-columns: 1fr;
+            }
+            .match-scoreboard-strip {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 6px;
+            }
+            .scoreboard-team-rosa,
+            .scoreboard-team-nera {
+                justify-content: center;
+                text-align: center;
+            }
             .profile-card-body {
                 flex-direction: column;
                 align-items: center;
@@ -717,8 +1433,8 @@
                 align-self: center;
             }
             .profile-photo-box {
-                width: 118px;
-                min-height: 145px;
+                width: 100%;
+                height: 220px;
             }
             .profile-details-col {
                 align-items: center;
@@ -770,44 +1486,18 @@
         </div>
 
         <div class="nav">
-            <button type="button" class="nav-btn active" onclick="showSection('home', this)">Youtube & TikTok</button>
+            <button type="button" class="nav-btn active" onclick="showSection('ranking', this)">Classifica</button>
             <button type="button" id="custom-cat-nav-btn" class="nav-btn" onclick="showSection('custom-video-cat', this)">Formazioni</button>
-            <button type="button" class="nav-btn" onclick="showSection('ranking', this)">Classifica</button>
+            <button type="button" class="nav-btn" onclick="showSection('results', this)">Risultati</button>
             <button type="button" class="nav-btn" onclick="showSection('formations', this)">Pagelle</button>
             <button type="button" class="nav-btn" onclick="showSection('pagelle', this)">MVP</button>
-            <button type="button" class="nav-btn" onclick="showSection('profiles', this)">Partecipanti</button>
             <button type="button" class="nav-btn" onclick="showSection('badges', this)">Badge</button>
+            <button type="button" class="nav-btn" onclick="showSection('profiles', this)">Partecipanti</button>
+            <button type="button" class="nav-btn" onclick="showSection('home', this)">YouTube & TikTok</button>
             <button type="button" class="nav-btn" onclick="showSection('admin', this)">Pannello Amministrazione🔒</button>
         </div>
 
-        <div id="home" class="section card">
-            <h2>SEGUICI SUI NOSTRI CANALI</h2>
-            <div class="social-links-row">
-                <a id="channel-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube">
-                    ▶ Vai al Canale YouTube
-                </a>
-                <a id="tiktok-btn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-tiktok">
-                    🎵 Vai al profilo TikTok
-                </a>
-            </div>
-
-            <div id="featured-video-container">
-                <h3 id="featured-video-title" style="margin-bottom: 5px;">Nessun video caricato</h3>
-                <div id="video-player-box" class="video-wrapper hidden">
-                    <iframe id="youtube-iframe" src="" allowfullscreen></iframe>
-                </div>
-            </div>
-
-            <div id="video-history" class="video-list"></div>
-        </div>
-
-        <div id="custom-video-cat" class="section card hidden">
-            <h2 id="custom-cat-heading">Formazioni</h2>
-            <h3 id="custom-cat-video-title" style="margin-bottom: 5px;">ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE!</h3>
-            <video id="custom-cat-video-player" class="local-video-player hidden" controls playsinline></video>
-        </div>
-
-        <div id="ranking" class="section card hidden">
+        <div id="ranking" class="section card">
             <h2>Classifica Giocatori</h2>
             <table class="ranking-table">
                 <thead>
@@ -824,6 +1514,17 @@
             </table>
         </div>
 
+        <div id="custom-video-cat" class="section card hidden">
+            <h2 id="custom-cat-heading">Formazioni</h2>
+            <h3 id="custom-cat-video-title" style="margin-bottom: 5px;">ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE!</h3>
+            <video id="custom-cat-video-player" class="local-video-player hidden" controls playsinline></video>
+        </div>
+
+        <div id="results" class="section card hidden">
+            <h2>Storico Risultati Ultime Partite</h2>
+            <div id="results-list-public" class="results-list"></div>
+        </div>
+
         <div id="formations" class="section card hidden">
             <h2>Pagelle</h2>
             <div class="section-outer-box">
@@ -833,7 +1534,7 @@
                         <div id="formation-photo-box-1" class="formation-photo-frame">Nessuna foto caricata</div>
                     </div>
                     <div class="media-sub-box team-nera-box">
-                        <h3 id="formation-title-2" style="margin: 0; color: #0f172a;">Pagella squadra Nera</h3>
+                        <h3 id="formation-title-2" style="margin: 0; color: #1e293b;">Pagella squadra Nera</h3>
                         <div id="formation-photo-box-2" class="formation-photo-frame">Nessuna foto caricata</div>
                     </div>
                 </div>
@@ -853,11 +1554,6 @@
             </div>
         </div>
 
-        <div id="profiles" class="section card hidden">
-            <h2>Partecipanti</h2>
-            <div id="player-profiles-grid" class="profiles-grid"></div>
-        </div>
-
         <div id="badges" class="section card hidden">
             <h2>🏆 Classifica Badge 🏆</h2>
             <table class="badges-table">
@@ -870,6 +1566,42 @@
                 </thead>
                 <tbody id="badges-ranking-body"></tbody>
             </table>
+        </div>
+
+        <div id="profiles" class="section card hidden">
+            <h2>Partecipanti</h2>
+            <div class="profiles-toolbar">
+                <input type="text" id="profiles-search-input" class="profiles-search-input" placeholder="🔍 Cerca giocatore o soprannome..." oninput="renderPlayerCardsPublic()">
+                <select id="profiles-role-filter" onchange="renderPlayerCardsPublic()">
+                    <option value="ALL">Tutti i ruoli</option>
+                    <option value="PORTIERE">Portiere</option>
+                    <option value="DIFENSORE">Difensore</option>
+                    <option value="CENTROCAMPISTA">Centrocampista</option>
+                    <option value="ATTACCANTE">Attaccante</option>
+                </select>
+            </div>
+            <div id="player-profiles-grid" class="profiles-grid"></div>
+        </div>
+
+        <div id="home" class="section card hidden">
+            <h2>SEGUICI SUI NOSTRI CANALI</h2>
+            <div class="social-links-row">
+                <a id="channel-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube">
+                    ▶ Vai al Canale YouTube
+                </a>
+                <a id="tiktok-btn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-tiktok">
+                    🎵 Vai al profilo TikTok
+                </a>
+            </div>
+
+            <div id="featured-video-container">
+                <h3 id="featured-video-title" style="margin-bottom: 5px;">Nessun video caricato</h3>
+                <div id="video-player-box" class="video-wrapper hidden">
+                    <iframe id="youtube-iframe" src="" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div id="video-history" class="video-list"></div>
         </div>
 
         <div id="admin" class="section card hidden">
@@ -900,17 +1632,118 @@
                     <textarea id="json-preview-textarea" class="json-textarea" readonly></textarea>
                 </div>
 
-                <!-- GESTIONE SCHEDE GIOCATORI -->
+                <!-- GESTIONE STORICO RISULTATI -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Schede Giocatori</h3>
+                    <h3 style="margin-top: 0;">🗓️ Gestione Risultati Ultime Partite</h3>
+                    <div class="input-group">
+                        <input type="text" id="new-res-matchday" placeholder="Giornata (es. 1ª Giornata)" style="max-width: 190px;">
+                        <input type="text" id="new-res-date" placeholder="Data partita (es. 09/12/2026)" style="max-width: 190px;">
+                        <input type="text" id="new-res-score" placeholder="Risultato finale (es. 7 - 5)" style="max-width: 180px;">
+                        <input type="text" id="new-res-notes" placeholder="Note / Arbitro / Dettagli (opzionale)">
+                    </div>
+
+                    <div class="match-builder-grid">
+                        <!-- BOX SQUADRA ROSA -->
+                        <div class="team-builder-box rosa">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <span class="match-team-title-left" style="color:#9d174d; font-weight:900;">
+                                    <span id="builder-logo-rosa"></span>
+                                    <span>Squadra Rosa</span>
+                                </span>
+                                <span style="font-size:0.75em; color:#64748b;">Clicca partecipanti per aggiungerli</span>
+                            </div>
+
+                            <div id="rosa-selected-roster" class="builder-selected-list"></div>
+
+                            <div id="rosa-participants-picker" class="participants-quick-picker"></div>
+
+                            <div class="input-group" style="margin-bottom:0;">
+                                <input type="text" id="rosa-custom-member-input" placeholder="Aggiungi nome libero in Squadra Rosa...">
+                                <button type="button" class="admin-btn success" onclick="addCustomTeamMember('rosa')">+ Aggiungi</button>
+                            </div>
+
+                            <div class="scorer-box-editor">
+                                <strong style="font-size:0.8em; color:#9d174d;">⚽ Marcatori Squadra Rosa</strong>
+                                <div class="input-group" style="margin-bottom:0;">
+                                    <select id="rosa-scorer-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
+                                    <input type="number" id="rosa-scorer-goals" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Gol">
+                                    <button type="button" class="admin-btn" onclick="appendStatToTeam('rosa', 'goal')">+ Gol</button>
+                                </div>
+                                <input type="text" id="new-res-scorers-rosa" placeholder="Es. Cardinale (3), Rizzuto (2), Smanno (2)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
+                            </div>
+
+                            <div class="assist-box-editor">
+                                <strong style="font-size:0.8em; color:#1e40af;">🎯 Assist Squadra Rosa</strong>
+                                <div class="input-group" style="margin-bottom:0;">
+                                    <select id="rosa-assist-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
+                                    <input type="number" id="rosa-assist-count" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Assist">
+                                    <button type="button" class="admin-btn" onclick="appendStatToTeam('rosa', 'assist')">+ Assist</button>
+                                </div>
+                                <input type="text" id="new-res-assists-rosa" placeholder="Es. Cardinale (2), Picciurro (2)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
+                            </div>
+                        </div>
+
+                        <!-- BOX SQUADRA NERA -->
+                        <div class="team-builder-box nera">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <span class="match-team-title-left" style="color:#1e293b; font-weight:900;">
+                                    <span id="builder-logo-nera"></span>
+                                    <span>Squadra Nera</span>
+                                </span>
+                                <span style="font-size:0.75em; color:#64748b;">Clicca partecipanti per aggiungerli</span>
+                            </div>
+
+                            <div id="nera-selected-roster" class="builder-selected-list"></div>
+
+                            <div id="nera-participants-picker" class="participants-quick-picker"></div>
+
+                            <div class="input-group" style="margin-bottom:0;">
+                                <input type="text" id="nera-custom-member-input" placeholder="Aggiungi nome libero in Squadra Nera...">
+                                <button type="button" class="admin-btn success" onclick="addCustomTeamMember('nera')">+ Aggiungi</button>
+                            </div>
+
+                            <div class="scorer-box-editor">
+                                <strong style="font-size:0.8em; color:#334155;">⚽ Marcatori Squadra Nera</strong>
+                                <div class="input-group" style="margin-bottom:0;">
+                                    <select id="nera-scorer-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
+                                    <input type="number" id="nera-scorer-goals" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Gol">
+                                    <button type="button" class="admin-btn" onclick="appendStatToTeam('nera', 'goal')">+ Gol</button>
+                                </div>
+                                <input type="text" id="new-res-scorers-nera" placeholder="Es. Belli (2), Pecora (2), Virzì (1)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
+                            </div>
+
+                            <div class="assist-box-editor">
+                                <strong style="font-size:0.8em; color:#1e40af;">🎯 Assist Squadra Nera</strong>
+                                <div class="input-group" style="margin-bottom:0;">
+                                    <select id="nera-assist-select" style="flex:1 1 130px; min-height:34px; padding:5px 8px; font-size:0.82em;"></select>
+                                    <input type="number" id="nera-assist-count" min="1" max="30" value="1" style="max-width:66px; min-height:34px; padding:5px 6px; font-size:0.82em;" title="Assist">
+                                    <button type="button" class="admin-btn" onclick="appendStatToTeam('nera', 'assist')">+ Assist</button>
+                                </div>
+                                <input type="text" id="new-res-assists-nera" placeholder="Es. Pecora (2), Belli (1)" style="min-height:34px; padding:6px 8px; font-size:0.84em;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:12px; text-align:center;">
+                        <button type="button" class="success" onclick="addMatchResult()">💾 Salva Risultato Partita</button>
+                    </div>
+
+                    <div id="admin-results-list" class="results-list" style="margin-top:14px;"></div>
+                </div>
+
+                <!-- GESTIONE SCHEDE GIOCATORI + CARTA FIFA -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">Gestione Schede Giocatori & Carta FIFA</h3>
                     <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
-                        Caricando una foto dal PC viene salvato solo il nome del file (es. <code>mario.jpg</code>): carica lo stesso file nella cartella del repository su GitHub.
+                        Caricando una foto dal PC viene salvato solo il nome del file (es. <code>mario.jpg</code>): carica lo stesso file nella cartella del repository su GitHub. In <strong>Partecipanti</strong> il click sulla card apre il <strong>Dettaglio Giocatore</strong> (e il pulsante <em>Carta FIFA</em> alterna la vista FIFA).
                     </p>
                     <div class="input-group">
                         <input type="text" id="new-card-name" placeholder="Nome Cognome">
-                        <input type="text" id="new-card-number" placeholder="Numero (es. 10)" style="max-width: 120px;">
+                        <input type="text" id="new-card-surname" placeholder="Cognome su FIFA (es. CARDINALE)">
+                        <input type="text" id="new-card-number" placeholder="Numero (es. 10)" style="max-width: 110px;">
                         <input type="text" id="new-card-role" placeholder="Ruolo (es. Attaccante)">
-                        <input type="number" id="new-card-age" placeholder="Età" min="5" max="99" style="max-width: 95px;">
+                        <input type="number" id="new-card-ovr" placeholder="OVR (es. 84)" min="1" max="99" style="max-width: 100px;">
+                        <input type="number" id="new-card-age" placeholder="Età" min="5" max="99" style="max-width: 90px;">
                         <select id="new-card-foot">
                             <option value="Destro">Piede: Destro</option>
                             <option value="Sinistro">Piede: Sinistro</option>
@@ -918,6 +1751,7 @@
                         </select>
                         <input type="text" id="new-card-skill" placeholder="Skill (es. Tiro / Dribbling)">
                         <input type="text" id="new-card-team" placeholder="Soprannome">
+                        <input type="text" id="new-card-bio" placeholder="Descrizione / Note giocatore">
                         <label class="file-label" for="new-card-photo" style="background: #334155;">Carica foto giocatore 📷</label>
                         <input type="file" id="new-card-photo" accept="image/*" class="hidden" onchange="updateCardPhotoLabel(this)">
                         <button type="button" class="success" onclick="addPlayerCard()">+ Aggiungi Membro</button>
@@ -1061,11 +1895,18 @@
                     <div id="admin-video-list" class="video-list"></div>
                 </div>
 
-                <!-- GESTIONE GIOCATORI E COUNTER BADGE -->
+                <!-- GESTIONE GIOCATORI, TREND DI FORMA E COUNTER BADGE -->
                 <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Giocatori e Statistiche</h3>
+                    <h3 style="margin-top: 0;">Gestione Giocatori, Trend di Forma e Statistiche</h3>
                     <div class="input-group">
                         <input type="text" id="new-player-name" placeholder="Nome nuovo giocatore">
+                        <select id="new-player-trend">
+                            <option value="neutral">➖ Stabile</option>
+                            <option value="hot">🔥 In striscia positiva</option>
+                            <option value="rising">📈 In crescita</option>
+                            <option value="dip">📉 In calo</option>
+                            <option value="cold">🧊 Freddo</option>
+                        </select>
                         <label class="file-label" for="new-player-photo" style="background: #334155;">📷 Carica Foto</label>
                         <input type="file" id="new-player-photo" accept="image/*" class="hidden" onchange="updateFileLabel(this)">
                         <button type="button" onclick="addPlayer()">Aggiungi Giocatore</button>
@@ -1076,6 +1917,7 @@
                             <tr>
                                 <th class="avatar-col">Foto</th>
                                 <th>Giocatore</th>
+                                <th>Trend Forma</th>
                                 <th>Partite giocate</th>
                                 <th>Goal</th>
                                 <th>Assist</th>
@@ -1090,12 +1932,25 @@
         </div>
     </div>
 
+    <!-- MODALE DETTAGLIO GIOCATORE AL CLICK IN PARTECIPANTI -->
+    <div id="player-detail-modal-backdrop" class="player-detail-modal-backdrop hidden" onclick="if(event.target===this) closePlayerDetailModal()">
+        <div id="player-detail-modal-content" class="player-detail-modal"></div>
+    </div>
+
     <script>
         const ADMIN_PIN = "270713";
         let isAdminUnlocked = false;
 
         const DEFAULT_FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
         const DEFAULT_FONT_SIZE = 16;
+
+        const FORM_TRENDS = {
+            hot:     { label: "🔥 In striscia positiva", cssClass: "trend-hot" },
+            rising:  { label: "📈 In crescita",         cssClass: "trend-rising" },
+            dip:     { label: "📉 In calo",             cssClass: "trend-dip" },
+            cold:    { label: "🧊 Freddo",              cssClass: "trend-cold" },
+            neutral: { label: "➖ Stabile",             cssClass: "trend-neutral" }
+        };
 
         const DEFAULT_BADGES = [
             { key: "b1", label: "MVP", icon: "🥇", img: "" },
@@ -1111,33 +1966,38 @@
 
         const INITIAL_STATE = {
             players: [
-                { id: 1796563926221, name: "CARDINALE", photo: "paolossw.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796563957902, name: "RIZZUTO", photo: "ciccioq.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796563986434, name: "SMANNO", photo: "nicosss.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564015878, name: "CACIOPPO", photo: "rikwsa.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564034152, name: "VIRZI'", photo: "cricc.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564052006, name: "LA ROSA", photo: "crip.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564064622, name: "PICCIURRO", photo: "gabrya.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564075910, name: "PECORA", photo: "giacomoaw.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564162861, name: "MANISCALCO", photo: "Giuseppeww.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564302547, name: "BELLI", photo: "Karimws.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564315736, name: "NASTESE", photo: "nastysw.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564329164, name: "JOSE'", photo: "josews.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
-                { id: 1796564634584, name: "KEKKO JR", photo: "Pilusoaaa.png", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() }
+                { id: 1796563926221, name: "CARDINALE", photo: "paolossw.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796563957902, name: "RIZZUTO", photo: "ciccioq.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796563986434, name: "SMANNO", photo: "nicosss.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564015878, name: "CACIOPPO", photo: "rikwsa.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564034152, name: "VIRZI'", photo: "cricc.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564052006, name: "LA ROSA", photo: "crip.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564064622, name: "PICCIURRO", photo: "gabrya.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564075910, name: "PECORA", photo: "giacomoaw.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564162861, name: "MANISCALCO", photo: "Giuseppeww.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564302547, name: "BELLI", photo: "Karimws.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564315736, name: "NASTESE", photo: "nastysw.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564329164, name: "JOSE'", photo: "josews.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() },
+                { id: 1796564634584, name: "KEKKO JR", photo: "Pilusoaaa.png", formTrend: "neutral", matches: 0, goals: 0, assists: 0, badgeCounts: defaultBadgeCounts() }
             ],
             playerCards: [
                 {
                     id: 101,
                     fullName: "NOME COGNOME",
+                    surname: "COGNOME",
                     number: "10",
                     role: "Attaccante",
+                    ovr: "80",
                     age: "27",
                     foot: "Destro",
                     skill: "Tiro & Dribbling",
                     team: "",
-                    photo: ""
+                    bio: "",
+                    photo: "",
+                    fifaStats: { pac: 82, sho: 81, pas: 77, dri: 84, def: 45, phy: 72 }
                 }
             ],
+            matchResults: [],
             badges: DEFAULT_BADGES.map(b => ({ ...b })),
             bgImage: "",
             logoImage: "",
@@ -1169,6 +2029,11 @@
         let currentPagelleVideoObjectUrl = null;
         let dbInstance = null;
         const localImagePreviewMap = new Map();
+        const fifaCardToggleMap = new Map();
+        let editingMatchId = null;
+
+        let draftRosaPlayers = [];
+        let draftNeraPlayers = [];
 
         function sanitizeRepoFileName(rawName) {
             if (!rawName || typeof rawName !== "string") return "";
@@ -1203,6 +2068,32 @@
             return `./${encodeURI(cleanName)}`;
         }
 
+        function getFormTrendObj(trendKey) {
+            return FORM_TRENDS[trendKey] || FORM_TRENDS.neutral;
+        }
+
+        function renderFormTrendBadge(trendKey) {
+            const tr = getFormTrendObj(trendKey);
+            return `<span class="form-trend-pill ${tr.cssClass}">${tr.label}</span>`;
+        }
+
+        function renderMatchTeamLogo(teamTone) {
+            const logoSrc = resolveImageSrc(state.logoImage);
+            const dotClass = teamTone === 'nera' ? 'nera' : 'rosa';
+            const innerLogo = logoSrc ? `<img src="${logoSrc}" alt="Logo">` : `<span>⚽</span>`;
+            return `
+                <span class="match-team-logo-badge">${innerLogo}</span>
+                <span class="team-tag-dot ${dotClass}"></span>
+            `;
+        }
+
+        function applyMatchBuilderLogos() {
+            const rEl = document.getElementById('builder-logo-rosa');
+            const nEl = document.getElementById('builder-logo-nera');
+            if (rEl) rEl.innerHTML = renderMatchTeamLogo('rosa');
+            if (nEl) nEl.innerHTML = renderMatchTeamLogo('nera');
+        }
+
         function sanitizeExternalUrl(rawUrl, fallback = "https://www.tiktok.com") {
             if (!rawUrl || typeof rawUrl !== "string") return fallback;
             const trimmed = rawUrl.trim();
@@ -1211,12 +2102,46 @@
             return `https://${trimmed}`;
         }
 
+        function clampStat(val, fallback = 75) {
+            const n = parseInt(val, 10);
+            if (Number.isNaN(n)) return fallback;
+            return Math.max(1, Math.min(99, n));
+        }
+
+        function getShortPositionCode(roleText) {
+            const r = (roleText || "").toLowerCase();
+            if (r.includes("port")) return "POR";
+            if (r.includes("dif")) return "DIF";
+            if (r.includes("cen")) return "CEN";
+            if (r.includes("att") || r.includes("pun")) return "ATT";
+            return (roleText || "JO").slice(0, 3).toUpperCase();
+        }
+
+        function getAllAvailableParticipants() {
+            const names = [];
+            const seen = new Set();
+            const pushName = (raw) => {
+                const clean = (raw || "").trim();
+                if (!clean) return;
+                const key = clean.toUpperCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    names.push(clean);
+                }
+            };
+
+            (state.players || []).forEach(p => pushName(p.name));
+            (state.playerCards || []).forEach(c => pushName(c.fullName || c.surname));
+            return names;
+        }
+
         function buildSharedStateObject() {
             return {
                 players: state.players.map(p => ({
                     id: p.id,
                     name: p.name,
                     photo: sanitizeRepoFileName(p.photo),
+                    formTrend: FORM_TRENDS[p.formTrend] ? p.formTrend : "neutral",
                     matches: Number(p.matches) || 0,
                     goals: Number(p.goals) || 0,
                     assists: Number(p.assists) || 0,
@@ -1231,13 +2156,39 @@
                 playerCards: (state.playerCards || []).map(c => ({
                     id: c.id,
                     fullName: c.fullName || "NOME COGNOME",
+                    surname: c.surname || "",
                     number: String(c.number ?? ""),
                     role: c.role || "",
+                    ovr: String(c.ovr ?? "80"),
                     age: String(c.age ?? ""),
                     foot: c.foot || "",
                     skill: c.skill || "",
                     team: c.team || "",
-                    photo: sanitizeRepoFileName(c.photo)
+                    bio: c.bio || "",
+                    photo: sanitizeRepoFileName(c.photo),
+                    fifaStats: {
+                        pac: clampStat(c.fifaStats?.pac, 75),
+                        sho: clampStat(c.fifaStats?.sho, 75),
+                        pas: clampStat(c.fifaStats?.pas, 75),
+                        dri: clampStat(c.fifaStats?.dri, 75),
+                        def: clampStat(c.fifaStats?.def, 75),
+                        phy: clampStat(c.fifaStats?.phy, 75)
+                    }
+                })),
+                matchResults: (state.matchResults || []).map(r => ({
+                    id: r.id,
+                    matchday: r.matchday || "",
+                    date: r.date || "",
+                    team1: r.team1 || "Squadra Rosa",
+                    score: r.score || "0 - 0",
+                    team2: r.team2 || "Squadra Nera",
+                    rosaRoster: Array.isArray(r.rosaRoster) ? r.rosaRoster : [],
+                    neraRoster: Array.isArray(r.neraRoster) ? r.neraRoster : [],
+                    scorersRosa: r.scorersRosa || "",
+                    scorersNera: r.scorersNera || "",
+                    assistsRosa: r.assistsRosa || "",
+                    assistsNera: r.assistsNera || "",
+                    notes: r.notes || ""
                 })),
                 badges: state.badges.map(b => ({
                     key: b.key,
@@ -1314,9 +2265,11 @@
         function normalizeState() {
             if (!Array.isArray(state.players)) state.players = [];
             if (!Array.isArray(state.playerCards)) state.playerCards = [];
+            if (!Array.isArray(state.matchResults)) state.matchResults = [];
             if (!Array.isArray(state.videos)) state.videos = [];
             if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
             state.tiktokUrl = sanitizeExternalUrl(state.tiktokUrl, "https://www.tiktok.com");
+
             if (!state.customCategory || typeof state.customCategory !== "object") {
                 state.customCategory = { name: "Formazioni", videoTitle: "", fileName: "" };
             } else {
@@ -1349,6 +2302,7 @@
             }
             state.players.forEach(p => {
                 p.photo = sanitizeRepoFileName(p.photo);
+                if (!FORM_TRENDS[p.formTrend]) p.formTrend = "neutral";
                 if (typeof p.matches !== 'number') p.matches = 0;
                 if (typeof p.goals !== 'number') p.goals = 0;
                 if (typeof p.assists !== 'number') p.assists = 0;
@@ -1357,17 +2311,455 @@
                     if (typeof p.badgeCounts[slot.key] !== 'number') p.badgeCounts[slot.key] = 0;
                 });
             });
-            state.playerCards = state.playerCards.map((c, idx) => ({
-                id: c.id || (Date.now() + idx),
-                fullName: typeof c.fullName === 'string' && c.fullName.trim() ? c.fullName : "NOME COGNOME",
-                number: c.number !== undefined && c.number !== null ? String(c.number) : "",
-                role: typeof c.role === 'string' ? c.role : "",
-                age: c.age !== undefined && c.age !== null ? String(c.age) : "",
-                foot: typeof c.foot === 'string' ? c.foot : "",
-                skill: typeof c.skill === 'string' ? c.skill : "",
-                team: typeof c.team === 'string' ? c.team : "",
-                photo: sanitizeRepoFileName(c.photo)
+            state.playerCards = state.playerCards.map((c, idx) => {
+                const nameParts = (c.fullName || "").trim().split(/\s+/).filter(Boolean);
+                const inferredSurname = nameParts.length > 1 ? nameParts[nameParts.length - 1] : (c.fullName || "GIOCATORE");
+                return {
+                    id: c.id || (Date.now() + idx),
+                    fullName: typeof c.fullName === 'string' && c.fullName.trim() ? c.fullName : "NOME COGNOME",
+                    surname: typeof c.surname === 'string' && c.surname.trim() ? c.surname.trim() : inferredSurname,
+                    number: c.number !== undefined && c.number !== null ? String(c.number) : "",
+                    role: typeof c.role === 'string' ? c.role : "",
+                    ovr: c.ovr !== undefined && c.ovr !== null && String(c.ovr).trim() !== "" ? String(c.ovr) : "80",
+                    age: c.age !== undefined && c.age !== null ? String(c.age) : "",
+                    foot: typeof c.foot === 'string' ? c.foot : "",
+                    skill: typeof c.skill === 'string' ? c.skill : "",
+                    team: typeof c.team === 'string' ? c.team : "",
+                    bio: typeof c.bio === 'string' ? c.bio : "",
+                    photo: sanitizeRepoFileName(c.photo),
+                    fifaStats: {
+                        pac: clampStat(c.fifaStats?.pac, 75),
+                        sho: clampStat(c.fifaStats?.sho, 75),
+                        pas: clampStat(c.fifaStats?.pas, 75),
+                        dri: clampStat(c.fifaStats?.dri, 75),
+                        def: clampStat(c.fifaStats?.def, 75),
+                        phy: clampStat(c.fifaStats?.phy, 75)
+                    }
+                };
+            });
+            state.matchResults = state.matchResults.map((r, idx) => ({
+                id: r.id || (Date.now() + idx),
+                matchday: typeof r.matchday === 'string' ? r.matchday : "",
+                date: typeof r.date === 'string' ? r.date : "",
+                team1: typeof r.team1 === 'string' && r.team1.trim() ? r.team1 : "Squadra Rosa",
+                score: typeof r.score === 'string' && r.score.trim() ? r.score : "0 - 0",
+                team2: typeof r.team2 === 'string' && r.team2.trim() ? r.team2 : "Squadra Nera",
+                rosaRoster: Array.isArray(r.rosaRoster) ? r.rosaRoster.filter(Boolean) : [],
+                neraRoster: Array.isArray(r.neraRoster) ? r.neraRoster.filter(Boolean) : [],
+                scorersRosa: typeof r.scorersRosa === 'string' ? r.scorersRosa : "",
+                scorersNera: typeof r.scorersNera === 'string' ? r.scorersNera : "",
+                assistsRosa: typeof r.assistsRosa === 'string' ? r.assistsRosa : "",
+                assistsNera: typeof r.assistsNera === 'string' ? r.assistsNera : "",
+                notes: typeof r.notes === 'string' ? r.notes : ""
             }));
+        }
+
+        function getDraftArray(teamKey) {
+            return teamKey === 'rosa' ? draftRosaPlayers : draftNeraPlayers;
+        }
+
+        function setDraftArray(teamKey, arr) {
+            if (teamKey === 'rosa') draftRosaPlayers = arr;
+            else draftNeraPlayers = arr;
+        }
+
+        function toggleParticipantInDraft(teamKey, playerName) {
+            if (!isAdminUnlocked) return;
+            const clean = (playerName || "").trim();
+            if (!clean) return;
+            const arr = [...getDraftArray(teamKey)];
+            const idx = arr.findIndex(item => item.toUpperCase() === clean.toUpperCase());
+            if (idx >= 0) {
+                arr.splice(idx, 1);
+            } else {
+                arr.push(clean);
+            }
+            setDraftArray(teamKey, arr);
+            renderMatchBuilderUI();
+        }
+
+        function removeDraftMember(teamKey, index) {
+            if (!isAdminUnlocked) return;
+            const arr = [...getDraftArray(teamKey)];
+            arr.splice(index, 1);
+            setDraftArray(teamKey, arr);
+            renderMatchBuilderUI();
+        }
+
+        function addCustomTeamMember(teamKey) {
+            if (!isAdminUnlocked) return;
+            const inputId = teamKey === 'rosa' ? 'rosa-custom-member-input' : 'nera-custom-member-input';
+            const inputEl = document.getElementById(inputId);
+            const val = (inputEl?.value || "").trim();
+            if (!val) return;
+            const arr = [...getDraftArray(teamKey)];
+            if (!arr.some(item => item.toUpperCase() === val.toUpperCase())) {
+                arr.push(val);
+            }
+            setDraftArray(teamKey, arr);
+            if (inputEl) inputEl.value = '';
+            renderMatchBuilderUI();
+        }
+
+        function appendStatToTeam(teamKey, statType) {
+            if (!isAdminUnlocked) return;
+            const isGoal = statType === 'goal';
+            const selId = isGoal
+                ? (teamKey === 'rosa' ? 'rosa-scorer-select' : 'nera-scorer-select')
+                : (teamKey === 'rosa' ? 'rosa-assist-select' : 'nera-assist-select');
+            const countId = isGoal
+                ? (teamKey === 'rosa' ? 'rosa-scorer-goals' : 'nera-scorer-goals')
+                : (teamKey === 'rosa' ? 'rosa-assist-count' : 'nera-assist-count');
+            const inputId = isGoal
+                ? (teamKey === 'rosa' ? 'new-res-scorers-rosa' : 'new-res-scorers-nera')
+                : (teamKey === 'rosa' ? 'new-res-assists-rosa' : 'new-res-assists-nera');
+
+            const sel = document.getElementById(selId);
+            const countEl = document.getElementById(countId);
+            const targetInput = document.getElementById(inputId);
+
+            const playerName = (sel?.value || "").trim();
+            const countVal = Math.max(1, parseInt(countEl?.value || "1", 10) || 1);
+            if (!playerName || !targetInput) return;
+
+            const entry = countVal > 1 ? `${playerName} (${countVal})` : playerName;
+            const current = targetInput.value.trim();
+            targetInput.value = current ? `${current}, ${entry}` : entry;
+            if (countEl) countEl.value = "1";
+        }
+
+        function renderMatchBuilderUI() {
+            applyMatchBuilderLogos();
+            const allParticipants = getAllAvailableParticipants();
+            const teams = [
+                {
+                    key: 'rosa',
+                    listId: 'rosa-selected-roster',
+                    pickerId: 'rosa-participants-picker',
+                    scorerSelectId: 'rosa-scorer-select',
+                    assistSelectId: 'rosa-assist-select',
+                    arr: draftRosaPlayers
+                },
+                {
+                    key: 'nera',
+                    listId: 'nera-selected-roster',
+                    pickerId: 'nera-participants-picker',
+                    scorerSelectId: 'nera-scorer-select',
+                    assistSelectId: 'nera-assist-select',
+                    arr: draftNeraPlayers
+                }
+            ];
+
+            teams.forEach(t => {
+                const listEl = document.getElementById(t.listId);
+                const pickerEl = document.getElementById(t.pickerId);
+                const scorerSelectEl = document.getElementById(t.scorerSelectId);
+                const assistSelectEl = document.getElementById(t.assistSelectId);
+
+                if (listEl) {
+                    if (!t.arr.length) {
+                        listEl.innerHTML = `<span style="font-size:0.78em; color:#94a3b8;">Nessun componente selezionato</span>`;
+                    } else {
+                        listEl.innerHTML = t.arr.map((name, i) => `
+                            <span class="removable-chip">
+                                ${name}
+                                <button type="button" onclick="removeDraftMember('${t.key}', ${i})" title="Rimuovi">×</button>
+                            </span>
+                        `).join('');
+                    }
+                }
+
+                if (pickerEl) {
+                    if (!allParticipants.length) {
+                        pickerEl.innerHTML = `<span style="font-size:0.78em; color:#64748b;">Nessun partecipante disponibile</span>`;
+                    } else {
+                        pickerEl.innerHTML = allParticipants.map(name => {
+                            const isPicked = t.arr.some(item => item.toUpperCase() === name.toUpperCase());
+                            return `
+                                <button type="button" class="picker-pill-btn ${isPicked ? 'is-picked' : ''}" onclick="toggleParticipantInDraft('${t.key}', '${name.replace(/'/g, "\\'")}')">
+                                    ${isPicked ? '✓ ' : '+ '}${name}
+                                </button>
+                            `;
+                        }).join('');
+                    }
+                }
+
+                const optionsSource = t.arr.length ? t.arr : allParticipants;
+                const optionsHtml = optionsSource.length
+                    ? optionsSource.map(name => `<option value="${name.replace(/"/g, '&quot;')}">${name}</option>`).join('')
+                    : `<option value="">-- Giocatore --</option>`;
+
+                if (scorerSelectEl) scorerSelectEl.innerHTML = optionsHtml;
+                if (assistSelectEl) assistSelectEl.innerHTML = optionsHtml;
+            });
+        }
+
+        function addMatchResult() {
+            if (!isAdminUnlocked) return;
+            const matchdayEl = document.getElementById('new-res-matchday');
+            const dateEl = document.getElementById('new-res-date');
+            const scoreEl = document.getElementById('new-res-score');
+            const scorersRosaEl = document.getElementById('new-res-scorers-rosa');
+            const scorersNeraEl = document.getElementById('new-res-scorers-nera');
+            const assistsRosaEl = document.getElementById('new-res-assists-rosa');
+            const assistsNeraEl = document.getElementById('new-res-assists-nera');
+            const notesEl = document.getElementById('new-res-notes');
+
+            const matchday = (matchdayEl?.value || "").trim();
+            const score = (scoreEl?.value || "").trim() || "0 - 0";
+            const rosaRoster = [...draftRosaPlayers];
+            const neraRoster = [...draftNeraPlayers];
+            const scorersRosa = (scorersRosaEl?.value || "").trim();
+            const scorersNera = (scorersNeraEl?.value || "").trim();
+            const assistsRosa = (assistsRosaEl?.value || "").trim();
+            const assistsNera = (assistsNeraEl?.value || "").trim();
+            const notes = (notesEl?.value || "").trim();
+
+            if (!matchday && !rosaRoster.length && !neraRoster.length && !scorersRosa && !scorersNera && !assistsRosa && !assistsNera && !score) {
+                alert("Inserisci almeno qualche dettaglio della partita.");
+                return;
+            }
+
+            state.matchResults.unshift({
+                id: Date.now(),
+                matchday,
+                date: (dateEl?.value || "").trim(),
+                team1: "Squadra Rosa",
+                score,
+                team2: "Squadra Nera",
+                rosaRoster,
+                neraRoster,
+                scorersRosa,
+                scorersNera,
+                assistsRosa,
+                assistsNera,
+                notes
+            });
+
+            if (matchdayEl) matchdayEl.value = '';
+            if (dateEl) dateEl.value = '';
+            if (scoreEl) scoreEl.value = '';
+            if (scorersRosaEl) scorersRosaEl.value = '';
+            if (scorersNeraEl) scorersNeraEl.value = '';
+            if (assistsRosaEl) assistsRosaEl.value = '';
+            if (assistsNeraEl) assistsNeraEl.value = '';
+            if (notesEl) notesEl.value = '';
+            draftRosaPlayers = [];
+            draftNeraPlayers = [];
+            saveState();
+        }
+
+        function startEditingMatch(resId) {
+            if (!isAdminUnlocked) return;
+            editingMatchId = resId;
+            renderResultsAdmin();
+        }
+
+        function cancelEditingMatch() {
+            editingMatchId = null;
+            renderResultsAdmin();
+        }
+
+        function saveEditedMatch(resId) {
+            if (!isAdminUnlocked) return;
+            const match = state.matchResults.find(r => r.id === resId);
+            if (!match) return;
+
+            const getVal = (suffix) => {
+                const el = document.getElementById(`edit-adm-${suffix}-${resId}`);
+                return el ? el.value : "";
+            };
+
+            const parseRoster = (txt) => txt
+                .split(",")
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            match.matchday = getVal("matchday").trim();
+            match.date = getVal("date").trim();
+            match.score = getVal("score").trim() || "0 - 0";
+            match.rosaRoster = parseRoster(getVal("rosa-roster"));
+            match.neraRoster = parseRoster(getVal("nera-roster"));
+            match.scorersRosa = getVal("scorers-rosa").trim();
+            match.scorersNera = getVal("scorers-nera").trim();
+            match.assistsRosa = getVal("assists-rosa").trim();
+            match.assistsNera = getVal("assists-nera").trim();
+            match.notes = getVal("notes").trim();
+
+            editingMatchId = null;
+            saveState();
+        }
+
+        function removeMatchResult(resId) {
+            if (!isAdminUnlocked) return;
+            if (editingMatchId === resId) editingMatchId = null;
+            state.matchResults = state.matchResults.filter(r => r.id !== resId);
+            saveState();
+        }
+
+        function escapeAttr(val) {
+            return String(val || "")
+                .replace(/&/g, "&amp;")
+                .replace(/"/g, "&quot;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function renderSingleMatchCard(r, options = {}) {
+            const { showRemoveBtn = false, allowEdit = false } = options;
+            const rosaLogo = renderMatchTeamLogo('rosa');
+            const neraLogo = renderMatchTeamLogo('nera');
+            const isEditing = allowEdit && isAdminUnlocked && editingMatchId === r.id;
+
+            const rosaChips = (r.rosaRoster && r.rosaRoster.length)
+                ? r.rosaRoster.map(p => `<span class="roster-chip"><span class="team-tag-dot rosa"></span> ${p}</span>`).join('')
+                : `<span style="font-size:0.8em; color:#94a3b8;">Rosa non indicata</span>`;
+
+            const neraChips = (r.neraRoster && r.neraRoster.length)
+                ? r.neraRoster.map(p => `<span class="roster-chip"><span class="team-tag-dot nera"></span> ${p}</span>`).join('')
+                : `<span style="font-size:0.8em; color:#94a3b8;">Rosa non indicata</span>`;
+
+            const rosaScorersText = r.scorersRosa ? r.scorersRosa : "Nessun marcatore segnato";
+            const neraScorersText = r.scorersNera ? r.scorersNera : "Nessun marcatore segnato";
+            const rosaAssistsText = r.assistsRosa ? r.assistsRosa : "Nessun assist segnato";
+            const neraAssistsText = r.assistsNera ? r.assistsNera : "Nessun assist segnato";
+
+            const actionButtonsHtml = allowEdit && isAdminUnlocked
+                ? `
+                    <button type="button" class="admin-btn edit-btn" onclick="startEditingMatch(${r.id})">✏️ Modifica</button>
+                    ${showRemoveBtn ? `<button type="button" class="admin-btn danger" onclick="removeMatchResult(${r.id})">Elimina</button>` : ""}
+                  `
+                : "";
+
+            const editorHtml = isEditing ? `
+                <div class="match-inline-editor">
+                    <strong style="font-size:0.9em; color:#1e3a8a;">✏️ Modifica Partita</strong>
+                    <div class="match-inline-editor-grid">
+                        <div>
+                            <label for="edit-adm-matchday-${r.id}">Giornata</label>
+                            <input type="text" id="edit-adm-matchday-${r.id}" value="${escapeAttr(r.matchday)}" placeholder="Es. 1ª Giornata">
+                        </div>
+                        <div>
+                            <label for="edit-adm-date-${r.id}">Data</label>
+                            <input type="text" id="edit-adm-date-${r.id}" value="${escapeAttr(r.date)}" placeholder="Es. 09/12/2026">
+                        </div>
+                        <div>
+                            <label for="edit-adm-score-${r.id}">Risultato finale</label>
+                            <input type="text" id="edit-adm-score-${r.id}" value="${escapeAttr(r.score)}" placeholder="Es. 7 - 5">
+                        </div>
+                        <div>
+                            <label for="edit-adm-notes-${r.id}">Note partita</label>
+                            <input type="text" id="edit-adm-notes-${r.id}" value="${escapeAttr(r.notes)}" placeholder="Arbitro o dettagli">
+                        </div>
+                        <div>
+                            <label for="edit-adm-rosa-roster-${r.id}">Giocatori Squadra Rosa (separati da virgola)</label>
+                            <input type="text" id="edit-adm-rosa-roster-${r.id}" value="${escapeAttr((r.rosaRoster || []).join(', '))}">
+                        </div>
+                        <div>
+                            <label for="edit-adm-nera-roster-${r.id}">Giocatori Squadra Nera (separati da virgola)</label>
+                            <input type="text" id="edit-adm-nera-roster-${r.id}" value="${escapeAttr((r.neraRoster || []).join(', '))}">
+                        </div>
+                        <div>
+                            <label for="edit-adm-scorers-rosa-${r.id}">⚽ Marcatori Squadra Rosa</label>
+                            <input type="text" id="edit-adm-scorers-rosa-${r.id}" value="${escapeAttr(r.scorersRosa)}">
+                        </div>
+                        <div>
+                            <label for="edit-adm-scorers-nera-${r.id}">⚽ Marcatori Squadra Nera</label>
+                            <input type="text" id="edit-adm-scorers-nera-${r.id}" value="${escapeAttr(r.scorersNera)}">
+                        </div>
+                        <div>
+                            <label for="edit-adm-assists-rosa-${r.id}">🎯 Assist Squadra Rosa</label>
+                            <input type="text" id="edit-adm-assists-rosa-${r.id}" value="${escapeAttr(r.assistsRosa)}">
+                        </div>
+                        <div>
+                            <label for="edit-adm-assists-nera-${r.id}">🎯 Assist Squadra Nera</label>
+                            <input type="text" id="edit-adm-assists-nera-${r.id}" value="${escapeAttr(r.assistsNera)}">
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:4px;">
+                        <button type="button" class="admin-btn success" onclick="saveEditedMatch(${r.id})">💾 Salva modifiche</button>
+                        <button type="button" class="admin-btn" onclick="cancelEditingMatch()">Annulla</button>
+                    </div>
+                </div>
+            ` : "";
+
+            return `
+                <div class="match-showcase-card">
+                    <div class="match-card-top-bar">
+                        <span class="result-matchday-badge">🏅 ${r.matchday ? r.matchday : "Giornata da indicare"}</span>
+                        <span class="result-date">📅 ${r.date ? r.date : "Data da definire"}</span>
+                        ${actionButtonsHtml}
+                    </div>
+
+                    <div class="match-scoreboard-strip">
+                        <span class="scoreboard-team-label scoreboard-team-rosa">${rosaLogo}<span>${r.team1 || "Squadra Rosa"}</span></span>
+                        <span class="result-score-pill">${r.score || "0 - 0"}</span>
+                        <span class="scoreboard-team-label scoreboard-team-nera"><span>${r.team2 || "Squadra Nera"}</span>${neraLogo}</span>
+                    </div>
+
+                    <div class="match-teams-grid">
+                        <div class="match-team-panel rosa">
+                            <div class="match-team-panel-title" style="color:#9d174d;">
+                                <span class="match-team-title-left">${rosaLogo}<span>Squadra Rosa</span></span>
+                                <span style="font-size:0.78em; opacity:0.75;">${(r.rosaRoster || []).length} gioc.</span>
+                            </div>
+                            <div class="match-roster-chips">${rosaChips}</div>
+                            <div class="match-stats-split">
+                                <div class="match-scorers-subbox">
+                                    <div class="match-scorers-label">⚽ Marcatori</div>
+                                    <div class="match-scorers-text">${rosaScorersText}</div>
+                                </div>
+                                <div class="match-assists-subbox">
+                                    <div class="match-assists-label">🎯 Assist</div>
+                                    <div class="match-scorers-text">${rosaAssistsText}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="match-team-panel nera">
+                            <div class="match-team-panel-title" style="color:#1e293b;">
+                                <span class="match-team-title-left">${neraLogo}<span>Squadra Nera</span></span>
+                                <span style="font-size:0.78em; opacity:0.75;">${(r.neraRoster || []).length} gioc.</span>
+                            </div>
+                            <div class="match-roster-chips">${neraChips}</div>
+                            <div class="match-stats-split">
+                                <div class="match-scorers-subbox">
+                                    <div class="match-scorers-label">⚽ Marcatori</div>
+                                    <div class="match-scorers-text">${neraScorersText}</div>
+                                </div>
+                                <div class="match-assists-subbox">
+                                    <div class="match-assists-label">🎯 Assist</div>
+                                    <div class="match-scorers-text">${neraAssistsText}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${r.notes ? `<div class="result-notes">📝 <strong>Note partita:</strong> ${r.notes}</div>` : ""}
+                    ${editorHtml}
+                </div>
+            `;
+        }
+
+        function renderResultsPublic() {
+            const fullList = document.getElementById('results-list-public');
+            if (!fullList) return;
+            if (!state.matchResults.length) {
+                fullList.innerHTML = `<div style="text-align:center; padding: 14px; color: #64748b; font-size: 0.9em;">Nessun risultato ancora registrato.</div>`;
+                return;
+            }
+            fullList.innerHTML = state.matchResults.map(r => renderSingleMatchCard(r, { showRemoveBtn: false, allowEdit: false })).join('');
+        }
+
+        function renderResultsAdmin() {
+            renderMatchBuilderUI();
+            const wrap = document.getElementById('admin-results-list');
+            if (!wrap) return;
+            if (!state.matchResults.length) {
+                wrap.innerHTML = `<p style="font-size:0.86em; color:#64748b; margin:6px 0 0;">Nessun risultato salvato.</p>`;
+                return;
+            }
+            wrap.innerHTML = state.matchResults.map(r => renderSingleMatchCard(r, { showRemoveBtn: true, allowEdit: true })).join('');
         }
 
         function updateCardPhotoLabel(input) {
@@ -1380,21 +2772,28 @@
         function addPlayerCard() {
             if (!isAdminUnlocked) return;
             const nameEl = document.getElementById('new-card-name');
+            const surnameEl = document.getElementById('new-card-surname');
             const numEl = document.getElementById('new-card-number');
             const roleEl = document.getElementById('new-card-role');
+            const ovrEl = document.getElementById('new-card-ovr');
             const ageEl = document.getElementById('new-card-age');
             const footEl = document.getElementById('new-card-foot');
             const skillEl = document.getElementById('new-card-skill');
             const teamEl = document.getElementById('new-card-team');
+            const bioEl = document.getElementById('new-card-bio');
             const photoInput = document.getElementById('new-card-photo');
 
             const fullName = (nameEl?.value || "").trim() || "NOME COGNOME";
+            const parts = fullName.split(/\s+/).filter(Boolean);
+            const surname = (surnameEl?.value || "").trim() || (parts.length > 1 ? parts[parts.length - 1] : fullName);
             const number = (numEl?.value || "").trim();
             const role = (roleEl?.value || "").trim() || "Attaccante";
+            const ovr = (ovrEl?.value || "").trim() || "80";
             const age = (ageEl?.value || "").trim();
             const foot = (footEl?.value || "").trim() || "Destro";
             const skill = (skillEl?.value || "").trim();
             const team = (teamEl?.value || "").trim();
+            const bio = (bioEl?.value || "").trim();
 
             let photoFileName = "";
             if (photoInput && photoInput.files && photoInput.files[0]) {
@@ -1406,21 +2805,28 @@
             state.playerCards.push({
                 id: Date.now(),
                 fullName,
+                surname,
                 number,
                 role,
+                ovr,
                 age,
                 foot,
                 skill,
                 team,
-                photo: photoFileName
+                bio,
+                photo: photoFileName,
+                fifaStats: { pac: 78, sho: 78, pas: 76, dri: 80, def: 60, phy: 74 }
             });
 
             if (nameEl) nameEl.value = '';
+            if (surnameEl) surnameEl.value = '';
             if (numEl) numEl.value = '';
             if (roleEl) roleEl.value = '';
+            if (ovrEl) ovrEl.value = '';
             if (ageEl) ageEl.value = '';
             if (skillEl) skillEl.value = '';
             if (teamEl) teamEl.value = '';
+            if (bioEl) bioEl.value = '';
             if (photoInput) {
                 photoInput.value = '';
                 updateCardPhotoLabel(photoInput);
@@ -1433,6 +2839,19 @@
             const card = state.playerCards.find(c => c.id === cardId);
             if (!card) return;
             card[field] = value;
+            try {
+                localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
+                renderPlayerCardsPublic();
+                renderMatchBuilderUI();
+            } catch (e) {}
+        }
+
+        function updateCardFifaStat(cardId, statKey, value) {
+            if (!isAdminUnlocked) return;
+            const card = state.playerCards.find(c => c.id === cardId);
+            if (!card) return;
+            if (!card.fifaStats) card.fifaStats = { pac: 75, sho: 75, pas: 75, dri: 75, def: 75, phy: 75 };
+            card.fifaStats[statKey] = clampStat(value, 75);
             try {
                 localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
                 renderPlayerCardsPublic();
@@ -1472,27 +2891,221 @@
             return "";
         }
 
+        function toggleFifaCardMode(event, cardId) {
+            if (event) event.stopPropagation();
+            const current = Boolean(fifaCardToggleMap.get(cardId));
+            fifaCardToggleMap.set(cardId, !current);
+            renderPlayerCardsPublic();
+        }
+
+        function findMatchingRankingPlayer(card) {
+            const players = state.players || [];
+            const cardPhoto = sanitizeRepoFileName(card.photo).toLowerCase();
+            if (cardPhoto) {
+                const byPhoto = players.find(p => sanitizeRepoFileName(p.photo).toLowerCase() === cardPhoto);
+                if (byPhoto) return byPhoto;
+            }
+
+            const fullUpper = (card.fullName || "").trim().toUpperCase();
+            const surnameUpper = (card.surname || "").trim().toUpperCase();
+            const teamUpper = (card.team || "").trim().toUpperCase();
+
+            return players.find(p => {
+                const pName = (p.name || "").trim().toUpperCase();
+                if (!pName) return false;
+                if (pName === fullUpper || pName === surnameUpper || (teamUpper && teamUpper !== "/" && pName === teamUpper)) {
+                    return true;
+                }
+                if (fullUpper && fullUpper.includes(pName)) {
+                    return true;
+                }
+                return false;
+            }) || null;
+        }
+
+        function openPlayerDetailModal(cardId) {
+            const card = state.playerCards.find(c => c.id === cardId);
+            const backdrop = document.getElementById('player-detail-modal-backdrop');
+            const content = document.getElementById('player-detail-modal-content');
+            if (!card || !backdrop || !content) return;
+
+            const rankPlayer = findMatchingRankingPlayer(card);
+            const fs = card.fifaStats || { pac: 75, sho: 75, pas: 75, dri: 75, def: 75, phy: 75 };
+            const photoSrc = resolveImageSrc(card.photo || (rankPlayer ? rankPlayer.photo : ""));
+            const photoHtml = photoSrc ? `<img src="${photoSrc}" alt="${escapeAttr(card.fullName)}">` : `<span>⚽</span>`;
+
+            const matchesVal = rankPlayer ? (rankPlayer.matches || 0) : 0;
+            const goalsVal = rankPlayer ? (rankPlayer.goals || 0) : 0;
+            const assistsVal = rankPlayer ? (rankPlayer.assists || 0) : 0;
+            const ovrVal = clampStat(card.ovr, 80);
+
+            const earnedBadges = [];
+            if (rankPlayer && rankPlayer.badgeCounts) {
+                state.badges.forEach(slot => {
+                    const cnt = Number(rankPlayer.badgeCounts[slot.key] || 0);
+                    if (cnt > 0) {
+                        const badgeImgSrc = resolveImageSrc(slot.img);
+                        const visualHtml = badgeImgSrc
+                            ? `<img src="${badgeImgSrc}" alt="${escapeAttr(slot.label)}">`
+                            : `<span>${slot.icon || "🏅"}</span>`;
+                        earnedBadges.push(`
+                            <span class="detail-badge-chip">
+                                ${visualHtml}
+                                <span>${escapeAttr(slot.label)}</span>
+                                <span style="color:#ffffff;">×${cnt}</span>
+                            </span>
+                        `);
+                    }
+                });
+            }
+
+            const trendHtml = rankPlayer ? renderFormTrendBadge(rankPlayer.formTrend) : "";
+
+            content.innerHTML = `
+                <div class="detail-top-header">
+                    <div>
+                        <div style="font-size:0.72em; text-transform:uppercase; letter-spacing:0.08em; color:#94a3b8; font-weight:800;">Scheda Dettaglio Giocatore</div>
+                        <h3 style="margin:2px 0 0 0; text-align:left; font-size:1.35em;">${escapeAttr(card.fullName)} ${card.number ? `<span style="color:#fde047;">#${escapeAttr(card.number)}</span>` : ""}</h3>
+                    </div>
+                    <button type="button" class="admin-btn danger" onclick="closePlayerDetailModal()">✕ Chiudi</button>
+                </div>
+
+                <div class="detail-hero-row">
+                    <div class="detail-avatar-box">${photoHtml}</div>
+                    <div style="flex:1; min-width:180px;">
+                        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:6px;">
+                            <span class="profile-season-badge">${escapeAttr(card.role || "Giocatore")}</span>
+                            ${card.team && card.team !== "/" ? `<span style="color:#fde047; font-weight:800; font-size:0.9em;">"${escapeAttr(card.team)}"</span>` : ""}
+                            ${trendHtml}
+                        </div>
+                        <p style="margin:0; font-size:0.88em; color:#cbd5e1; line-height:1.45;">
+                            ${escapeAttr(card.bio || "Profilo ufficiale della stagione 2026/27 per Lega Cuinnuti Ca City.")}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="detail-kpi-grid">
+                    <div class="detail-kpi-card"><div class="detail-kpi-val">${ovrVal}</div><div class="detail-kpi-lbl">OVR</div></div>
+                    <div class="detail-kpi-card"><div class="detail-kpi-val">${matchesVal}</div><div class="detail-kpi-lbl">Presenze</div></div>
+                    <div class="detail-kpi-card"><div class="detail-kpi-val">${goalsVal}</div><div class="detail-kpi-lbl">Goal</div></div>
+                    <div class="detail-kpi-card"><div class="detail-kpi-val">${assistsVal}</div><div class="detail-kpi-lbl">Assist</div></div>
+                </div>
+
+                <div class="detail-attrs-grid">
+                    <div class="detail-attr-item"><span style="color:#94a3b8;">Età</span><strong>${escapeAttr(card.age || "-")}</strong></div>
+                    <div class="detail-attr-item"><span style="color:#94a3b8;">Piede preferito</span><strong>${escapeAttr(card.foot || "-")}</strong></div>
+                    <div class="detail-attr-item"><span style="color:#94a3b8;">Skill</span><strong>${escapeAttr(card.skill || "-")}</strong></div>
+                    <div class="detail-attr-item"><span style="color:#94a3b8;">Posizione</span><strong>${getShortPositionCode(card.role)}</strong></div>
+                </div>
+
+                <div class="fifa-stats-grid" style="margin-top:0; padding-top:0; border-top:none; margin-bottom:14px;">
+                    <div class="fifa-stat-item"><span class="fifa-stat-label">VELOCITÀ</span><span class="fifa-stat-num">${fs.pac}</span></div>
+                    <div class="fifa-stat-item"><span class="fifa-stat-label">TIRO</span><span class="fifa-stat-num">${fs.sho}</span></div>
+                    <div class="fifa-stat-item"><span class="fifa-stat-label">PASSAGGI</span><span class="fifa-stat-num">${fs.pas}</span></div>
+                    <div class="fifa-stat-item"><span class="fifa-stat-label">DRIBBLING</span><span class="fifa-stat-num">${fs.dri}</span></div>
+                    <div class="fifa-stat-item"><span class="fifa-stat-label">DIFESA</span><span class="fifa-stat-num">${fs.def}</span></div>
+                    <div class="fifa-stat-item"><span class="fifa-stat-label">FISICO</span><span class="fifa-stat-num">${fs.phy}</span></div>
+                </div>
+
+                <div>
+                    <div style="font-size:0.78em; text-transform:uppercase; letter-spacing:0.06em; color:#94a3b8; font-weight:800;">Badge Conquistati</div>
+                    <div class="detail-badges-wrap">
+                        ${earnedBadges.length
+                            ? earnedBadges.join('')
+                            : `<span style="font-size:0.84em; color:#94a3b8;">Nessun badge ancora assegnato in classifica badge.</span>`}
+                    </div>
+                </div>
+            `;
+
+            backdrop.classList.remove('hidden');
+        }
+
+        function closePlayerDetailModal() {
+            const backdrop = document.getElementById('player-detail-modal-backdrop');
+            if (backdrop) backdrop.classList.add('hidden');
+        }
+
         function renderPlayerCardsPublic() {
             const grid = document.getElementById('player-profiles-grid');
             if (!grid) return;
 
-            if (!state.playerCards.length) {
-                grid.innerHTML = `<div style="text-align:center; padding: 24px; color:#64748b;">Nessuna scheda giocatore inserita. Aggiungila dal pannello Admin.</div>`;
+            const searchVal = (document.getElementById('profiles-search-input')?.value || "").trim().toLowerCase();
+            const roleFilter = document.getElementById('profiles-role-filter')?.value || "ALL";
+
+            const filtered = state.playerCards.filter(c => {
+                const matchesSearch = !searchVal
+                    || (c.fullName || "").toLowerCase().includes(searchVal)
+                    || (c.surname || "").toLowerCase().includes(searchVal)
+                    || (c.team || "").toLowerCase().includes(searchVal)
+                    || (c.role || "").toLowerCase().includes(searchVal);
+
+                const shortPos = getShortPositionCode(c.role);
+                const matchesRole = roleFilter === "ALL"
+                    || (roleFilter === "PORTIERE" && shortPos === "POR")
+                    || (roleFilter === "DIFENSORE" && shortPos === "DIF")
+                    || (roleFilter === "CENTROCAMPISTA" && shortPos === "CEN")
+                    || (roleFilter === "ATTACCANTE" && shortPos === "ATT");
+
+                return matchesSearch && matchesRole;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding: 24px; color:#64748b;">Nessun giocatore trovato con i filtri selezionati.</div>`;
                 return;
             }
 
-            grid.innerHTML = state.playerCards.map(c => {
+            const logoSrc = resolveImageSrc(state.logoImage);
+            const crestHtml = logoSrc ? `<img src="${logoSrc}" alt="Logo">` : `<span>⚽</span>`;
+
+            grid.innerHTML = filtered.map(c => {
                 const resolvedPhoto = resolveImageSrc(c.photo);
                 const photoHtml = resolvedPhoto
                     ? `<img src="${resolvedPhoto}" alt="${c.fullName}">`
                     : `<span>⚽</span>`;
+                const roleClass = getRoleAccentClass(c.role);
+                const isFifa = Boolean(fifaCardToggleMap.get(c.id));
+
+                if (isFifa) {
+                    const fs = c.fifaStats || { pac: 75, sho: 75, pas: 75, dri: 75, def: 75, phy: 75 };
+                    const posCode = getShortPositionCode(c.role);
+                    const ovrNum = clampStat(c.ovr, 80);
+                    const surnameDisplay = (c.surname || c.fullName || "GIOCATORE").toUpperCase();
+
+                    return `
+                        <div class="player-profile-card fifa-mode ${roleClass}" onclick="openPlayerDetailModal(${c.id})" title="Clicca per aprire il dettaglio completo">
+                            <div class="fifa-top-row">
+                                <div class="fifa-rating-box">
+                                    <span class="fifa-ovr-val">${ovrNum}</span>
+                                    <span class="fifa-pos-val">${posCode}</span>
+                                </div>
+                                <div class="fifa-crest-badge">${crestHtml}</div>
+                            </div>
+                            <div class="profile-card-body" style="margin-top: 6px;">
+                                <div class="profile-photo-box">${photoHtml}</div>
+                                <div class="fifa-surname-banner">${surnameDisplay}</div>
+                                <div class="fifa-stats-grid">
+                                    <div class="fifa-stat-item"><span class="fifa-stat-label">VEL</span><span class="fifa-stat-num">${fs.pac}</span></div>
+                                    <div class="fifa-stat-item"><span class="fifa-stat-label">TIR</span><span class="fifa-stat-num">${fs.sho}</span></div>
+                                    <div class="fifa-stat-item"><span class="fifa-stat-label">PAS</span><span class="fifa-stat-num">${fs.pas}</span></div>
+                                    <div class="fifa-stat-item"><span class="fifa-stat-label">DRI</span><span class="fifa-stat-num">${fs.dri}</span></div>
+                                    <div class="fifa-stat-item"><span class="fifa-stat-label">DIF</span><span class="fifa-stat-num">${fs.def}</span></div>
+                                    <div class="fifa-stat-item"><span class="fifa-stat-label">FIS</span><span class="fifa-stat-num">${fs.phy}</span></div>
+                                </div>
+                            </div>
+                            <div class="card-actions-bar">
+                                <button type="button" class="card-action-mini-btn" onclick="toggleFifaCardMode(event, ${c.id})">🔄 Scheda Classica</button>
+                                <button type="button" class="card-action-mini-btn" onclick="event.stopPropagation(); openPlayerDetailModal(${c.id})">🔍 Dettaglio</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
                 const teamDisplay = c.team
                     ? `<span style="color:#fde047; font-weight:700;">"${c.team}"</span>`
                     : `<span class="profile-meta-underline"></span>`;
-                const roleClass = getRoleAccentClass(c.role);
 
                 return `
-                    <div class="player-profile-card ${roleClass}">
+                    <div class="player-profile-card ${roleClass}" onclick="openPlayerDetailModal(${c.id})" title="Clicca per aprire il dettaglio completo">
                         <div class="profile-card-header">
                             <span class="profile-card-heading">Statistiche Giocatori</span>
                             <span class="profile-season-badge">STAGIONE 2026/27</span>
@@ -1508,6 +3121,10 @@
                                 <div class="profile-meta-line"><strong>Piede preferito:</strong> ${c.foot || "-"}</div>
                                 <div class="profile-meta-line"><strong>Skill:</strong> ${c.skill || "-"}</div>
                             </div>
+                        </div>
+                        <div class="card-actions-bar">
+                            <button type="button" class="card-action-mini-btn" onclick="toggleFifaCardMode(event, ${c.id})">⚡ Carta FIFA</button>
+                            <button type="button" class="card-action-mini-btn" onclick="event.stopPropagation(); openPlayerDetailModal(${c.id})">🔍 Dettaglio</button>
                         </div>
                     </div>
                 `;
@@ -1525,12 +3142,13 @@
 
             wrap.innerHTML = state.playerCards.map(c => {
                 const resolvedPhoto = resolveImageSrc(c.photo);
+                const fs = c.fifaStats || { pac: 75, sho: 75, pas: 75, dri: 75, def: 75, phy: 75 };
                 return `
                     <div class="admin-profile-editor-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                                 <div style="width:38px; height:48px; border-radius:6px; background:#e2e8f0; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:18px;">
-                                    ${resolvedPhoto ? `<img src="${resolvedPhoto}" alt="${c.fullName}" style="width:100%;height:100%;object-fit:cover;">` : "⚽"}
+                                    ${resolvedPhoto ? `<img src="${resolvedPhoto}" alt="${c.fullName}" style="width:100%;height:100%;object-fit:cover;object-position:top center;">` : "⚽"}
                                 </div>
                                 <strong>${c.fullName || "Giocatore"}</strong>
                                 ${c.photo ? `<span style="font-size:0.78em; color:#475569;">(${c.photo})</span>` : ""}
@@ -1540,13 +3158,24 @@
                             <button type="button" class="admin-btn danger" onclick="removePlayerCard(${c.id})">Rimuovi Scheda</button>
                         </div>
                         <div class="admin-profile-grid">
-                            <input type="text" value="${c.fullName}" placeholder="Nome Cognome" onchange="updateCardField(${c.id}, 'fullName', this.value)">
-                            <input type="text" value="${c.number}" placeholder="Numero" onchange="updateCardField(${c.id}, 'number', this.value)">
-                            <input type="text" value="${c.role}" placeholder="Ruolo" onchange="updateCardField(${c.id}, 'role', this.value)">
-                            <input type="text" value="${c.age}" placeholder="Età" onchange="updateCardField(${c.id}, 'age', this.value)">
-                            <input type="text" value="${c.foot}" placeholder="Piede preferito" onchange="updateCardField(${c.id}, 'foot', this.value)">
-                            <input type="text" value="${c.skill}" placeholder="Skill" onchange="updateCardField(${c.id}, 'skill', this.value)">
-                            <input type="text" value="${c.team}" placeholder="Squadra (opzionale)" onchange="updateCardField(${c.id}, 'team', this.value)">
+                            <input type="text" value="${escapeAttr(c.fullName)}" placeholder="Nome Cognome" onchange="updateCardField(${c.id}, 'fullName', this.value)">
+                            <input type="text" value="${escapeAttr(c.surname || '')}" placeholder="Cognome FIFA" onchange="updateCardField(${c.id}, 'surname', this.value)">
+                            <input type="text" value="${escapeAttr(c.number)}" placeholder="Numero" onchange="updateCardField(${c.id}, 'number', this.value)">
+                            <input type="text" value="${escapeAttr(c.role)}" placeholder="Ruolo" onchange="updateCardField(${c.id}, 'role', this.value)">
+                            <input type="number" min="1" max="99" value="${escapeAttr(c.ovr || '80')}" placeholder="Overall (OVR)" onchange="updateCardField(${c.id}, 'ovr', this.value)">
+                            <input type="text" value="${escapeAttr(c.age)}" placeholder="Età" onchange="updateCardField(${c.id}, 'age', this.value)">
+                            <input type="text" value="${escapeAttr(c.foot)}" placeholder="Piede preferito" onchange="updateCardField(${c.id}, 'foot', this.value)">
+                            <input type="text" value="${escapeAttr(c.skill)}" placeholder="Skill" onchange="updateCardField(${c.id}, 'skill', this.value)">
+                            <input type="text" value="${escapeAttr(c.team)}" placeholder="Soprannome" onchange="updateCardField(${c.id}, 'team', this.value)">
+                            <input type="text" value="${escapeAttr(c.bio || '')}" placeholder="Note / Descrizione" onchange="updateCardField(${c.id}, 'bio', this.value)">
+                        </div>
+                        <div class="admin-profile-grid" style="margin-top: 6px;">
+                            <input type="number" min="1" max="99" value="${fs.pac}" placeholder="VEL" title="Velocità" onchange="updateCardFifaStat(${c.id}, 'pac', this.value)">
+                            <input type="number" min="1" max="99" value="${fs.sho}" placeholder="TIR" title="Tiro" onchange="updateCardFifaStat(${c.id}, 'sho', this.value)">
+                            <input type="number" min="1" max="99" value="${fs.pas}" placeholder="PAS" title="Passaggi" onchange="updateCardFifaStat(${c.id}, 'pas', this.value)">
+                            <input type="number" min="1" max="99" value="${fs.dri}" placeholder="DRI" title="Dribbling" onchange="updateCardFifaStat(${c.id}, 'dri', this.value)">
+                            <input type="number" min="1" max="99" value="${fs.def}" placeholder="DIF" title="Difesa" onchange="updateCardFifaStat(${c.id}, 'def', this.value)">
+                            <input type="number" min="1" max="99" value="${fs.phy}" placeholder="FIS" title="Fisico" onchange="updateCardFifaStat(${c.id}, 'phy', this.value)">
                         </div>
                     </div>
                 `;
@@ -2039,6 +3668,9 @@
                 renderPagelleVideo();
                 renderCustomCategoryVideo();
                 renderPlayerCardsAdmin();
+                renderResultsAdmin();
+                renderResultsPublic();
+                refreshPublicAndTables();
             } else {
                 errorMsg.classList.remove('hidden');
             }
@@ -2046,11 +3678,15 @@
 
         function lockAdmin() {
             isAdminUnlocked = false;
+            editingMatchId = null;
             document.getElementById('admin-content').classList.add('hidden');
             document.getElementById('admin-login').classList.remove('hidden');
             hideJsonPreview();
             const fb = document.getElementById('json-copy-feedback');
             if (fb) fb.innerText = "";
+            renderResultsAdmin();
+            renderResultsPublic();
+            refreshPublicAndTables();
         }
 
         function updateFileLabel(input) {
@@ -2179,6 +3815,7 @@
         function addPlayer() {
             if (!isAdminUnlocked) return;
             const nameInput = document.getElementById('new-player-name');
+            const trendSelect = document.getElementById('new-player-trend');
             const photoInput = document.getElementById('new-player-photo');
             const name = nameInput.value.trim();
             if (!name) return;
@@ -2190,10 +3827,13 @@
                 registerLocalImagePreview(photoFileName, file);
             }
 
+            const chosenTrend = FORM_TRENDS[trendSelect?.value] ? trendSelect.value : "neutral";
+
             state.players.push({
                 id: Date.now(),
                 name: name,
                 photo: photoFileName,
+                formTrend: chosenTrend,
                 matches: 0,
                 goals: 0,
                 assists: 0,
@@ -2201,8 +3841,17 @@
             });
 
             nameInput.value = '';
+            if (trendSelect) trendSelect.value = 'neutral';
             photoInput.value = '';
             updateFileLabel(photoInput);
+            saveState();
+        }
+
+        function updatePlayerTrend(playerId, newTrend) {
+            if (!isAdminUnlocked) return;
+            const player = state.players.find(p => p.id === playerId);
+            if (!player) return;
+            player.formTrend = FORM_TRENDS[newTrend] ? newTrend : "neutral";
             saveState();
         }
 
@@ -2212,9 +3861,9 @@
             const fileName = sanitizeRepoFileName(file.name);
             registerLocalImagePreview(fileName, file);
 
-            const player = state.players.find(p => p.id === playerId);
-            if (player) {
-                player.photo = fileName;
+            const pObj = state.players.find(p => p.id === playerId);
+            if (pObj) {
+                pObj.photo = fileName;
                 input.value = '';
                 saveState();
             }
@@ -2299,7 +3948,8 @@
             try { renderPagelleVideo(); } catch (err) { console.error("Pagelle:", err); }
             try { renderCustomCategoryVideo(); } catch (err) { console.error("Categoria video:", err); }
             try { renderPlayerCardsPublic(); } catch (err) { console.error("Schede:", err); }
-            try { if (isAdminUnlocked) renderPlayerCardsAdmin(); } catch (err) { console.error("Schede admin:", err); }
+            try { renderResultsPublic(); } catch (err) { console.error("Risultati:", err); }
+            try { if (isAdminUnlocked) { renderPlayerCardsAdmin(); renderResultsAdmin(); } } catch (err) { console.error("Admin:", err); }
 
             const channelBtn = document.getElementById('channel-btn');
             if (channelBtn) channelBtn.href = state.channelUrl || "https://www.youtube.com";
@@ -2365,12 +4015,17 @@
                 sortedPlayers.forEach((p, idx) => {
                     const pos = idx + 1;
                     const rowClass = pos === 1 ? "rank-row-1" : pos === 2 ? "rank-row-2" : pos === 3 ? "rank-row-3" : "";
-                    const medalOrPos = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : `${pos}°`;
+                    const medalOrPos = pos === 1 ? "🏆" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : `${pos}°`;
                     rankingBody.innerHTML += `
                         <tr class="${rowClass}">
                             <td class="pos-col"><span class="rank-pos">${medalOrPos}</span></td>
                             <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
-                            <td><strong>${p.name}</strong></td>
+                            <td>
+                                <span class="ranking-player-cell">
+                                    <strong>${p.name}</strong>
+                                    ${renderFormTrendBadge(p.formTrend)}
+                                </span>
+                            </td>
                             <td><span class="stat-pill">${p.matches || 0}</span></td>
                             <td><span class="stat-pill stat-pill-goal">${p.goals || 0}</span></td>
                             <td><span class="stat-pill stat-pill-assist">${p.assists || 0}</span></td>
@@ -2428,6 +4083,11 @@
                         `;
                     }).join('');
 
+                    const currentTrend = FORM_TRENDS[p.formTrend] ? p.formTrend : "neutral";
+                    const trendOptionsHtml = Object.entries(FORM_TRENDS).map(([k, cfg]) =>
+                        `<option value="${k}" ${k === currentTrend ? "selected" : ""}>${cfg.label}</option>`
+                    ).join('');
+
                     adminBody.innerHTML += `
                         <tr>
                             <td class="avatar-col">
@@ -2438,6 +4098,11 @@
                                 </div>
                             </td>
                             <td><strong>${p.name}</strong></td>
+                            <td>
+                                <select onchange="updatePlayerTrend(${p.id}, this.value)" style="min-height:34px; padding:4px 8px; font-size:0.82em;">
+                                    ${trendOptionsHtml}
+                                </select>
+                            </td>
                             <td>
                                 <div class="admin-controls">
                                     <button type="button" class="admin-btn" onclick="updateStat(${p.id}, 'matches', -1)">-</button>

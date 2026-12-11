@@ -137,62 +137,6 @@
             color: var(--primary);
         }
 
-        /* AVVISO LIVE */
-        .live-alert-banner {
-            max-width: 1050px;
-            margin: 0 auto 16px auto;
-            background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 55%, #1e1b4b 100%);
-            color: #ffffff;
-            border: 1px solid rgba(248, 113, 113, 0.6);
-            box-shadow: 0 10px 28px rgba(220, 38, 38, 0.35), 0 0 22px rgba(239, 68, 68, 0.25);
-            border-radius: 14px;
-            padding: 12px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .live-alert-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .live-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #ef4444;
-            color: #ffffff;
-            font-weight: 900;
-            font-size: 0.78em;
-            letter-spacing: 0.08em;
-            padding: 4px 10px;
-            border-radius: 999px;
-            text-transform: uppercase;
-            animation: livePulse 1.6s infinite;
-        }
-        .live-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #ffffff;
-        }
-        @keyframes livePulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
-            50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
-        }
-        .live-alert-text {
-            font-weight: 800;
-            font-size: 0.94em;
-        }
-        .live-alert-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
         .nav {
             display: flex;
             justify-content: center;
@@ -419,6 +363,7 @@
             height: 44px;
             border-radius: 50%;
             object-fit: cover;
+            object-position: top center;
             border: 2px solid var(--primary);
             background: #e2e8f0;
             display: inline-flex;
@@ -456,7 +401,7 @@
             color: var(--secondary);
         }
 
-        /* PARTECIPANTI: STILE COMPATTO COME SU TELEFONO ANCHE SU DESKTOP */
+        /* PARTECIPANTI */
         .profiles-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -519,8 +464,8 @@
             text-align: center;
         }
         .profile-photo-box {
-            width: 118px;
-            min-height: 145px;
+            width: 100%;
+            height: 215px;
             border-radius: 14px;
             background: linear-gradient(180deg, #1d4ed8 0%, #15803d 100%);
             border: 1px solid rgba(255, 255, 255, 0.18);
@@ -529,13 +474,14 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            font-size: 38px;
+            font-size: 42px;
             box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25);
         }
         .profile-photo-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: top center;
             display: block;
         }
         .profile-details-col {
@@ -588,13 +534,6 @@
             border-bottom: 1px solid #64748b;
             padding: 0 4px;
             color: #e2e8f0;
-        }
-        .card-switch-hint {
-            margin-top: 10px;
-            font-size: 0.72em;
-            color: #94a3b8;
-            font-weight: 700;
-            letter-spacing: 0.03em;
         }
         .card-actions-bar {
             display: flex;
@@ -656,8 +595,8 @@
             margin-bottom: 14px;
         }
         .detail-avatar-box {
-            width: 96px;
-            height: 118px;
+            width: 108px;
+            height: 132px;
             border-radius: 14px;
             overflow: hidden;
             background: linear-gradient(180deg, #1d4ed8 0%, #15803d 100%);
@@ -672,6 +611,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: top center;
         }
         .detail-kpi-grid {
             display: grid;
@@ -738,84 +678,6 @@
             border-radius: 5px;
             object-fit: contain;
             background: #ffffff;
-        }
-
-        /* LAVAGNA TATTICA 5V5 INTERATTIVA */
-        .tactical-pitch-board {
-            position: relative;
-            width: 100%;
-            max-width: 820px;
-            height: 410px;
-            margin: 12px auto;
-            border-radius: 18px;
-            background:
-                linear-gradient(90deg, rgba(236, 72, 153, 0.18) 0%, rgba(21, 128, 61, 0.92) 50%, rgba(15, 23, 42, 0.28) 100%);
-            border: 3px solid rgba(255, 255, 255, 0.75);
-            box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.28), 0 12px 26px rgba(15, 23, 42, 0.24);
-            overflow: hidden;
-            user-select: none;
-            touch-action: none;
-        }
-        .pitch-center-line {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 2px;
-            background: rgba(255, 255, 255, 0.5);
-            pointer-events: none;
-        }
-        .pitch-center-circle {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 96px;
-            height: 96px;
-            margin: -48px 0 0 -48px;
-            border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.5);
-            pointer-events: none;
-        }
-        .pitch-team-tag {
-            position: absolute;
-            top: 10px;
-            font-size: 0.74em;
-            font-weight: 900;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 3px 9px;
-            border-radius: 999px;
-            background: rgba(15, 23, 42, 0.72);
-            color: #ffffff;
-            pointer-events: none;
-        }
-        .pitch-team-tag.left { left: 10px; border: 1px solid rgba(244, 114, 182, 0.7); color: #fbcfe8; }
-        .pitch-team-tag.right { right: 10px; border: 1px solid rgba(148, 163, 184, 0.7); color: #e2e8f0; }
-        .pitch-player-token {
-            position: absolute;
-            transform: translate(-50%, -50%);
-            padding: 6px 10px;
-            border-radius: 999px;
-            font-size: 0.78em;
-            font-weight: 900;
-            color: #ffffff;
-            cursor: grab;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
-            white-space: nowrap;
-            z-index: 5;
-        }
-        .pitch-player-token.rosa-side {
-            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
-            border: 2px solid #ffffff;
-        }
-        .pitch-player-token.nera-side {
-            background: linear-gradient(135deg, #1e293b 0%, #090d16 100%);
-            border: 2px solid #f8fafc;
-        }
-        .pitch-player-token.is-selected {
-            border-color: #fde047;
-            box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.55), 0 8px 20px rgba(0, 0, 0, 0.5);
-            z-index: 10;
         }
 
         /* CARTA FIFA AL CLICK */
@@ -1546,9 +1408,6 @@
             .detail-attrs-grid {
                 grid-template-columns: 1fr;
             }
-            .tactical-pitch-board {
-                height: 340px;
-            }
             .match-builder-grid,
             .match-teams-grid,
             .match-stats-split,
@@ -1574,8 +1433,8 @@
                 align-self: center;
             }
             .profile-photo-box {
-                width: 118px;
-                min-height: 145px;
+                width: 100%;
+                height: 220px;
             }
             .profile-details-col {
                 align-items: center;
@@ -1615,17 +1474,6 @@
     </div>
 
     <div class="main-wrapper">
-        <div id="live-alert-banner" class="live-alert-banner hidden">
-            <div class="live-alert-left">
-                <span class="live-pill"><span class="live-dot"></span> IN DIRETTA</span>
-                <span id="live-alert-text" class="live-alert-text">Partita in diretta sui nostri canali!</span>
-            </div>
-            <div class="live-alert-actions">
-                <a id="live-yt-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube" style="min-height: 34px; padding: 6px 12px; font-size: 0.82em;">▶ Live YouTube</a>
-                <a id="live-tt-link" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-tiktok" style="min-height: 34px; padding: 6px 12px; font-size: 0.82em;">🎵 Live TikTok</a>
-            </div>
-        </div>
-
         <div class="title-banner-wrapper">
             <h1 class="page-title">LEGA CUINNUTI CA CITY</h1>
             <div class="league-meta-strip">
@@ -1638,46 +1486,18 @@
         </div>
 
         <div class="nav">
-            <button type="button" class="nav-btn active" onclick="showSection('home', this)">Youtube & TikTok</button>
+            <button type="button" class="nav-btn active" onclick="showSection('ranking', this)">Classifica</button>
             <button type="button" id="custom-cat-nav-btn" class="nav-btn" onclick="showSection('custom-video-cat', this)">Formazioni</button>
-            <button type="button" class="nav-btn" onclick="showSection('ranking', this)">Classifica</button>
             <button type="button" class="nav-btn" onclick="showSection('results', this)">Risultati</button>
             <button type="button" class="nav-btn" onclick="showSection('formations', this)">Pagelle</button>
             <button type="button" class="nav-btn" onclick="showSection('pagelle', this)">MVP</button>
-            <button type="button" class="nav-btn" onclick="showSection('profiles', this)">Partecipanti</button>
             <button type="button" class="nav-btn" onclick="showSection('badges', this)">Badge</button>
-            <button type="button" class="nav-btn" onclick="showSection('tactical', this)">Lavagna 5v5</button>
+            <button type="button" class="nav-btn" onclick="showSection('profiles', this)">Partecipanti</button>
+            <button type="button" class="nav-btn" onclick="showSection('home', this)">YouTube & TikTok</button>
             <button type="button" class="nav-btn" onclick="showSection('admin', this)">Pannello Amministrazione🔒</button>
         </div>
 
-        <div id="home" class="section card">
-            <h2>SEGUICI SUI NOSTRI CANALI</h2>
-            <div class="social-links-row">
-                <a id="channel-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube">
-                    ▶ Vai al Canale YouTube
-                </a>
-                <a id="tiktok-btn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-tiktok">
-                    🎵 Vai al profilo TikTok
-                </a>
-            </div>
-
-            <div id="featured-video-container">
-                <h3 id="featured-video-title" style="margin-bottom: 5px;">Nessun video caricato</h3>
-                <div id="video-player-box" class="video-wrapper hidden">
-                    <iframe id="youtube-iframe" src="" allowfullscreen></iframe>
-                </div>
-            </div>
-
-            <div id="video-history" class="video-list"></div>
-        </div>
-
-        <div id="custom-video-cat" class="section card hidden">
-            <h2 id="custom-cat-heading">Formazioni</h2>
-            <h3 id="custom-cat-video-title" style="margin-bottom: 5px;">ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE!</h3>
-            <video id="custom-cat-video-player" class="local-video-player hidden" controls playsinline></video>
-        </div>
-
-        <div id="ranking" class="section card hidden">
+        <div id="ranking" class="section card">
             <h2>Classifica Giocatori</h2>
             <table class="ranking-table">
                 <thead>
@@ -1692,6 +1512,12 @@
                 </thead>
                 <tbody id="ranking-body"></tbody>
             </table>
+        </div>
+
+        <div id="custom-video-cat" class="section card hidden">
+            <h2 id="custom-cat-heading">Formazioni</h2>
+            <h3 id="custom-cat-video-title" style="margin-bottom: 5px;">ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE!</h3>
+            <video id="custom-cat-video-player" class="local-video-player hidden" controls playsinline></video>
         </div>
 
         <div id="results" class="section card hidden">
@@ -1728,6 +1554,20 @@
             </div>
         </div>
 
+        <div id="badges" class="section card hidden">
+            <h2>🏆 Classifica Badge 🏆</h2>
+            <table class="badges-table">
+                <thead>
+                    <tr>
+                        <th class="avatar-col">Foto</th>
+                        <th>Giocatore</th>
+                        <th>Badge</th>
+                    </tr>
+                </thead>
+                <tbody id="badges-ranking-body"></tbody>
+            </table>
+        </div>
+
         <div id="profiles" class="section card hidden">
             <h2>Partecipanti</h2>
             <div class="profiles-toolbar">
@@ -1743,36 +1583,25 @@
             <div id="player-profiles-grid" class="profiles-grid"></div>
         </div>
 
-        <div id="badges" class="section card hidden">
-            <h2>🏆 Classifica Badge 🏆</h2>
-            <table class="badges-table">
-                <thead>
-                    <tr>
-                        <th class="avatar-col">Foto</th>
-                        <th>Giocatore</th>
-                        <th>Badge</th>
-                    </tr>
-                </thead>
-                <tbody id="badges-ranking-body"></tbody>
-            </table>
-        </div>
+        <div id="home" class="section card hidden">
+            <h2>SEGUICI SUI NOSTRI CANALI</h2>
+            <div class="social-links-row">
+                <a id="channel-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube">
+                    ▶ Vai al Canale YouTube
+                </a>
+                <a id="tiktok-btn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-tiktok">
+                    🎵 Vai al profilo TikTok
+                </a>
+            </div>
 
-        <div id="tactical" class="section card hidden">
-            <h2>⚽ Lavagna Tattica 5v5 Interattiva</h2>
-            <p style="text-align:center; font-size:0.88em; color:#475569; margin:4px 0 12px;">
-                Trascina le pedine sul campo oppure clicca su due giocatori per scambiarli al volo. Le statistiche ufficiali restano invariate.
-            </p>
-            <div class="profiles-toolbar" style="margin-top:0;">
-                <button type="button" class="success" onclick="autoBalanceTacticalPitch()">⚖️ Bilancia Rosa vs Nera</button>
-                <button type="button" onclick="resetTacticalPitch()">↺ Reset Campo</button>
+            <div id="featured-video-container">
+                <h3 id="featured-video-title" style="margin-bottom: 5px;">Nessun video caricato</h3>
+                <div id="video-player-box" class="video-wrapper hidden">
+                    <iframe id="youtube-iframe" src="" allowfullscreen></iframe>
+                </div>
             </div>
-            <div id="tactical-balance-readout" style="text-align:center; font-weight:800; font-size:0.9em; margin-bottom:8px;"></div>
-            <div id="tactical-pitch-board" class="tactical-pitch-board">
-                <div class="pitch-center-line"></div>
-                <div class="pitch-center-circle"></div>
-                <span class="pitch-team-tag left">🌸 Squadra Rosa</span>
-                <span class="pitch-team-tag right">⚫ Squadra Nera</span>
-            </div>
+
+            <div id="video-history" class="video-list"></div>
         </div>
 
         <div id="admin" class="section card hidden">
@@ -1801,23 +1630,6 @@
                         <button type="button" class="admin-btn" onclick="hideJsonPreview()">Chiudi box</button>
                     </div>
                     <textarea id="json-preview-textarea" class="json-textarea" readonly></textarea>
-                </div>
-
-                <!-- AVVISO LIVE YOUTUBE / TIKTOK -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">🔴 Avviso In Diretta (YouTube & TikTok)</h3>
-                    <div class="input-group">
-                        <select id="live-active-select" onchange="toggleLiveStatus(this.value)">
-                            <option value="false">Stato: Offline (Spento)</option>
-                            <option value="true">Stato: IN DIRETTA (Attivo)</option>
-                        </select>
-                        <input type="text" id="live-text-input" placeholder="Messaggio live (es. Siamo in diretta su YouTube e TikTok!)" onchange="updateLiveConfig()">
-                        <button type="button" onclick="syncLiveLinksFromChannels()">Usa link canali YouTube & TikTok</button>
-                    </div>
-                    <div class="input-group">
-                        <input type="url" id="live-yt-url-input" placeholder="Link diretta YouTube (lascia vuoto per usare il canale)" onchange="updateLiveConfig()">
-                        <input type="url" id="live-tt-url-input" placeholder="Link diretta TikTok (lascia vuoto per usare il profilo)" onchange="updateLiveConfig()">
-                    </div>
                 </div>
 
                 <!-- GESTIONE STORICO RISULTATI -->
@@ -2186,12 +1998,6 @@
                 }
             ],
             matchResults: [],
-            liveAlert: {
-                active: false,
-                text: "Siamo in diretta sui canali YouTube e TikTok!",
-                youtubeUrl: "",
-                tiktokUrl: ""
-            },
             badges: DEFAULT_BADGES.map(b => ({ ...b })),
             bgImage: "",
             logoImage: "",
@@ -2228,11 +2034,6 @@
 
         let draftRosaPlayers = [];
         let draftNeraPlayers = [];
-
-        // Stato locale Lavagna Tattica 5v5
-        let tacticalTokens = [];
-        let tacticalSelectedId = null;
-        let tacticalInitialized = false;
 
         function sanitizeRepoFileName(rawName) {
             if (!rawName || typeof rawName !== "string") return "";
@@ -2389,12 +2190,6 @@
                     assistsNera: r.assistsNera || "",
                     notes: r.notes || ""
                 })),
-                liveAlert: {
-                    active: Boolean(state.liveAlert?.active),
-                    text: state.liveAlert?.text || "Siamo in diretta sui canali YouTube e TikTok!",
-                    youtubeUrl: state.liveAlert?.youtubeUrl || "",
-                    tiktokUrl: state.liveAlert?.tiktokUrl || ""
-                },
                 badges: state.badges.map(b => ({
                     key: b.key,
                     label: b.label,
@@ -2474,17 +2269,6 @@
             if (!Array.isArray(state.videos)) state.videos = [];
             if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
             state.tiktokUrl = sanitizeExternalUrl(state.tiktokUrl, "https://www.tiktok.com");
-
-            if (!state.liveAlert || typeof state.liveAlert !== "object") {
-                state.liveAlert = { active: false, text: "Siamo in diretta sui canali YouTube e TikTok!", youtubeUrl: "", tiktokUrl: "" };
-            } else {
-                state.liveAlert.active = Boolean(state.liveAlert.active);
-                if (typeof state.liveAlert.text !== "string" || !state.liveAlert.text.trim()) {
-                    state.liveAlert.text = "Siamo in diretta sui canali YouTube e TikTok!";
-                }
-                if (typeof state.liveAlert.youtubeUrl !== "string") state.liveAlert.youtubeUrl = "";
-                if (typeof state.liveAlert.tiktokUrl !== "string") state.liveAlert.tiktokUrl = "";
-            }
 
             if (!state.customCategory || typeof state.customCategory !== "object") {
                 state.customCategory = { name: "Formazioni", videoTitle: "", fileName: "" };
@@ -2568,67 +2352,6 @@
                 assistsNera: typeof r.assistsNera === 'string' ? r.assistsNera : "",
                 notes: typeof r.notes === 'string' ? r.notes : ""
             }));
-        }
-
-        function applyLiveBannerUI() {
-            const banner = document.getElementById('live-alert-banner');
-            const textEl = document.getElementById('live-alert-text');
-            const ytLink = document.getElementById('live-yt-link');
-            const ttLink = document.getElementById('live-tt-link');
-
-            const activeSelect = document.getElementById('live-active-select');
-            const textInput = document.getElementById('live-text-input');
-            const ytInput = document.getElementById('live-yt-url-input');
-            const ttInput = document.getElementById('live-tt-url-input');
-
-            if (activeSelect && document.activeElement !== activeSelect) {
-                activeSelect.value = state.liveAlert.active ? "true" : "false";
-            }
-            if (textInput && document.activeElement !== textInput) {
-                textInput.value = state.liveAlert.text || "";
-            }
-            if (ytInput && document.activeElement !== ytInput) {
-                ytInput.value = state.liveAlert.youtubeUrl || "";
-            }
-            if (ttInput && document.activeElement !== ttInput) {
-                ttInput.value = state.liveAlert.tiktokUrl || "";
-            }
-
-            if (!banner) return;
-            if (state.liveAlert.active) {
-                banner.classList.remove('hidden');
-                if (textEl) textEl.innerText = state.liveAlert.text || "Siamo in diretta sui canali YouTube e TikTok!";
-                const finalYt = sanitizeExternalUrl(state.liveAlert.youtubeUrl || state.channelUrl, "https://www.youtube.com");
-                const finalTt = sanitizeExternalUrl(state.liveAlert.tiktokUrl || state.tiktokUrl, "https://www.tiktok.com");
-                if (ytLink) ytLink.href = finalYt;
-                if (ttLink) ttLink.href = finalTt;
-            } else {
-                banner.classList.add('hidden');
-            }
-        }
-
-        function toggleLiveStatus(val) {
-            if (!isAdminUnlocked) return;
-            state.liveAlert.active = (val === "true");
-            saveState();
-        }
-
-        function updateLiveConfig() {
-            if (!isAdminUnlocked) return;
-            const textInput = document.getElementById('live-text-input');
-            const ytInput = document.getElementById('live-yt-url-input');
-            const ttInput = document.getElementById('live-tt-url-input');
-            if (textInput) state.liveAlert.text = textInput.value.trim() || "Siamo in diretta sui canali YouTube e TikTok!";
-            if (ytInput) state.liveAlert.youtubeUrl = ytInput.value.trim();
-            if (ttInput) state.liveAlert.tiktokUrl = ttInput.value.trim();
-            saveState();
-        }
-
-        function syncLiveLinksFromChannels() {
-            if (!isAdminUnlocked) return;
-            state.liveAlert.youtubeUrl = state.channelUrl || "https://www.youtube.com";
-            state.liveAlert.tiktokUrl = state.tiktokUrl || "https://www.tiktok.com";
-            saveState();
         }
 
         function getDraftArray(teamKey) {
@@ -3425,7 +3148,7 @@
                         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                                 <div style="width:38px; height:48px; border-radius:6px; background:#e2e8f0; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:18px;">
-                                    ${resolvedPhoto ? `<img src="${resolvedPhoto}" alt="${c.fullName}" style="width:100%;height:100%;object-fit:cover;">` : "⚽"}
+                                    ${resolvedPhoto ? `<img src="${resolvedPhoto}" alt="${c.fullName}" style="width:100%;height:100%;object-fit:cover;object-position:top center;">` : "⚽"}
                                 </div>
                                 <strong>${c.fullName || "Giocatore"}</strong>
                                 ${c.photo ? `<span style="font-size:0.78em; color:#475569;">(${c.photo})</span>` : ""}
@@ -3457,172 +3180,6 @@
                     </div>
                 `;
             }).join('');
-        }
-
-        // LAVAGNA TATTICA 5V5 INTERATTIVA
-        function getTacticalDefaultCoords() {
-            return [
-                { x: 10, y: 50 },
-                { x: 24, y: 22 },
-                { x: 24, y: 78 },
-                { x: 37, y: 36 },
-                { x: 37, y: 64 },
-                { x: 90, y: 50 },
-                { x: 76, y: 22 },
-                { x: 76, y: 78 },
-                { x: 63, y: 36 },
-                { x: 63, y: 64 }
-            ];
-        }
-
-        function buildDefaultTacticalTokens() {
-            const coords = getTacticalDefaultCoords();
-            const roster = (state.players || []).slice(0, 10);
-            return roster.map((p, idx) => {
-                const slot = coords[idx] || { x: 50, y: 50 };
-                const matchedCard = (state.playerCards || []).find(c =>
-                    sanitizeRepoFileName(c.photo).toLowerCase() === sanitizeRepoFileName(p.photo).toLowerCase()
-                    || (c.fullName || "").trim().toUpperCase().includes((p.name || "").trim().toUpperCase())
-                );
-                const ovrVal = matchedCard ? clampStat(matchedCard.ovr, 78) : 78;
-                return {
-                    id: p.id,
-                    name: p.name,
-                    ovr: ovrVal,
-                    x: slot.x,
-                    y: slot.y
-                };
-            });
-        }
-
-        function resetTacticalPitch() {
-            tacticalTokens = buildDefaultTacticalTokens();
-            tacticalSelectedId = null;
-            tacticalInitialized = true;
-            renderTacticalPitch();
-        }
-
-        function autoBalanceTacticalPitch() {
-            if (!tacticalTokens.length) {
-                tacticalTokens = buildDefaultTacticalTokens();
-            }
-            const coords = getTacticalDefaultCoords();
-            const leftSlots = coords.slice(0, 5);
-            const rightSlots = coords.slice(5, 10);
-
-            const sorted = [...tacticalTokens].sort((a, b) => b.ovr - a.ovr);
-            const rosaGroup = [];
-            const neraGroup = [];
-            let sumR = 0;
-            let sumN = 0;
-
-            sorted.forEach(tok => {
-                if (sumR <= sumN && rosaGroup.length < 5) {
-                    rosaGroup.push(tok);
-                    sumR += tok.ovr;
-                } else if (neraGroup.length < 5) {
-                    neraGroup.push(tok);
-                    sumN += tok.ovr;
-                } else {
-                    rosaGroup.push(tok);
-                }
-            });
-
-            rosaGroup.forEach((tok, i) => {
-                const s = leftSlots[i] || { x: 25, y: 50 };
-                tok.x = s.x;
-                tok.y = s.y;
-            });
-            neraGroup.forEach((tok, i) => {
-                const s = rightSlots[i] || { x: 75, y: 50 };
-                tok.x = s.x;
-                tok.y = s.y;
-            });
-
-            tacticalSelectedId = null;
-            renderTacticalPitch();
-        }
-
-        function updateTacticalBalanceReadout() {
-            const el = document.getElementById('tactical-balance-readout');
-            if (!el) return;
-            const rosa = tacticalTokens.filter(t => t.x < 50);
-            const nera = tacticalTokens.filter(t => t.x >= 50);
-            const avgR = rosa.length ? (rosa.reduce((acc, t) => acc + t.ovr, 0) / rosa.length).toFixed(1) : "0.0";
-            const avgN = nera.length ? (nera.reduce((acc, t) => acc + t.ovr, 0) / nera.length).toFixed(1) : "0.0";
-            el.innerHTML = `🌸 <strong>Rosa</strong> (${rosa.length}) — Media OVR <strong>${avgR}</strong> &nbsp;|&nbsp; ⚫ <strong>Nera</strong> (${nera.length}) — Media OVR <strong>${avgN}</strong>`;
-        }
-
-        function renderTacticalPitch() {
-            const board = document.getElementById('tactical-pitch-board');
-            if (!board) return;
-
-            if (!tacticalInitialized) {
-                tacticalTokens = buildDefaultTacticalTokens();
-                tacticalInitialized = true;
-            }
-
-            board.querySelectorAll('.pitch-player-token').forEach(n => n.remove());
-            updateTacticalBalanceReadout();
-
-            tacticalTokens.forEach(tok => {
-                const isRosa = tok.x < 50;
-                const el = document.createElement('div');
-                el.className = `pitch-player-token ${isRosa ? 'rosa-side' : 'nera-side'} ${tacticalSelectedId === tok.id ? 'is-selected' : ''}`;
-                el.style.left = `${tok.x}%`;
-                el.style.top = `${tok.y}%`;
-                el.textContent = `${tok.name} (${tok.ovr})`;
-
-                let movedDuringDrag = false;
-
-                el.addEventListener('pointerdown', (e) => {
-                    e.preventDefault();
-                    movedDuringDrag = false;
-                    el.setPointerCapture(e.pointerId);
-                    el.style.cursor = 'grabbing';
-
-                    const onMove = (moveEvt) => {
-                        movedDuringDrag = true;
-                        const rect = board.getBoundingClientRect();
-                        const px = ((moveEvt.clientX - rect.left) / rect.width) * 100;
-                        const py = ((moveEvt.clientY - rect.top) / rect.height) * 100;
-                        tok.x = Math.max(8, Math.min(92, px));
-                        tok.y = Math.max(12, Math.min(88, py));
-                        el.style.left = `${tok.x}%`;
-                        el.style.top = `${tok.y}%`;
-                        el.className = `pitch-player-token ${tok.x < 50 ? 'rosa-side' : 'nera-side'} ${tacticalSelectedId === tok.id ? 'is-selected' : ''}`;
-                        updateTacticalBalanceReadout();
-                    };
-
-                    const onUp = () => {
-                        try { el.releasePointerCapture(e.pointerId); } catch (err) {}
-                        el.style.cursor = 'grab';
-                        el.removeEventListener('pointermove', onMove);
-                        el.removeEventListener('pointerup', onUp);
-
-                        if (!movedDuringDrag) {
-                            if (!tacticalSelectedId) {
-                                tacticalSelectedId = tok.id;
-                            } else if (tacticalSelectedId === tok.id) {
-                                tacticalSelectedId = null;
-                            } else {
-                                const first = tacticalTokens.find(x => x.id === tacticalSelectedId);
-                                if (first) {
-                                    [first.x, tok.x] = [tok.x, first.x];
-                                    [first.y, tok.y] = [tok.y, first.y];
-                                }
-                                tacticalSelectedId = null;
-                            }
-                            renderTacticalPitch();
-                        }
-                    };
-
-                    el.addEventListener('pointermove', onMove);
-                    el.addEventListener('pointerup', onUp);
-                });
-
-                board.appendChild(el);
-            });
         }
 
         async function loadInitialData() {
@@ -4087,7 +3644,6 @@
             const target = document.getElementById(sectionId);
             if (target) target.classList.remove('hidden');
             if (btnElement) btnElement.classList.add('active');
-            if (sectionId === 'tactical') renderTacticalPitch();
         }
 
         function checkPin() {
@@ -4106,7 +3662,6 @@
                 document.getElementById('custom-cat-filename-input').value = state.customCategory.fileName || "";
                 document.getElementById('pagelle-video-title-input').value = state.pagelle.videoTitle || "";
                 document.getElementById('pagelle-video-filename-input').value = state.pagelle.fileName || "";
-                applyLiveBannerUI();
                 applyFontUI();
                 applyLogoUI();
                 applyFormationsUI();
@@ -4289,7 +3844,6 @@
             if (trendSelect) trendSelect.value = 'neutral';
             photoInput.value = '';
             updateFileLabel(photoInput);
-            tacticalInitialized = false;
             saveState();
         }
 
@@ -4321,7 +3875,6 @@
             if (!player) return;
             if (confirm(`Vuoi davvero rimuovere ${player.name} e le sue statistiche?`)) {
                 state.players = state.players.filter(p => p.id !== playerId);
-                tacticalInitialized = false;
                 saveState();
             }
         }
@@ -4388,7 +3941,6 @@
         function refreshPublicAndTables() {
             normalizeState();
 
-            try { applyLiveBannerUI(); } catch (err) { console.error("Live:", err); }
             try { applyLogoUI(); } catch (err) { console.error("Logo:", err); }
             try { applyFontUI(); } catch (err) { console.error("Font:", err); }
             try { applyBackgroundUI(); } catch (err) { console.error("Sfondo:", err); }
@@ -4397,7 +3949,6 @@
             try { renderCustomCategoryVideo(); } catch (err) { console.error("Categoria video:", err); }
             try { renderPlayerCardsPublic(); } catch (err) { console.error("Schede:", err); }
             try { renderResultsPublic(); } catch (err) { console.error("Risultati:", err); }
-            try { renderTacticalPitch(); } catch (err) { console.error("Lavagna:", err); }
             try { if (isAdminUnlocked) { renderPlayerCardsAdmin(); renderResultsAdmin(); } } catch (err) { console.error("Admin:", err); }
 
             const channelBtn = document.getElementById('channel-btn');

@@ -1133,5 +1133,12 @@
   "pagelle": {
     "videoTitle": "MVP 5° giornata",
     "fileName": "MVP5giornata.mp4"
+  },
+  "minigamesConfig": {
+    "enabled": true,
+    "title": "Minigiochi Cuinnuti Ca City",
+    "subtitle": "Sfida i tuoi compagni di squadra nei 4 minigiochi ufficiali della Lega!",
+    "keeperName": "GIUSEPPE #30",
+    "difficulty": "hard"
   }
 }

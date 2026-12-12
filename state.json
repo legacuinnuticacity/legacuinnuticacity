@@ -193,10 +193,10 @@
       }
     },
     {
-      "id": 1796564634584,
+      "id": 1797063245232,
       "name": "KEKKO JR",
       "photo": "Pilusoaaa.png",
-      "formTrend": "rising",
+      "formTrend": "neutral",
       "matches": 3,
       "goals": 17,
       "assists": 3,
@@ -632,6 +632,452 @@
       "assistsRosa": "RIZZUTO, CACIOPPO (7), MANISCALCO",
       "assistsNera": "CARDINALE (2), LA ROSA (5), VIRZI', SMANNO (4)",
       "notes": ""
+    }
+  ],
+  "bettingOdds": [
+    {
+      "id": "1x2-1",
+      "market": "1X2",
+      "label": "1 — Vince Squadra Rosa",
+      "odd": 2.1
+    },
+    {
+      "id": "1x2-x",
+      "market": "1X2",
+      "label": "X — Pareggio",
+      "odd": 3.4
+    },
+    {
+      "id": "1x2-2",
+      "market": "1X2",
+      "label": "2 — Vince Squadra Nera",
+      "odd": 2.25
+    },
+    {
+      "id": "u-1.5",
+      "market": "UNDER_OVER",
+      "label": "Under 1.5 Gol Totali",
+      "odd": 1.45
+    },
+    {
+      "id": "o-1.5",
+      "market": "UNDER_OVER",
+      "label": "Over 1.5 Gol Totali",
+      "odd": 3.6
+    },
+    {
+      "id": "u-2.5",
+      "market": "UNDER_OVER",
+      "label": "Under 2.5 Gol Totali",
+      "odd": 1.59
+    },
+    {
+      "id": "o-2.5",
+      "market": "UNDER_OVER",
+      "label": "Over 2.5 Gol Totali",
+      "odd": 3.49
+    },
+    {
+      "id": "u-3.5",
+      "market": "UNDER_OVER",
+      "label": "Under 3.5 Gol Totali",
+      "odd": 1.73
+    },
+    {
+      "id": "o-3.5",
+      "market": "UNDER_OVER",
+      "label": "Over 3.5 Gol Totali",
+      "odd": 3.38
+    },
+    {
+      "id": "u-4.5",
+      "market": "UNDER_OVER",
+      "label": "Under 4.5 Gol Totali",
+      "odd": 1.87
+    },
+    {
+      "id": "o-4.5",
+      "market": "UNDER_OVER",
+      "label": "Over 4.5 Gol Totali",
+      "odd": 3.27
+    },
+    {
+      "id": "u-5.5",
+      "market": "UNDER_OVER",
+      "label": "Under 5.5 Gol Totali",
+      "odd": 2.01
+    },
+    {
+      "id": "o-5.5",
+      "market": "UNDER_OVER",
+      "label": "Over 5.5 Gol Totali",
+      "odd": 3.16
+    },
+    {
+      "id": "u-6.5",
+      "market": "UNDER_OVER",
+      "label": "Under 6.5 Gol Totali",
+      "odd": 2.15
+    },
+    {
+      "id": "o-6.5",
+      "market": "UNDER_OVER",
+      "label": "Over 6.5 Gol Totali",
+      "odd": 3.05
+    },
+    {
+      "id": "u-7.5",
+      "market": "UNDER_OVER",
+      "label": "Under 7.5 Gol Totali",
+      "odd": 2.29
+    },
+    {
+      "id": "o-7.5",
+      "market": "UNDER_OVER",
+      "label": "Over 7.5 Gol Totali",
+      "odd": 2.94
+    },
+    {
+      "id": "u-8.5",
+      "market": "UNDER_OVER",
+      "label": "Under 8.5 Gol Totali",
+      "odd": 2.43
+    },
+    {
+      "id": "o-8.5",
+      "market": "UNDER_OVER",
+      "label": "Over 8.5 Gol Totali",
+      "odd": 2.83
+    },
+    {
+      "id": "u-9.5",
+      "market": "UNDER_OVER",
+      "label": "Under 9.5 Gol Totali",
+      "odd": 2.57
+    },
+    {
+      "id": "o-9.5",
+      "market": "UNDER_OVER",
+      "label": "Over 9.5 Gol Totali",
+      "odd": 2.72
+    },
+    {
+      "id": "u-10.5",
+      "market": "UNDER_OVER",
+      "label": "Under 10.5 Gol Totali",
+      "odd": 2.71
+    },
+    {
+      "id": "o-10.5",
+      "market": "UNDER_OVER",
+      "label": "Over 10.5 Gol Totali",
+      "odd": 2.61
+    },
+    {
+      "id": "u-11.5",
+      "market": "UNDER_OVER",
+      "label": "Under 11.5 Gol Totali",
+      "odd": 2.85
+    },
+    {
+      "id": "o-11.5",
+      "market": "UNDER_OVER",
+      "label": "Over 11.5 Gol Totali",
+      "odd": 2.5
+    },
+    {
+      "id": "u-12.5",
+      "market": "UNDER_OVER",
+      "label": "Under 12.5 Gol Totali",
+      "odd": 2.99
+    },
+    {
+      "id": "o-12.5",
+      "market": "UNDER_OVER",
+      "label": "Over 12.5 Gol Totali",
+      "odd": 2.39
+    },
+    {
+      "id": "u-13.5",
+      "market": "UNDER_OVER",
+      "label": "Under 13.5 Gol Totali",
+      "odd": 3.13
+    },
+    {
+      "id": "o-13.5",
+      "market": "UNDER_OVER",
+      "label": "Over 13.5 Gol Totali",
+      "odd": 2.28
+    },
+    {
+      "id": "u-14.5",
+      "market": "UNDER_OVER",
+      "label": "Under 14.5 Gol Totali",
+      "odd": 3.27
+    },
+    {
+      "id": "o-14.5",
+      "market": "UNDER_OVER",
+      "label": "Over 14.5 Gol Totali",
+      "odd": 2.17
+    },
+    {
+      "id": "u-15.5",
+      "market": "UNDER_OVER",
+      "label": "Under 15.5 Gol Totali",
+      "odd": 3.41
+    },
+    {
+      "id": "o-15.5",
+      "market": "UNDER_OVER",
+      "label": "Over 15.5 Gol Totali",
+      "odd": 2.06
+    },
+    {
+      "id": "u-16.5",
+      "market": "UNDER_OVER",
+      "label": "Under 16.5 Gol Totali",
+      "odd": 3.55
+    },
+    {
+      "id": "o-16.5",
+      "market": "UNDER_OVER",
+      "label": "Over 16.5 Gol Totali",
+      "odd": 1.95
+    },
+    {
+      "id": "u-17.5",
+      "market": "UNDER_OVER",
+      "label": "Under 17.5 Gol Totali",
+      "odd": 3.69
+    },
+    {
+      "id": "o-17.5",
+      "market": "UNDER_OVER",
+      "label": "Over 17.5 Gol Totali",
+      "odd": 1.84
+    },
+    {
+      "id": "u-18.5",
+      "market": "UNDER_OVER",
+      "label": "Under 18.5 Gol Totali",
+      "odd": 3.83
+    },
+    {
+      "id": "o-18.5",
+      "market": "UNDER_OVER",
+      "label": "Over 18.5 Gol Totali",
+      "odd": 1.73
+    },
+    {
+      "id": "u-19.5",
+      "market": "UNDER_OVER",
+      "label": "Under 19.5 Gol Totali",
+      "odd": 3.97
+    },
+    {
+      "id": "o-19.5",
+      "market": "UNDER_OVER",
+      "label": "Over 19.5 Gol Totali",
+      "odd": 1.62
+    },
+    {
+      "id": "u-20.5",
+      "market": "UNDER_OVER",
+      "label": "Under 20.5 Gol Totali",
+      "odd": 4.11
+    },
+    {
+      "id": "o-20.5",
+      "market": "UNDER_OVER",
+      "label": "Over 20.5 Gol Totali",
+      "odd": 1.51
+    },
+    {
+      "id": "marc-1796563926221",
+      "market": "SCORER",
+      "label": "⚽ CARDINALE Marcatore",
+      "odd": 1.65
+    },
+    {
+      "id": "ass-1796563926221",
+      "market": "ASSIST",
+      "label": "🎯 CARDINALE Assistman",
+      "odd": 2.5
+    },
+    {
+      "id": "marc-1796563957902",
+      "market": "SCORER",
+      "label": "⚽ RIZZUTO Marcatore",
+      "odd": 2
+    },
+    {
+      "id": "ass-1796563957902",
+      "market": "ASSIST",
+      "label": "🎯 RIZZUTO Assistman",
+      "odd": 2.85
+    },
+    {
+      "id": "marc-1796563986434",
+      "market": "SCORER",
+      "label": "⚽ SMANNO Marcatore",
+      "odd": 2.35
+    },
+    {
+      "id": "ass-1796563986434",
+      "market": "ASSIST",
+      "label": "🎯 SMANNO Assistman",
+      "odd": 3.2
+    },
+    {
+      "id": "marc-1796564015878",
+      "market": "SCORER",
+      "label": "⚽ CACIOPPO Marcatore",
+      "odd": 2.7
+    },
+    {
+      "id": "ass-1796564015878",
+      "market": "ASSIST",
+      "label": "🎯 CACIOPPO Assistman",
+      "odd": 1.8
+    },
+    {
+      "id": "marc-1796564034152",
+      "market": "SCORER",
+      "label": "⚽ VIRZI' Marcatore",
+      "odd": 3.05
+    },
+    {
+      "id": "ass-1796564034152",
+      "market": "ASSIST",
+      "label": "🎯 VIRZI' Assistman",
+      "odd": 2.15
+    },
+    {
+      "id": "marc-1796564052006",
+      "market": "SCORER",
+      "label": "⚽ LA ROSA Marcatore",
+      "odd": 1.65
+    },
+    {
+      "id": "ass-1796564052006",
+      "market": "ASSIST",
+      "label": "🎯 LA ROSA Assistman",
+      "odd": 2.5
+    },
+    {
+      "id": "marc-1796564064622",
+      "market": "SCORER",
+      "label": "⚽ PICCIURRO Marcatore",
+      "odd": 2
+    },
+    {
+      "id": "ass-1796564064622",
+      "market": "ASSIST",
+      "label": "🎯 PICCIURRO Assistman",
+      "odd": 2.85
+    },
+    {
+      "id": "marc-1796564075910",
+      "market": "SCORER",
+      "label": "⚽ PECORA Marcatore",
+      "odd": 2.35
+    },
+    {
+      "id": "ass-1796564075910",
+      "market": "ASSIST",
+      "label": "🎯 PECORA Assistman",
+      "odd": 3.2
+    },
+    {
+      "id": "marc-1796564162861",
+      "market": "SCORER",
+      "label": "⚽ MANISCALCO Marcatore",
+      "odd": 2.7
+    },
+    {
+      "id": "ass-1796564162861",
+      "market": "ASSIST",
+      "label": "🎯 MANISCALCO Assistman",
+      "odd": 1.8
+    },
+    {
+      "id": "marc-1796564302547",
+      "market": "SCORER",
+      "label": "⚽ BELLI Marcatore",
+      "odd": 3.05
+    },
+    {
+      "id": "ass-1796564302547",
+      "market": "ASSIST",
+      "label": "🎯 BELLI Assistman",
+      "odd": 2.15
+    },
+    {
+      "id": "marc-1796564315736",
+      "market": "SCORER",
+      "label": "⚽ NASTESE Marcatore",
+      "odd": 1.65
+    },
+    {
+      "id": "ass-1796564315736",
+      "market": "ASSIST",
+      "label": "🎯 NASTESE Assistman",
+      "odd": 2.5
+    },
+    {
+      "id": "marc-1796564329164",
+      "market": "SCORER",
+      "label": "⚽ JOSE' Marcatore",
+      "odd": 2
+    },
+    {
+      "id": "ass-1796564329164",
+      "market": "ASSIST",
+      "label": "🎯 JOSE' Assistman",
+      "odd": 2.85
+    },
+    {
+      "id": "marc-1796564634584",
+      "market": "SCORER",
+      "label": "⚽ KEKKO JR Marcatore",
+      "odd": 2.35
+    },
+    {
+      "id": "ass-1796564634584",
+      "market": "ASSIST",
+      "label": "🎯 KEKKO JR Assistman",
+      "odd": 3.2
+    },
+    {
+      "id": "ext-rosa-10",
+      "market": "EXTRA",
+      "label": "Squadra Rosa segna almeno 10 gol",
+      "odd": 2.45
+    },
+    {
+      "id": "ext-nera-10",
+      "market": "EXTRA",
+      "label": "Squadra Nera segna almeno 10 gol",
+      "odd": 2.55
+    },
+    {
+      "id": "ext-gg",
+      "market": "EXTRA",
+      "label": "Goal / Goal (Entrambe segnano)",
+      "odd": 1.22
+    },
+    {
+      "id": "marc-1797063245232",
+      "market": "SCORER",
+      "label": "⚽ KEKKO JR Marcatore",
+      "odd": 2.1
+    },
+    {
+      "id": "ass-1797063245232",
+      "market": "ASSIST",
+      "label": "🎯 KEKKO JR Assistman",
+      "odd": 2.25
     }
   ],
   "badges": [

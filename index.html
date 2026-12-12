@@ -2182,7 +2182,7 @@
                             Minigiochi <span style="color:#f472b6;">Cuinnuti Ca City</span>
                         </h2>
                         <p id="mg-main-subtitle" style="font-size:0.86em; color:#d4d4d8; margin:6px 0 0 0; line-height:1.45;">
-                            Sfida i tuoi compagni di squadra nei 4 minigiochi ufficiali collegati ai giocatori, ai gol e alle foto reali della Lega!
+                            Sfida i tuoi compagni di squadra nei 4 minigiochi ufficiali della Lega!
                         </p>
                     </div>
 
@@ -2928,7 +2928,7 @@
             minigamesConfig: {
                 enabled: true,
                 title: "Minigiochi Cuinnuti Ca City",
-                subtitle: "Sfida i tuoi compagni di squadra nei 4 minigiochi ufficiali collegati ai giocatori, ai gol e alle foto reali della Lega!",
+                subtitle: "Sfida i tuoi compagni di squadra nei 4 minigiochi ufficiali della Lega!",
                 keeperName: "GIUSEPPE #30",
                 difficulty: "normal"
             }
@@ -3723,7 +3723,7 @@
                 minigamesConfig: {
                     enabled: state.minigamesConfig?.enabled !== false,
                     title: state.minigamesConfig?.title || "Minigiochi Cuinnuti Ca City",
-                    subtitle: state.minigamesConfig?.subtitle || "Sfida i tuoi compagni di squadra nei 4 minigiochi ufficiali collegati ai giocatori, ai gol e alle foto reali della Lega!",
+                    subtitle: state.minigamesConfig?.subtitle || "Sfida i tuoi compagni di squadra nei 4 minigiochi ufficiali della Lega!",
                     keeperName: state.minigamesConfig?.keeperName || "GIUSEPPE #30",
                     difficulty: ["easy", "normal", "hard"].includes(state.minigamesConfig?.difficulty) ? state.minigamesConfig.difficulty : "normal"
                 }
@@ -3812,7 +3812,7 @@
                 state.minigamesConfig = {
                     enabled: true,
                     title: "Minigiochi Cuinnuti Ca City",
-                    subtitle: "Sfida i tuoi compagni di squadra nei 4 minigiochi ufficiali collegati ai giocatori, ai gol e alle foto reali della Lega!",
+                    subtitle: "Sfida i tuoi compagni di squadra nei 4 minigiochi ufficiali della Lega!",
                     keeperName: "GIUSEPPE #30",
                     difficulty: "normal"
                 };
@@ -6084,10 +6084,10 @@
                 if (penaltyState.outcome === 'goal') {
                     penaltyState.goals += 1;
                     playMgSound('goal');
-                    if (banner) banner.textContent = '⚽ GOOOL ROSANERO! Imparabile!';
+                    if (banner) banner.textContent = '⚽ GOOOL!! Imparabile!';
                 } else {
                     playMgSound('save');
-                    if (banner) banner.textContent = 'Parata';
+                    if (banner) banner.textContent = '🧤 Parata';
                 }
 
                 if (penaltyState.goals > mgRecords.rigoriBest) {

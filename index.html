@@ -515,9 +515,9 @@
         }
         .profile-photo-box {
             width: 100%;
-            height: 215px;
+            height: 245px;
             border-radius: 14px;
-            background: linear-gradient(180deg, #1d4ed8 0%, #15803d 100%);
+            background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 100%);
             border: 1px solid rgba(255, 255, 255, 0.22);
             overflow: hidden;
             display: flex;
@@ -525,13 +525,16 @@
             justify-content: center;
             flex-shrink: 0;
             font-size: 42px;
-            box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25);
+            padding: 4px;
+            box-sizing: border-box;
+            box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
         }
         .profile-photo-box img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: top center;
+            object-fit: contain;
+            object-position: center center;
+            border-radius: 10px;
             display: block;
         }
         .profile-details-col {
@@ -1653,7 +1656,7 @@
             }
             .profile-photo-box {
                 width: 100%;
-                height: 220px;
+                height: 260px;
             }
             .profile-details-col {
                 align-items: center;
@@ -2516,20 +2519,45 @@
             const out = document.getElementById('h2h-arena-output');
             if (!selA || !selB || !out) return;
 
-            const roster = getUnifiedComparisonRoster();
+            // Filtra SOLO i giocatori effettivamente presenti in Classifica (state.players)
+            const rankingKeys = new Set(
+                (state.players || [])
+                    .map(p => (p.name || "").trim().toUpperCase())
+                    .filter(Boolean)
+            );
+            const roster = getUnifiedComparisonRoster().filter(r => rankingKeys.has(r.key));
+
             if (roster.length < 2) {
-                out.innerHTML = `<div style="text-align:center; padding:18px; color:#64748b;">Servono almeno 2 giocatori per il confronto 1v1.</div>`;
+                selA.innerHTML = '';
+                selB.innerHTML = '';
+                out.innerHTML = `<div style="text-align:center; padding:18px; color:#64748b;">Servono almeno 2 giocatori in classifica per il confronto 1v1.</div>`;
                 return;
             }
 
-            const prevA = selA.value || roster[0].key;
-            const prevB = selB.value || (roster[1] ? roster[1].key : roster[0].key);
+            // Mantieni la selezione precedente se valida, altrimenti scegli i primi due diversi
+            let keyA = roster.some(r => r.key === selA.value) ? selA.value : roster[0].key;
+            let keyB = roster.some(r => r.key === selB.value) ? selB.value : (roster[1] ? roster[1].key : roster[0].key);
 
-            selA.innerHTML = roster.map(r => `<option value="${escapeAttr(r.key)}" ${r.key === prevA ? "selected" : ""}>${escapeAttr(r.name)} (${escapeAttr(r.role)})</option>`).join('');
-            selB.innerHTML = roster.map(r => `<option value="${escapeAttr(r.key)}" ${r.key === prevB ? "selected" : ""}>${escapeAttr(r.name)} (${escapeAttr(r.role)})</option>`).join('');
+            // Impedisci che Giocatore 1 e Giocatore 2 siano lo stesso giocatore
+            if (keyA === keyB) {
+                const fallback = roster.find(r => r.key !== keyA);
+                if (fallback) keyB = fallback.key;
+            }
 
-            const pA = roster.find(r => r.key === selA.value) || roster[0];
-            const pB = roster.find(r => r.key === selB.value) || roster[1] || roster[0];
+            // Popola Giocatore 1 escludendo quello già scelto in Giocatore 2
+            selA.innerHTML = roster
+                .filter(r => r.key !== keyB)
+                .map(r => `<option value="${escapeAttr(r.key)}" ${r.key === keyA ? "selected" : ""}>${escapeAttr(r.name)} (${escapeAttr(r.role)})</option>`)
+                .join('');
+
+            // Popola Giocatore 2 escludendo quello già scelto in Giocatore 1
+            selB.innerHTML = roster
+                .filter(r => r.key !== keyA)
+                .map(r => `<option value="${escapeAttr(r.key)}" ${r.key === keyB ? "selected" : ""}>${escapeAttr(r.name)} (${escapeAttr(r.role)})</option>`)
+                .join('');
+
+            const pA = roster.find(r => r.key === keyA) || roster[0];
+            const pB = roster.find(r => r.key === keyB) || roster.find(r => r.key !== pA.key) || roster[0];
 
             const renderFighter = (p) => {
                 const src = resolveImageSrc(p.photo);

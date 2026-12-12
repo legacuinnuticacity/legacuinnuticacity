@@ -1686,6 +1686,339 @@
                 text-align: center;
             }
         }
+
+        /* =========================================================
+           SEZIONE MINIGIOCHI ROSANERO (SCOPED)
+           ========================================================= */
+        #minigiochi {
+            background: radial-gradient(circle at 12% 15%, rgba(236, 72, 153, 0.22), transparent 38%),
+                        radial-gradient(circle at 88% 82%, rgba(244, 114, 182, 0.16), transparent 42%),
+                        #09090b;
+            color: #f8fafc;
+            border: 1px solid rgba(236, 72, 153, 0.35);
+            overflow-x: hidden;
+        }
+        #minigiochi h2, #minigiochi h3, #minigiochi h4 {
+            color: #ffffff;
+            text-align: left;
+            margin: 0;
+        }
+        .mg-hero-banner {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            border: 1px solid rgba(236, 72, 153, 0.35);
+            background: linear-gradient(135deg, #18181b 0%, #09090b 65%, rgba(131, 24, 67, 0.45) 100%);
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+        .mg-hero-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .mg-pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(236, 72, 153, 0.18);
+            border: 1px solid rgba(236, 72, 153, 0.45);
+            color: #f9a8d4;
+            font-size: 0.75em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+        .mg-records-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(120px, 1fr));
+            gap: 8px;
+        }
+        .mg-record-box {
+            background: rgba(9, 9, 11, 0.85);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            border-radius: 12px;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        .mg-record-lbl {
+            font-size: 0.68em;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: #a1a1aa;
+        }
+        .mg-record-val {
+            font-size: 1em;
+            font-weight: 900;
+            margin-top: 2px;
+        }
+        .mg-tabs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .game-tab-btn {
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #27272a;
+            background: rgba(24, 24, 27, 0.95);
+            color: #d4d4d8;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            text-align: left;
+            min-height: 56px;
+        }
+        .game-tab-btn.tab-active {
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+            color: #ffffff;
+            border-color: #f9a8d4;
+            box-shadow: 0 4px 18px rgba(236, 72, 153, 0.45);
+        }
+        .minigame-panel {
+            border-radius: 18px;
+            border: 1px solid #27272a;
+            background: rgba(24, 24, 27, 0.92);
+            padding: 18px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+        }
+        .mg-panel-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .btn-rosanero {
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 20px -4px rgba(236, 72, 153, 0.55);
+        }
+        .btn-rosanero:hover {
+            box-shadow: 0 10px 24px -4px rgba(236, 72, 153, 0.75);
+        }
+        .mg-stats-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .mg-stat-card {
+            border-radius: 12px;
+            background: #09090b;
+            border: 1px solid #27272a;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .mg-stat-card.center {
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+        .mg-canvas-wrap {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid rgba(236, 72, 153, 0.45);
+            background: #09090b;
+        }
+        .mg-canvas-wrap canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: manipulation;
+        }
+        .mg-banner-overlay {
+            pointer-events: none;
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(9, 9, 11, 0.88);
+            border: 1px solid rgba(244, 114, 182, 0.55);
+            font-size: 0.82em;
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+            max-width: 94%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .mg-presets-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .mg-preset-btn {
+            background: #09090b;
+            border: 1px solid #27272a;
+            color: #e4e4e7;
+            font-size: 0.8em;
+            padding: 9px 6px;
+        }
+        .mg-preset-btn:hover {
+            border-color: #ec4899;
+            background: rgba(131, 24, 67, 0.35);
+        }
+
+        /* Memory 4x4 */
+        .perspective-1000 { perspective: 1000px; }
+        .memory-grid-4x4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+        .memory-card {
+            aspect-ratio: 3 / 4;
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 0;
+            min-height: 105px;
+        }
+        .memory-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .memory-card.flipped .memory-card-inner,
+        .memory-card.matched .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+        .memory-card-front,
+        .memory-card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .memory-card-front {
+            border: 2px solid rgba(236, 72, 153, 0.45);
+            background: linear-gradient(145deg, #18181b 0%, #09090b 65%, rgba(131, 24, 67, 0.55) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+        .memory-card-back {
+            transform: rotateY(180deg);
+            border: 2px solid #f472b6;
+            background: linear-gradient(180deg, #18181b 0%, #09090b 65%, rgba(131, 24, 67, 0.75) 100%);
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .figurina-shine {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(125deg, rgba(255,255,255,0) 20%, rgba(244,114,182,0.22) 45%, rgba(250,204,21,0.18) 52%, rgba(255,255,255,0) 75%);
+        }
+        .memory-card.matched {
+            animation: pulseMatch 0.5s ease-out;
+        }
+        @keyframes pulseMatch {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        /* Higher or Lower Bomber */
+        .bomber-arena-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            gap: 14px;
+            align-items: center;
+            margin-top: 12px;
+        }
+        .bomber-player-card {
+            border-radius: 18px;
+            border: 2px solid rgba(236, 72, 153, 0.45);
+            background: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+            padding: 18px;
+            text-align: center;
+        }
+        .bomber-vs-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+            border: 2px solid #f9a8d4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 0 auto;
+        }
+        .mg-avatar-wrap {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #f472b6;
+            background: #18181b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mg-avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        @media (max-width: 768px) {
+            .mg-tabs-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .mg-stats-3 {
+                grid-template-columns: 1fr;
+            }
+            .mg-presets-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .mg-canvas-wrap {
+                height: 300px;
+            }
+            .bomber-arena-grid {
+                grid-template-columns: 1fr;
+            }
+            .memory-grid-4x4 {
+                gap: 6px;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -1717,6 +2050,7 @@
             <button type="button" class="nav-btn" onclick="showSection('profiles', this)">Partecipanti</button>
             <button type="button" class="nav-btn" onclick="showSection('h2h', this)">Confronto 1v1</button>
             <button type="button" class="nav-btn" onclick="showSection('pronostici', this)">Pronostici</button>
+            <button type="button" id="nav-btn-minigiochi" class="nav-btn" onclick="showSection('minigiochi', this)">🎮 Minigiochi</button>
             <button type="button" class="nav-btn" onclick="showSection('home', this)">YouTube & TikTok</button>
             <button type="button" class="nav-btn" onclick="showSection('admin', this)">Pannello Amministrazione🔒</button>
         </div>
@@ -1835,6 +2169,228 @@
             <div id="betting-board-output"></div>
         </div>
 
+        <!-- NUOVA CATEGORIA: SALA MINIGIOCHI ROSANERO (COLLEGATA AI DATI UFFICIALI) -->
+        <div id="minigiochi" class="section card hidden">
+            <div class="mg-hero-banner">
+                <div class="mg-hero-top">
+                    <div style="flex:1 1 280px;">
+                        <div class="mg-pill-badge">
+                            <span>🏆</span>
+                            <span>Sala Giochi Ufficiale della Lega</span>
+                        </div>
+                        <h2 id="mg-main-title" style="font-size:1.55em; font-weight:900;">
+                            Minigiochi <span style="color:#f472b6;">Cuinnuti Ca City</span>
+                        </h2>
+                        <p id="mg-main-subtitle" style="font-size:0.86em; color:#d4d4d8; margin:6px 0 0 0; line-height:1.45;">
+                            Sfida i tuoi compagni di squadra nei 4 minigiochi ufficiali collegati ai giocatori, ai gol e alle foto reali della Lega!
+                        </p>
+                    </div>
+
+                    <div class="mg-records-grid">
+                        <div class="mg-record-box">
+                            <div class="mg-record-lbl">Record Rigori</div>
+                            <div id="badge-rec-rigori" class="mg-record-val" style="color:#f472b6;">0 / 5</div>
+                        </div>
+                        <div class="mg-record-box">
+                            <div class="mg-record-lbl">Best Memory</div>
+                            <div id="badge-rec-memory" class="mg-record-val" style="color:#facc15;">-- mosse</div>
+                        </div>
+                        <div class="mg-record-box">
+                            <div class="mg-record-lbl">Max Palleggi</div>
+                            <div id="badge-rec-palleggio" class="mg-record-val" style="color:#34d399;">0</div>
+                        </div>
+                        <div class="mg-record-box">
+                            <div class="mg-record-lbl">Striscia Bomber</div>
+                            <div id="badge-rec-bomber" class="mg-record-val" style="color:#38bdf8;">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+                    <button type="button" id="sound-toggle-btn" onclick="toggleMinigameAudio()" style="background:#18181b; border:1px solid #3f3f46; color:#f9a8d4; font-size:0.78em; min-height:34px; padding:5px 12px;">
+                        <span id="sound-icon">🔊</span>
+                        <span id="sound-label">Audio ON</span>
+                    </button>
+                </div>
+
+                <div class="mg-tabs-grid">
+                    <button type="button" id="game-tab-rigori" onclick="selectMinigame('rigori')" class="game-tab-btn tab-active">
+                        <span style="font-size:1.5em;">🥅</span>
+                        <div>
+                            <div style="font-weight:900; font-size:0.86em;">Sfida ai Rigori</div>
+                            <div style="font-size:0.72em; opacity:0.82;">Serie da 5 tiri</div>
+                        </div>
+                    </button>
+
+                    <button type="button" id="game-tab-memory" onclick="selectMinigame('memory')" class="game-tab-btn">
+                        <span style="font-size:1.5em;">🃏</span>
+                        <div>
+                            <div style="font-weight:900; font-size:0.86em; color:#ffffff;">Memory Figurine</div>
+                            <div style="font-size:0.72em; color:#a1a1aa;">Griglia 4×4 Rosa</div>
+                        </div>
+                    </button>
+
+                    <button type="button" id="game-tab-palleggio" onclick="selectMinigame('palleggio')" class="game-tab-btn">
+                        <span style="font-size:1.5em;">⚽</span>
+                        <div>
+                            <div style="font-weight:900; font-size:0.86em; color:#ffffff;">Palleggio Infinito</div>
+                            <div style="font-size:0.72em; color:#a1a1aa;">Keepie-Uppie Arcade</div>
+                        </div>
+                    </button>
+
+                    <button type="button" id="game-tab-bomber" onclick="selectMinigame('bomber')" class="game-tab-btn">
+                        <span style="font-size:1.5em;">🔥</span>
+                        <div>
+                            <div style="font-weight:900; font-size:0.86em; color:#ffffff;">Chi ha segnato di più?</div>
+                            <div style="font-size:0.72em; color:#a1a1aa;">Higher or Lower Gol</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MINIGIOCO 1: SFIDA AI RIGORI -->
+            <div id="game-panel-rigori" class="minigame-panel">
+                <div class="mg-panel-header">
+                    <div>
+                        <h3 style="font-size:1.15em; font-weight:900;">🥅 Sfida ai Rigori — Serie da 5 Tiri</h3>
+                        <p style="font-size:0.82em; color:#a1a1aa; margin:4px 0 0 0;">
+                            Tocca un punto dentro la porta oppure usa i pulsanti rapidi per spiazzare il portiere!
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                        <select id="penalty-shooter-select" style="background:#09090b; color:#ffffff; border:1px solid rgba(236,72,153,0.45); font-size:0.82em;"></select>
+                        <button type="button" onclick="resetPenaltyGame()" class="btn-rosanero" style="font-size:0.82em;">🔄 Nuova Serie</button>
+                    </div>
+                </div>
+
+                <div class="mg-stats-3">
+                    <div class="mg-stat-card">
+                        <span style="font-size:0.75em; font-weight:800; color:#a1a1aa; text-transform:uppercase;">Gol Segnati</span>
+                        <span id="penalty-score-text" style="font-size:1.2em; font-weight:900; color:#f472b6;">0 / 5</span>
+                    </div>
+                    <div class="mg-stat-card" style="justify-content:center;" id="penalty-dots-row"></div>
+                    <div class="mg-stat-card">
+                        <span style="font-size:0.75em; font-weight:800; color:#a1a1aa; text-transform:uppercase;">Record Serie</span>
+                        <span id="penalty-best-text" style="font-size:1.2em; font-weight:900; color:#facc15;">0 / 5</span>
+                    </div>
+                </div>
+
+                <div class="mg-canvas-wrap">
+                    <canvas id="penalty-canvas"></canvas>
+                    <div id="penalty-banner-msg" class="mg-banner-overlay">🎯 Tocca un angolo della porta per tirare!</div>
+                </div>
+
+                <div class="mg-presets-grid">
+                    <button type="button" onclick="shootPenaltyPreset(0.22, 0.28)" class="mg-preset-btn">↖️ Incrocio SX</button>
+                    <button type="button" onclick="shootPenaltyPreset(0.24, 0.68)" class="mg-preset-btn">↙️ Basso SX</button>
+                    <button type="button" onclick="shootPenaltyPreset(0.50, 0.36)" class="mg-preset-btn">⬆️ Centrale</button>
+                    <button type="button" onclick="shootPenaltyPreset(0.76, 0.68)" class="mg-preset-btn">↘️ Basso DX</button>
+                    <button type="button" onclick="shootPenaltyPreset(0.78, 0.28)" class="mg-preset-btn">↗️ Incrocio DX</button>
+                </div>
+            </div>
+
+            <!-- MINIGIOCO 2: MEMORY FIGURINE (4x4) -->
+            <div id="game-panel-memory" class="minigame-panel hidden">
+                <div class="mg-panel-header">
+                    <div>
+                        <h3 style="font-size:1.15em; font-weight:900;">🃏 Memory delle Figurine Rosanero (4×4)</h3>
+                        <p style="font-size:0.82em; color:#a1a1aa; margin:4px 0 0 0;">
+                            Gira le carte e trova le 8 coppie dei giocatori della Lega nel minor numero di mosse!
+                        </p>
+                    </div>
+                    <button type="button" onclick="initMemoryGame()" class="btn-rosanero" style="font-size:0.82em;">🔀 Mescola Carte</button>
+                </div>
+
+                <div class="mg-stats-3">
+                    <div class="mg-stat-card center">
+                        <span style="font-size:0.72em; font-weight:800; color:#a1a1aa; text-transform:uppercase;">Mosse</span>
+                        <span id="memory-moves" style="font-size:1.25em; font-weight:900; color:#f472b6;">0</span>
+                    </div>
+                    <div class="mg-stat-card center">
+                        <span style="font-size:0.72em; font-weight:800; color:#a1a1aa; text-transform:uppercase;">Tempo</span>
+                        <span id="memory-timer" style="font-size:1.25em; font-weight:900; color:#ffffff;">00:00</span>
+                    </div>
+                    <div class="mg-stat-card center">
+                        <span style="font-size:0.72em; font-weight:800; color:#a1a1aa; text-transform:uppercase;">Coppie</span>
+                        <span id="memory-pairs" style="font-size:1.25em; font-weight:900; color:#34d399;">0 / 8</span>
+                    </div>
+                </div>
+
+                <div id="memory-win-banner" class="hidden" style="margin-bottom:14px; border-radius:14px; border:1px solid rgba(250,204,21,0.5); background:rgba(236,72,153,0.18); padding:12px; text-align:center;">
+                    <div style="font-size:1.1em; font-weight:900; color:#fde047;">🏆 Album Completato!</div>
+                    <p id="memory-win-details" style="font-size:0.85em; color:#f4f4f5; margin:4px 0 0 0;"></p>
+                </div>
+
+                <div id="memory-grid" class="memory-grid-4x4"></div>
+            </div>
+
+            <!-- MINIGIOCO 3: PALLEGGIO INFINITO -->
+            <div id="game-panel-palleggio" class="minigame-panel hidden">
+                <div class="mg-panel-header">
+                    <div>
+                        <h3 style="font-size:1.15em; font-weight:900;">⚽ Palleggio Infinito — Keepie-Uppie Arcade</h3>
+                        <p style="font-size:0.82em; color:#a1a1aa; margin:4px 0 0 0;">
+                            Tocca o clicca il pallone per palleggiare! Colpiscilo sui lati per dare effetto. Non farlo cadere!
+                        </p>
+                    </div>
+                    <button type="button" onclick="resetJuggleGame()" class="btn-rosanero" style="font-size:0.82em;">🔄 Riavvia Pallone</button>
+                </div>
+
+                <div class="mg-stats-3">
+                    <div class="mg-stat-card center">
+                        <span style="font-size:0.72em; font-weight:800; color:#a1a1aa; text-transform:uppercase;">Palleggi Attuali</span>
+                        <span id="juggle-score" style="font-size:1.3em; font-weight:900; color:#f472b6;">0</span>
+                    </div>
+                    <div class="mg-stat-card center">
+                        <span style="font-size:0.72em; font-weight:800; color:#a1a1aa; text-transform:uppercase;">Livello / Vento</span>
+                        <span id="juggle-level" style="font-size:1.3em; font-weight:900; color:#38bdf8;">Lv. 1</span>
+                    </div>
+                    <div class="mg-stat-card center">
+                        <span style="font-size:0.72em; font-weight:800; color:#a1a1aa; text-transform:uppercase;">Record Personale</span>
+                        <span id="juggle-best" style="font-size:1.3em; font-weight:900; color:#facc15;">0</span>
+                    </div>
+                </div>
+
+                <div class="mg-canvas-wrap">
+                    <canvas id="juggle-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- MINIGIOCO 4: CHI HA SEGNATO DI PIÙ? -->
+            <div id="game-panel-bomber" class="minigame-panel hidden">
+                <div class="mg-panel-header">
+                    <div>
+                        <h3 style="font-size:1.15em; font-weight:900;">🔥 Chi ha segnato di più? (Higher or Lower)</h3>
+                        <p style="font-size:0.82em; color:#a1a1aa; margin:4px 0 0 0;">
+                            Confronta i gol reali dalla classifica della Lega: il secondo giocatore ha segnato <strong>PIÙ</strong> o <strong>MENO</strong> gol rispetto al primo?
+                        </p>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <div style="padding:6px 12px; border-radius:10px; background:#09090b; border:1px solid #27272a; font-size:0.82em; font-weight:800;">
+                            Striscia: <span id="bomber-streak" style="color:#f472b6; font-size:1.15em;">0</span>
+                        </div>
+                        <div style="padding:6px 12px; border-radius:10px; background:#09090b; border:1px solid #27272a; font-size:0.82em; font-weight:800;">
+                            Record: <span id="bomber-best" style="color:#facc15; font-size:1.15em;">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="bomber-arena" class="bomber-arena-grid">
+                    <div id="bomber-card-left" class="bomber-player-card"></div>
+                    <div>
+                        <div id="bomber-vs-badge" class="bomber-vs-circle">VS</div>
+                    </div>
+                    <div id="bomber-card-right" class="bomber-player-card" style="border-color:#3f3f46;"></div>
+                </div>
+
+                <div id="bomber-feedback" class="hidden" style="margin-top:16px; border-radius:14px; padding:14px; text-align:center; border:1px solid rgba(244,63,94,0.5); background:rgba(136,19,55,0.35);">
+                    <div id="bomber-feedback-title" style="font-size:1em; font-weight:900; color:#ffffff;"></div>
+                    <p id="bomber-feedback-sub" style="font-size:0.84em; color:#e4e4e7; margin:6px 0 10px 0;"></p>
+                    <button type="button" onclick="startBomberQuiz()" class="btn-rosanero" style="font-size:0.85em;">🔄 Riprova Sfida Bomber</button>
+                </div>
+            </div>
+        </div>
+
         <div id="home" class="section card hidden">
             <h2>SEGUICI SUI NOSTRI CANALI</h2>
             <div class="social-links-row">
@@ -1882,6 +2438,31 @@
                         <button type="button" class="admin-btn" onclick="hideJsonPreview()">Chiudi box</button>
                     </div>
                     <textarea id="json-preview-textarea" class="json-textarea" readonly></textarea>
+                </div>
+
+                <!-- GESTIONE SALA MINIGIOCHI -->
+                <div class="admin-box">
+                    <h3 style="margin-top: 0;">🎮 Gestione Sala Minigiochi</h3>
+                    <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
+                        I minigiochi usano automaticamente i giocatori, le foto e i gol reali della Classifica. Qui puoi personalizzare titolo, sottotitolo, portiere parartigori, difficoltà e record.
+                    </p>
+                    <div class="input-group">
+                        <input type="text" id="admin-mg-title" placeholder="Titolo Sala Giochi (es. Minigiochi Cuinnuti Ca City)" onchange="updateMinigamesConfigAdmin()">
+                        <input type="text" id="admin-mg-subtitle" placeholder="Sottotitolo descrittivo" onchange="updateMinigamesConfigAdmin()">
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="admin-mg-keeper" placeholder="Nome Portiere nei Rigori (es. GIUSEPPE #30)" onchange="updateMinigamesConfigAdmin()" style="max-width:260px;">
+                        <select id="admin-mg-difficulty" onchange="updateMinigamesConfigAdmin()" style="max-width:220px;">
+                            <option value="easy">Difficoltà Rigori: Facile</option>
+                            <option value="normal">Difficoltà Rigori: Normale</option>
+                            <option value="hard">Difficoltà Rigori: Difficile</option>
+                        </select>
+                        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86em; font-weight:700;">
+                            <input type="checkbox" id="admin-mg-enabled" checked onchange="updateMinigamesConfigAdmin()">
+                            Mostra scheda Minigiochi nel menu
+                        </label>
+                        <button type="button" class="admin-btn danger" onclick="resetLocalMinigameRecords()">Azzera Record Locali</button>
+                    </div>
                 </div>
 
                 <!-- GESTIONE QUOTE & VOCI PRONOSTICI -->
@@ -2343,6 +2924,13 @@
             pagelle: {
                 videoTitle: "",
                 fileName: ""
+            },
+            minigamesConfig: {
+                enabled: true,
+                title: "Minigiochi Cuinnuti Ca City",
+                subtitle: "Sfida i tuoi compagni di squadra nei 4 minigiochi ufficiali collegati ai giocatori, ai gol e alle foto reali della Lega!",
+                keeperName: "GIUSEPPE #30",
+                difficulty: "normal"
             }
         };
 
@@ -3131,6 +3719,13 @@
                 pagelle: {
                     videoTitle: state.pagelle?.videoTitle || "",
                     fileName: sanitizeRepoFileName(state.pagelle?.fileName)
+                },
+                minigamesConfig: {
+                    enabled: state.minigamesConfig?.enabled !== false,
+                    title: state.minigamesConfig?.title || "Minigiochi Cuinnuti Ca City",
+                    subtitle: state.minigamesConfig?.subtitle || "Sfida i tuoi compagni di squadra nei 4 minigiochi ufficiali collegati ai giocatori, ai gol e alle foto reali della Lega!",
+                    keeperName: state.minigamesConfig?.keeperName || "GIUSEPPE #30",
+                    difficulty: ["easy", "normal", "hard"].includes(state.minigamesConfig?.difficulty) ? state.minigamesConfig.difficulty : "normal"
                 }
             };
         }
@@ -3212,6 +3807,29 @@
             } else {
                 if (typeof state.pagelle.videoTitle !== 'string') state.pagelle.videoTitle = "";
                 state.pagelle.fileName = sanitizeRepoFileName(state.pagelle.fileName);
+            }
+            if (!state.minigamesConfig || typeof state.minigamesConfig !== "object") {
+                state.minigamesConfig = {
+                    enabled: true,
+                    title: "Minigiochi Cuinnuti Ca City",
+                    subtitle: "Sfida i tuoi compagni di squadra nei 4 minigiochi ufficiali collegati ai giocatori, ai gol e alle foto reali della Lega!",
+                    keeperName: "GIUSEPPE #30",
+                    difficulty: "normal"
+                };
+            } else {
+                state.minigamesConfig.enabled = state.minigamesConfig.enabled !== false;
+                if (typeof state.minigamesConfig.title !== "string" || !state.minigamesConfig.title.trim()) {
+                    state.minigamesConfig.title = "Minigiochi Cuinnuti Ca City";
+                }
+                if (typeof state.minigamesConfig.subtitle !== "string") {
+                    state.minigamesConfig.subtitle = "";
+                }
+                if (typeof state.minigamesConfig.keeperName !== "string" || !state.minigamesConfig.keeperName.trim()) {
+                    state.minigamesConfig.keeperName = "GIUSEPPE #30";
+                }
+                if (!["easy", "normal", "hard"].includes(state.minigamesConfig.difficulty)) {
+                    state.minigamesConfig.difficulty = "normal";
+                }
             }
             state.bgImage = sanitizeRepoFileName(state.bgImage);
             state.logoImage = sanitizeRepoFileName(state.logoImage);
@@ -4576,6 +5194,11 @@
             if (sectionId === 'h2h') renderHeadToHead();
             if (sectionId === 'pronostici') renderBettingBoard();
             if (sectionId === 'profiles') attachHoloCardListeners();
+            if (sectionId === 'minigiochi') {
+                syncMinigamesWithLeagueData();
+                resizePenaltyCanvas();
+                resizeJuggleCanvas();
+            }
         }
 
         function checkPin() {
@@ -4892,7 +5515,8 @@
             try { renderHeadToHead(); } catch (err) { console.error("1v1:", err); }
             try { renderBettingBoard(); } catch (err) { console.error("Pronostici:", err); }
             try { renderResultsPublic(); } catch (err) { console.error("Risultati:", err); }
-            try { if (isAdminUnlocked) { renderPlayerCardsAdmin(); renderResultsAdmin(); renderBettingOddsAdmin(); } } catch (err) { console.error("Admin:", err); }
+            try { syncMinigamesWithLeagueData(); } catch (err) { console.error("Minigiochi:", err); }
+            try { if (isAdminUnlocked) { renderPlayerCardsAdmin(); renderResultsAdmin(); renderBettingOddsAdmin(); renderMinigamesAdminUI(); } } catch (err) { console.error("Admin:", err); }
 
             const channelBtn = document.getElementById('channel-btn');
             if (channelBtn) channelBtn.href = state.channelUrl || "https://www.youtube.com";
@@ -5079,6 +5703,1113 @@
             refreshPublicAndTables();
         }
 
+
+        /* =========================================================================
+           MOTORE SALA MINIGIOCHI ROSANERO (COLLEGATO AI DATI DELLA LEGA)
+           ========================================================================= */
+        const MG_RECORDS_KEY = 'cuinnuti_minigames_records_v1';
+        let mgRecords = {
+            rigoriBest: 0,
+            memoryBestMoves: null,
+            palleggioBest: 0,
+            bomberBest: 0
+        };
+        let mgAudioEnabled = true;
+        let mgAudioCtx = null;
+        let activeMinigameId = 'rigori';
+        let juggleLoopStarted = false;
+
+        function getMinigamePlayersPool() {
+            const unified = getUnifiedComparisonRoster();
+            if (unified && unified.length >= 2) {
+                return unified.map((u, idx) => {
+                    const card = (state.playerCards || []).find(c =>
+                        (c.fullName || "").trim().toUpperCase() === u.key ||
+                        (c.surname || "").trim().toUpperCase() === u.key
+                    );
+                    return {
+                        id: u.key || `p-${idx}`,
+                        name: u.name,
+                        shortName: u.name,
+                        number: card && card.number ? card.number : (idx + 1),
+                        role: u.role || "Giocatore",
+                        goals: Number(u.goals) || 0,
+                        assists: Number(u.assists) || 0,
+                        ovr: clampStat(u.ovr, 80),
+                        photo: u.photo || ""
+                    };
+                });
+            }
+            return [
+                { id: 'CARDINALE', name: 'CARDINALE', shortName: 'CARDINALE', number: 7, role: 'Attaccante', goals: 10, assists: 5, ovr: 86, photo: '' },
+                { id: 'RIZZUTO', name: 'RIZZUTO', shortName: 'RIZZUTO', number: 9, role: 'Attaccante', goals: 8, assists: 4, ovr: 85, photo: '' }
+            ];
+        }
+
+        function renderMgPlayerAvatar(player, sizePx = 76) {
+            const src = resolveImageSrc(player.photo);
+            if (src) {
+                return `<div class="mg-avatar-wrap" style="width:${sizePx}px;height:${sizePx}px;"><img src="${src}" alt="${escapeAttr(player.name)}"></div>`;
+            }
+            return `<div class="mg-avatar-wrap" style="width:${sizePx}px;height:${sizePx}px;font-size:${Math.round(sizePx * 0.45)}px;">⚽</div>`;
+        }
+
+        function getMgAudioContext() {
+            if (!mgAudioEnabled) return null;
+            if (!mgAudioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) mgAudioCtx = new AC();
+            }
+            if (mgAudioCtx && mgAudioCtx.state === 'suspended') {
+                mgAudioCtx.resume().catch(() => {});
+            }
+            return mgAudioCtx;
+        }
+
+        function playMgSound(type) {
+            const ctx = getMgAudioContext();
+            if (!ctx) return;
+            try {
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'kick') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(165, now);
+                    osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+                    gain.gain.setValueAtTime(0.32, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                } else if (type === 'flip') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'goal' || type === 'win') {
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                        const o = ctx.createOscillator();
+                        const g = ctx.createGain();
+                        o.type = 'triangle';
+                        o.frequency.setValueAtTime(freq, now + idx * 0.075);
+                        g.gain.setValueAtTime(0.18, now + idx * 0.075);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.25);
+                        o.connect(g);
+                        g.connect(ctx.destination);
+                        o.start(now + idx * 0.075);
+                        o.stop(now + idx * 0.075 + 0.26);
+                    });
+                } else if (type === 'save' || type === 'miss') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(210, now);
+                    osc.frequency.linearRampToValueAtTime(95, now + 0.28);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                }
+            } catch (e) {}
+        }
+
+        function toggleMinigameAudio() {
+            mgAudioEnabled = !mgAudioEnabled;
+            const ic = document.getElementById('sound-icon');
+            const lb = document.getElementById('sound-label');
+            if (ic) ic.textContent = mgAudioEnabled ? '🔊' : '🔇';
+            if (lb) lb.textContent = mgAudioEnabled ? 'Audio ON' : 'Audio OFF';
+            if (mgAudioEnabled) playMgSound('flip');
+        }
+
+        function loadMgRecords() {
+            try {
+                const raw = localStorage.getItem(MG_RECORDS_KEY);
+                if (raw) mgRecords = { ...mgRecords, ...JSON.parse(raw) };
+            } catch (e) {}
+            updateMgRecordBadges();
+        }
+
+        function saveMgRecords() {
+            try {
+                localStorage.setItem(MG_RECORDS_KEY, JSON.stringify(mgRecords));
+            } catch (e) {}
+            updateMgRecordBadges();
+        }
+
+        function resetLocalMinigameRecords() {
+            if (!isAdminUnlocked) return;
+            if (!confirm("Azzerare tutti i record locali dei minigiochi su questo browser?")) return;
+            mgRecords = { rigoriBest: 0, memoryBestMoves: null, palleggioBest: 0, bomberBest: 0 };
+            saveMgRecords();
+        }
+
+        function updateMgRecordBadges() {
+            const r1 = document.getElementById('badge-rec-rigori');
+            const r1b = document.getElementById('penalty-best-text');
+            const r2 = document.getElementById('badge-rec-memory');
+            const r3 = document.getElementById('badge-rec-palleggio');
+            const r3b = document.getElementById('juggle-best');
+            const r4 = document.getElementById('badge-rec-bomber');
+            const r4b = document.getElementById('bomber-best');
+
+            if (r1) r1.textContent = `${mgRecords.rigoriBest} / 5`;
+            if (r1b) r1b.textContent = `${mgRecords.rigoriBest} / 5`;
+            if (r2) r2.textContent = mgRecords.memoryBestMoves !== null ? `${mgRecords.memoryBestMoves} mosse` : '-- mosse';
+            if (r3) r3.textContent = String(mgRecords.palleggioBest);
+            if (r3b) r3b.textContent = String(mgRecords.palleggioBest);
+            if (r4) r4.textContent = String(mgRecords.bomberBest);
+            if (r4b) r4b.textContent = String(mgRecords.bomberBest);
+        }
+
+        function selectMinigame(gameId) {
+            activeMinigameId = gameId;
+            document.querySelectorAll('.minigame-panel').forEach(p => p.classList.add('hidden'));
+            const panel = document.getElementById(`game-panel-${gameId}`);
+            if (panel) panel.classList.remove('hidden');
+
+            document.querySelectorAll('.game-tab-btn').forEach(btn => btn.classList.remove('tab-active'));
+            const activeTab = document.getElementById(`game-tab-${gameId}`);
+            if (activeTab) activeTab.classList.add('tab-active');
+
+            if (gameId === 'rigori') resizePenaltyCanvas();
+            if (gameId === 'palleggio') resizeJuggleCanvas();
+        }
+
+        function renderMinigamesAdminUI() {
+            const cfg = state.minigamesConfig || {};
+            const tEl = document.getElementById('admin-mg-title');
+            const sEl = document.getElementById('admin-mg-subtitle');
+            const kEl = document.getElementById('admin-mg-keeper');
+            const dEl = document.getElementById('admin-mg-difficulty');
+            const eEl = document.getElementById('admin-mg-enabled');
+
+            if (tEl && document.activeElement !== tEl) tEl.value = cfg.title || "Minigiochi Cuinnuti Ca City";
+            if (sEl && document.activeElement !== sEl) sEl.value = cfg.subtitle || "";
+            if (kEl && document.activeElement !== kEl) kEl.value = cfg.keeperName || "GIUSEPPE #30";
+            if (dEl) dEl.value = cfg.difficulty || "normal";
+            if (eEl) eEl.checked = cfg.enabled !== false;
+        }
+
+        function updateMinigamesConfigAdmin() {
+            if (!isAdminUnlocked) return;
+            state.minigamesConfig = {
+                title: (document.getElementById('admin-mg-title')?.value || "").trim() || "Minigiochi Cuinnuti Ca City",
+                subtitle: (document.getElementById('admin-mg-subtitle')?.value || "").trim(),
+                keeperName: (document.getElementById('admin-mg-keeper')?.value || "").trim() || "GIUSEPPE #30",
+                difficulty: document.getElementById('admin-mg-difficulty')?.value || "normal",
+                enabled: Boolean(document.getElementById('admin-mg-enabled')?.checked)
+            };
+            saveState();
+        }
+
+        function syncMinigamesWithLeagueData() {
+            const cfg = state.minigamesConfig || {};
+            const navBtn = document.getElementById('nav-btn-minigiochi');
+            if (navBtn) {
+                if (cfg.enabled === false) navBtn.classList.add('hidden');
+                else navBtn.classList.remove('hidden');
+            }
+
+            const titleEl = document.getElementById('mg-main-title');
+            const subEl = document.getElementById('mg-main-subtitle');
+            if (titleEl) titleEl.textContent = cfg.title || "Minigiochi Cuinnuti Ca City";
+            if (subEl && cfg.subtitle) subEl.textContent = cfg.subtitle;
+
+            populatePenaltyShooterSelect();
+            updateMgRecordBadges();
+            if (!memoryState.cards.length) initMemoryGame();
+            if (!bomberState.leftPlayer || !bomberState.rightPlayer) startBomberQuiz();
+            drawPenaltyScene();
+        }
+
+        /* --- MINIGIOCO 1: RIGORI --- */
+        let penaltyState = {
+            shotsTaken: 0,
+            goals: 0,
+            results: [],
+            animating: false,
+            progress: 0,
+            ballStart: { x: 0.5, y: 0.88 },
+            ballTarget: { x: 0.5, y: 0.35 },
+            ballCurrent: { x: 0.5, y: 0.88 },
+            ballScale: 1,
+            keeperPos: { x: 0.5, y: 0.44 },
+            keeperTarget: { x: 0.5, y: 0.44 },
+            keeperDiveDir: 0,
+            outcome: null
+        };
+
+        function populatePenaltyShooterSelect() {
+            const select = document.getElementById('penalty-shooter-select');
+            if (!select) return;
+            const prev = select.value;
+            const pool = getMinigamePlayersPool();
+            select.innerHTML = pool.map(p =>
+                `<option value="${escapeAttr(p.id)}">👟 Tiratore: ${escapeAttr(p.name)} (#${escapeAttr(p.number)})</option>`
+            ).join('');
+            if (prev && pool.some(p => String(p.id) === prev)) select.value = prev;
+        }
+
+        function resizePenaltyCanvas() {
+            const canvas = document.getElementById('penalty-canvas');
+            if (!canvas || !canvas.parentElement) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.max(300, rect.width * dpr);
+            canvas.height = Math.max(200, rect.height * dpr);
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawPenaltyScene();
+        }
+
+        function updatePenaltyScoreboard() {
+            const sc = document.getElementById('penalty-score-text');
+            if (sc) sc.textContent = `${penaltyState.goals} / 5`;
+            const dotsRow = document.getElementById('penalty-dots-row');
+            if (!dotsRow) return;
+            let html = '';
+            for (let i = 0; i < 5; i++) {
+                const res = penaltyState.results[i];
+                if (res === 'goal') {
+                    html += `<span style="width:26px;height:26px;border-radius:50%;background:#10b981;color:#09090b;font-weight:900;font-size:0.75em;display:inline-flex;align-items:center;justify-content:center;">⚽</span>`;
+                } else if (res === 'miss') {
+                    html += `<span style="width:26px;height:26px;border-radius:50%;background:#e11d48;color:#ffffff;font-weight:900;font-size:0.75em;display:inline-flex;align-items:center;justify-content:center;">✕</span>`;
+                } else {
+                    html += `<span style="width:26px;height:26px;border-radius:50%;background:#27272a;border:1px solid #3f3f46;color:#71717a;font-weight:800;font-size:0.75em;display:inline-flex;align-items:center;justify-content:center;">${i + 1}</span>`;
+                }
+            }
+            dotsRow.innerHTML = html;
+        }
+
+        function resetPenaltyGame() {
+            penaltyState.shotsTaken = 0;
+            penaltyState.goals = 0;
+            penaltyState.results = [];
+            penaltyState.animating = false;
+            penaltyState.progress = 0;
+            penaltyState.ballCurrent = { x: 0.5, y: 0.88 };
+            penaltyState.ballScale = 1;
+            penaltyState.keeperPos = { x: 0.5, y: 0.44 };
+            penaltyState.keeperDiveDir = 0;
+            penaltyState.outcome = null;
+            const b = document.getElementById('penalty-banner-msg');
+            if (b) b.textContent = '🎯 Tocca un angolo della porta per tirare!';
+            updatePenaltyScoreboard();
+            drawPenaltyScene();
+        }
+
+        function shootPenaltyPreset(normX, normY) {
+            if (penaltyState.animating) return;
+            if (penaltyState.shotsTaken >= 5) resetPenaltyGame();
+            launchPenaltyShot(normX, normY);
+        }
+
+        function launchPenaltyShot(targetNormX, targetNormY) {
+            if (penaltyState.animating || penaltyState.shotsTaken >= 5) return;
+            const tx = Math.max(0.14, Math.min(0.86, targetNormX));
+            const ty = Math.max(0.17, Math.min(0.54, targetNormY));
+
+            penaltyState.animating = true;
+            penaltyState.progress = 0;
+            penaltyState.ballStart = { x: 0.5, y: 0.88 };
+            penaltyState.ballTarget = { x: tx, y: ty };
+
+            const diveChoices = [
+                { x: 0.25, y: 0.41, dir: -1 },
+                { x: 0.50, y: 0.43, dir: 0 },
+                { x: 0.75, y: 0.41, dir: 1 }
+            ];
+            const choice = diveChoices[Math.floor(Math.random() * diveChoices.length)];
+            penaltyState.keeperTarget = { x: choice.x, y: choice.y };
+            penaltyState.keeperDiveDir = choice.dir;
+
+            const diff = state.minigamesConfig?.difficulty || "normal";
+            const saveRadius = diff === "easy" ? 0.12 : diff === "hard" ? 0.21 : 0.165;
+            const dist = Math.hypot(tx - choice.x, (ty - choice.y) * 1.2);
+            const isTopCorner = (tx < 0.25 || tx > 0.75) && ty < 0.26 && diff !== "hard";
+            const isSaved = !isTopCorner && dist < saveRadius;
+            penaltyState.outcome = isSaved ? 'miss' : 'goal';
+
+            playMgSound('kick');
+            animatePenaltyShot();
+        }
+
+        function animatePenaltyShot() {
+            if (!penaltyState.animating) return;
+            penaltyState.progress += 0.042;
+            const t = Math.min(1, penaltyState.progress);
+            const ease = 1 - Math.pow(1 - t, 3);
+
+            const arcY = Math.sin(t * Math.PI) * 0.09;
+            penaltyState.ballCurrent.x = penaltyState.ballStart.x + (penaltyState.ballTarget.x - penaltyState.ballStart.x) * ease;
+            penaltyState.ballCurrent.y = penaltyState.ballStart.y + (penaltyState.ballTarget.y - penaltyState.ballStart.y) * ease - arcY;
+            penaltyState.ballScale = 1 - 0.46 * ease;
+
+            penaltyState.keeperPos.x = 0.5 + (penaltyState.keeperTarget.x - 0.5) * ease;
+            penaltyState.keeperPos.y = 0.44 + (penaltyState.keeperTarget.y - 0.44) * ease;
+
+            drawPenaltyScene();
+
+            if (t < 1) {
+                requestAnimationFrame(animatePenaltyShot);
+            } else {
+                penaltyState.animating = false;
+                penaltyState.shotsTaken += 1;
+                penaltyState.results.push(penaltyState.outcome);
+
+                const banner = document.getElementById('penalty-banner-msg');
+                const keeperLabel = (state.minigamesConfig?.keeperName || "GIUSEPPE #30").toUpperCase();
+                if (penaltyState.outcome === 'goal') {
+                    penaltyState.goals += 1;
+                    playMgSound('goal');
+                    if (banner) banner.textContent = '⚽ GOOOL ROSANERO! Imparabile!';
+                } else {
+                    playMgSound('save');
+                    if (banner) banner.textContent = `🧤 PARATA DI ${keeperLabel}!`;
+                }
+
+                if (penaltyState.goals > mgRecords.rigoriBest) {
+                    mgRecords.rigoriBest = penaltyState.goals;
+                    saveMgRecords();
+                }
+                updatePenaltyScoreboard();
+
+                setTimeout(() => {
+                    if (penaltyState.shotsTaken >= 5) {
+                        if (banner) banner.textContent = `🏁 Serie conclusa: ${penaltyState.goals}/5 gol! Premi "Nuova Serie" o tocca la porta.`;
+                    } else {
+                        penaltyState.ballCurrent = { x: 0.5, y: 0.88 };
+                        penaltyState.ballScale = 1;
+                        penaltyState.keeperPos = { x: 0.5, y: 0.44 };
+                        penaltyState.keeperDiveDir = 0;
+                        drawPenaltyScene();
+                    }
+                }, 950);
+            }
+        }
+
+        function drawPenaltyScene() {
+            const canvas = document.getElementById('penalty-canvas');
+            if (!canvas || !canvas.parentElement) return;
+            const pCtx = canvas.getContext('2d');
+            const w = canvas.parentElement.clientWidth || 640;
+            const h = canvas.parentElement.clientHeight || 360;
+
+            pCtx.clearRect(0, 0, w, h);
+
+            const skyGrad = pCtx.createLinearGradient(0, 0, 0, h * 0.54);
+            skyGrad.addColorStop(0, '#09090b');
+            skyGrad.addColorStop(1, '#3b0764');
+            pCtx.fillStyle = skyGrad;
+            pCtx.fillRect(0, 0, w, h * 0.54);
+
+            pCtx.fillStyle = '#ec4899';
+            pCtx.fillRect(0, h * 0.46, w, h * 0.08);
+            pCtx.fillStyle = '#09090b';
+            pCtx.font = '900 12px sans-serif';
+            pCtx.textAlign = 'center';
+            pCtx.fillText('CURVA CUINNUTI CA CITY • FORZA ROSANERO', w * 0.5, h * 0.51);
+
+            const grassY = h * 0.54;
+            const grassGrad = pCtx.createLinearGradient(0, grassY, 0, h);
+            grassGrad.addColorStop(0, '#15803d');
+            grassGrad.addColorStop(1, '#064e3b');
+            pCtx.fillStyle = grassGrad;
+            pCtx.fillRect(0, grassY, w, h - grassY);
+
+            pCtx.strokeStyle = 'rgba(255,255,255,0.75)';
+            pCtx.lineWidth = 2.5;
+            pCtx.strokeRect(w * 0.12, grassY, w * 0.76, h * 0.36);
+
+            pCtx.fillStyle = '#ffffff';
+            pCtx.beginPath();
+            pCtx.arc(w * 0.5, h * 0.88, 5, 0, Math.PI * 2);
+            pCtx.fill();
+
+            const goalLeft = w * 0.16;
+            const goalRight = w * 0.84;
+            const goalTop = h * 0.16;
+            const goalBottom = grassY;
+            const goalW = goalRight - goalLeft;
+            const goalH = goalBottom - goalTop;
+
+            pCtx.fillStyle = 'rgba(255,255,255,0.08)';
+            pCtx.fillRect(goalLeft, goalTop, goalW, goalH);
+            pCtx.strokeStyle = 'rgba(255,255,255,0.22)';
+            pCtx.lineWidth = 1;
+            for (let gx = goalLeft; gx <= goalRight; gx += 18) {
+                pCtx.beginPath();
+                pCtx.moveTo(gx, goalTop);
+                pCtx.lineTo(gx, goalBottom);
+                pCtx.stroke();
+            }
+            for (let gy = goalTop; gy <= goalBottom; gy += 16) {
+                pCtx.beginPath();
+                pCtx.moveTo(goalLeft, gy);
+                pCtx.lineTo(goalRight, gy);
+                pCtx.stroke();
+            }
+
+            pCtx.strokeStyle = '#ffffff';
+            pCtx.lineWidth = 6;
+            pCtx.beginPath();
+            pCtx.moveTo(goalLeft, goalBottom);
+            pCtx.lineTo(goalLeft, goalTop);
+            pCtx.lineTo(goalRight, goalTop);
+            pCtx.lineTo(goalRight, goalBottom);
+            pCtx.stroke();
+
+            const kx = penaltyState.keeperPos.x * w;
+            const ky = penaltyState.keeperPos.y * h;
+            pCtx.save();
+            pCtx.translate(kx, ky);
+            const tilt = penaltyState.keeperDiveDir * (penaltyState.animating ? 0.55 : 0);
+            pCtx.rotate(tilt);
+
+            pCtx.fillStyle = '#facc15';
+            pCtx.beginPath();
+            if (pCtx.roundRect) pCtx.roundRect(-18, -14, 36, 38, 8);
+            else pCtx.rect(-18, -14, 36, 38);
+            pCtx.fill();
+            pCtx.strokeStyle = '#09090b';
+            pCtx.lineWidth = 2;
+            pCtx.stroke();
+
+            pCtx.fillStyle = '#f1c27d';
+            pCtx.beginPath();
+            pCtx.arc(0, -25, 11, 0, Math.PI * 2);
+            pCtx.fill();
+
+            pCtx.strokeStyle = '#facc15';
+            pCtx.lineWidth = 7;
+            pCtx.beginPath();
+            pCtx.moveTo(-18, -6);
+            pCtx.lineTo(-34, -18);
+            pCtx.moveTo(18, -6);
+            pCtx.lineTo(34, -18);
+            pCtx.stroke();
+
+            pCtx.fillStyle = '#ec4899';
+            pCtx.beginPath();
+            pCtx.arc(-36, -20, 7, 0, Math.PI * 2);
+            pCtx.arc(36, -20, 7, 0, Math.PI * 2);
+            pCtx.fill();
+
+            pCtx.fillStyle = '#09090b';
+            pCtx.font = '900 11px sans-serif';
+            pCtx.textAlign = 'center';
+            pCtx.fillText('30', 0, 8);
+            pCtx.restore();
+
+            const bx = penaltyState.ballCurrent.x * w;
+            const by = penaltyState.ballCurrent.y * h;
+            const radius = 17 * penaltyState.ballScale;
+
+            pCtx.fillStyle = 'rgba(0,0,0,0.4)';
+            pCtx.beginPath();
+            pCtx.ellipse(bx, by + radius * 0.95, radius * 0.85, radius * 0.32, 0, 0, Math.PI * 2);
+            pCtx.fill();
+
+            pCtx.fillStyle = '#ffffff';
+            pCtx.beginPath();
+            pCtx.arc(bx, by, radius, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.strokeStyle = '#09090b';
+            pCtx.lineWidth = 2;
+            pCtx.stroke();
+
+            pCtx.fillStyle = '#ec4899';
+            pCtx.beginPath();
+            pCtx.arc(bx, by, radius * 0.42, 0, Math.PI * 2);
+            pCtx.fill();
+        }
+
+        /* --- MINIGIOCO 2: MEMORY 4x4 --- */
+        let memoryState = {
+            cards: [],
+            flippedIndices: [],
+            matchedCount: 0,
+            moves: 0,
+            seconds: 0,
+            timerInterval: null,
+            locked: false,
+            started: false
+        };
+
+        function initMemoryGame() {
+            clearInterval(memoryState.timerInterval);
+            memoryState.flippedIndices = [];
+            memoryState.matchedCount = 0;
+            memoryState.moves = 0;
+            memoryState.seconds = 0;
+            memoryState.locked = false;
+            memoryState.started = false;
+
+            const mEl = document.getElementById('memory-moves');
+            const tEl = document.getElementById('memory-timer');
+            const pEl = document.getElementById('memory-pairs');
+            const bEl = document.getElementById('memory-win-banner');
+            if (mEl) mEl.textContent = '0';
+            if (tEl) tEl.textContent = '00:00';
+            if (pEl) pEl.textContent = '0 / 8';
+            if (bEl) bEl.classList.add('hidden');
+
+            let pool = [...getMinigamePlayersPool()].sort(() => Math.random() - 0.5);
+            while (pool.length < 8) {
+                pool = pool.concat(pool);
+            }
+            const selected8 = pool.slice(0, 8);
+            memoryState.cards = [...selected8, ...selected8]
+                .map((player, idx) => ({ uid: idx, player, matched: false }))
+                .sort(() => Math.random() - 0.5);
+
+            renderMemoryGrid();
+        }
+
+        function startMemoryTimer() {
+            if (memoryState.started) return;
+            memoryState.started = true;
+            memoryState.timerInterval = setInterval(() => {
+                memoryState.seconds += 1;
+                const mins = String(Math.floor(memoryState.seconds / 60)).padStart(2, '0');
+                const secs = String(memoryState.seconds % 60).padStart(2, '0');
+                const tEl = document.getElementById('memory-timer');
+                if (tEl) tEl.textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function renderMemoryGrid() {
+            const grid = document.getElementById('memory-grid');
+            if (!grid) return;
+            grid.innerHTML = memoryState.cards.map((card, index) => `
+                <button type="button" id="mem-card-${index}" onclick="flipMemoryCard(${index})" class="memory-card perspective-1000">
+                    <div class="memory-card-inner">
+                        <div class="memory-card-front">
+                            <div style="width:38px;height:38px;border-radius:50%;background:rgba(236,72,153,0.2);border:1px solid rgba(244,114,182,0.5);display:flex;align-items:center;justify-content:center;margin-bottom:6px;font-size:1.15em;">⚽</div>
+                            <span style="font-size:0.68em;font-weight:900;text-transform:uppercase;color:#f9a8d4;text-align:center;line-height:1.2;">
+                                Cuinnuti<br><span style="color:#ffffff;">Ca City</span>
+                            </span>
+                        </div>
+                        <div class="memory-card-back">
+                            <div class="figurina-shine"></div>
+                            <div style="width:100%;display:flex;justify-content:space-between;font-size:0.65em;font-weight:900;z-index:2;">
+                                <span style="padding:1px 5px;border-radius:4px;background:#ec4899;color:#ffffff;">#${escapeAttr(card.player.number)}</span>
+                                <span style="color:#fde047;">OVR ${card.player.ovr}</span>
+                            </div>
+                            <div style="z-index:2;margin:auto 0;">
+                                ${renderMgPlayerAvatar(card.player, 52)}
+                            </div>
+                            <div style="width:100%;text-align:center;z-index:2;background:rgba(9,9,11,0.9);border-radius:6px;padding:3px 4px;border:1px solid rgba(236,72,153,0.35);">
+                                <div style="font-size:0.68em;font-weight:900;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeAttr(card.player.shortName)}</div>
+                                <div style="font-size:0.58em;font-weight:700;color:#f9a8d4;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeAttr(card.player.role)}</div>
+                            </div>
+                        </div>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function flipMemoryCard(index) {
+            if (memoryState.locked) return;
+            const cardObj = memoryState.cards[index];
+            if (!cardObj || cardObj.matched || memoryState.flippedIndices.includes(index)) return;
+
+            startMemoryTimer();
+            playMgSound('flip');
+
+            const el = document.getElementById(`mem-card-${index}`);
+            if (el) el.classList.add('flipped');
+            memoryState.flippedIndices.push(index);
+
+            if (memoryState.flippedIndices.length === 2) {
+                memoryState.moves += 1;
+                const mEl = document.getElementById('memory-moves');
+                if (mEl) mEl.textContent = String(memoryState.moves);
+                memoryState.locked = true;
+
+                const [idxA, idxB] = memoryState.flippedIndices;
+                const cardA = memoryState.cards[idxA];
+                const cardB = memoryState.cards[idxB];
+
+                if (cardA.player.id === cardB.player.id) {
+                    cardA.matched = true;
+                    cardB.matched = true;
+                    memoryState.matchedCount += 1;
+                    const pEl = document.getElementById('memory-pairs');
+                    if (pEl) pEl.textContent = `${memoryState.matchedCount} / 8`;
+
+                    setTimeout(() => {
+                        document.getElementById(`mem-card-${idxA}`)?.classList.add('matched');
+                        document.getElementById(`mem-card-${idxB}`)?.classList.add('matched');
+                        memoryState.flippedIndices = [];
+                        memoryState.locked = false;
+                        playMgSound('flip');
+
+                        if (memoryState.matchedCount === 8) {
+                            clearInterval(memoryState.timerInterval);
+                            playMgSound('win');
+                            if (mgRecords.memoryBestMoves === null || memoryState.moves < mgRecords.memoryBestMoves) {
+                                mgRecords.memoryBestMoves = memoryState.moves;
+                                saveMgRecords();
+                            }
+                            const banner = document.getElementById('memory-win-banner');
+                            const det = document.getElementById('memory-win-details');
+                            if (banner) banner.classList.remove('hidden');
+                            if (det) det.textContent = `Hai completato l'album in ${memoryState.moves} mosse e ${document.getElementById('memory-timer')?.textContent || '00:00'}!`;
+                        }
+                    }, 350);
+                } else {
+                    setTimeout(() => {
+                        document.getElementById(`mem-card-${idxA}`)?.classList.remove('flipped');
+                        document.getElementById(`mem-card-${idxB}`)?.classList.remove('flipped');
+                        memoryState.flippedIndices = [];
+                        memoryState.locked = false;
+                    }, 820);
+                }
+            }
+        }
+
+        /* --- MINIGIOCO 3: PALLEGGIO INFINITO --- */
+        let juggleState = {
+            score: 0,
+            active: false,
+            gameOver: false,
+            x: 200,
+            y: 180,
+            vx: 0,
+            vy: 0,
+            rotation: 0,
+            vRot: 0,
+            radius: 34,
+            gravity: 0.44,
+            particles: []
+        };
+
+        function resizeJuggleCanvas() {
+            const canvas = document.getElementById('juggle-canvas');
+            if (!canvas || !canvas.parentElement) return;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.max(300, rect.width * dpr);
+            canvas.height = Math.max(240, rect.height * dpr);
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            if (!juggleState.active) {
+                juggleState.x = rect.width * 0.5;
+                juggleState.y = rect.height * 0.52;
+            }
+        }
+
+        function resetJuggleGame() {
+            const canvas = document.getElementById('juggle-canvas');
+            const w = canvas?.parentElement?.clientWidth || 640;
+            const h = canvas?.parentElement?.clientHeight || 360;
+            juggleState.score = 0;
+            juggleState.active = false;
+            juggleState.gameOver = false;
+            juggleState.x = w * 0.5;
+            juggleState.y = h * 0.52;
+            juggleState.vx = 0;
+            juggleState.vy = 0;
+            juggleState.rotation = 0;
+            juggleState.vRot = 0;
+            juggleState.particles = [];
+            const sc = document.getElementById('juggle-score');
+            const lv = document.getElementById('juggle-level');
+            if (sc) sc.textContent = '0';
+            if (lv) lv.textContent = 'Lv. 1';
+        }
+
+        function spawnJuggleParticles(px, py) {
+            for (let i = 0; i < 12; i++) {
+                const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.3;
+                const speed = 2 + Math.random() * 4;
+                juggleState.particles.push({
+                    x: px,
+                    y: py,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    color: i % 2 === 0 ? '#ec4899' : '#facc15'
+                });
+            }
+        }
+
+        function updateAndDrawJuggle() {
+            const canvas = document.getElementById('juggle-canvas');
+            if (canvas && canvas.parentElement && !document.getElementById('minigiochi')?.classList.contains('hidden') && activeMinigameId === 'palleggio') {
+                const jCtx = canvas.getContext('2d');
+                const w = canvas.parentElement.clientWidth || 640;
+                const h = canvas.parentElement.clientHeight || 360;
+
+                jCtx.clearRect(0, 0, w, h);
+
+                const bgGrad = jCtx.createLinearGradient(0, 0, 0, h);
+                bgGrad.addColorStop(0, '#09090b');
+                bgGrad.addColorStop(0.75, '#1e1b2e');
+                bgGrad.addColorStop(1, '#14532d');
+                jCtx.fillStyle = bgGrad;
+                jCtx.fillRect(0, 0, w, h);
+
+                const floorY = h - 24;
+                jCtx.fillStyle = '#16a34a';
+                jCtx.fillRect(0, floorY, w, 24);
+                jCtx.fillStyle = '#f472b6';
+                jCtx.fillRect(0, floorY, w, 3);
+
+                jCtx.fillStyle = 'rgba(244, 114, 182, 0.08)';
+                jCtx.font = '900 38px sans-serif';
+                jCtx.textAlign = 'center';
+                jCtx.fillText('CUINNUTI CA CITY', w * 0.5, h * 0.45);
+
+                if (juggleState.active && !juggleState.gameOver) {
+                    const grav = juggleState.gravity + Math.min(0.22, juggleState.score * 0.004);
+                    juggleState.vy += grav;
+                    juggleState.x += juggleState.vx;
+                    juggleState.y += juggleState.vy;
+                    juggleState.rotation += juggleState.vRot;
+
+                    if (juggleState.x - juggleState.radius < 0) {
+                        juggleState.x = juggleState.radius;
+                        juggleState.vx = Math.abs(juggleState.vx) * 0.82;
+                        juggleState.vRot = -juggleState.vRot;
+                    } else if (juggleState.x + juggleState.radius > w) {
+                        juggleState.x = w - juggleState.radius;
+                        juggleState.vx = -Math.abs(juggleState.vx) * 0.82;
+                        juggleState.vRot = -juggleState.vRot;
+                    }
+
+                    if (juggleState.y + juggleState.radius >= floorY) {
+                        juggleState.y = floorY - juggleState.radius;
+                        juggleState.gameOver = true;
+                        juggleState.active = false;
+                        playMgSound('miss');
+                    }
+                } else if (!juggleState.active && !juggleState.gameOver) {
+                    juggleState.y = h * 0.52 + Math.sin(Date.now() * 0.004) * 8;
+                }
+
+                juggleState.particles.forEach(pt => {
+                    pt.x += pt.vx;
+                    pt.y += pt.vy;
+                    pt.life -= 0.04;
+                    if (pt.life > 0) {
+                        jCtx.globalAlpha = pt.life;
+                        jCtx.fillStyle = pt.color;
+                        jCtx.beginPath();
+                        jCtx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+                        jCtx.fill();
+                    }
+                });
+                jCtx.globalAlpha = 1;
+                juggleState.particles = juggleState.particles.filter(pt => pt.life > 0);
+
+                const heightRatio = Math.max(0.2, Math.min(1, juggleState.y / floorY));
+                jCtx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+                jCtx.beginPath();
+                jCtx.ellipse(juggleState.x, floorY + 7, juggleState.radius * heightRatio, 7 * heightRatio, 0, 0, Math.PI * 2);
+                jCtx.fill();
+
+                jCtx.save();
+                jCtx.translate(juggleState.x, juggleState.y);
+                jCtx.rotate(juggleState.rotation);
+
+                jCtx.fillStyle = '#ffffff';
+                jCtx.beginPath();
+                jCtx.arc(0, 0, juggleState.radius, 0, Math.PI * 2);
+                jCtx.fill();
+                jCtx.strokeStyle = '#09090b';
+                jCtx.lineWidth = 3;
+                jCtx.stroke();
+
+                jCtx.fillStyle = '#ec4899';
+                jCtx.beginPath();
+                for (let i = 0; i < 5; i++) {
+                    const a = (i * Math.PI * 2) / 5 - Math.PI / 2;
+                    const px = Math.cos(a) * 13;
+                    const py = Math.sin(a) * 13;
+                    if (i === 0) jCtx.moveTo(px, py);
+                    else jCtx.lineTo(px, py);
+                }
+                jCtx.closePath();
+                jCtx.fill();
+
+                for (let i = 0; i < 5; i++) {
+                    const a = (i * Math.PI * 2) / 5 - Math.PI / 2;
+                    const px = Math.cos(a) * 26;
+                    const py = Math.sin(a) * 26;
+                    jCtx.fillStyle = '#09090b';
+                    jCtx.beginPath();
+                    jCtx.arc(px, py, 6, 0, Math.PI * 2);
+                    jCtx.fill();
+                }
+                jCtx.restore();
+
+                if (!juggleState.active && !juggleState.gameOver) {
+                    jCtx.fillStyle = 'rgba(9, 9, 11, 0.82)';
+                    jCtx.beginPath();
+                    if (jCtx.roundRect) jCtx.roundRect(w * 0.5 - 140, 20, 280, 38, 19);
+                    else jCtx.rect(w * 0.5 - 140, 20, 280, 38);
+                    jCtx.fill();
+                    jCtx.strokeStyle = '#ec4899';
+                    jCtx.lineWidth = 1.5;
+                    jCtx.stroke();
+
+                    jCtx.fillStyle = '#ffffff';
+                    jCtx.font = '800 13px sans-serif';
+                    jCtx.textAlign = 'center';
+                    jCtx.fillText('👆 Tocca il pallone per iniziare!', w * 0.5, 44);
+                } else if (juggleState.gameOver) {
+                    jCtx.fillStyle = 'rgba(9, 9, 11, 0.88)';
+                    jCtx.fillRect(0, 0, w, h);
+
+                    jCtx.fillStyle = '#f472b6';
+                    jCtx.font = '900 24px sans-serif';
+                    jCtx.textAlign = 'center';
+                    jCtx.fillText('PALLONE CADUTO!', w * 0.5, h * 0.40);
+
+                    jCtx.fillStyle = '#ffffff';
+                    jCtx.font = '800 17px sans-serif';
+                    jCtx.fillText(`Hai fatto ${juggleState.score} palleggi`, w * 0.5, h * 0.51);
+
+                    jCtx.fillStyle = '#facc15';
+                    jCtx.font = '700 13px sans-serif';
+                    jCtx.fillText('Tocca lo schermo o "Riavvia Pallone" per riprovare', w * 0.5, h * 0.62);
+                }
+            }
+            requestAnimationFrame(updateAndDrawJuggle);
+        }
+
+        /* --- MINIGIOCO 4: CHI HA SEGNATO DI PIÙ? (COLLEGATO AI GOL DELLA CLASSIFICA) --- */
+        let bomberState = {
+            streak: 0,
+            leftPlayer: null,
+            rightPlayer: null,
+            usedIds: [],
+            locked: false
+        };
+
+        function pickRandomBomberExcluding(excludeIds) {
+            const fullPool = getMinigamePlayersPool();
+            let pool = fullPool.filter(p => !excludeIds.includes(p.id));
+            if (pool.length === 0) {
+                bomberState.usedIds = [];
+                pool = [...fullPool];
+            }
+            return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        function startBomberQuiz() {
+            bomberState.streak = 0;
+            bomberState.usedIds = [];
+            bomberState.locked = false;
+            const stEl = document.getElementById('bomber-streak');
+            const fbEl = document.getElementById('bomber-feedback');
+            if (stEl) stEl.textContent = '0';
+            if (fbEl) fbEl.classList.add('hidden');
+
+            bomberState.leftPlayer = pickRandomBomberExcluding([]);
+            bomberState.usedIds.push(bomberState.leftPlayer.id);
+            bomberState.rightPlayer = pickRandomBomberExcluding(bomberState.usedIds);
+            bomberState.usedIds.push(bomberState.rightPlayer.id);
+
+            renderBomberDuel(false);
+        }
+
+        function renderBomberDuel(revealRight) {
+            const left = bomberState.leftPlayer;
+            const right = bomberState.rightPlayer;
+            const leftCard = document.getElementById('bomber-card-left');
+            const rightCard = document.getElementById('bomber-card-right');
+            if (!left || !right || !leftCard || !rightCard) return;
+
+            leftCard.innerHTML = `
+                <div style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(236,72,153,0.2);border:1px solid rgba(236,72,153,0.45);color:#f9a8d4;font-size:0.74em;font-weight:800;margin-bottom:10px;">
+                    <span>#${escapeAttr(left.number)}</span>
+                    <span>•</span>
+                    <span>${escapeAttr(left.role)}</span>
+                </div>
+                ${renderMgPlayerAvatar(left, 88)}
+                <h4 style="font-size:1.1em;font-weight:900;color:#ffffff;margin:10px 0 0 0;text-align:center;">${escapeAttr(left.name)}</h4>
+                <div style="margin-top:12px;border-radius:14px;background:#18181b;border:1px solid rgba(236,72,153,0.35);padding:10px;">
+                    <div style="font-size:0.7em;text-transform:uppercase;font-weight:800;color:#a1a1aa;">Gol in Classifica</div>
+                    <div style="font-size:1.8em;font-weight:900;color:#f472b6;margin-top:2px;">${left.goals} ⚽</div>
+                </div>
+            `;
+
+            const rightActionArea = revealRight
+                ? `
+                    <div style="margin-top:12px;border-radius:14px;background:#18181b;border:1px solid rgba(250,204,21,0.5);padding:10px;">
+                        <div style="font-size:0.7em;text-transform:uppercase;font-weight:800;color:#a1a1aa;">Gol in Classifica</div>
+                        <div style="font-size:1.8em;font-weight:900;color:#facc15;margin-top:2px;">${right.goals} ⚽</div>
+                    </div>
+                `
+                : `
+                    <div style="margin-top:12px;">
+                        <div style="font-size:0.78em;font-weight:700;color:#d4d4d8;margin-bottom:8px;">
+                            Ha segnato <span style="color:#f472b6;">PIÙ</span> o <span style="color:#38bdf8;">MENO</span> di ${escapeAttr(left.shortName)}?
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                            <button type="button" onclick="guessBomber('higher')" style="background:#059669;color:#ffffff;font-weight:900;font-size:0.84em;">▲ PIÙ GOL</button>
+                            <button type="button" onclick="guessBomber('lower')" style="background:#e11d48;color:#ffffff;font-weight:900;font-size:0.84em;">▼ MENO GOL</button>
+                        </div>
+                    </div>
+                `;
+
+            rightCard.innerHTML = `
+                <div style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#27272a;border:1px solid #3f3f46;color:#d4d4d8;font-size:0.74em;font-weight:800;margin-bottom:10px;">
+                    <span>#${escapeAttr(right.number)}</span>
+                    <span>•</span>
+                    <span>${escapeAttr(right.role)}</span>
+                </div>
+                ${renderMgPlayerAvatar(right, 88)}
+                <h4 style="font-size:1.1em;font-weight:900;color:#ffffff;margin:10px 0 0 0;text-align:center;">${escapeAttr(right.name)}</h4>
+                ${rightActionArea}
+            `;
+        }
+
+        function guessBomber(choice) {
+            if (bomberState.locked) return;
+            bomberState.locked = true;
+
+            const leftGoals = bomberState.leftPlayer.goals;
+            const rightGoals = bomberState.rightPlayer.goals;
+            const isCorrect =
+                (choice === 'higher' && rightGoals >= leftGoals) ||
+                (choice === 'lower' && rightGoals <= leftGoals);
+
+            renderBomberDuel(true);
+            const vsBadge = document.getElementById('bomber-vs-badge');
+
+            if (isCorrect) {
+                bomberState.streak += 1;
+                const stEl = document.getElementById('bomber-streak');
+                if (stEl) stEl.textContent = String(bomberState.streak);
+                if (bomberState.streak > mgRecords.bomberBest) {
+                    mgRecords.bomberBest = bomberState.streak;
+                    saveMgRecords();
+                }
+
+                playMgSound('goal');
+                if (vsBadge) {
+                    vsBadge.textContent = '✓';
+                    vsBadge.style.background = '#10b981';
+                }
+
+                setTimeout(() => {
+                    if (vsBadge) {
+                        vsBadge.textContent = 'VS';
+                        vsBadge.style.background = 'linear-gradient(135deg, #ec4899 0%, #be185d 100%)';
+                    }
+                    bomberState.leftPlayer = bomberState.rightPlayer;
+                    bomberState.rightPlayer = pickRandomBomberExcluding(bomberState.usedIds);
+                    bomberState.usedIds.push(bomberState.rightPlayer.id);
+                    bomberState.locked = false;
+                    renderBomberDuel(false);
+                }, 1150);
+            } else {
+                playMgSound('miss');
+                if (vsBadge) {
+                    vsBadge.textContent = '✕';
+                    vsBadge.style.background = '#e11d48';
+                }
+
+                const fb = document.getElementById('bomber-feedback');
+                const fbT = document.getElementById('bomber-feedback-title');
+                const fbS = document.getElementById('bomber-feedback-sub');
+                if (fb) fb.classList.remove('hidden');
+                if (fbT) fbT.textContent = `❌ Sbagliato! ${bomberState.rightPlayer.shortName} ha segnato ${rightGoals} gol (vs ${leftGoals} di ${bomberState.leftPlayer.shortName}).`;
+                if (fbS) fbS.textContent = `Hai totalizzato una striscia di ${bomberState.streak} risposte corrette consecutive!`;
+
+                setTimeout(() => {
+                    if (vsBadge) {
+                        vsBadge.textContent = 'VS';
+                        vsBadge.style.background = 'linear-gradient(135deg, #ec4899 0%, #be185d 100%)';
+                    }
+                }, 1200);
+            }
+        }
+
+        function initMinigamesEngine() {
+            loadMgRecords();
+            const pCanvas = document.getElementById('penalty-canvas');
+            if (pCanvas && !pCanvas.dataset.bound) {
+                pCanvas.dataset.bound = '1';
+                pCanvas.addEventListener('pointerdown', (e) => {
+                    if (penaltyState.animating) return;
+                    if (penaltyState.shotsTaken >= 5) {
+                        resetPenaltyGame();
+                        return;
+                    }
+                    const rect = pCanvas.getBoundingClientRect();
+                    const nx = (e.clientX - rect.left) / rect.width;
+                    const ny = (e.clientY - rect.top) / rect.height;
+                    launchPenaltyShot(nx, ny);
+                });
+            }
+
+            const jCanvas = document.getElementById('juggle-canvas');
+            if (jCanvas && !jCanvas.dataset.bound) {
+                jCanvas.dataset.bound = '1';
+                jCanvas.addEventListener('pointerdown', (e) => {
+                    const rect = jCanvas.getBoundingClientRect();
+                    const clickX = e.clientX - rect.left;
+                    const clickY = e.clientY - rect.top;
+
+                    if (juggleState.gameOver) {
+                        resetJuggleGame();
+                        return;
+                    }
+
+                    const dist = Math.hypot(clickX - juggleState.x, clickY - juggleState.y);
+                    if (dist <= juggleState.radius * 1.95) {
+                        juggleState.active = true;
+                        juggleState.score += 1;
+
+                        const level = 1 + Math.floor(juggleState.score / 7);
+                        const scEl = document.getElementById('juggle-score');
+                        const lvEl = document.getElementById('juggle-level');
+                        if (scEl) scEl.textContent = String(juggleState.score);
+                        if (lvEl) lvEl.textContent = `Lv. ${level}`;
+
+                        if (juggleState.score > mgRecords.palleggioBest) {
+                            mgRecords.palleggioBest = juggleState.score;
+                            saveMgRecords();
+                        }
+
+                        const offsetX = (juggleState.x - clickX) / juggleState.radius;
+                        const windBoost = 1 + Math.min(0.45, juggleState.score * 0.012);
+                        juggleState.vx = offsetX * 6.2 * windBoost + (Math.random() - 0.5) * 1.4;
+                        juggleState.vy = -11.2 - Math.min(2.6, juggleState.score * 0.06);
+                        juggleState.vRot = juggleState.vx * 0.045;
+
+                        playMgSound('kick');
+                        spawnJuggleParticles(clickX, clickY);
+                    }
+                });
+            }
+
+            window.addEventListener('resize', () => {
+                if (activeMinigameId === 'rigori') resizePenaltyCanvas();
+                if (activeMinigameId === 'palleggio') resizeJuggleCanvas();
+            });
+
+            resetPenaltyGame();
+            if (!juggleLoopStarted) {
+                juggleLoopStarted = true;
+                requestAnimationFrame(updateAndDrawJuggle);
+            }
+        }
+
+        initMinigamesEngine();
         openVideoDB();
         loadInitialData();
     </script>

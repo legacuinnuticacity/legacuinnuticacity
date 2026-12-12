@@ -1999,8 +1999,47 @@
         }
 
         @media (max-width: 768px) {
-            .mg-tabs-grid {
+            .mg-hero-banner {
+                padding: 14px;
+            }
+            .mg-records-grid {
+                width: 100%;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .mg-tabs-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .minigame-panel {
+                padding: 12px;
+            }
+            .mg-panel-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            #minigiochi .mg-panel-header h3,
+            #minigiochi .mg-panel-header p {
+                text-align: center;
+            }
+            .mg-shooter-controls {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+            }
+            #penalty-shooter-select {
+                width: 100%;
+                max-width: 100%;
+                text-align: center;
+                text-align-last: center;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .mg-shooter-controls button {
+                width: 100%;
             }
             .mg-stats-3 {
                 grid-template-columns: 1fr;
@@ -2015,7 +2054,16 @@
                 grid-template-columns: 1fr;
             }
             .memory-grid-4x4 {
-                gap: 6px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+                max-width: 360px;
+            }
+            .memory-card {
+                aspect-ratio: 3 / 4.2;
+                min-height: 175px;
+            }
+            .memory-card-back {
+                padding: 7px 6px;
             }
         }
 
@@ -2257,8 +2305,8 @@
                             Tocca un punto dentro la porta oppure usa i pulsanti rapidi per spiazzare il portiere!
                         </p>
                     </div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                        <select id="penalty-shooter-select" style="background:#09090b; color:#ffffff; border:1px solid rgba(236,72,153,0.45); font-size:0.82em;"></select>
+                    <div class="mg-shooter-controls" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:center; max-width:100%;">
+                        <select id="penalty-shooter-select" style="background:#09090b; color:#ffffff; border:1px solid rgba(236,72,153,0.45); font-size:0.82em; max-width:100%;"></select>
                         <button type="button" onclick="resetPenaltyGame()" class="btn-rosanero" style="font-size:0.82em;">🔄 Nuova Serie</button>
                     </div>
                 </div>
@@ -6303,6 +6351,8 @@
         function renderMemoryGrid() {
             const grid = document.getElementById('memory-grid');
             if (!grid) return;
+            const isMobile = window.innerWidth <= 768;
+            const avatarSize = isMobile ? 56 : 52;
             grid.innerHTML = memoryState.cards.map((card, index) => `
                 <button type="button" id="mem-card-${index}" onclick="flipMemoryCard(${index})" class="memory-card perspective-1000">
                     <div class="memory-card-inner">
@@ -6316,16 +6366,16 @@
                         </div>
                         <div class="memory-card-back">
                             <div class="figurina-shine"></div>
-                            <div style="width:100%;display:flex;justify-content:space-between;font-size:0.65em;font-weight:900;z-index:2;">
-                                <span style="padding:1px 5px;border-radius:4px;background:#ec4899;color:#ffffff;">#${escapeAttr(card.player.number)}</span>
+                            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;font-size:0.7em;font-weight:900;z-index:2;flex-shrink:0;">
+                                <span style="padding:2px 6px;border-radius:5px;background:#ec4899;color:#ffffff;">#${escapeAttr(card.player.number)}</span>
                                 <span style="color:#fde047;">OVR ${card.player.ovr}</span>
                             </div>
-                            <div style="z-index:2;margin:auto 0;">
-                                ${renderMgPlayerAvatar(card.player, 52)}
+                            <div style="z-index:2;margin:auto 0;flex-shrink:0;">
+                                ${renderMgPlayerAvatar(card.player, avatarSize)}
                             </div>
-                            <div style="width:100%;text-align:center;z-index:2;background:rgba(9,9,11,0.9);border-radius:6px;padding:3px 4px;border:1px solid rgba(236,72,153,0.35);">
-                                <div style="font-size:0.68em;font-weight:900;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeAttr(card.player.shortName)}</div>
-                                <div style="font-size:0.58em;font-weight:700;color:#f9a8d4;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeAttr(card.player.role)}</div>
+                            <div style="width:100%;text-align:center;z-index:2;background:rgba(9,9,11,0.92);border-radius:7px;padding:4px 5px;border:1px solid rgba(236,72,153,0.4);flex-shrink:0;">
+                                <div style="font-size:0.74em;font-weight:900;color:#ffffff;line-height:1.2;word-break:break-word;">${escapeAttr(card.player.shortName)}</div>
+                                <div style="font-size:0.62em;font-weight:700;color:#f9a8d4;text-transform:uppercase;line-height:1.2;margin-top:1px;">${escapeAttr(card.player.role)}</div>
                             </div>
                         </div>
                     </div>

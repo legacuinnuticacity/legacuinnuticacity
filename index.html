@@ -5720,23 +5720,31 @@
         let juggleLoopStarted = false;
 
         function getMinigamePlayersPool() {
-            const unified = getUnifiedComparisonRoster();
-            if (unified && unified.length >= 2) {
-                return unified.map((u, idx) => {
-                    const card = (state.playerCards || []).find(c =>
-                        (c.fullName || "").trim().toUpperCase() === u.key ||
-                        (c.surname || "").trim().toUpperCase() === u.key
-                    );
+            const rankingPlayers = Array.isArray(state.players) ? state.players : [];
+            if (rankingPlayers.length >= 2) {
+                return rankingPlayers.map((p, idx) => {
+                    const pKey = (p.name || "").trim().toUpperCase();
+                    const pPhoto = sanitizeRepoFileName(p.photo).toLowerCase();
+                    const card = (state.playerCards || []).find(c => {
+                        const cFull = (c.fullName || "").trim().toUpperCase();
+                        const cSur = (c.surname || "").trim().toUpperCase();
+                        const cTeam = (c.team || "").trim().toUpperCase();
+                        const cPhoto = sanitizeRepoFileName(c.photo).toLowerCase();
+                        if (pPhoto && cPhoto && pPhoto === cPhoto) return true;
+                        if (pKey && (cFull === pKey || cSur === pKey || (cTeam && cTeam !== "/" && cTeam === pKey))) return true;
+                        if (pKey && cFull && cFull.includes(pKey)) return true;
+                        return false;
+                    });
                     return {
-                        id: u.key || `p-${idx}`,
-                        name: u.name,
-                        shortName: u.name,
+                        id: String(p.id || pKey || `p-${idx}`),
+                        name: p.name,
+                        shortName: p.name,
                         number: card && card.number ? card.number : (idx + 1),
-                        role: u.role || "Giocatore",
-                        goals: Number(u.goals) || 0,
-                        assists: Number(u.assists) || 0,
-                        ovr: clampStat(u.ovr, 80),
-                        photo: u.photo || ""
+                        role: card && card.role ? card.role : "Giocatore",
+                        goals: Number(p.goals) || 0,
+                        assists: Number(p.assists) || 0,
+                        ovr: card ? clampStat(card.ovr, 80) : 80,
+                        photo: p.photo || (card ? card.photo : "")
                     };
                 });
             }
@@ -5922,8 +5930,8 @@
 
             populatePenaltyShooterSelect();
             updateMgRecordBadges();
-            if (!memoryState.cards.length) initMemoryGame();
-            if (!bomberState.leftPlayer || !bomberState.rightPlayer) startBomberQuiz();
+            initMemoryGame();
+            startBomberQuiz();
             drawPenaltyScene();
         }
 
@@ -5948,7 +5956,16 @@
             const select = document.getElementById('penalty-shooter-select');
             if (!select) return;
             const prev = select.value;
-            const pool = getMinigamePlayersPool();
+            const cards = Array.isArray(state.playerCards) ? state.playerCards : [];
+            const pool = cards.map((c, idx) => ({
+                id: String(c.id || `card-${idx}`),
+                name: (c.fullName || c.surname || `Giocatore ${idx + 1}`).trim(),
+                number: c.number ? String(c.number).trim() : "-"
+            }));
+            if (!pool.length) {
+                select.innerHTML = `<option value="">Nessun partecipante disponibile</option>`;
+                return;
+            }
             select.innerHTML = pool.map(p =>
                 `<option value="${escapeAttr(p.id)}">👟 Tiratore: ${escapeAttr(p.name)} (#${escapeAttr(p.number)})</option>`
             ).join('');
@@ -6064,14 +6081,13 @@
                 penaltyState.results.push(penaltyState.outcome);
 
                 const banner = document.getElementById('penalty-banner-msg');
-                const keeperLabel = (state.minigamesConfig?.keeperName || "GIUSEPPE #30").toUpperCase();
                 if (penaltyState.outcome === 'goal') {
                     penaltyState.goals += 1;
                     playMgSound('goal');
                     if (banner) banner.textContent = '⚽ GOOOL ROSANERO! Imparabile!';
                 } else {
                     playMgSound('save');
-                    if (banner) banner.textContent = `🧤 PARATA DI ${keeperLabel}!`;
+                    if (banner) banner.textContent = 'Parata';
                 }
 
                 if (penaltyState.goals > mgRecords.rigoriBest) {
@@ -6204,7 +6220,7 @@
             pCtx.fillStyle = '#09090b';
             pCtx.font = '900 11px sans-serif';
             pCtx.textAlign = 'center';
-            pCtx.fillText('30', 0, 8);
+            pCtx.fillText('1', 0, 8);
             pCtx.restore();
 
             const bx = penaltyState.ballCurrent.x * w;
@@ -6291,7 +6307,9 @@
                 <button type="button" id="mem-card-${index}" onclick="flipMemoryCard(${index})" class="memory-card perspective-1000">
                     <div class="memory-card-inner">
                         <div class="memory-card-front">
-                            <div style="width:38px;height:38px;border-radius:50%;background:rgba(236,72,153,0.2);border:1px solid rgba(244,114,182,0.5);display:flex;align-items:center;justify-content:center;margin-bottom:6px;font-size:1.15em;">⚽</div>
+                            <div style="width:44px;height:44px;border-radius:50%;background:rgba(236,72,153,0.2);border:1px solid rgba(244,114,182,0.5);display:flex;align-items:center;justify-content:center;margin-bottom:6px;overflow:hidden;padding:3px;">
+                                <img src="${escapeAttr(resolveImageSrc(state.logoImage) || './1024x1024.png')}" alt="Logo Lega" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
+                            </div>
                             <span style="font-size:0.68em;font-weight:900;text-transform:uppercase;color:#f9a8d4;text-align:center;line-height:1.2;">
                                 Cuinnuti<br><span style="color:#ffffff;">Ca City</span>
                             </span>

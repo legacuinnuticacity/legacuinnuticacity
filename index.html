@@ -2446,6 +2446,7 @@
                         <th class="pos-col">Pos.</th>
                         <th class="avatar-col">Foto</th>
                         <th>Giocatore</th>
+                        <th></th>
                         <th>Partite giocate</th>
                         <th>Goal</th>
                         <th>Assist</th>
@@ -2467,7 +2468,7 @@
                     <div class="tactical-board-card rosa-board">
                         <div class="tactical-board-header">
                             <span style="color:#f9a8d4;">Squadra Rosa</span>
-                            <span id="public-rosa-module" style="font-size:0.74em; color:#cbd5e1;">Calcio a 5</span>
+                            <span id="public-rosa-module" class="match-team-logo-badge">⚽</span>
                         </div>
                         <div id="public-pitch-rosa" class="futsal-pitch">
                             <div class="pitch-line-mid"></div>
@@ -2479,8 +2480,8 @@
 
                     <div class="tactical-board-card nera-board">
                         <div class="tactical-board-header">
-                            <span style="color:#f1f5f9;">Squadra Nera</span>
-                            <span id="public-nera-module" style="font-size:0.74em; color:#cbd5e1;">Calcio a 5</span>
+                            <span style="color:#000000; background:#e2e8f0; padding:2px 8px; border-radius:6px;">Squadra Nera</span>
+                            <span id="public-nera-module" class="match-team-logo-badge">⚽</span>
                         </div>
                         <div id="public-pitch-nera" class="futsal-pitch">
                             <div class="pitch-line-mid"></div>
@@ -3129,7 +3130,7 @@
 
                             <div class="tactical-board-card nera-board">
                                 <div class="tactical-board-header">
-                                    <span style="color:#f1f5f9;">Squadra Nera</span>
+                                    <span style="color:#000000; background:#e2e8f0; padding:2px 8px; border-radius:6px;">Squadra Nera</span>
                                     <select class="admin-btn" onchange="applyTacticalPreset('nera', this.value)" style="min-height:28px; font-size:0.72em; padding:2px 6px;">
                                         <option value="1-2-1">Rombo 1-2-1</option>
                                         <option value="2-1-2">Modulo 2-1-2</option>
@@ -5659,6 +5660,11 @@
                 if (faviconEl) faviconEl.href = logoSrc;
                 if (appleIconEl) appleIconEl.href = logoSrc;
             }
+            const logoHtmlSmall = logoSrc ? `<img src="${logoSrc}" alt="Logo">` : "⚽";
+            const prMod = document.getElementById('public-rosa-module');
+            const pnMod = document.getElementById('public-nera-module');
+            if (prMod) prMod.innerHTML = logoHtmlSmall;
+            if (pnMod) pnMod.innerHTML = logoHtmlSmall;
         }
 
         function changeLogoImage(input) {
@@ -6126,12 +6132,8 @@
                         <tr class="${rowClass}">
                             <td class="pos-col"><span class="rank-pos">${medalOrPos}</span></td>
                             <td class="avatar-col">${renderAvatar(p.photo, p.name)}</td>
-                            <td>
-                                <span class="ranking-player-cell">
-                                    <strong>${p.name}</strong>
-                                    ${renderFormTrendBadge(p.formTrend)}
-                                </span>
-                            </td>
+                            <td><strong>${p.name}</strong></td>
+                            <td>${renderFormTrendBadge(p.formTrend)}</td>
                             <td><span class="stat-pill">${p.matches || 0}</span></td>
                             <td><span class="stat-pill stat-pill-goal">${p.goals || 0}</span></td>
                             <td><span class="stat-pill stat-pill-assist">${p.assists || 0}</span></td>
@@ -6701,7 +6703,7 @@
 
             pCtx.fillStyle = '#ec4899';
             pCtx.fillRect(0, h * 0.46, w, h * 0.08);
-            const bannerText = 'CURVA SUD CASERTA';
+            const bannerText = 'LEGA CUINNUTI CA CITY';
             const bannerY = h * 0.50;
             const stepX = 195;
             const logoSize = 18;
@@ -7451,7 +7453,11 @@
             if (!Array.isArray(state.tacticalLineups.nera)) state.tacticalLineups.nera = defaultTacticalLineups().nera;
         }
 
-        function findPlayerPhotoByName(name) {
+        function findPlayerPhotoByName(name, customPhoto = "") {
+            if (customPhoto) {
+                const resolvedCustom = resolveImageSrc(customPhoto);
+                if (resolvedCustom) return resolvedCustom;
+            }
             const key = (name || "").trim().toUpperCase();
             if (!key) return "";
             const p = (state.players || []).find(item => (item.name || "").trim().toUpperCase() === key);
@@ -7480,7 +7486,7 @@
                 node.dataset.team = teamKey;
                 node.dataset.slotId = slot.id;
 
-                const photoSrc = findPlayerPhotoByName(slot.playerName);
+                const photoSrc = findPlayerPhotoByName(slot.playerName, slot.photo);
                 const avatarHtml = photoSrc
                     ? `<img src="${photoSrc}" alt="${escapeAttr(slot.playerName)}">`
                     : `<div class="tv-player-avatar-fallback">⚽</div>`;
@@ -7596,20 +7602,36 @@
                     `<option value="${escapeAttr(name)}" ${name.toUpperCase() === (slot.playerName || '').toUpperCase() ? 'selected' : ''}>${escapeAttr(name)}</option>`
                 ).join('');
                 return `
-                    <div class="admin-lineup-slot-row" style="grid-template-columns: 1fr 1fr 58px 42px auto;">
+                    <div class="admin-lineup-slot-row" style="grid-template-columns: 1fr 1fr 54px auto 34px auto;">
                         <select title="Scegli dalla classifica" onchange="if(this.value) updateTacticalSlot('${teamKey}', '${slot.id}', 'playerName', this.value)">
                             <option value="">-- Classifica --</option>
                             ${selectOptions}
                         </select>
                         <input type="text" list="${datalistId}" value="${escapeAttr(slot.playerName || '')}" placeholder="Modifica o scrivi nome..." onchange="updateTacticalSlot('${teamKey}', '${slot.id}', 'playerName', this.value)">
                         <input type="text" value="${escapeAttr(slot.number || '')}" placeholder="N°" onchange="updateTacticalSlot('${teamKey}', '${slot.id}', 'number', this.value)">
-                        <label style="color:#f8fafc; font-size:0.78em; font-weight:800; display:flex; align-items:center; gap:3px; cursor:pointer;" title="Capitano">
-                            <input type="checkbox" ${slot.isCaptain ? 'checked' : ''} onchange="updateTacticalSlot('${teamKey}', '${slot.id}', 'isCaptain', this.checked)"> C
+                        <label class="photo-upload-btn" for="tac-photo-${teamKey}-${slot.id}" title="${slot.photo ? escapeAttr(slot.photo) : 'Carica foto giocatore (GitHub)'}" style="min-height:30px; padding:3px 7px;">📷</label>
+                        <input type="file" id="tac-photo-${teamKey}-${slot.id}" accept="image/*" class="hidden" onchange="changeTacticalSlotPhoto('${teamKey}', '${slot.id}', this)">
+                        <label style="display:flex; align-items:center; justify-content:center; cursor:pointer;" title="Capitano">
+                            <input type="checkbox" ${slot.isCaptain ? 'checked' : ''} onchange="updateTacticalSlot('${teamKey}', '${slot.id}', 'isCaptain', this.checked)">
                         </label>
                         <button type="button" class="admin-btn danger" onclick="removeTacticalSlot('${teamKey}', '${slot.id}')" style="min-height:30px; padding:3px 7px;">✕</button>
                     </div>
                 `;
             }).join('');
+        }
+
+        function changeTacticalSlotPhoto(teamKey, slotId, input) {
+            if (!isAdminUnlocked || !input.files || !input.files[0]) return;
+            const file = input.files[0];
+            const fileName = sanitizeRepoFileName(file.name);
+            registerLocalImagePreview(fileName, file);
+            ensureTacticalLineups();
+            const slot = (state.tacticalLineups[teamKey] || []).find(s => s.id === slotId);
+            if (slot) {
+                slot.photo = fileName;
+                input.value = '';
+                saveState();
+            }
         }
 
         function updateTacticalSlot(teamKey, slotId, field, value) {
@@ -7693,8 +7715,7 @@
                 slot.x = pos.x;
                 slot.y = pos.y;
             });
-            const modLabel = document.getElementById(`public-${teamKey}-module`);
-            if (modLabel) modLabel.textContent = moduleKey;
+            applyLogoUI();
             if (typeof saveState === 'function') saveState();
             if (typeof renderTacticalBoards === 'function') renderTacticalBoards();
         }

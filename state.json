@@ -1287,7 +1287,12 @@
   },
   "pagelle": {
     "videoTitle": "MVP 5° giornata",
-    "fileName": "MVP5giornata.mp4"
+    "fileName": "Cristian.mp4",
+    "headline": "MAN OF THE MATCH",
+    "playerName": "",
+    "badgeKey": "b1",
+    "goals": 0,
+    "assists": 0
   },
   "minigamesConfig": {
     "enabled": true,

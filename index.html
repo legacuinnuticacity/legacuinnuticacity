@@ -2087,6 +2087,255 @@
             }
         }
 
+
+        /* =========================================================
+           LAVAGNA TATTICA FORMAZIONI (STILE TV / CALCIO A 5)
+           ========================================================= */
+        .tactical-pitch-section {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 2px dashed #cbd5e1;
+        }
+        .tactical-boards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 14px;
+        }
+        .tactical-board-card {
+            background: #0f172a;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+            border: 2px solid #334155;
+        }
+        .tactical-board-card.rosa-board {
+            border-top: 5px solid #ec4899;
+        }
+        .tactical-board-card.nera-board {
+            border-top: 5px solid #94a3b8;
+        }
+        .tactical-board-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 0.96em;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .futsal-pitch {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            min-height: 410px;
+            border-radius: 12px;
+            overflow: hidden;
+            background:
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0.04) 0px,
+                    rgba(255, 255, 255, 0.04) 36px,
+                    transparent 36px,
+                    transparent 72px
+                ),
+                linear-gradient(180deg, #1b998b 0%, #2ec4b6 50%, #1b998b 100%);
+            border: 3px solid rgba(255, 255, 255, 0.85);
+            box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.22);
+            user-select: none;
+            touch-action: none;
+        }
+        .pitch-line-mid {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.72);
+            pointer-events: none;
+        }
+        .pitch-circle-mid {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 110px;
+            height: 110px;
+            transform: translate(-50%, -50%);
+            border: 2px solid rgba(255, 255, 255, 0.72);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .pitch-box-top {
+            position: absolute;
+            left: 22%;
+            right: 22%;
+            top: 0;
+            height: 16%;
+            border: 2px solid rgba(255, 255, 255, 0.72);
+            border-top: none;
+            border-bottom-left-radius: 18px;
+            border-bottom-right-radius: 18px;
+            pointer-events: none;
+        }
+        .pitch-box-bottom {
+            position: absolute;
+            left: 22%;
+            right: 22%;
+            bottom: 0;
+            height: 16%;
+            border: 2px solid rgba(255, 255, 255, 0.72);
+            border-bottom: none;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+            pointer-events: none;
+        }
+        .tv-player-node {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            width: 82px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 4;
+            transition: transform 0.08s ease;
+        }
+        .tv-player-node.is-draggable {
+            cursor: grab;
+        }
+        .tv-player-node.is-dragging {
+            cursor: grabbing;
+            z-index: 20;
+            transform: translate(-50%, -50%) scale(1.09);
+        }
+        .tv-player-avatar-wrap {
+            position: relative;
+            width: 58px;
+            height: 58px;
+            margin-bottom: -14px;
+            z-index: 2;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .tv-player-avatar-wrap img {
+            width: 58px;
+            height: 58px;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            background: #1e293b;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+        }
+        .tv-player-avatar-fallback {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #1e293b;
+            border: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+        }
+        .tv-captain-badge {
+            position: absolute;
+            left: -4px;
+            bottom: 12px;
+            width: 19px;
+            height: 19px;
+            border-radius: 4px;
+            background: #22c55e;
+            color: #052e16;
+            font-size: 11px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+            z-index: 4;
+        }
+        .tv-player-shield {
+            width: 100%;
+            padding: 15px 4px 9px;
+            text-align: center;
+            color: #ffffff;
+            clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+            position: relative;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .tv-shield-rosa {
+            background: linear-gradient(180deg, #db2777 0%, #831843 100%);
+        }
+        .tv-shield-nera {
+            background: linear-gradient(180deg, #334155 0%, #090d16 100%);
+        }
+        .tv-shield-number {
+            font-size: 1.08em;
+            font-weight: 900;
+            line-height: 1;
+            color: #5eead4;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.65);
+        }
+        .tv-shield-name {
+            font-size: 0.64em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 2px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.75);
+        }
+        .admin-lineup-slot-row {
+            display: grid;
+            grid-template-columns: 1fr 64px 44px auto;
+            gap: 6px;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 6px 8px;
+            margin-bottom: 6px;
+        }
+        .admin-lineup-slot-row select,
+        .admin-lineup-slot-row input[type="text"] {
+            min-height: 34px;
+            padding: 4px 6px;
+            font-size: 0.82em;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #0f172a;
+        }
+        @media (max-width: 768px) {
+            .tactical-boards-grid {
+                grid-template-columns: 1fr;
+            }
+            .futsal-pitch {
+                min-height: 370px;
+            }
+            .tv-player-node {
+                width: 72px;
+            }
+            .tv-player-avatar-wrap,
+            .tv-player-avatar-wrap img {
+                width: 50px;
+                height: 50px;
+            }
+            .admin-lineup-slot-row {
+                grid-template-columns: 1fr 56px auto;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2144,6 +2393,40 @@
             <h2 id="custom-cat-heading">Formazioni</h2>
             <h3 id="custom-cat-video-title" style="margin-bottom: 5px;">ISCRIVETEVI AI NOSTRI CANALI E LASCIATE UN MI PIACE!</h3>
             <video id="custom-cat-video-player" class="local-video-player hidden" controls playsinline></video>
+
+            <div class="tactical-pitch-section">
+                <h3 style="margin-bottom: 4px;">⚽ Lavagna Tattica Calcio a 5</h3>
+                <p style="text-align:center; font-size:0.84em; color:#475569; margin:0 0 12px 0;">
+                    Formazioni ufficiali in campo — puoi gestire giocatori, numeri, capitano e posizioni direttamente dal Pannello Amministrazione.
+                </p>
+                <div class="tactical-boards-grid">
+                    <div class="tactical-board-card rosa-board">
+                        <div class="tactical-board-header">
+                            <span style="color:#f9a8d4;">💗 Squadra Rosa</span>
+                            <span id="public-rosa-module" style="font-size:0.74em; color:#cbd5e1;">Calcio a 5</span>
+                        </div>
+                        <div id="public-pitch-rosa" class="futsal-pitch">
+                            <div class="pitch-line-mid"></div>
+                            <div class="pitch-circle-mid"></div>
+                            <div class="pitch-box-top"></div>
+                            <div class="pitch-box-bottom"></div>
+                        </div>
+                    </div>
+
+                    <div class="tactical-board-card nera-board">
+                        <div class="tactical-board-header">
+                            <span style="color:#f1f5f9;">🖤 Squadra Nera</span>
+                            <span id="public-nera-module" style="font-size:0.74em; color:#cbd5e1;">Calcio a 5</span>
+                        </div>
+                        <div id="public-pitch-nera" class="futsal-pitch">
+                            <div class="pitch-line-mid"></div>
+                            <div class="pitch-circle-mid"></div>
+                            <div class="pitch-box-top"></div>
+                            <div class="pitch-box-bottom"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div id="results" class="section card hidden">
@@ -2735,6 +3018,45 @@
                         <button type="button" class="danger" onclick="clearCustomCategoryVideo()">Rimuovi</button>
                     </div>
                     <div id="custom-cat-status" style="font-size: 0.85em; color: #555;"></div>
+
+                    <div class="tactical-pitch-section" style="margin-top:16px; padding-top:14px;">
+                        <h4 style="margin:0 0 6px 0; text-align:left;">🧩 Editor Lavagna Tattica (Trascina i giocatori sul campetto)</h4>
+                        <p style="font-size:0.82em; color:#475569; margin:0 0 12px 0;">
+                            Scegli i giocatori dalla classifica, imposta il numero di maglia e la fascia da capitano (<strong>C</strong>), poi <strong>trascina le figurine con il mouse o il dito</strong> direttamente sul campetto! Le coordinate si salvano in automatico nel browser e in <code>state.json</code>.
+                        </p>
+
+                        <div class="tactical-boards-grid">
+                            <div class="tactical-board-card rosa-board">
+                                <div class="tactical-board-header">
+                                    <span style="color:#f9a8d4;">💗 Squadra Rosa (Drag & Drop)</span>
+                                    <button type="button" class="admin-btn" onclick="resetTacticalPreset('rosa')" style="min-height:28px; font-size:0.72em;">↺ Rombo 1-2-1</button>
+                                </div>
+                                <div id="admin-pitch-rosa" class="futsal-pitch">
+                                    <div class="pitch-line-mid"></div>
+                                    <div class="pitch-circle-mid"></div>
+                                    <div class="pitch-box-top"></div>
+                                    <div class="pitch-box-bottom"></div>
+                                </div>
+                                <div style="margin-top:10px;" id="admin-slots-rosa"></div>
+                                <button type="button" class="admin-btn success" onclick="addTacticalSlot('rosa')" style="width:100%; margin-top:4px;">+ Aggiungi giocatore Rosa</button>
+                            </div>
+
+                            <div class="tactical-board-card nera-board">
+                                <div class="tactical-board-header">
+                                    <span style="color:#f1f5f9;">🖤 Squadra Nera (Drag & Drop)</span>
+                                    <button type="button" class="admin-btn" onclick="resetTacticalPreset('nera')" style="min-height:28px; font-size:0.72em;">↺ Rombo 1-2-1</button>
+                                </div>
+                                <div id="admin-pitch-nera" class="futsal-pitch">
+                                    <div class="pitch-line-mid"></div>
+                                    <div class="pitch-circle-mid"></div>
+                                    <div class="pitch-box-top"></div>
+                                    <div class="pitch-box-bottom"></div>
+                                </div>
+                                <div style="margin-top:10px;" id="admin-slots-nera"></div>
+                                <button type="button" class="admin-btn success" onclick="addTacticalSlot('nera')" style="width:100%; margin-top:4px;">+ Aggiungi giocatore Nera</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- LOGO PERSONALIZZATO -->
@@ -3784,6 +4106,7 @@
                     photo2: sanitizeRepoFileName(state.formations?.photo2),
                     title2: state.formations?.title2 || "Pagella squadra Nera"
                 },
+                tacticalLineups: state.tacticalLineups || defaultTacticalLineups(),
                 pagelle: {
                     videoTitle: state.pagelle?.videoTitle || "",
                     fileName: sanitizeRepoFileName(state.pagelle?.fileName)
@@ -5290,6 +5613,7 @@
                 applyFormationsUI();
                 renderPagelleVideo();
                 renderCustomCategoryVideo();
+                renderAllTacticalBoards();
                 renderPlayerCardsAdmin();
                 renderResultsAdmin();
                 renderResultsPublic();
@@ -5579,6 +5903,7 @@
             try { applyFormationsUI(); } catch (err) { console.error("Formazioni:", err); }
             try { renderPagelleVideo(); } catch (err) { console.error("Pagelle:", err); }
             try { renderCustomCategoryVideo(); } catch (err) { console.error("Categoria video:", err); }
+            try { renderAllTacticalBoards(); } catch (err) { console.error("Lavagna tattica:", err); }
             try { renderPlayerCardsPublic(); } catch (err) { console.error("Schede:", err); }
             try { renderHeadToHead(); } catch (err) { console.error("1v1:", err); }
             try { renderBettingBoard(); } catch (err) { console.error("Pronostici:", err); }
@@ -6894,6 +7219,213 @@
             if (!juggleLoopStarted) {
                 juggleLoopStarted = true;
                 requestAnimationFrame(updateAndDrawJuggle);
+            }
+        }
+
+
+        /* =========================================================
+           LOGICA LAVAGNA TATTICA CALCIO A 5 (DRAG & DROP)
+           ========================================================= */
+        function defaultTacticalLineups() {
+            const p = DEFAULT_PLAYERS_LIST;
+            return {
+                rosa: [
+                    { id: "r1", playerName: p[8] ? p[8].name : "MANISCALCO", number: "30", isCaptain: false, x: 50, y: 14 },
+                    { id: "r2", playerName: p[4] ? p[4].name : "VIRZI'", number: "13", isCaptain: false, x: 50, y: 36 },
+                    { id: "r3", playerName: p[0] ? p[0].name : "CARDINALE", number: "7", isCaptain: true, x: 22, y: 58 },
+                    { id: "r4", playerName: p[6] ? p[6].name : "PICCIURRO", number: "10", isCaptain: false, x: 78, y: 58 },
+                    { id: "r5", playerName: p[1] ? p[1].name : "RIZZUTO", number: "9", isCaptain: false, x: 50, y: 82 }
+                ],
+                nera: [
+                    { id: "n1", playerName: p[10] ? p[10].name : "NASTESE", number: "15", isCaptain: false, x: 50, y: 14 },
+                    { id: "n2", playerName: p[5] ? p[5].name : "LA ROSA", number: "4", isCaptain: false, x: 50, y: 36 },
+                    { id: "n3", playerName: p[9] ? p[9].name : "BELLI", number: "26", isCaptain: false, x: 22, y: 58 },
+                    { id: "n4", playerName: p[7] ? p[7].name : "PECORA", number: "23", isCaptain: true, x: 78, y: 58 },
+                    { id: "n5", playerName: p[11] ? p[11].name : "JOSE'", number: "20", isCaptain: false, x: 50, y: 82 }
+                ]
+            };
+        }
+
+        function ensureTacticalLineups() {
+            if (!state.tacticalLineups || typeof state.tacticalLineups !== "object") {
+                state.tacticalLineups = defaultTacticalLineups();
+            }
+            if (!Array.isArray(state.tacticalLineups.rosa)) state.tacticalLineups.rosa = defaultTacticalLineups().rosa;
+            if (!Array.isArray(state.tacticalLineups.nera)) state.tacticalLineups.nera = defaultTacticalLineups().nera;
+        }
+
+        function findPlayerPhotoByName(name) {
+            const key = (name || "").trim().toUpperCase();
+            if (!key) return "";
+            const p = (state.players || []).find(item => (item.name || "").trim().toUpperCase() === key);
+            if (p && p.photo) return resolveImageSrc(p.photo);
+            const c = (state.playerCards || []).find(item =>
+                (item.fullName || "").trim().toUpperCase() === key ||
+                (item.surname || "").trim().toUpperCase() === key
+            );
+            return c && c.photo ? resolveImageSrc(c.photo) : "";
+        }
+
+        function renderTacticalPitchNodes(containerId, teamKey, draggable) {
+            const pitch = document.getElementById(containerId);
+            if (!pitch) return;
+            ensureTacticalLineups();
+
+            pitch.querySelectorAll('.tv-player-node').forEach(el => el.remove());
+            const list = state.tacticalLineups[teamKey] || [];
+            const shieldCls = teamKey === 'rosa' ? 'tv-shield-rosa' : 'tv-shield-nera';
+
+            list.forEach((slot) => {
+                const node = document.createElement('div');
+                node.className = 'tv-player-node' + (draggable ? ' is-draggable' : '');
+                node.style.left = `${Math.max(10, Math.min(90, Number(slot.x) || 50))}%`;
+                node.style.top = `${Math.max(10, Math.min(90, Number(slot.y) || 50))}%`;
+                node.dataset.team = teamKey;
+                node.dataset.slotId = slot.id;
+
+                const photoSrc = findPlayerPhotoByName(slot.playerName);
+                const avatarHtml = photoSrc
+                    ? `<img src="${photoSrc}" alt="${escapeAttr(slot.playerName)}">`
+                    : `<div class="tv-player-avatar-fallback">⚽</div>`;
+                const capHtml = slot.isCaptain ? `<span class="tv-captain-badge">C</span>` : '';
+
+                node.innerHTML = `
+                    <div class="tv-player-avatar-wrap">
+                        ${capHtml}
+                        ${avatarHtml}
+                    </div>
+                    <div class="tv-player-shield ${shieldCls}">
+                        <div class="tv-shield-number">${escapeAttr(slot.number || '-')}</div>
+                        <div class="tv-shield-name">${escapeAttr(slot.playerName || 'GIOCATORE')}</div>
+                    </div>
+                `;
+
+                if (draggable) {
+                    attachTacticalDrag(node, pitch, teamKey, slot.id);
+                }
+                pitch.appendChild(node);
+            });
+        }
+
+        function attachTacticalDrag(node, pitch, teamKey, slotId) {
+            let dragging = false;
+
+            node.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                dragging = true;
+                node.classList.add('is-dragging');
+                if (node.setPointerCapture) {
+                    try { node.setPointerCapture(e.pointerId); } catch (err) {}
+                }
+            });
+
+            node.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const rect = pitch.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                const pctX = Math.max(10, Math.min(90, ((e.clientX - rect.left) / rect.width) * 100));
+                const pctY = Math.max(10, Math.min(90, ((e.clientY - rect.top) / rect.height) * 100));
+                node.style.left = `${pctX.toFixed(1)}%`;
+                node.style.top = `${pctY.toFixed(1)}%`;
+            });
+
+            const finishDrag = (e) => {
+                if (!dragging) return;
+                dragging = false;
+                node.classList.remove('is-dragging');
+                const slot = (state.tacticalLineups[teamKey] || []).find(s => s.id === slotId);
+                if (slot) {
+                    slot.x = Math.round(parseFloat(node.style.left) * 10) / 10;
+                    slot.y = Math.round(parseFloat(node.style.top) * 10) / 10;
+                    saveState();
+                }
+            };
+
+            node.addEventListener('pointerup', finishDrag);
+            node.addEventListener('pointercancel', finishDrag);
+        }
+
+        function renderTacticalAdminSlots(teamKey) {
+            const wrap = document.getElementById(teamKey === 'rosa' ? 'admin-slots-rosa' : 'admin-slots-nera');
+            if (!wrap) return;
+            ensureTacticalLineups();
+            const list = state.tacticalLineups[teamKey] || [];
+            const allPlayers = getAllAvailableParticipants();
+
+            wrap.innerHTML = list.map((slot) => {
+                const optionsHtml = allPlayers.map(name =>
+                    `<option value="${escapeAttr(name)}" ${name.toUpperCase() === (slot.playerName || '').toUpperCase() ? 'selected' : ''}>${escapeAttr(name)}</option>`
+                ).join('');
+                return `
+                    <div class="admin-lineup-slot-row">
+                        <select onchange="updateTacticalSlot('${teamKey}', '${slot.id}', 'playerName', this.value)">
+                            <option value="">-- Giocatore --</option>
+                            ${optionsHtml}
+                        </select>
+                        <input type="text" value="${escapeAttr(slot.number || '')}" placeholder="N°" onchange="updateTacticalSlot('${teamKey}', '${slot.id}', 'number', this.value)">
+                        <label style="color:#f8fafc; font-size:0.78em; font-weight:800; display:flex; align-items:center; gap:3px; cursor:pointer;" title="Capitano">
+                            <input type="checkbox" ${slot.isCaptain ? 'checked' : ''} onchange="updateTacticalSlot('${teamKey}', '${slot.id}', 'isCaptain', this.checked)"> C
+                        </label>
+                        <button type="button" class="admin-btn danger" onclick="removeTacticalSlot('${teamKey}', '${slot.id}')" style="min-height:30px; padding:3px 7px;">✕</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateTacticalSlot(teamKey, slotId, field, value) {
+            if (!isAdminUnlocked) return;
+            ensureTacticalLineups();
+            const slot = (state.tacticalLineups[teamKey] || []).find(s => s.id === slotId);
+            if (!slot) return;
+            slot[field] = value;
+            saveState();
+        }
+
+        function addTacticalSlot(teamKey) {
+            if (!isAdminUnlocked) return;
+            ensureTacticalLineups();
+            const firstPlayer = (state.players && state.players[0]) ? state.players[0].name : "GIOCATORE";
+            state.tacticalLineups[teamKey].push({
+                id: `${teamKey}-${Date.now()}`,
+                playerName: firstPlayer,
+                number: "1",
+                isCaptain: false,
+                x: 50,
+                y: 50
+            });
+            saveState();
+        }
+
+        function removeTacticalSlot(teamKey, slotId) {
+            if (!isAdminUnlocked) return;
+            ensureTacticalLineups();
+            state.tacticalLineups[teamKey] = (state.tacticalLineups[teamKey] || []).filter(s => s.id !== slotId);
+            saveState();
+        }
+
+        function resetTacticalPreset(teamKey) {
+            if (!isAdminUnlocked) return;
+            ensureTacticalLineups();
+            const preset = defaultTacticalLineups()[teamKey];
+            const current = state.tacticalLineups[teamKey] || [];
+            current.forEach((slot, idx) => {
+                if (preset[idx]) {
+                    slot.x = preset[idx].x;
+                    slot.y = preset[idx].y;
+                }
+            });
+            saveState();
+        }
+
+        function renderAllTacticalBoards() {
+            ensureTacticalLineups();
+            renderTacticalPitchNodes('public-pitch-rosa', 'rosa', false);
+            renderTacticalPitchNodes('public-pitch-nera', 'nera', false);
+            if (isAdminUnlocked) {
+                renderTacticalPitchNodes('admin-pitch-rosa', 'rosa', true);
+                renderTacticalPitchNodes('admin-pitch-nera', 'nera', true);
+                renderTacticalAdminSlots('rosa');
+                renderTacticalAdminSlots('nera');
             }
         }
 

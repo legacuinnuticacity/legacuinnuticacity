@@ -1122,13 +1122,101 @@
   "customCategory": {
     "name": "Formazioni",
     "videoTitle": "Formazioni 5° Giornata",
-    "fileName": "5giornata.mp4"
+    "fileName": "5giornata.mp4",
+    "tacticalTitle": "Formazioni 6° Giornata",
+    "tacticalSubtitle": "Formazioni ufficiali della 6° giornata della lega"
   },
   "formations": {
     "photo1": "pagelle 2.png",
     "title1": "Pagelle Squadra Rosa",
     "photo2": "pagelle 1.png",
     "title2": "Pagelle Squadra Nera"
+  },
+  "tacticalLineups": {
+    "rosa": [
+      {
+        "id": "r1",
+        "playerName": "SMANNO",
+        "number": "69",
+        "isCaptain": false,
+        "x": 77.8,
+        "y": 16.8
+      },
+      {
+        "id": "r2",
+        "playerName": "KEKKO JR",
+        "number": "11",
+        "isCaptain": false,
+        "x": 21.9,
+        "y": 16.6
+      },
+      {
+        "id": "r3",
+        "playerName": "PICCIURRO",
+        "number": "10",
+        "isCaptain": false,
+        "x": 49.9,
+        "y": 51
+      },
+      {
+        "id": "r4",
+        "playerName": "BELLI",
+        "number": "26",
+        "isCaptain": true,
+        "x": 69,
+        "y": 80.8
+      },
+      {
+        "id": "r5",
+        "playerName": "CARDINALE",
+        "number": "27",
+        "isCaptain": false,
+        "x": 29,
+        "y": 81.3
+      }
+    ],
+    "nera": [
+      {
+        "id": "n1",
+        "playerName": "RIZZUTO",
+        "number": "7",
+        "isCaptain": true,
+        "x": 50.7,
+        "y": 17.8
+      },
+      {
+        "id": "n2",
+        "playerName": "VIRZI'",
+        "number": "13",
+        "isCaptain": false,
+        "x": 80.2,
+        "y": 48.1
+      },
+      {
+        "id": "n3",
+        "playerName": "CACIOPPO",
+        "number": "1",
+        "isCaptain": false,
+        "x": 20.8,
+        "y": 48.1
+      },
+      {
+        "id": "n4",
+        "playerName": "",
+        "number": "28",
+        "isCaptain": false,
+        "x": 78.1,
+        "y": 83.4
+      },
+      {
+        "id": "n5",
+        "playerName": "JOSE'",
+        "number": "20",
+        "isCaptain": false,
+        "x": 22.5,
+        "y": 83.4
+      }
+    ]
   },
   "pagelle": {
     "videoTitle": "MVP 5° giornata",

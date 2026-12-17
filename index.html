@@ -2402,6 +2402,335 @@
             margin: 10px 0 4px 0;
             align-items: center;
         }
+
+        /* =========================================================
+           SEZIONE PAGELLE INTERATTIVE (STILE LOCANDINA)
+           ========================================================= */
+        .pagelle-posters-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 10px;
+        }
+        .pagella-poster-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .pagella-team-label {
+            text-align: center;
+            font-size: 1.08em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 6px 12px;
+            border-radius: 10px;
+        }
+        .pagella-team-label.rosa {
+            color: #ec4899;
+            background: rgba(236, 72, 153, 0.12);
+            border: 1px solid rgba(236, 72, 153, 0.35);
+        }
+        .pagella-team-label.nera {
+            color: #0f172a;
+            background: rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(15, 23, 42, 0.25);
+        }
+        .pagella-poster-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            padding: 16px 14px 20px;
+            min-height: 460px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.28);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .pagella-poster-card.rosa {
+            background-color: #f4a8c5;
+            background-image:
+                radial-gradient(circle at 20% 25%, rgba(255, 228, 240, 0.65) 0%, transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(219, 39, 119, 0.25) 0%, transparent 50%),
+                linear-gradient(155deg, #f9b8d0 0%, #f19cb9 48%, #d97a9b 100%);
+        }
+        .pagella-poster-card.nera {
+            background-color: #111827;
+            background-image:
+                radial-gradient(circle at 20% 25%, rgba(71, 85, 105, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(0, 0, 0, 0.65) 0%, transparent 50%),
+                linear-gradient(155deg, #1f2937 0%, #111827 52%, #030712 100%);
+        }
+        .pagella-watermark-logo {
+            position: absolute;
+            top: 56%;
+            left: 58%;
+            transform: translate(-50%, -50%);
+            width: 66%;
+            max-width: 260px;
+            opacity: 0.16;
+            pointer-events: none;
+            z-index: 1;
+            filter: grayscale(10%) contrast(1.1);
+        }
+        .pagella-watermark-logo img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+        .pagella-poster-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .pagella-poster-top-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .pagella-corner-logo {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+        }
+        .pagella-corner-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .pagella-matchday-pill {
+            flex: 1;
+            background: #000000;
+            color: #ffffff;
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.88em;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 7px 14px;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+        .pagella-poster-card.nera .pagella-matchday-pill {
+            background: #000000;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pagella-main-title {
+            text-align: center;
+            font-size: 2.35em;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin: 2px 0 14px;
+            line-height: 1;
+        }
+        .pagella-poster-card.rosa .pagella-main-title {
+            color: #181020;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+        .pagella-poster-card.nera .pagella-main-title {
+            color: #f8fafc;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+        }
+        .pagella-columns-header {
+            display: grid;
+            grid-template-columns: 1.45fr 0.7fr 1.15fr;
+            align-items: center;
+            font-weight: 900;
+            font-size: 1.05em;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            padding: 0 4px 8px;
+            margin-bottom: 6px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.14);
+        }
+        .pagella-poster-card.rosa .pagella-columns-header {
+            color: #000000;
+        }
+        .pagella-poster-card.nera .pagella-columns-header {
+            color: #f8fafc;
+            border-bottom-color: rgba(255, 255, 255, 0.2);
+        }
+        .pagella-columns-header div:nth-child(2),
+        .pagella-columns-header div:nth-child(3) {
+            text-align: center;
+        }
+        .pagella-rows-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 6px;
+        }
+        .pagella-player-row {
+            display: grid;
+            grid-template-columns: 1.45fr 0.7fr 1.15fr;
+            align-items: center;
+            gap: 6px;
+            padding: 2px 4px;
+            min-height: 52px;
+        }
+        .pagella-player-surname {
+            font-weight: 900;
+            font-size: 1.25em;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: #fde68a;
+            -webkit-text-stroke: 1px #451a03;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            word-break: break-word;
+            line-height: 1.1;
+        }
+        .pagella-player-vote {
+            text-align: center;
+            font-weight: 900;
+            font-size: 1.5em;
+            line-height: 1;
+        }
+        .pagella-poster-card.rosa .pagella-player-vote {
+            color: #000000;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+        .pagella-poster-card.nera .pagella-player-vote {
+            color: #ffffff;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+        }
+        .pagella-player-badges {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .pagella-badge-chip-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1.5px solid #0f172a;
+            padding: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
+        }
+        .pagella-badge-chip-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .pagella-badge-chip-emoji {
+            font-size: 1.55em;
+            line-height: 1;
+        }
+
+        /* Editor Admin Pagelle */
+        .admin-pagella-editor-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .admin-pagella-editor-card.rosa {
+            border-top: 5px solid #ec4899;
+        }
+        .admin-pagella-editor-card.nera {
+            border-top: 5px solid #0f172a;
+        }
+        .admin-pagella-row {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .admin-pagella-row-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr 86px auto;
+            gap: 6px;
+            align-items: center;
+        }
+        .admin-pagella-row-top select,
+        .admin-pagella-row-top input {
+            min-height: 36px;
+            padding: 5px 8px;
+            font-size: 0.84em;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #0f172a;
+            width: 100%;
+        }
+        .admin-pagella-badges-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+        .admin-pagella-badge-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            font-size: 0.78em;
+            font-weight: 700;
+            min-height: 32px;
+            cursor: pointer;
+        }
+        .admin-pagella-badge-toggle.is-selected {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #78350f;
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+        }
+        .admin-pagella-badge-toggle img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+        @media (max-width: 768px) {
+            .pagelle-posters-grid {
+                grid-template-columns: 1fr;
+            }
+            .pagella-main-title {
+                font-size: 1.9em;
+            }
+            .pagella-player-surname {
+                font-size: 1.08em;
+            }
+            .pagella-player-vote {
+                font-size: 1.3em;
+            }
+            .pagella-badge-chip-img {
+                width: 40px;
+                height: 40px;
+            }
+            .admin-pagella-row-top {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -2501,16 +2830,14 @@
 
         <div id="formations" class="section card hidden">
             <h2>Pagelle</h2>
-            <div class="section-outer-box">
-                <div class="formations-two-grid">
-                    <div class="media-sub-box team-rosa-box">
-                        <h3 id="formation-title-1" style="margin: 0; color: #9d174d;">Pagella squadra Rosa</h3>
-                        <div id="formation-photo-box-1" class="formation-photo-frame">Nessuna foto caricata</div>
-                    </div>
-                    <div class="media-sub-box team-nera-box">
-                        <h3 id="formation-title-2" style="margin: 0; color: #1e293b;">Pagella squadra Nera</h3>
-                        <div id="formation-photo-box-2" class="formation-photo-frame">Nessuna foto caricata</div>
-                    </div>
+            <div class="pagelle-posters-grid">
+                <div class="pagella-poster-wrapper">
+                    <div class="pagella-team-label rosa">Pagelle Squadra Rosa</div>
+                    <div id="public-pagella-card-rosa" class="pagella-poster-card rosa"></div>
+                </div>
+                <div class="pagella-poster-wrapper">
+                    <div class="pagella-team-label nera">Pagelle Squadra Nera</div>
+                    <div id="public-pagella-card-nera" class="pagella-poster-card nera"></div>
                 </div>
             </div>
         </div>
@@ -3038,32 +3365,36 @@
                 </div>
                 </details>
 
-                <!-- GESTIONE PAGELLE (2 BOX FOTO) -->
+                <!-- GESTIONE PAGELLE (2 BOX MODIFICABILI ROSA & NERA) -->
                 <details class="admin-accordion">
-                    <summary class="admin-accordion-summary">Gestione Pagelle</summary>
+                    <summary class="admin-accordion-summary">Gestione Pagelle (Squadra Rosa & Nera)</summary>
                     <div class="admin-accordion-body">
-                    <div class="formations-two-grid">
-                        <div class="media-sub-box team-rosa-box">
-                            <input type="text" id="formation-title-input-1" placeholder="Titolo Box Foto 1" onchange="renameFormationSlot(1, this.value)" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
-                            <div id="admin-formation-thumb-1" class="formation-photo-frame" style="min-height: 150px; max-height: 220px;">Nessuna foto</div>
-                            <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
-                                <label class="photo-upload-btn" for="formation-photo-input-1">📷 Carica Pagella Rosa</label>
-                                <input type="file" id="formation-photo-input-1" accept="image/*" class="hidden" onchange="changeFormationPhoto(1, this)">
-                                <button type="button" class="admin-btn danger" onclick="clearFormationPhoto(1)">Rimuovi</button>
-                            </div>
+                        <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
+                            Modifica liberamente la giornata (barra nera in alto), il titolo, i giocatori (dalla classifica o scrivendo un nome libero), i voti e assegna uno o più badge a ciascun giocatore.
+                        </p>
+                        <div class="input-group" style="margin-bottom: 12px;">
+                            <input type="text" id="admin-pagelle-matchday-input" placeholder="Testo barra nera in alto (es. 5° GIORNATA CUINNUTI CA CITY)" onchange="updatePagelleHeaderAdmin()">
+                            <input type="text" id="admin-pagelle-title-input" placeholder="Titolo (es. LE PAGELLE)" onchange="updatePagelleHeaderAdmin()" style="max-width: 240px;">
+                            <button type="button" class="success" onclick="updatePagelleHeaderAdmin()">💾 Salva Intestazione</button>
                         </div>
+                        <div class="formations-two-grid">
+                            <div class="admin-pagella-editor-card rosa">
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                                    <strong style="color:#ec4899; text-transform:uppercase; font-size:0.95em;">Pagelle Squadra Rosa</strong>
+                                    <button type="button" class="admin-btn success" onclick="addPagellaRowAdmin('rosa')">+ Aggiungi Giocatore</button>
+                                </div>
+                                <div id="admin-pagella-rows-rosa" style="display:flex; flex-direction:column; gap:8px;"></div>
+                            </div>
 
-                        <div class="media-sub-box team-nera-box">
-                            <input type="text" id="formation-title-input-2" placeholder="Titolo Box Foto 2" onchange="renameFormationSlot(2, this.value)" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
-                            <div id="admin-formation-thumb-2" class="formation-photo-frame" style="min-height: 150px; max-height: 220px;">Nessuna foto</div>
-                            <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
-                                <label class="photo-upload-btn" for="formation-photo-input-2">📷 Carica Pagella Nero</label>
-                                <input type="file" id="formation-photo-input-2" accept="image/*" class="hidden" onchange="changeFormationPhoto(2, this)">
-                                <button type="button" class="admin-btn danger" onclick="clearFormationPhoto(2)">Rimuovi</button>
+                            <div class="admin-pagella-editor-card nera">
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                                    <strong style="color:#0f172a; text-transform:uppercase; font-size:0.95em;">Pagelle Squadra Nera</strong>
+                                    <button type="button" class="admin-btn success" onclick="addPagellaRowAdmin('nera')">+ Aggiungi Giocatore</button>
+                                </div>
+                                <div id="admin-pagella-rows-nera" style="display:flex; flex-direction:column; gap:8px;"></div>
                             </div>
                         </div>
                     </div>
-                </div>
                 </details>
 
                 <!-- GESTIONE MVP (1 SOLO BOX VIDEO) -->
@@ -3408,9 +3739,25 @@
             },
             formations: {
                 photo1: "",
-                title1: "Pagella squadra Rosa",
+                title1: "Pagelle Squadra Rosa",
                 photo2: "",
-                title2: "Pagella squadra Nera"
+                title2: "Pagelle Squadra Nera",
+                matchdayText: "5° GIORNATA CUINNUTI CA CITY",
+                headerTitle: "LE PAGELLE",
+                rosaRows: [
+                    { id: "pr1", playerName: "CARDINALE", vote: "7.5", badges: ["b2"] },
+                    { id: "pr2", playerName: "RIZZUTO", vote: "7.5", badges: ["b3"] },
+                    { id: "pr3", playerName: "CACIOPPO", vote: "7", badges: [] },
+                    { id: "pr4", playerName: "LA ROSA", vote: "7", badges: [] },
+                    { id: "pr5", playerName: "BELLI", vote: "8", badges: ["b1"] }
+                ],
+                neraRows: [
+                    { id: "pn1", playerName: "NASTESE", vote: "6.5", badges: [] },
+                    { id: "pn2", playerName: "PECORA", vote: "7", badges: [] },
+                    { id: "pn3", playerName: "VIRZI'", vote: "6.5", badges: [] },
+                    { id: "pn4", playerName: "JOSE'", vote: "6", badges: [] },
+                    { id: "pn5", playerName: "MANISCALCO", vote: "7", badges: ["b4"] }
+                ]
             },
             pagelle: {
                 videoTitle: "",
@@ -4205,9 +4552,13 @@
                 },
                 formations: {
                     photo1: sanitizeRepoFileName(state.formations?.photo1),
-                    title1: state.formations?.title1 || "Pagella squadra Rosa",
+                    title1: state.formations?.title1 || "Pagelle Squadra Rosa",
                     photo2: sanitizeRepoFileName(state.formations?.photo2),
-                    title2: state.formations?.title2 || "Pagella squadra Nera"
+                    title2: state.formations?.title2 || "Pagelle Squadra Nera",
+                    matchdayText: state.formations?.matchdayText || "5° GIORNATA CUINNUTI CA CITY",
+                    headerTitle: state.formations?.headerTitle || "LE PAGELLE",
+                    rosaRows: Array.isArray(state.formations?.rosaRows) ? state.formations.rosaRows : [],
+                    neraRows: Array.isArray(state.formations?.neraRows) ? state.formations.neraRows : []
                 },
                 tacticalLineups: state.tacticalLineups || defaultTacticalLineups(),
                 pagelle: {
@@ -4301,12 +4652,20 @@
                 }
             }
             if (!state.formations || typeof state.formations !== "object") {
-                state.formations = { photo1: "", title1: "Pagella squadra Rosa", photo2: "", title2: "Pagella squadra Nera" };
+                state.formations = JSON.parse(JSON.stringify(INITIAL_STATE.formations));
             } else {
-                state.formations.photo1 = sanitizeRepoFileName(state.formations.photo1);
-                if (typeof state.formations.title1 !== 'string' || !state.formations.title1) state.formations.title1 = "Pagella squadra Rosa";
-                state.formations.photo2 = sanitizeRepoFileName(state.formations.photo2);
-                if (typeof state.formations.title2 !== 'string' || !state.formations.title2) state.formations.title2 = "Pagella squadra Nera";
+                if (typeof state.formations.matchdayText !== 'string' || !state.formations.matchdayText.trim()) {
+                    state.formations.matchdayText = "5° GIORNATA CUINNUTI CA CITY";
+                }
+                if (typeof state.formations.headerTitle !== 'string' || !state.formations.headerTitle.trim()) {
+                    state.formations.headerTitle = "LE PAGELLE";
+                }
+                if (!Array.isArray(state.formations.rosaRows)) {
+                    state.formations.rosaRows = JSON.parse(JSON.stringify(INITIAL_STATE.formations.rosaRows));
+                }
+                if (!Array.isArray(state.formations.neraRows)) {
+                    state.formations.neraRows = JSON.parse(JSON.stringify(INITIAL_STATE.formations.neraRows));
+                }
             }
             if (!state.pagelle || typeof state.pagelle !== "object") {
                 state.pagelle = { videoTitle: "", fileName: "" };
@@ -5347,57 +5706,196 @@
             updateUI();
         }
 
-        function renameFormationSlot(slotNum, newTitle) {
+        const PAGELLE_VOTE_OPTIONS = ["-", "1", "1.5", "2", "2.5", "3", "3.5", "4", "4.5", "5", "5.5", "6", "6.5", "7", "7.5", "8", "8.5", "9", "9.5", "10", "SV"];
+
+        function ensurePagelleData() {
+            if (!state.formations || typeof state.formations !== "object") {
+                state.formations = JSON.parse(JSON.stringify(INITIAL_STATE.formations));
+            }
+            if (typeof state.formations.matchdayText !== 'string' || !state.formations.matchdayText.trim()) {
+                state.formations.matchdayText = "5° GIORNATA CUINNUTI CA CITY";
+            }
+            if (typeof state.formations.headerTitle !== 'string' || !state.formations.headerTitle.trim()) {
+                state.formations.headerTitle = "LE PAGELLE";
+            }
+            if (!Array.isArray(state.formations.rosaRows)) state.formations.rosaRows = [];
+            if (!Array.isArray(state.formations.neraRows)) state.formations.neraRows = [];
+        }
+
+        function updatePagelleHeaderAdmin() {
             if (!isAdminUnlocked) return;
-            if (slotNum === 1) state.formations.title1 = newTitle.trim() || "Pagella squadra Rosa";
-            if (slotNum === 2) state.formations.title2 = newTitle.trim() || "Pagella squadra Nera";
+            ensurePagelleData();
+            const mdEl = document.getElementById('admin-pagelle-matchday-input');
+            const tiEl = document.getElementById('admin-pagelle-title-input');
+            if (mdEl) state.formations.matchdayText = mdEl.value.trim() || "5° GIORNATA CUINNUTI CA CITY";
+            if (tiEl) state.formations.headerTitle = tiEl.value.trim() || "LE PAGELLE";
             saveState();
         }
 
-        function changeFormationPhoto(slotNum, input) {
-            if (!isAdminUnlocked || !input.files || !input.files[0]) return;
-            const file = input.files[0];
-            const fileName = sanitizeRepoFileName(file.name);
-            registerLocalImagePreview(fileName, file);
-
-            if (slotNum === 1) state.formations.photo1 = fileName;
-            if (slotNum === 2) state.formations.photo2 = fileName;
-            input.value = '';
+        function addPagellaRowAdmin(teamKey) {
+            if (!isAdminUnlocked) return;
+            ensurePagelleData();
+            const listKey = teamKey === 'rosa' ? 'rosaRows' : 'neraRows';
+            const firstPlayer = (state.players && state.players[0]) ? state.players[0].name : "NUOVO GIOCATORE";
+            state.formations[listKey].push({
+                id: `p-${teamKey}-${Date.now()}`,
+                playerName: firstPlayer,
+                vote: "6",
+                badges: []
+            });
             saveState();
         }
 
-        function clearFormationPhoto(slotNum) {
+        function removePagellaRowAdmin(teamKey, rowId) {
             if (!isAdminUnlocked) return;
-            if (slotNum === 1) state.formations.photo1 = "";
-            if (slotNum === 2) state.formations.photo2 = "";
+            ensurePagelleData();
+            const listKey = teamKey === 'rosa' ? 'rosaRows' : 'neraRows';
+            state.formations[listKey] = state.formations[listKey].filter(r => r.id !== rowId);
             saveState();
+        }
+
+        function updatePagellaRowField(teamKey, rowId, field, value) {
+            if (!isAdminUnlocked) return;
+            ensurePagelleData();
+            const listKey = teamKey === 'rosa' ? 'rosaRows' : 'neraRows';
+            const row = state.formations[listKey].find(r => r.id === rowId);
+            if (!row) return;
+            row[field] = value;
+            saveState();
+        }
+
+        function togglePagellaRowBadge(teamKey, rowId, badgeKey) {
+            if (!isAdminUnlocked) return;
+            ensurePagelleData();
+            const listKey = teamKey === 'rosa' ? 'rosaRows' : 'neraRows';
+            const row = state.formations[listKey].find(r => r.id === rowId);
+            if (!row) return;
+            if (!Array.isArray(row.badges)) row.badges = [];
+            const idx = row.badges.indexOf(badgeKey);
+            if (idx >= 0) {
+                row.badges.splice(idx, 1);
+            } else {
+                row.badges.push(badgeKey);
+            }
+            saveState();
+        }
+
+        function renderSinglePublicPagellaCard(containerId, teamKey) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            ensurePagelleData();
+
+            const logoSrc = resolveImageSrc(state.logoImage);
+            const cornerLogoHtml = logoSrc ? `<img src="${logoSrc}" alt="Logo">` : `<span>⚽</span>`;
+            const watermarkHtml = logoSrc ? `<img src="${logoSrc}" alt="">` : ``;
+            const listKey = teamKey === 'rosa' ? 'rosaRows' : 'neraRows';
+            const rows = state.formations[listKey] || [];
+
+            const rowsHtml = rows.length
+                ? rows.map(r => {
+                    const bKeys = Array.isArray(r.badges) ? r.badges : [];
+                    const badgesHtml = bKeys.map(bk => {
+                        const slot = (state.badges || []).find(b => b.key === bk);
+                        if (!slot) return '';
+                        const bSrc = resolveImageSrc(slot.img);
+                        if (bSrc) {
+                            return `<span class="pagella-badge-chip-img" title="${escapeAttr(slot.label)}"><img src="${bSrc}" alt="${escapeAttr(slot.label)}"></span>`;
+                        }
+                        return `<span class="pagella-badge-chip-emoji" title="${escapeAttr(slot.label)}">${slot.icon || "🏅"}</span>`;
+                    }).join('');
+                    return `
+                        <div class="pagella-player-row">
+                            <div class="pagella-player-surname">${escapeAttr(r.playerName || "")}</div>
+                            <div class="pagella-player-vote">${escapeAttr(r.vote || "-")}</div>
+                            <div class="pagella-player-badges">${badgesHtml}</div>
+                        </div>
+                    `;
+                }).join('')
+                : `<div style="text-align:center; padding: 30px 10px; opacity:0.7; font-weight:700;">Nessun giocatore inserito nelle pagelle.</div>`;
+
+            container.innerHTML = `
+                <div class="pagella-watermark-logo">${watermarkHtml}</div>
+                <div class="pagella-poster-content">
+                    <div class="pagella-poster-top-bar">
+                        <div class="pagella-corner-logo">${cornerLogoHtml}</div>
+                        <div class="pagella-matchday-pill">${escapeAttr(state.formations.matchdayText)}</div>
+                    </div>
+                    <div class="pagella-main-title">${escapeAttr(state.formations.headerTitle)}</div>
+                    <div class="pagella-columns-header">
+                        <div>Cognome</div>
+                        <div>Voto</div>
+                        <div>Badge</div>
+                    </div>
+                    <div class="pagella-rows-list">${rowsHtml}</div>
+                </div>
+            `;
+        }
+
+        function renderAdminPagellaRows(teamKey) {
+            const wrap = document.getElementById(teamKey === 'rosa' ? 'admin-pagella-rows-rosa' : 'admin-pagella-rows-nera');
+            if (!wrap) return;
+            ensurePagelleData();
+            const listKey = teamKey === 'rosa' ? 'rosaRows' : 'neraRows';
+            const rows = state.formations[listKey] || [];
+            const rankingNames = (state.players || []).map(p => (p.name || "").trim()).filter(Boolean);
+
+            wrap.innerHTML = rows.map(r => {
+                const selectPlayerOpts = rankingNames.map(name =>
+                    `<option value="${escapeAttr(name)}" ${name.toUpperCase() === (r.playerName || "").toUpperCase() ? "selected" : ""}>${escapeAttr(name)}</option>`
+                ).join('');
+                const voteOpts = PAGELLE_VOTE_OPTIONS.map(v =>
+                    `<option value="${escapeAttr(v)}" ${String(r.vote) === String(v) ? "selected" : ""}>${escapeAttr(v)}</option>`
+                ).join('');
+                const bKeys = Array.isArray(r.badges) ? r.badges : [];
+                const badgesButtons = (state.badges || []).map(slot => {
+                    const isSel = bKeys.includes(slot.key);
+                    const bSrc = resolveImageSrc(slot.img);
+                    const vis = bSrc ? `<img src="${bSrc}" alt="">` : `<span>${slot.icon || "🏅"}</span>`;
+                    return `
+                        <button type="button" class="admin-pagella-badge-toggle ${isSel ? "is-selected" : ""}" onclick="togglePagellaRowBadge('${teamKey}', '${r.id}', '${slot.key}')">
+                            ${vis}
+                            <span>${escapeAttr(slot.label)}</span>
+                            <span>${isSel ? "✓" : "+"}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="admin-pagella-row">
+                        <div class="admin-pagella-row-top">
+                            <select title="Scegli dalla classifica" onchange="if(this.value) updatePagellaRowField('${teamKey}', '${r.id}', 'playerName', this.value)">
+                                <option value="">-- Classifica --</option>
+                                ${selectPlayerOpts}
+                            </select>
+                            <input type="text" value="${escapeAttr(r.playerName || "")}" placeholder="Nome libero..." onchange="updatePagellaRowField('${teamKey}', '${r.id}', 'playerName', this.value)">
+                            <select title="Voto" onchange="updatePagellaRowField('${teamKey}', '${r.id}', 'vote', this.value)">
+                                ${voteOpts}
+                            </select>
+                            <button type="button" class="admin-btn danger" onclick="removePagellaRowAdmin('${teamKey}', '${r.id}')" style="min-height:34px; padding:4px 8px;">✕</button>
+                        </div>
+                        <div class="admin-pagella-badges-bar">
+                            <span style="font-size:0.75em; font-weight:800; color:#475569;">Badge:</span>
+                            ${badgesButtons}
+                        </div>
+                    </div>
+                `;
+            }).join('') || `<div style="font-size:0.82em; color:#64748b; text-align:center; padding:8px;">Nessuna riga inserita. Premi "+ Aggiungi Giocatore".</div>`;
         }
 
         function applyFormationsUI() {
-            const t1 = state.formations.title1 || "Pagella squadra Rosa";
-            const t2 = state.formations.title2 || "Pagella squadra Nera";
-            const p1 = resolveImageSrc(state.formations.photo1);
-            const p2 = resolveImageSrc(state.formations.photo2);
+            ensurePagelleData();
+            renderSinglePublicPagellaCard('public-pagella-card-rosa', 'rosa');
+            renderSinglePublicPagellaCard('public-pagella-card-nera', 'nera');
 
-            const ft1 = document.getElementById('formation-title-1');
-            const ft2 = document.getElementById('formation-title-2');
-            if (ft1) ft1.innerText = t1;
-            if (ft2) ft2.innerText = t2;
+            const mdInp = document.getElementById('admin-pagelle-matchday-input');
+            const tiInp = document.getElementById('admin-pagelle-title-input');
+            if (mdInp && document.activeElement !== mdInp) mdInp.value = state.formations.matchdayText;
+            if (tiInp && document.activeElement !== tiInp) tiInp.value = state.formations.headerTitle;
 
-            const box1 = document.getElementById('formation-photo-box-1');
-            const box2 = document.getElementById('formation-photo-box-2');
-            if (box1) box1.innerHTML = p1 ? `<img src="${p1}" alt="${t1}">` : "Nessuna foto caricata";
-            if (box2) box2.innerHTML = p2 ? `<img src="${p2}" alt="${t2}">` : "Nessuna foto caricata";
-
-            const inp1 = document.getElementById('formation-title-input-1');
-            const inp2 = document.getElementById('formation-title-input-2');
-            if (inp1 && document.activeElement !== inp1) inp1.value = t1;
-            if (inp2 && document.activeElement !== inp2) inp2.value = t2;
-
-            const thumb1 = document.getElementById('admin-formation-thumb-1');
-            const thumb2 = document.getElementById('admin-formation-thumb-2');
-            if (thumb1) thumb1.innerHTML = p1 ? `<img src="${p1}" alt="${t1}">` : "Nessuna foto";
-            if (thumb2) thumb2.innerHTML = p2 ? `<img src="${p2}" alt="${t2}">` : "Nessuna foto";
+            if (isAdminUnlocked) {
+                renderAdminPagellaRows('rosa');
+                renderAdminPagellaRows('nera');
+            }
         }
 
         function renamePagelleVideo(newTitle) {

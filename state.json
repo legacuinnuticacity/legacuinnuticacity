@@ -1130,7 +1130,73 @@
     "photo1": "pagelle 2.png",
     "title1": "Pagelle Squadra Rosa",
     "photo2": "pagelle 1.png",
-    "title2": "Pagelle Squadra Nera"
+    "title2": "Pagelle Squadra Nera",
+    "matchdayText": "6° GIORNATA CUINNUTI CA CITY",
+    "headerTitle": "LE PAGELLE",
+    "rosaRows": [
+      {
+        "id": "pr1",
+        "playerName": "CARDINALE",
+        "vote": "-",
+        "badges": []
+      },
+      {
+        "id": "pr2",
+        "playerName": "BELLI",
+        "vote": "-",
+        "badges": []
+      },
+      {
+        "id": "pr3",
+        "playerName": "PICCIURRO",
+        "vote": "-",
+        "badges": []
+      },
+      {
+        "id": "pr4",
+        "playerName": "SMANNO",
+        "vote": "-",
+        "badges": []
+      },
+      {
+        "id": "pr5",
+        "playerName": "KEKKO JR",
+        "vote": "-",
+        "badges": []
+      }
+    ],
+    "neraRows": [
+      {
+        "id": "pn1",
+        "playerName": "INGRASSIA",
+        "vote": "-",
+        "badges": []
+      },
+      {
+        "id": "pn2",
+        "playerName": "JOSE'",
+        "vote": "-",
+        "badges": []
+      },
+      {
+        "id": "pn3",
+        "playerName": "CACIOPPO",
+        "vote": "-",
+        "badges": []
+      },
+      {
+        "id": "pn4",
+        "playerName": "VIRZI'",
+        "vote": "-",
+        "badges": []
+      },
+      {
+        "id": "pn5",
+        "playerName": "RIZZUTO",
+        "vote": "-",
+        "badges": []
+      }
+    ]
   },
   "tacticalLineups": {
     "rosa": [

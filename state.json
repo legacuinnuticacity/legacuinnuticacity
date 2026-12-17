@@ -1202,11 +1202,12 @@
       },
       {
         "id": "n4",
-        "playerName": "",
+        "playerName": "INGRASSIA",
         "number": "28",
         "isCaptain": false,
         "x": 78.1,
-        "y": 83.4
+        "y": 83.4,
+        "photo": "INGRASSIA28.png"
       },
       {
         "id": "n5",

@@ -2340,7 +2340,7 @@
                 height: 50px;
             }
             .admin-lineup-slot-row {
-                grid-template-columns: 1fr 56px auto;
+                grid-template-columns: 1fr 1fr !important;
             }
         }
 
@@ -6569,41 +6569,52 @@
         function launchPenaltyShot(targetNormX, targetNormY) {
             if (penaltyState.animating || penaltyState.shotsTaken >= 5) return;
             const tx = Math.max(0.03, Math.min(0.97, targetNormX));
-            const ty = Math.max(0.06, Math.min(0.56, targetNormY));
+            const ty = Math.max(0.06, Math.min(0.54, targetNormY));
 
             penaltyState.animating = true;
             penaltyState.progress = 0;
             penaltyState.ballStart = { x: 0.5, y: 0.88 };
             penaltyState.ballTarget = { x: tx, y: ty };
 
+            // Scelta tuffo del portiere
             const diveChoices = [
-                { x: 0.25, y: 0.41, dir: -1 },
-                { x: 0.50, y: 0.43, dir: 0 },
-                { x: 0.75, y: 0.41, dir: 1 }
+                { x: 0.27, y: 0.42, dir: -1 },
+                { x: 0.50, y: 0.44, dir: 0 },
+                { x: 0.73, y: 0.42, dir: 1 }
             ];
             const choice = diveChoices[Math.floor(Math.random() * diveChoices.length)];
             penaltyState.keeperTarget = { x: choice.x, y: choice.y };
             penaltyState.keeperDiveDir = choice.dir;
 
-            // Coordinate porta: left 0.16, right 0.84, top 0.16, bottom 0.54
-            const postTol = 0.022;
-            const hitLeftPost = Math.abs(tx - 0.16) <= postTol && ty >= 0.15 && ty <= 0.54;
-            const hitRightPost = Math.abs(tx - 0.84) <= postTol && ty >= 0.15 && ty <= 0.54;
-            const hitCrossbar = Math.abs(ty - 0.16) <= postTol && tx >= 0.15 && tx <= 0.85;
-            const isOut = tx < 0.16 - postTol || tx > 0.84 + postTol || ty < 0.16 - postTol;
+            // Coordinate precise porta disegnata: left=0.16, right=0.84, top=0.16, bottom=0.54
+            const goalLeft = 0.16;
+            const goalRight = 0.84;
+            const goalTop = 0.16;
+            const goalBottom = 0.54;
+            // Tolleranza stretta solo sul legno vero del palo/traversa (circa 1% della larghezza)
+            const postTol = 0.011;
 
+            const isOut = tx < (goalLeft - postTol) || tx > (goalRight + postTol) || ty < (goalTop - postTol);
+            const hitLeftPost = !isOut && Math.abs(tx - goalLeft) <= postTol && ty >= goalTop && ty <= goalBottom;
+            const hitRightPost = !isOut && Math.abs(tx - goalRight) <= postTol && ty >= goalTop && ty <= goalBottom;
+            const hitCrossbar = !isOut && Math.abs(ty - goalTop) <= postTol && tx >= goalLeft && tx <= goalRight;
+
+            // Hitbox reale del portiere: controlla solo la zona del corpo/mani del portiere dove si tuffa
             const diff = state.minigamesConfig?.difficulty || "normal";
-            const saveRadius = diff === "easy" ? 0.12 : diff === "hard" ? 0.21 : 0.165;
-            const dist = Math.hypot(tx - choice.x, (ty - choice.y) * 1.2);
-            const isTopCorner = (tx < 0.25 || tx > 0.75) && ty < 0.26 && diff !== "hard";
-            const isSaved = !isTopCorner && dist < saveRadius;
+            const halfW = diff === "easy" ? 0.065 : diff === "hard" ? 0.095 : 0.08;
+            const halfH = diff === "easy" ? 0.085 : diff === "hard" ? 0.125 : 0.105;
 
-            if (hitLeftPost || hitRightPost || hitCrossbar) {
-                penaltyState.outcome = 'miss';
-                penaltyState.missReason = 'post';
-            } else if (isOut) {
+            const inKeeperX = Math.abs(tx - choice.x) <= halfW;
+            const inKeeperY = Math.abs(ty - choice.y) <= halfH;
+            const isTopCorner = (tx <= goalLeft + 0.11 || tx >= goalRight - 0.11) && ty <= goalTop + 0.10;
+            const isSaved = !isTopCorner && inKeeperX && inKeeperY;
+
+            if (isOut) {
                 penaltyState.outcome = 'miss';
                 penaltyState.missReason = 'out';
+            } else if (hitLeftPost || hitRightPost || hitCrossbar) {
+                penaltyState.outcome = 'miss';
+                penaltyState.missReason = 'post';
             } else if (isSaved) {
                 penaltyState.outcome = 'miss';
                 penaltyState.missReason = 'saved';
@@ -7575,17 +7586,22 @@
             ensureTacticalLineups();
             const list = state.tacticalLineups[teamKey] || [];
             const rankingPlayers = getRankingPlayersForTactical();
+            const datalistId = `tactical-players-datalist-${teamKey}`;
+            const datalistOptions = rankingPlayers.map(name =>
+                `<option value="${escapeAttr(name)}"></option>`
+            ).join('');
 
-            wrap.innerHTML = list.map((slot) => {
-                const optionsHtml = rankingPlayers.map(name =>
+            wrap.innerHTML = `<datalist id="${datalistId}">${datalistOptions}</datalist>` + list.map((slot) => {
+                const selectOptions = rankingPlayers.map(name =>
                     `<option value="${escapeAttr(name)}" ${name.toUpperCase() === (slot.playerName || '').toUpperCase() ? 'selected' : ''}>${escapeAttr(name)}</option>`
                 ).join('');
                 return `
-                    <div class="admin-lineup-slot-row">
-                        <select onchange="updateTacticalSlot('${teamKey}', '${slot.id}', 'playerName', this.value)">
-                            <option value="">-- Giocatore --</option>
-                            ${optionsHtml}
+                    <div class="admin-lineup-slot-row" style="grid-template-columns: 1fr 1fr 58px 42px auto;">
+                        <select title="Scegli dalla classifica" onchange="if(this.value) updateTacticalSlot('${teamKey}', '${slot.id}', 'playerName', this.value)">
+                            <option value="">-- Classifica --</option>
+                            ${selectOptions}
                         </select>
+                        <input type="text" list="${datalistId}" value="${escapeAttr(slot.playerName || '')}" placeholder="Modifica o scrivi nome..." onchange="updateTacticalSlot('${teamKey}', '${slot.id}', 'playerName', this.value)">
                         <input type="text" value="${escapeAttr(slot.number || '')}" placeholder="N°" onchange="updateTacticalSlot('${teamKey}', '${slot.id}', 'number', this.value)">
                         <label style="color:#f8fafc; font-size:0.78em; font-weight:800; display:flex; align-items:center; gap:3px; cursor:pointer;" title="Capitano">
                             <input type="checkbox" ${slot.isCaptain ? 'checked' : ''} onchange="updateTacticalSlot('${teamKey}', '${slot.id}', 'isCaptain', this.checked)"> C

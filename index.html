@@ -27,6 +27,9 @@
     <!-- ICONA SCHEDA BROWSER (FAVICON) E SCHERMATA HOME IPHONE -->
     <link id="site-favicon" rel="icon" type="image/png" href="./1024x1024.png">
     <link id="apple-touch-icon" rel="apple-touch-icon" href="./1024x1024.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #22c55e;
@@ -2731,6 +2734,216 @@
             }
         }
 
+
+        /* =========================================================
+           SEZIONE MVP - MAN OF THE MATCH (LOCANDINA ROSA SFUMATO)
+           ========================================================= */
+        .mvp-poster-card {
+            position: relative;
+            max-width: 760px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            padding: 22px 20px 26px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            background-color: #f4a8c5;
+            background-image:
+                radial-gradient(circle at 18% 20%, rgba(255, 228, 240, 0.78) 0%, transparent 45%),
+                radial-gradient(circle at 82% 80%, rgba(219, 39, 119, 0.32) 0%, transparent 52%),
+                linear-gradient(155deg, #fbc2d8 0%, #f19cb9 48%, #d97a9b 100%);
+            border: 3px solid #09090b;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.32);
+        }
+        .mvp-watermark-logo {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 58%;
+            max-width: 340px;
+            opacity: 0.14;
+            pointer-events: none;
+            z-index: 1;
+            filter: grayscale(10%) contrast(1.1);
+        }
+        .mvp-watermark-logo img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+        .mvp-poster-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .mvp-top-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .mvp-corner-logo {
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+        }
+        .mvp-corner-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .mvp-subtitle-pill {
+            flex: 1;
+            background: #09090b;
+            color: #f9a8d4;
+            text-align: center;
+            font-family: 'Oswald', system-ui, sans-serif;
+            font-weight: 700;
+            font-size: 0.95em;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 7px 14px;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+        .mvp-main-headline {
+            font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+            font-size: 3.1em;
+            line-height: 0.98;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-align: center;
+            color: #09090b;
+            margin: 0;
+            text-shadow: 2px 3px 0 rgba(255, 255, 255, 0.55);
+        }
+        .mvp-video-frame {
+            width: 100%;
+            background: #09090b;
+            border: 5px solid #09090b;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 0 2px rgba(255, 255, 255, 0.25);
+        }
+        .mvp-video-frame video {
+            width: 100%;
+            max-height: 460px;
+            display: block;
+            margin: 0;
+            background: #000000;
+            border-radius: 8px;
+        }
+        .mvp-video-empty {
+            padding: 46px 16px;
+            color: #e2e8f0;
+            background: #18181b;
+            text-align: center;
+            font-family: 'Oswald', system-ui, sans-serif;
+            font-size: 1.05em;
+            letter-spacing: 0.04em;
+        }
+        .mvp-info-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr;
+            gap: 10px;
+        }
+        .mvp-info-box {
+            background: #09090b;
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 12px 12px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .mvp-info-label {
+            font-family: 'Oswald', system-ui, sans-serif;
+            font-size: 0.72em;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #f9a8d4;
+        }
+        .mvp-player-name-value {
+            font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+            font-size: 1.75em;
+            letter-spacing: 0.05em;
+            line-height: 1.05;
+            color: #fde047;
+            word-break: break-word;
+        }
+        .mvp-badge-display {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-family: 'Oswald', system-ui, sans-serif;
+            font-size: 1.05em;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+        .mvp-badge-display img {
+            width: 34px;
+            height: 34px;
+            border-radius: 7px;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 2px;
+        }
+        .mvp-stats-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .mvp-stat-chip {
+            font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+            font-size: 1.35em;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .mvp-stat-chip span {
+            color: #4ade80;
+        }
+        @media (max-width: 768px) {
+            .mvp-poster-card {
+                padding: 16px 12px 18px;
+                border-radius: 16px;
+            }
+            .mvp-main-headline {
+                font-size: 2.35em;
+            }
+            .mvp-info-grid {
+                grid-template-columns: 1fr;
+            }
+            .mvp-player-name-value {
+                font-size: 1.55em;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2844,12 +3057,39 @@
 
         <div id="pagelle" class="section card hidden">
             <h2>MVP</h2>
-            <div class="section-outer-box">
-                <div class="pagelle-single-box">
-                    <h3 id="pagelle-video-title" style="margin: 0 0 8px 0;">Nessun video MVP caricato</h3>
-                    <video id="pagelle-video-player" class="local-video-player hidden" controls playsinline></video>
-                    <div id="pagelle-video-empty" style="padding: 36px 12px; color: #64748b; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1;">
-                        Nessun video caricato in MVP
+            <div class="mvp-poster-card">
+                <div id="mvp-watermark-logo" class="mvp-watermark-logo"></div>
+                <div class="mvp-poster-content">
+                    <div class="mvp-top-bar">
+                        <div id="mvp-corner-logo" class="mvp-corner-logo">⚽</div>
+                        <div id="pagelle-video-title" class="mvp-subtitle-pill">MVP DELLA SETTIMANA</div>
+                    </div>
+
+                    <h3 id="mvp-headline-display" class="mvp-main-headline">MAN OF THE MATCH</h3>
+
+                    <div class="mvp-video-frame">
+                        <video id="pagelle-video-player" class="local-video-player hidden" controls playsinline></video>
+                        <div id="pagelle-video-empty" class="mvp-video-empty">
+                            🎬 Nessun video caricato in MVP
+                        </div>
+                    </div>
+
+                    <div class="mvp-info-grid">
+                        <div class="mvp-info-box">
+                            <span class="mvp-info-label">Giocatore</span>
+                            <div id="mvp-player-name-display" class="mvp-player-name-value">DA ASSEGNARE</div>
+                        </div>
+                        <div class="mvp-info-box">
+                            <span class="mvp-info-label">Badge</span>
+                            <div id="mvp-badge-display" class="mvp-badge-display">🥇 MVP</div>
+                        </div>
+                        <div class="mvp-info-box">
+                            <span class="mvp-info-label">Gol &amp; Assist</span>
+                            <div id="mvp-stats-display" class="mvp-stats-row">
+                                <span class="mvp-stat-chip">⚽ <span>0</span></span>
+                                <span class="mvp-stat-chip">🎯 <span>0</span></span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -3397,19 +3637,34 @@
                     </div>
                 </details>
 
-                <!-- GESTIONE MVP (1 SOLO BOX VIDEO) -->
+                <!-- GESTIONE MVP (MAN OF THE MATCH) -->
                 <details class="admin-accordion">
                     <summary class="admin-accordion-summary">Gestione MVP</summary>
                     <div class="admin-accordion-body">
-                    <div class="input-group">
-                        <input type="text" id="pagelle-video-title-input" placeholder="Titolo video MVP" onchange="renamePagelleVideo(this.value)">
-                        <input type="text" id="pagelle-video-filename-input" placeholder="Nome file su GitHub (es. mvp5.mp4)" onchange="renamePagelleFileName(this.value)">
-                        <label class="file-label" for="pagelle-video-file-input" style="background: #334155;">🎬 Carica Video MVP</label>
-                        <input type="file" id="pagelle-video-file-input" accept="video/*" class="hidden" onchange="handlePagelleVideoFile(this)">
-                        <button type="button" class="admin-btn danger" onclick="clearPagelleVideo()">Rimuovi</button>
+                        <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
+                            Personalizza la locandina <strong>Man of the Match</strong>: scegli il giocatore, il badge, i gol/assist e carica il video da mostrare nel riquadro nero.
+                        </p>
+                        <div class="input-group">
+                            <input type="text" id="mvp-headline-input" placeholder="Titolo grande (es. MAN OF THE MATCH)" onchange="updateMvpField('headline', this.value)">
+                            <input type="text" id="pagelle-video-title-input" placeholder="Sottotitolo / Giornata (es. 5° GIORNATA)" onchange="renamePagelleVideo(this.value)">
+                        </div>
+                        <div class="input-group">
+                            <select id="mvp-player-select" onchange="if(this.value) updateMvpField('playerName', this.value)" style="max-width:220px;">
+                                <option value="">-- Scegli dalla classifica --</option>
+                            </select>
+                            <input type="text" id="mvp-player-name-input" placeholder="Nome giocatore MVP" onchange="updateMvpField('playerName', this.value)">
+                            <select id="mvp-badge-select" onchange="updateMvpField('badgeKey', this.value)" style="max-width:200px;"></select>
+                        </div>
+                        <div class="input-group">
+                            <input type="number" id="mvp-goals-input" min="0" max="99" placeholder="Gol" onchange="updateMvpField('goals', this.value)" style="max-width:120px;">
+                            <input type="number" id="mvp-assists-input" min="0" max="99" placeholder="Assist" onchange="updateMvpField('assists', this.value)" style="max-width:120px;">
+                            <input type="text" id="pagelle-video-filename-input" placeholder="Nome file video su GitHub (es. mvp5.mp4)" onchange="renamePagelleFileName(this.value)">
+                            <label class="file-label" for="pagelle-video-file-input" style="background: #334155;">🎬 Carica Video MVP</label>
+                            <input type="file" id="pagelle-video-file-input" accept="video/*" class="hidden" onchange="handlePagelleVideoFile(this)">
+                            <button type="button" class="admin-btn danger" onclick="clearPagelleVideo()">Rimuovi Video</button>
+                        </div>
+                        <div id="pagelle-video-status" style="font-size: 0.85em; color: #555;"></div>
                     </div>
-                    <div id="pagelle-video-status" style="font-size: 0.85em; color: #555;"></div>
-                </div>
                 </details>
 
                 <!-- GESTIONE FORMAZI0NI (CATEGORIA VIDEO) -->
@@ -3760,8 +4015,13 @@
                 ]
             },
             pagelle: {
-                videoTitle: "",
-                fileName: ""
+                videoTitle: "MVP DELLA SETTIMANA",
+                fileName: "",
+                headline: "MAN OF THE MATCH",
+                playerName: "",
+                badgeKey: "b1",
+                goals: 0,
+                assists: 0
             },
             minigamesConfig: {
                 enabled: true,
@@ -4563,7 +4823,12 @@
                 tacticalLineups: state.tacticalLineups || defaultTacticalLineups(),
                 pagelle: {
                     videoTitle: state.pagelle?.videoTitle || "",
-                    fileName: sanitizeRepoFileName(state.pagelle?.fileName)
+                    fileName: sanitizeRepoFileName(state.pagelle?.fileName),
+                    headline: state.pagelle?.headline || "MAN OF THE MATCH",
+                    playerName: state.pagelle?.playerName || "",
+                    badgeKey: state.pagelle?.badgeKey || "b1",
+                    goals: Number(state.pagelle?.goals) || 0,
+                    assists: Number(state.pagelle?.assists) || 0
                 },
                 minigamesConfig: {
                     enabled: state.minigamesConfig?.enabled !== false,
@@ -4668,10 +4933,15 @@
                 }
             }
             if (!state.pagelle || typeof state.pagelle !== "object") {
-                state.pagelle = { videoTitle: "", fileName: "" };
+                state.pagelle = { videoTitle: "MVP DELLA SETTIMANA", fileName: "", headline: "MAN OF THE MATCH", playerName: "", badgeKey: "b1", goals: 0, assists: 0 };
             } else {
                 if (typeof state.pagelle.videoTitle !== 'string') state.pagelle.videoTitle = "";
                 state.pagelle.fileName = sanitizeRepoFileName(state.pagelle.fileName);
+                if (typeof state.pagelle.headline !== 'string' || !state.pagelle.headline.trim()) state.pagelle.headline = "MAN OF THE MATCH";
+                if (typeof state.pagelle.playerName !== 'string') state.pagelle.playerName = "";
+                if (typeof state.pagelle.badgeKey !== 'string' || !state.pagelle.badgeKey.trim()) state.pagelle.badgeKey = "b1";
+                state.pagelle.goals = Math.max(0, Number(state.pagelle.goals) || 0);
+                state.pagelle.assists = Math.max(0, Number(state.pagelle.assists) || 0);
             }
             if (!state.minigamesConfig || typeof state.minigamesConfig !== "object") {
                 state.minigamesConfig = {
@@ -5935,32 +6205,92 @@
             saveState();
         }
 
+        function updateMvpField(field, value) {
+            if (!isAdminUnlocked) return;
+            if (!state.pagelle || typeof state.pagelle !== "object") {
+                state.pagelle = { videoTitle: "MVP DELLA SETTIMANA", fileName: "", headline: "MAN OF THE MATCH", playerName: "", badgeKey: "b1", goals: 0, assists: 0 };
+            }
+            if (field === 'goals' || field === 'assists') {
+                state.pagelle[field] = Math.max(0, parseInt(value, 10) || 0);
+            } else {
+                state.pagelle[field] = String(value || "").trim();
+            }
+            saveState();
+        }
+
         async function renderPagelleVideo() {
             const titleEl = document.getElementById('pagelle-video-title');
+            const headlineEl = document.getElementById('mvp-headline-display');
+            const playerNameEl = document.getElementById('mvp-player-name-display');
+            const badgeEl = document.getElementById('mvp-badge-display');
+            const statsEl = document.getElementById('mvp-stats-display');
+            const cornerLogoEl = document.getElementById('mvp-corner-logo');
+            const watermarkLogoEl = document.getElementById('mvp-watermark-logo');
+
             const playerEl = document.getElementById('pagelle-video-player');
             const emptyEl = document.getElementById('pagelle-video-empty');
             const statusEl = document.getElementById('pagelle-video-status');
+
             const titleInput = document.getElementById('pagelle-video-title-input');
             const fnInput = document.getElementById('pagelle-video-filename-input');
+            const headlineInput = document.getElementById('mvp-headline-input');
+            const playerSelect = document.getElementById('mvp-player-select');
+            const playerNameInput = document.getElementById('mvp-player-name-input');
+            const badgeSelect = document.getElementById('mvp-badge-select');
+            const goalsInput = document.getElementById('mvp-goals-input');
+            const assistsInput = document.getElementById('mvp-assists-input');
 
             if (!titleEl || !playerEl) return;
 
-            if (titleInput && document.activeElement !== titleInput) {
-                titleInput.value = state.pagelle.videoTitle || "";
+            const logoSrc = resolveImageSrc(state.logoImage);
+            if (cornerLogoEl) cornerLogoEl.innerHTML = logoSrc ? `<img src="${logoSrc}" alt="Logo">` : `<span>⚽</span>`;
+            if (watermarkLogoEl) watermarkLogoEl.innerHTML = logoSrc ? `<img src="${logoSrc}" alt="">` : ``;
+
+            if (headlineEl) headlineEl.innerText = state.pagelle.headline || "MAN OF THE MATCH";
+            if (playerNameEl) playerNameEl.innerText = state.pagelle.playerName ? state.pagelle.playerName.toUpperCase() : "DA ASSEGNARE";
+
+            const activeBadge = (state.badges || []).find(b => b.key === (state.pagelle.badgeKey || "b1")) || (state.badges || [])[0];
+            if (badgeEl && activeBadge) {
+                const bSrc = resolveImageSrc(activeBadge.img);
+                badgeEl.innerHTML = bSrc
+                    ? `<img src="${bSrc}" alt="${escapeAttr(activeBadge.label)}"><span>${escapeAttr(activeBadge.label)}</span>`
+                    : `<span>${activeBadge.icon || "🥇"}</span><span>${escapeAttr(activeBadge.label)}</span>`;
             }
-            if (fnInput && document.activeElement !== fnInput) {
-                fnInput.value = state.pagelle.fileName || "";
+
+            if (statsEl) {
+                const g = Math.max(0, Number(state.pagelle.goals) || 0);
+                const a = Math.max(0, Number(state.pagelle.assists) || 0);
+                statsEl.innerHTML = `<span class="mvp-stat-chip">⚽ <span>${g}</span></span><span class="mvp-stat-chip">🎯 <span>${a}</span></span>`;
+            }
+
+            if (titleInput && document.activeElement !== titleInput) titleInput.value = state.pagelle.videoTitle || "";
+            if (fnInput && document.activeElement !== fnInput) fnInput.value = state.pagelle.fileName || "";
+            if (headlineInput && document.activeElement !== headlineInput) headlineInput.value = state.pagelle.headline || "MAN OF THE MATCH";
+            if (playerNameInput && document.activeElement !== playerNameInput) playerNameInput.value = state.pagelle.playerName || "";
+            if (goalsInput && document.activeElement !== goalsInput) goalsInput.value = Number(state.pagelle.goals) || 0;
+            if (assistsInput && document.activeElement !== assistsInput) assistsInput.value = Number(state.pagelle.assists) || 0;
+
+            if (playerSelect) {
+                const rankingNames = (state.players || []).map(p => (p.name || "").trim()).filter(Boolean);
+                playerSelect.innerHTML = `<option value="">-- Scegli dalla classifica --</option>` +
+                    rankingNames.map(name => `<option value="${escapeAttr(name)}" ${name.toUpperCase() === (state.pagelle.playerName || "").toUpperCase() ? "selected" : ""}>${escapeAttr(name)}</option>`).join('');
+            }
+            if (badgeSelect) {
+                badgeSelect.innerHTML = (state.badges || []).map(b =>
+                    `<option value="${escapeAttr(b.key)}" ${b.key === (state.pagelle.badgeKey || "b1") ? "selected" : ""}>${b.icon || "🏅"} ${escapeAttr(b.label)}</option>`
+                ).join('');
             }
 
             const blob = await getVideoBlobFromDB('pagelleVideo');
             const repoFile = sanitizeRepoFileName(state.pagelle.fileName);
+
+            titleEl.innerText = state.pagelle.videoTitle || "MVP DELLA SETTIMANA";
 
             if (blob) {
                 if (currentPagelleVideoObjectUrl) {
                     URL.revokeObjectURL(currentPagelleVideoObjectUrl);
                 }
                 currentPagelleVideoObjectUrl = URL.createObjectURL(blob);
-                titleEl.innerText = state.pagelle.videoTitle || repoFile || "Video MVP";
                 playerEl.classList.remove('hidden');
                 if (emptyEl) emptyEl.classList.add('hidden');
                 if (playerEl.getAttribute('src') !== currentPagelleVideoObjectUrl) {
@@ -5971,7 +6301,6 @@
                 }
             } else if (repoFile) {
                 const repoSrc = `./${encodeURI(repoFile)}`;
-                titleEl.innerText = state.pagelle.videoTitle || repoFile;
                 playerEl.classList.remove('hidden');
                 if (emptyEl) emptyEl.classList.add('hidden');
                 if (playerEl.getAttribute('src') !== repoSrc) {
@@ -5985,7 +6314,6 @@
                     URL.revokeObjectURL(currentPagelleVideoObjectUrl);
                     currentPagelleVideoObjectUrl = null;
                 }
-                titleEl.innerText = state.pagelle.videoTitle || "Nessun video MVP caricato";
                 playerEl.classList.add('hidden');
                 if (emptyEl) emptyEl.classList.remove('hidden');
                 playerEl.pause();

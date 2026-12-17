@@ -2343,6 +2343,65 @@
                 grid-template-columns: 1fr 56px auto;
             }
         }
+
+        /* TENDINE (ACCORDION) PANNELLO AMMINISTRAZIONE */
+        .admin-accordion {
+            margin: 12px 0;
+            padding: 0;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            overflow: hidden;
+        }
+        .admin-accordion-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 13px 16px;
+            font-size: 1.05em;
+            font-weight: 800;
+            color: #0f172a;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            user-select: none;
+            transition: background 0.15s ease;
+        }
+        .admin-accordion-summary:hover {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+        }
+        .admin-accordion-summary::-webkit-details-marker {
+            display: none;
+        }
+        .admin-accordion-summary::after {
+            content: "▼";
+            font-size: 0.78em;
+            color: #475569;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+        .admin-accordion[open] > .admin-accordion-summary {
+            border-bottom: 1px solid #cbd5e1;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+        }
+        .admin-accordion[open] > .admin-accordion-summary::after {
+            transform: rotate(180deg);
+            color: #4ade80;
+        }
+        .admin-accordion-body {
+            padding: 14px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .admin-accordion-toolbar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 10px 0 4px 0;
+            align-items: center;
+        }
     </style>
 </head>
 <body>
@@ -2796,9 +2855,15 @@
                     <textarea id="json-preview-textarea" class="json-textarea" readonly></textarea>
                 </div>
 
+                <div class="admin-accordion-toolbar">
+                    <button type="button" class="admin-btn" onclick="toggleAllAdminAccordions(true)">📂 Espandi tutte le sezioni</button>
+                    <button type="button" class="admin-btn" onclick="toggleAllAdminAccordions(false)">📁 Chiudi tutte le sezioni</button>
+                </div>
+
                 <!-- GESTIONE SALA MINIGIOCHI -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">🎮 Gestione Sala Minigiochi</h3>
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">🎮 Gestione Sala Minigiochi</summary>
+                    <div class="admin-accordion-body">
                     <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
                         I minigiochi usano automaticamente i giocatori, le foto e i gol reali della Classifica. Qui puoi personalizzare titolo, sottotitolo, portiere parartigori, difficoltà e record.
                     </p>
@@ -2819,10 +2884,12 @@
                         <button type="button" class="admin-btn danger" onclick="resetLocalMinigameRecords()">Azzera Record Locali</button>
                     </div>
                 </div>
+                </details>
 
                 <!-- GESTIONE QUOTE & VOCI PRONOSTICI -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">🎯 Gestione Quote & Voci Pronostici</h3>
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">🎯 Gestione Quote & Voci Pronostici</summary>
+                    <div class="admin-accordion-body">
                     <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
                         Modifica nomi, quote o aggiungi nuove voci/quote nella categoria Pronostici.
                     </p>
@@ -2841,10 +2908,12 @@
                     </div>
                     <div id="admin-betting-odds-list"></div>
                 </div>
+                </details>
 
                 <!-- GESTIONE STORICO RISULTATI -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">🗓️ Gestione Risultati Ultime Partite</h3>
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">🗓️ Gestione Risultati Ultime Partite</summary>
+                    <div class="admin-accordion-body">
                     <div class="input-group">
                         <input type="text" id="new-res-matchday" placeholder="Giornata (es. 1ª Giornata)" style="max-width: 190px;">
                         <input type="text" id="new-res-date" placeholder="Data partita (es. 09/12/2026)" style="max-width: 190px;">
@@ -2936,10 +3005,12 @@
 
                     <div id="admin-results-list" class="results-list" style="margin-top:14px;"></div>
                 </div>
+                </details>
 
                 <!-- GESTIONE SCHEDE GIOCATORI + CARTA FIFA -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Schede Giocatori & Carta FIFA</h3>
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">Gestione Schede Giocatori & Carta FIFA</summary>
+                    <div class="admin-accordion-body">
                     <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
                         Caricando una foto dal PC viene salvato solo il nome del file (es. <code>mario.jpg</code>): carica lo stesso file nella cartella del repository su GitHub. In <strong>Partecipanti</strong> il click sulla card apre il <strong>Dettaglio Giocatore</strong> (e il pulsante <em>Carta FIFA</em> alterna la vista FIFA).
                     </p>
@@ -2964,10 +3035,12 @@
                     </div>
                     <div id="admin-profiles-list"></div>
                 </div>
+                </details>
 
                 <!-- GESTIONE PAGELLE (2 BOX FOTO) -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Pagelle</h3>
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">Gestione Pagelle</summary>
+                    <div class="admin-accordion-body">
                     <div class="formations-two-grid">
                         <div class="media-sub-box team-rosa-box">
                             <input type="text" id="formation-title-input-1" placeholder="Titolo Box Foto 1" onchange="renameFormationSlot(1, this.value)" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-family);">
@@ -2990,10 +3063,12 @@
                         </div>
                     </div>
                 </div>
+                </details>
 
                 <!-- GESTIONE MVP (1 SOLO BOX VIDEO) -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione MVP</h3>
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">Gestione MVP</summary>
+                    <div class="admin-accordion-body">
                     <div class="input-group">
                         <input type="text" id="pagelle-video-title-input" placeholder="Titolo video MVP" onchange="renamePagelleVideo(this.value)">
                         <input type="text" id="pagelle-video-filename-input" placeholder="Nome file su GitHub (es. mvp5.mp4)" onchange="renamePagelleFileName(this.value)">
@@ -3003,10 +3078,12 @@
                     </div>
                     <div id="pagelle-video-status" style="font-size: 0.85em; color: #555;"></div>
                 </div>
+                </details>
 
                 <!-- GESTIONE FORMAZI0NI (CATEGORIA VIDEO) -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Formazioni</h3>
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">Gestione Formazioni</summary>
+                    <div class="admin-accordion-body">
                     <label style="font-size: 0.85em; font-weight: bold;">Nome della categoria nella barra in alto:</label>
                     <div class="input-group" style="margin-top: 4px;">
                         <input type="text" id="custom-cat-name-input" placeholder="Es. Formazioni 1° Giornata / Extra">
@@ -3072,10 +3149,12 @@
                         </div>
                     </div>
                 </div>
+                </details>
 
                 <!-- LOGO PERSONALIZZATO -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Logo in Alto a Sinistra</h3>
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">Logo in Alto a Sinistra</summary>
+                    <div class="admin-accordion-body">
                     <div class="bg-preview-box">
                         <div id="logo-thumb" class="bg-thumb">⚽</div>
                         <label class="file-label" for="logo-image-input" style="background: #334155;">📷 Carica Logo</label>
@@ -3083,10 +3162,12 @@
                         <button type="button" class="admin-btn danger" onclick="resetLogoImage()">Rimuovi Logo</button>
                     </div>
                 </div>
+                </details>
 
                 <!-- FONT E DIMENSIONE TESTO -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Font e Dimensione Testo</h3>
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">Font e Dimensione Testo</summary>
+                    <div class="admin-accordion-body">
                     <div class="font-controls">
                         <label for="font-family-select" style="font-size: 0.9em; font-weight: bold;">Font:</label>
                         <select id="font-family-select" onchange="changeFontFamily(this.value)">
@@ -3106,10 +3187,12 @@
                         <button type="button" class="admin-btn" onclick="resetFontSettings()">Ripristina</button>
                     </div>
                 </div>
+                </details>
 
                 <!-- SFONDO PAGINA -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Sfondo Pagina Personalizzato</h3>
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">Sfondo Pagina Personalizzato</summary>
+                    <div class="admin-accordion-body">
                     <div class="bg-preview-box">
                         <div id="bg-thumb" class="bg-thumb">Default</div>
                         <label class="file-label" for="bg-image-input" style="background: #334155;">📷 Carica Sfondo</label>
@@ -3117,16 +3200,20 @@
                         <button type="button" class="admin-btn danger" onclick="resetBackgroundImage()">Ripristina Sfondo</button>
                     </div>
                 </div>
+                </details>
 
                 <!-- GESTIONE FOTO E NOMI DEI 5 BADGE -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Badge</h3>
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">Gestione Badge</summary>
+                    <div class="admin-accordion-body">
                     <div id="badge-config-grid" class="badge-config-grid"></div>
                 </div>
+                </details>
 
                 <!-- GESTIONE YOUTUBE & TIKTOK -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Canale YouTube e TikTok</h3>
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">Gestione Canale YouTube e TikTok</summary>
+                    <div class="admin-accordion-body">
 
                     <label style="font-size: 0.85em; font-weight: bold;">Link del tuo Canale YouTube:</label>
                     <div class="input-group" style="margin-top: 4px;">
@@ -3143,10 +3230,12 @@
 
                     <div id="admin-video-list" class="video-list"></div>
                 </div>
+                </details>
 
                 <!-- GESTIONE GIOCATORI, TREND DI FORMA E COUNTER BADGE -->
-                <div class="admin-box">
-                    <h3 style="margin-top: 0;">Gestione Giocatori, Trend di Forma e Statistiche</h3>
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">Gestione Giocatori, Trend di Forma e Statistiche</summary>
+                    <div class="admin-accordion-body">
                     <div class="input-group">
                         <input type="text" id="new-player-name" placeholder="Nome nuovo giocatore">
                         <select id="new-player-trend">
@@ -3177,6 +3266,7 @@
                         <tbody id="admin-body"></tbody>
                     </table>
                 </div>
+                </details>
             </div>
         </div>
     </div>
@@ -5641,6 +5731,13 @@
             }
         }
 
+
+        function toggleAllAdminAccordions(openState) {
+            document.querySelectorAll('#admin-content details.admin-accordion').forEach(d => {
+                d.open = Boolean(openState);
+            });
+        }
+
         function checkPin() {
             const input = document.getElementById('pin-input').value;
             const errorMsg = document.getElementById('pin-error');
@@ -7434,15 +7531,53 @@
             node.addEventListener('pointercancel', finishDrag);
         }
 
+        function getRankingPlayersForTactical() {
+            const seen = new Set();
+            const result = [];
+            (state.players || []).forEach(p => {
+                const clean = (p.name || "").trim();
+                if (!clean) return;
+                const key = clean.toUpperCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    result.push(clean);
+                }
+            });
+            return result;
+        }
+
+        function findPlayerNumberByName(name) {
+            const key = (name || "").trim().toUpperCase();
+            if (!key) return "";
+            const p = (state.players || []).find(item => (item.name || "").trim().toUpperCase() === key);
+            const pPhoto = p ? sanitizeRepoFileName(p.photo).toLowerCase() : "";
+            const cards = state.playerCards || [];
+            let card = null;
+            if (pPhoto) {
+                card = cards.find(c => sanitizeRepoFileName(c.photo).toLowerCase() === pPhoto);
+            }
+            if (!card) {
+                card = cards.find(c => {
+                    const f = (c.fullName || "").trim().toUpperCase();
+                    const s = (c.surname || "").trim().toUpperCase();
+                    const t = (c.team || "").trim().toUpperCase();
+                    return f === key || s === key || (t && t !== "/" && t === key) || (f && f.includes(key));
+                });
+            }
+            return (card && card.number !== undefined && card.number !== null && String(card.number).trim() !== "")
+                ? String(card.number).trim()
+                : "";
+        }
+
         function renderTacticalAdminSlots(teamKey) {
             const wrap = document.getElementById(teamKey === 'rosa' ? 'admin-slots-rosa' : 'admin-slots-nera');
             if (!wrap) return;
             ensureTacticalLineups();
             const list = state.tacticalLineups[teamKey] || [];
-            const allPlayers = getAllAvailableParticipants();
+            const rankingPlayers = getRankingPlayersForTactical();
 
             wrap.innerHTML = list.map((slot) => {
-                const optionsHtml = allPlayers.map(name =>
+                const optionsHtml = rankingPlayers.map(name =>
                     `<option value="${escapeAttr(name)}" ${name.toUpperCase() === (slot.playerName || '').toUpperCase() ? 'selected' : ''}>${escapeAttr(name)}</option>`
                 ).join('');
                 return `
@@ -7467,6 +7602,12 @@
             const slot = (state.tacticalLineups[teamKey] || []).find(s => s.id === slotId);
             if (!slot) return;
             slot[field] = value;
+            if (field === 'playerName') {
+                const autoNum = findPlayerNumberByName(value);
+                if (autoNum) {
+                    slot.number = autoNum;
+                }
+            }
             saveState();
         }
 
@@ -7474,10 +7615,11 @@
             if (!isAdminUnlocked) return;
             ensureTacticalLineups();
             const firstPlayer = (state.players && state.players[0]) ? state.players[0].name : "GIOCATORE";
+            const autoNum = findPlayerNumberByName(firstPlayer) || "1";
             state.tacticalLineups[teamKey].push({
                 id: `${teamKey}-${Date.now()}`,
                 playerName: firstPlayer,
-                number: "1",
+                number: autoNum,
                 isCaptain: false,
                 x: 50,
                 y: 50

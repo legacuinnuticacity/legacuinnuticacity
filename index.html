@@ -2264,10 +2264,10 @@
         }
         .tv-player-shield {
             width: 100%;
-            padding: 15px 4px 9px;
+            padding: 15px 6px 18px;
             text-align: center;
             color: #ffffff;
-            clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+            clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
             box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
             position: relative;
             z-index: 1;
@@ -2400,8 +2400,8 @@
             <h2 id="custom-cat-heading">Formazioni</h2>
 
             <div class="tactical-pitch-section" style="margin-top: 8px; padding-top: 0; border-top: none;">
-                <h3 style="margin-bottom: 4px;">⚽ Lavagna Tattica Calcio a 5</h3>
-                <p style="text-align:center; font-size:0.84em; color:#475569; margin:0 0 12px 0;">
+                <h3 id="tactical-section-title" style="margin-bottom: 4px;">⚽ Lavagna Tattica Calcio a 5</h3>
+                <p id="tactical-section-subtitle" style="text-align:center; font-size:0.84em; color:#475569; margin:0 0 12px 0;">
                     Formazioni ufficiali in campo — puoi gestire giocatori, numeri, capitano e posizioni direttamente dal Pannello Amministrazione.
                 </p>
                 <div class="tactical-boards-grid">
@@ -2807,7 +2807,6 @@
                         <input type="text" id="admin-mg-subtitle" placeholder="Sottotitolo descrittivo" onchange="updateMinigamesConfigAdmin()">
                     </div>
                     <div class="input-group">
-                        <input type="text" id="admin-mg-keeper" placeholder="Nome Portiere nei Rigori (es. GIUSEPPE #30)" onchange="updateMinigamesConfigAdmin()" style="max-width:260px;">
                         <select id="admin-mg-difficulty" onchange="updateMinigamesConfigAdmin()" style="max-width:220px;">
                             <option value="easy">Difficoltà Rigori: Facile</option>
                             <option value="normal">Difficoltà Rigori: Normale</option>
@@ -3014,15 +3013,15 @@
                         <button type="button" onclick="saveCustomCategoryName()">Salva Nome Categoria</button>
                     </div>
 
-                    <label style="font-size: 0.85em; font-weight: bold;">Titolo, nome file su GitHub (es. formazioni5.mp4) oppure file video dal PC:</label>
+                    <label style="font-size: 0.85em; font-weight: bold;">Titolo sezione Formazioni (Lavagna Tattica):</label>
                     <div class="input-group" style="margin-top: 4px;">
-                        <input type="text" id="custom-cat-title-input" placeholder="Titolo del video" onchange="renameCustomCategoryTitle(this.value)">
-                        <input type="text" id="custom-cat-filename-input" placeholder="Nome file su GitHub (es. formazioni5.mp4)" onchange="renameCustomCategoryFileName(this.value)">
-                        <label class="file-label" for="custom-cat-video-file" style="background: #334155;">🎬 Carica Video Formazioni</label>
-                        <input type="file" id="custom-cat-video-file" accept="video/*" class="hidden" onchange="handleCustomVideoFile(this)">
-                        <button type="button" class="danger" onclick="clearCustomCategoryVideo()">Rimuovi</button>
+                        <input type="text" id="tactical-title-input" placeholder="Es. ⚽ Lavagna Tattica Calcio a 5" onchange="saveTacticalTexts()">
+                        <button type="button" onclick="saveTacticalTexts()">Salva Titolo e Testo</button>
                     </div>
-                    <div id="custom-cat-status" style="font-size: 0.85em; color: #555;"></div>
+                    <label style="font-size: 0.85em; font-weight: bold;">Testo descrittivo sotto il titolo:</label>
+                    <div class="input-group" style="margin-top: 4px;">
+                        <input type="text" id="tactical-subtitle-input" placeholder="Es. Formazioni ufficiali in campo — puoi gestire giocatori, numeri, capitano e posizioni direttamente dal Pannello Amministrazione." onchange="saveTacticalTexts()">
+                    </div>
 
                     <div class="tactical-pitch-section" style="margin-top:16px; padding-top:14px;">
                         <h4 style="margin:0 0 6px 0; text-align:left;">🧩 Editor Lavagna Tattica (Trascina i giocatori sul campetto)</h4>
@@ -3131,12 +3130,6 @@
                         <button type="button" onclick="saveTikTokUrl()">Salva</button>
                     </div>
 
-                    <label style="font-size: 0.85em; font-weight: bold;">Pubblica nuovo video partita:</label>
-                    <div class="input-group" style="margin-top: 4px;">
-                        <input type="text" id="new-video-title" placeholder="Titolo (es. Partita 03/12 - Gol e Azioni)">
-                        <input type="url" id="new-video-url" placeholder="Incolla link video YouTube">
-                        <button type="button" onclick="addVideo()">Pubblica Video</button>
-                    </div>
 
                     <div id="admin-video-list" class="video-list"></div>
                 </div>
@@ -3308,7 +3301,9 @@
             customCategory: {
                 name: "Formazioni",
                 videoTitle: "",
-                fileName: ""
+                fileName: "",
+                tacticalTitle: "⚽ Lavagna Tattica Calcio a 5",
+                tacticalSubtitle: "Formazioni ufficiali in campo — puoi gestire giocatori, numeri, capitano e posizioni direttamente dal Pannello Amministrazione."
             },
             formations: {
                 photo1: "",
@@ -3467,7 +3462,7 @@
                     goals: Number(p.goals) || 0,
                     assists: Number(p.assists) || 0,
                     badgesTotal: getTotalBadges(p),
-                    role: card ? (card.role || "Giocatore") : "Giocatore",
+                    role: card ? (card.role || "Giocatore") : ((key.includes("KEKKO") || key.includes("LO PICCOLO")) ? "Attaccante" : "Giocatore"),
                     ovr: card ? clampStat(card.ovr, 80) : 80,
                     fifaStats: card?.fifaStats || { pac: 75, sho: 75, pas: 75, dri: 75, def: 75, phy: 75 }
                 });
@@ -4103,7 +4098,9 @@
                 customCategory: {
                     name: state.customCategory?.name || "Formazioni",
                     videoTitle: state.customCategory?.videoTitle || "",
-                    fileName: sanitizeRepoFileName(state.customCategory?.fileName)
+                    fileName: sanitizeRepoFileName(state.customCategory?.fileName),
+                    tacticalTitle: state.customCategory?.tacticalTitle || "⚽ Lavagna Tattica Calcio a 5",
+                    tacticalSubtitle: state.customCategory?.tacticalSubtitle || "Formazioni ufficiali in campo — puoi gestire giocatori, numeri, capitano e posizioni direttamente dal Pannello Amministrazione."
                 },
                 formations: {
                     photo1: sanitizeRepoFileName(state.formations?.photo1),
@@ -4186,9 +4183,21 @@
             state.tiktokUrl = sanitizeExternalUrl(state.tiktokUrl, "https://www.tiktok.com");
 
             if (!state.customCategory || typeof state.customCategory !== "object") {
-                state.customCategory = { name: "Formazioni", videoTitle: "", fileName: "" };
+                state.customCategory = {
+                    name: "Formazioni",
+                    videoTitle: "",
+                    fileName: "",
+                    tacticalTitle: "⚽ Lavagna Tattica Calcio a 5",
+                    tacticalSubtitle: "Formazioni ufficiali in campo — puoi gestire giocatori, numeri, capitano e posizioni direttamente dal Pannello Amministrazione."
+                };
             } else {
                 state.customCategory.fileName = sanitizeRepoFileName(state.customCategory.fileName);
+                if (typeof state.customCategory.tacticalTitle !== "string" || !state.customCategory.tacticalTitle.trim()) {
+                    state.customCategory.tacticalTitle = "⚽ Lavagna Tattica Calcio a 5";
+                }
+                if (typeof state.customCategory.tacticalSubtitle !== "string") {
+                    state.customCategory.tacticalSubtitle = "Formazioni ufficiali in campo — puoi gestire giocatori, numeri, capitano e posizioni direttamente dal Pannello Amministrazione.";
+                }
             }
             if (!state.formations || typeof state.formations !== "object") {
                 state.formations = { photo1: "", title1: "Pagella squadra Rosa", photo2: "", title2: "Pagella squadra Nera" };
@@ -5389,6 +5398,19 @@
             }
         }
 
+
+        function saveTacticalTexts() {
+            if (!isAdminUnlocked) return;
+            const titleEl = document.getElementById('tactical-title-input');
+            const subEl = document.getElementById('tactical-subtitle-input');
+            if (!state.customCategory || typeof state.customCategory !== "object") {
+                state.customCategory = { name: "Formazioni", videoTitle: "", fileName: "" };
+            }
+            if (titleEl) state.customCategory.tacticalTitle = titleEl.value.trim() || "⚽ Lavagna Tattica Calcio a 5";
+            if (subEl) state.customCategory.tacticalSubtitle = subEl.value.trim();
+            saveState();
+        }
+
         function saveCustomCategoryName() {
             if (!isAdminUnlocked) return;
             const catName = document.getElementById('custom-cat-name-input').value.trim();
@@ -5451,6 +5473,18 @@
             const heading = document.getElementById('custom-cat-heading');
             if (navBtn) navBtn.innerText = catName;
             if (heading) heading.innerText = catName;
+
+            const tacTitle = state.customCategory.tacticalTitle || "⚽ Lavagna Tattica Calcio a 5";
+            const tacSub = state.customCategory.tacticalSubtitle ?? "Formazioni ufficiali in campo — puoi gestire giocatori, numeri, capitano e posizioni direttamente dal Pannello Amministrazione.";
+            const tacTitleEl = document.getElementById('tactical-section-title');
+            const tacSubEl = document.getElementById('tactical-section-subtitle');
+            if (tacTitleEl) tacTitleEl.innerText = tacTitle;
+            if (tacSubEl) tacSubEl.innerText = tacSub;
+
+            const tacTitleInp = document.getElementById('tactical-title-input');
+            const tacSubInp = document.getElementById('tactical-subtitle-input');
+            if (tacTitleInp && document.activeElement !== tacTitleInp) tacTitleInp.value = tacTitle;
+            if (tacSubInp && document.activeElement !== tacSubInp) tacSubInp.value = tacSub;
 
             const titleEl = document.getElementById('custom-cat-video-title');
             const playerEl = document.getElementById('custom-cat-video-player');
@@ -5609,8 +5643,8 @@
                 document.getElementById('channel-url-input').value = state.channelUrl;
                 document.getElementById('tiktok-url-input').value = state.tiktokUrl;
                 document.getElementById('custom-cat-name-input').value = state.customCategory.name || "";
-                document.getElementById('custom-cat-title-input').value = state.customCategory.videoTitle || "";
-                document.getElementById('custom-cat-filename-input').value = state.customCategory.fileName || "";
+                if (document.getElementById('custom-cat-title-input')) document.getElementById('custom-cat-title-input').value = state.customCategory.videoTitle || "";
+                if (document.getElementById('custom-cat-filename-input')) document.getElementById('custom-cat-filename-input').value = state.customCategory.fileName || "";
                 document.getElementById('pagelle-video-title-input').value = state.pagelle.videoTitle || "";
                 document.getElementById('pagelle-video-filename-input').value = state.pagelle.fileName || "";
                 applyFontUI();
@@ -6138,7 +6172,7 @@
                         name: p.name,
                         shortName: p.name,
                         number: card && card.number ? card.number : (idx + 1),
-                        role: card && card.role ? card.role : "Giocatore",
+                        role: card && card.role ? card.role : ((pKey.includes("KEKKO") || pKey.includes("LO PICCOLO")) ? "Attaccante" : "Giocatore"),
                         goals: Number(p.goals) || 0,
                         assists: Number(p.assists) || 0,
                         ovr: card ? clampStat(card.ovr, 80) : 80,

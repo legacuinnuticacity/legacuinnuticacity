@@ -2944,6 +2944,50 @@
                 font-size: 1.55em;
             }
         }
+    
+        /* =========================================================
+           PULSANTI DI CONDIVISIONE (WHATSAPP / SOCIAL / LINK)
+           ========================================================= */
+        .section-header-share-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .section-header-share-row h2 {
+            margin: 0;
+        }
+        .share-section-btn {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 7px 14px;
+            min-height: 34px;
+            font-size: 0.8em;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .share-section-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(18, 140, 126, 0.38);
+        }
+        .share-mini-btn {
+            background: rgba(37, 211, 102, 0.22) !important;
+            border-color: rgba(74, 222, 128, 0.45) !important;
+            color: #bbf7d0 !important;
+        }
+        .share-mini-btn:hover {
+            background: rgba(37, 211, 102, 0.4) !important;
+            color: #ffffff !important;
+        }
+
     </style>
 </head>
 <body>
@@ -2981,7 +3025,10 @@
         </div>
 
         <div id="ranking" class="section card">
-            <h2>Classifica Giocatori</h2>
+            <div class="section-header-share-row">
+                <h2>Classifica Giocatori</h2>
+                <button type="button" class="share-section-btn" onclick="shareSection('ranking', 'Classifica Giocatori')">📤 Condividi</button>
+            </div>
             <table class="ranking-table">
                 <thead>
                     <tr>
@@ -2999,7 +3046,10 @@
         </div>
 
         <div id="custom-video-cat" class="section card hidden">
-            <h2 id="custom-cat-heading">Formazioni</h2>
+            <div class="section-header-share-row">
+                <h2 id="custom-cat-heading">Formazioni</h2>
+                <button type="button" class="share-section-btn" onclick="shareSection('custom-video-cat', state.customCategory?.name || 'Formazioni')">📤 Condividi</button>
+            </div>
 
             <div class="tactical-pitch-section" style="margin-top: 8px; padding-top: 0; border-top: none;">
                 <h3 id="tactical-section-title" style="margin-bottom: 4px;">⚽ Lavagna Tattica Calcio a 5</h3>
@@ -3037,12 +3087,18 @@
         </div>
 
         <div id="results" class="section card hidden">
-            <h2>Storico Risultati Ultime Partite</h2>
+            <div class="section-header-share-row">
+                <h2>Storico Risultati Ultime Partite</h2>
+                <button type="button" class="share-section-btn" onclick="shareSection('results', 'Storico Risultati')">📤 Condividi</button>
+            </div>
             <div id="results-list-public" class="results-list"></div>
         </div>
 
         <div id="formations" class="section card hidden">
-            <h2>Pagelle</h2>
+            <div class="section-header-share-row">
+                <h2>Pagelle</h2>
+                <button type="button" class="share-section-btn" onclick="shareSection('formations', 'Pagelle')">📤 Condividi</button>
+            </div>
             <div class="pagelle-posters-grid">
                 <div class="pagella-poster-wrapper">
                     <div class="pagella-team-label rosa">Pagelle Squadra Rosa</div>
@@ -3056,7 +3112,10 @@
         </div>
 
         <div id="pagelle" class="section card hidden">
-            <h2>MVP</h2>
+            <div class="section-header-share-row">
+                <h2>MVP</h2>
+                <button type="button" class="share-section-btn" onclick="shareSection('pagelle', 'MVP della Settimana')">📤 Condividi</button>
+            </div>
             <div class="mvp-poster-card">
                 <div id="mvp-watermark-logo" class="mvp-watermark-logo"></div>
                 <div class="mvp-poster-content">
@@ -3110,7 +3169,10 @@
         </div>
 
         <div id="profiles" class="section card hidden">
-            <h2>Partecipanti</h2>
+            <div class="section-header-share-row">
+                <h2>Partecipanti</h2>
+                <button type="button" class="share-section-btn" onclick="shareSection('profiles', 'Partecipanti')">📤 Condividi</button>
+            </div>
             <div class="profiles-toolbar">
                 <input type="text" id="profiles-search-input" class="profiles-search-input" placeholder="🔍 Cerca giocatore o soprannome..." oninput="renderPlayerCardsPublic()">
                 <select id="profiles-role-filter" onchange="renderPlayerCardsPublic()">
@@ -5947,6 +6009,7 @@
                             <div class="card-actions-bar">
                                 <button type="button" class="card-action-mini-btn" onclick="toggleFifaCardMode(event, ${c.id})">🔄 Scheda Classica</button>
                                 <button type="button" class="card-action-mini-btn" onclick="event.stopPropagation(); openPlayerDetailModal(${c.id})">🔍 Dettaglio</button>
+                                <button type="button" class="card-action-mini-btn share-mini-btn" onclick="sharePlayerCard(event, ${c.id})">📤 Condividi</button>
                             </div>
                         </div>
                     `;
@@ -5977,6 +6040,7 @@
                         <div class="card-actions-bar">
                             <button type="button" class="card-action-mini-btn" onclick="toggleFifaCardMode(event, ${c.id})">⚡ Carta FIFA</button>
                             <button type="button" class="card-action-mini-btn" onclick="event.stopPropagation(); openPlayerDetailModal(${c.id})">🔍 Dettaglio</button>
+                            <button type="button" class="card-action-mini-btn share-mini-btn" onclick="sharePlayerCard(event, ${c.id})">📤 Condividi</button>
                         </div>
                     </div>
                 `;
@@ -8745,6 +8809,91 @@
                 renderTacticalAdminSlots('nera');
             }
         }
+
+
+        /* =========================================================
+           CONDIVISIONE SEZIONI & SINGOLI PARTECIPANTI (WHATSAPP / SOCIAL)
+           ========================================================= */
+        function buildShareUrl(params) {
+            const base = `${window.location.origin}${window.location.pathname}`;
+            const q = new URLSearchParams(params).toString();
+            return `${base}#${q}`;
+        }
+
+        function executeSmartShare(title, text, url) {
+            const fullMessage = `${text}\n${url}`;
+
+            // 1. Su smartphone / browser compatibili apre il menu nativo (WhatsApp, Telegram, Social, ecc.)
+            if (navigator.share) {
+                navigator.share({
+                    title: title,
+                    text: text,
+                    url: url
+                }).catch(() => {});
+                return;
+            }
+
+            // 2. Fallback su desktop: copia negli appunti e propone l'apertura diretta su WhatsApp
+            const openWa = () => {
+                const waUrl = `https://wa.me/?text=${encodeURIComponent(fullMessage)}`;
+                if (confirm(`Link copiato negli appunti!\n\nVuoi aprirlo subito su WhatsApp per inviarlo ai tuoi amici?`)) {
+                    window.open(waUrl, '_blank', 'noopener,noreferrer');
+                }
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(fullMessage)
+                    .then(openWa)
+                    .catch(() => prompt("Copia questo link per condividerlo:", fullMessage));
+            } else {
+                prompt("Copia questo link per condividerlo:", fullMessage);
+            }
+        }
+
+        function shareSection(sectionId, label) {
+            const url = buildShareUrl({ sezione: sectionId });
+            const title = `Lega Cuinnuti Ca City — ${label}`;
+            const text = `⚽ Guarda la sezione "${label}" della Lega Cuinnuti Ca City:`;
+            executeSmartShare(title, text, url);
+        }
+
+        function sharePlayerCard(event, cardId) {
+            if (event) event.stopPropagation();
+            const card = (state.playerCards || []).find(c => c.id === cardId);
+            if (!card) return;
+            const url = buildShareUrl({ sezione: 'profiles', giocatore: String(card.id) });
+            const title = `Lega Cuinnuti Ca City — ${card.fullName}`;
+            const text = `⚽ Guarda la scheda di ${card.fullName}${card.number ? ' #' + card.number : ''} nella Lega Cuinnuti Ca City:`;
+            executeSmartShare(title, text, url);
+        }
+
+        function handleSharedHashNavigation() {
+            const rawHash = (window.location.hash || '').replace(/^#/, '');
+            if (!rawHash || rawHash.startsWith('schedina=')) return;
+
+            const params = new URLSearchParams(rawHash);
+            const targetSection = params.get('sezione');
+            const targetPlayerId = params.get('giocatore');
+
+            if (targetSection && document.getElementById(targetSection)) {
+                const btn = Array.from(document.querySelectorAll('.nav-btn'))
+                    .find(b => (b.getAttribute('onclick') || '').includes(`'${targetSection}'`));
+                showSection(targetSection, btn || null);
+            }
+
+            if (targetPlayerId) {
+                const numericId = Number(targetPlayerId);
+                setTimeout(() => {
+                    if (typeof openPlayerDetailModal === 'function') {
+                        openPlayerDetailModal(numericId);
+                    }
+                }, 250);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(handleSharedHashNavigation, 350);
+        });
 
         initMinigamesEngine();
         openVideoDB();

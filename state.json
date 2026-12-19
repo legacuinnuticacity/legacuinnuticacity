@@ -499,6 +499,33 @@
   ],
   "matchResults": [
     {
+      "id": 1797668550480,
+      "matchday": "6° giornata",
+      "date": "18/12/2026",
+      "team1": "Squadra Rosa",
+      "score": "9 - 12",
+      "team2": "Squadra Nera",
+      "rosaRoster": [
+        "RIZZUTO",
+        "BELLI",
+        "INGRASSIA",
+        "VIRZI'",
+        "MANISCALCO"
+      ],
+      "neraRoster": [
+        "SMANNO",
+        "CARDINALE",
+        "JOSE'",
+        "KEKKO JR",
+        "CACIOPPO"
+      ],
+      "scorersRosa": "RIZZUTO (4), INGRASSIA, MANISCALCO (3), BELLI",
+      "scorersNera": "SMANNO (6), CARDINALE (3), KEKKO JR (2), CACIOPPO",
+      "assistsRosa": "RIZZUTO (2), INGRASSIA (3), VIRZI', MANISCALCO",
+      "assistsNera": "CARDINALE (2), JOSE' (5), KEKKO JR, CACIOPPO (2)",
+      "notes": ""
+    },
+    {
       "id": 1796908920780,
       "matchday": "5° Giornata",
       "date": "04/12/2026",

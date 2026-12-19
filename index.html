@@ -3423,6 +3423,29 @@
                     <textarea id="json-preview-textarea" class="json-textarea" readonly></textarea>
                 </div>
 
+                <!-- PUBBLICAZIONE AUTOMATICA SU GITHUB (state.json) -->
+                <details class="admin-accordion" open>
+                    <summary class="admin-accordion-summary">🚀 Pubblicazione Automatica su GitHub (state.json)</summary>
+                    <div class="admin-accordion-body">
+                        <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
+                            Inserisci il tuo token GitHub una sola volta: verrà salvato solo in questo browser (<code>localStorage</code>) e <strong>non</strong> verrà mai incluso in <code>state.json</code>.
+                        </p>
+                        <div class="input-group">
+                            <input type="text" id="gh-owner" placeholder="Owner (es. legacuinnuticacity)" value="legacuinnuticacity">
+                            <input type="text" id="gh-repo" placeholder="Repository (es. legacuinnuticacity)" value="legacuinnuticacity">
+                            <input type="text" id="gh-path" placeholder="File (es. state.json)" value="state.json">
+                            <input type="text" id="gh-branch" placeholder="Branch (es. main)" value="main">
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="gh-token" placeholder="Incolla il tuo Personal Access Token (ghp_... / github_pat_...)">
+                            <button type="button" class="edit-btn" onclick="saveGithubConfig()">💾 Salva Credenziali</button>
+                            <button type="button" class="danger" onclick="clearGithubConfig()">Rimuovi Token</button>
+                            <button type="button" class="success" id="btn-push-github" onclick="pushStateToGitHub()">🚀 Pubblica su GitHub</button>
+                        </div>
+                        <div id="gh-sync-status" class="sync-feedback" style="margin-top: 6px;"></div>
+                    </div>
+                </details>
+
                 <div class="admin-accordion-toolbar">
                     <button type="button" class="admin-btn" onclick="toggleAllAdminAccordions(true)">📂 Espandi tutte le sezioni</button>
                     <button type="button" class="admin-btn" onclick="toggleAllAdminAccordions(false)">📁 Chiudi tutte le sezioni</button>
@@ -4878,6 +4901,156 @@
                 navigator.clipboard.writeText(jsonText).then(done).catch(fallback);
             } else {
                 fallback();
+            }
+        }
+
+        const GH_CONFIG_STORAGE_KEY = 'legaCuinnutiGithubConfig_v1';
+
+        function getGithubConfig() {
+            try {
+                const raw = localStorage.getItem(GH_CONFIG_STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return {
+                owner: 'legacuinnuticacity',
+                repo: 'legacuinnuticacity',
+                path: 'state.json',
+                branch: 'main',
+                token: ''
+            };
+        }
+
+        function loadGithubConfigIntoUI() {
+            const cfg = getGithubConfig();
+            const o = document.getElementById('gh-owner');
+            const r = document.getElementById('gh-repo');
+            const p = document.getElementById('gh-path');
+            const b = document.getElementById('gh-branch');
+            const t = document.getElementById('gh-token');
+            if (o) o.value = cfg.owner || 'legacuinnuticacity';
+            if (r) r.value = cfg.repo || 'legacuinnuticacity';
+            if (p) p.value = cfg.path || 'state.json';
+            if (b) b.value = cfg.branch || 'main';
+            if (t) t.value = cfg.token || '';
+        }
+
+        function saveGithubConfig() {
+            if (!isAdminUnlocked) return;
+            const cfg = {
+                owner: (document.getElementById('gh-owner')?.value || '').trim(),
+                repo: (document.getElementById('gh-repo')?.value || '').trim(),
+                path: (document.getElementById('gh-path')?.value || 'state.json').trim().replace(/^\/+/, ''),
+                branch: (document.getElementById('gh-branch')?.value || 'main').trim(),
+                token: (document.getElementById('gh-token')?.value || '').trim()
+            };
+            localStorage.setItem(GH_CONFIG_STORAGE_KEY, JSON.stringify(cfg));
+            const st = document.getElementById('gh-sync-status');
+            if (st) {
+                st.style.color = '#15803d';
+                st.innerText = '✅ Credenziali GitHub salvate in questo browser.';
+            }
+        }
+
+        function clearGithubConfig() {
+            if (!isAdminUnlocked) return;
+            localStorage.removeItem(GH_CONFIG_STORAGE_KEY);
+            const t = document.getElementById('gh-token');
+            if (t) t.value = '';
+            const st = document.getElementById('gh-sync-status');
+            if (st) {
+                st.style.color = '#475569';
+                st.innerText = '🗑️ Token rimosso da questo browser.';
+            }
+        }
+
+        function encodeBase64Utf8(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary);
+        }
+
+        async function pushStateToGitHub() {
+            if (!isAdminUnlocked) return;
+            saveGithubConfig();
+            const cfg = getGithubConfig();
+            const st = document.getElementById('gh-sync-status');
+            const btn = document.getElementById('btn-push-github');
+
+            if (!cfg.owner || !cfg.repo || !cfg.path || !cfg.token) {
+                if (st) {
+                    st.style.color = '#dc2626';
+                    st.innerText = '⚠️ Compila owner, repository, percorso file e token GitHub.';
+                }
+                return;
+            }
+
+            if (btn) btn.disabled = true;
+            if (st) {
+                st.style.color = '#1d4ed8';
+                st.innerText = '⏳ Aggiornamento di state.json su GitHub in corso...';
+            }
+
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path.split('/').map(encodeURIComponent).join('/')}`;
+            const headers = {
+                'Authorization': `Bearer ${cfg.token}`,
+                'Accept': 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28'
+            };
+
+            try {
+                let currentSha = null;
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, {
+                    method: 'GET',
+                    headers
+                });
+
+                if (getRes.ok) {
+                    const getData = await getRes.json();
+                    currentSha = getData.sha || null;
+                } else if (getRes.status !== 404) {
+                    const errText = await getRes.text();
+                    throw new Error(`Errore lettura (${getRes.status}): ${errText}`);
+                }
+
+                const jsonString = JSON.stringify(buildSharedStateObject(), null, 2);
+                const contentBase64 = encodeBase64Utf8(jsonString);
+
+                const payload = {
+                    message: `Aggiornamento automatico state.json dal pannello admin (${new Date().toLocaleString('it-IT')})`,
+                    content: contentBase64,
+                    branch: cfg.branch
+                };
+                if (currentSha) payload.sha = currentSha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        ...headers,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!putRes.ok) {
+                    const errData = await putRes.json().catch(() => ({}));
+                    throw new Error(errData.message || `Errore HTTP ${putRes.status}`);
+                }
+
+                if (st) {
+                    st.style.color = '#15803d';
+                    st.innerText = '✅ state.json aggiornato su GitHub! (GitHub Pages si aggiornerà in 30-60 secondi).';
+                }
+            } catch (err) {
+                console.error('Errore GitHub API:', err);
+                if (st) {
+                    st.style.color = '#dc2626';
+                    st.innerText = `❌ Errore durante il salvataggio: ${err.message}`;
+                }
+            } finally {
+                if (btn) btn.disabled = false;
             }
         }
 
@@ -6579,6 +6752,7 @@
                 errorMsg.classList.add('hidden');
                 document.getElementById('admin-login').classList.add('hidden');
                 document.getElementById('admin-content').classList.remove('hidden');
+                loadGithubConfigIntoUI();
                 document.getElementById('channel-url-input').value = state.channelUrl;
                 document.getElementById('tiktok-url-input').value = state.tiktokUrl;
                 document.getElementById('custom-cat-name-input').value = state.customCategory.name || "";

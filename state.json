@@ -1202,74 +1202,75 @@
     "rosa": [
       {
         "id": "r1",
-        "playerName": "SMANNO",
-        "number": "69",
+        "playerName": "RIZZUTO",
+        "number": "7",
         "isCaptain": false,
-        "x": 77.8,
-        "y": 16.8
+        "x": 49.5,
+        "y": 14.8
       },
       {
         "id": "r2",
-        "playerName": "KEKKO JR",
-        "number": "11",
+        "playerName": "MANISCALCO",
+        "number": "30",
         "isCaptain": false,
-        "x": 21.9,
-        "y": 16.6
+        "x": 21.2,
+        "y": 48.5
       },
       {
         "id": "r3",
-        "playerName": "PICCIURRO",
-        "number": "10",
+        "playerName": "VIRZI'",
+        "number": "13",
         "isCaptain": false,
-        "x": 49.9,
-        "y": 51
+        "x": 77.6,
+        "y": 49.5
       },
       {
         "id": "r4",
         "playerName": "BELLI",
         "number": "26",
         "isCaptain": true,
-        "x": 69,
-        "y": 80.8
+        "x": 77.8,
+        "y": 80.6
       },
       {
         "id": "r5",
-        "playerName": "CARDINALE",
-        "number": "27",
+        "playerName": "INGRASSIA",
+        "number": "28",
         "isCaptain": false,
-        "x": 29,
-        "y": 81.3
+        "x": 22.1,
+        "y": 81,
+        "photo": "INGRASSIA28.png"
       }
     ],
     "nera": [
       {
         "id": "n1",
-        "playerName": "RIZZUTO",
-        "number": "7",
+        "playerName": "SMANNO",
+        "number": "69",
         "isCaptain": true,
         "x": 50.7,
         "y": 17.8
       },
       {
         "id": "n2",
-        "playerName": "VIRZI'",
-        "number": "13",
+        "playerName": "CACIOPPO",
+        "number": "1",
         "isCaptain": false,
         "x": 80.2,
         "y": 48.1
       },
       {
         "id": "n3",
-        "playerName": "CACIOPPO",
-        "number": "1",
+        "playerName": "KEKKO JR",
+        "number": "11",
         "isCaptain": false,
         "x": 20.8,
         "y": 48.1
       },
       {
         "id": "n4",
-        "playerName": "INGRASSIA",
-        "number": "28",
+        "playerName": "CARDINALE",
+        "number": "27",
         "isCaptain": false,
         "x": 78.1,
         "y": 83.4,

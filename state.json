@@ -1163,65 +1163,75 @@
     "rosaRows": [
       {
         "id": "pr1",
-        "playerName": "CARDINALE",
-        "vote": "-",
+        "playerName": "RIZZUTO",
+        "vote": "6.5",
         "badges": []
       },
       {
         "id": "pr2",
-        "playerName": "BELLI",
-        "vote": "-",
+        "playerName": "MANISCALCO",
+        "vote": "6.5",
         "badges": []
       },
       {
         "id": "pr3",
-        "playerName": "PICCIURRO",
-        "vote": "-",
-        "badges": []
+        "playerName": "BELLI",
+        "vote": "6.5",
+        "badges": [
+          "b3"
+        ]
       },
       {
         "id": "pr4",
-        "playerName": "SMANNO",
-        "vote": "-",
+        "playerName": "VIRZI'",
+        "vote": "6.5",
         "badges": []
       },
       {
         "id": "pr5",
-        "playerName": "KEKKO JR",
-        "vote": "-",
+        "playerName": "INGRASSIA",
+        "vote": "6.5",
         "badges": []
       }
     ],
     "neraRows": [
       {
         "id": "pn1",
-        "playerName": "INGRASSIA",
-        "vote": "-",
-        "badges": []
+        "playerName": "SMANNO",
+        "vote": "7",
+        "badges": [
+          "b5",
+          "b4"
+        ]
       },
       {
         "id": "pn2",
-        "playerName": "JOSE'",
-        "vote": "-",
+        "playerName": "CARDINALE",
+        "vote": "6.5",
         "badges": []
       },
       {
         "id": "pn3",
-        "playerName": "CACIOPPO",
-        "vote": "-",
+        "playerName": "KEKKO JR",
+        "vote": "6",
         "badges": []
       },
       {
         "id": "pn4",
-        "playerName": "VIRZI'",
-        "vote": "-",
-        "badges": []
+        "playerName": "CACIOPPO",
+        "vote": "6.5",
+        "badges": [
+          "b3"
+        ]
       },
       {
         "id": "pn5",
-        "playerName": "RIZZUTO",
-        "vote": "-",
-        "badges": []
+        "playerName": "JOSE'",
+        "vote": "7.5",
+        "badges": [
+          "b2",
+          "b1"
+        ]
       }
     ]
   },
@@ -1315,12 +1325,12 @@
   },
   "pagelle": {
     "videoTitle": "MVP 5° giornata",
-    "fileName": "Cristian.mp4",
+    "fileName": "Josè.mp4",
     "headline": "MAN OF THE MATCH",
-    "playerName": "VIRZI'",
+    "playerName": "JOSE'",
     "badgeKey": "b1",
-    "goals": 2,
-    "assists": 0
+    "goals": 0,
+    "assists": 5
   },
   "minigamesConfig": {
     "enabled": true,

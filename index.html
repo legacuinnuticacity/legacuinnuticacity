@@ -2988,6 +2988,73 @@
             color: #ffffff !important;
         }
 
+
+        /* =========================================================
+           GRIGLIA BOX SOCIAL (YOUTUBE, TIKTOK, INSTAGRAM)
+           ========================================================= */
+        .social-embeds-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+            align-items: start;
+        }
+        .social-embed-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden;
+        }
+        .social-embed-card.yt-card { border-top: 5px solid #ff0000; }
+        .social-embed-card.tt-card { border-top: 5px solid #111827; }
+        .social-embed-card.ig-card { border-top: 5px solid #e1306c; }
+
+        .social-embed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .social-embed-title {
+            font-weight: 900;
+            font-size: 1em;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .social-embed-body {
+            width: 100%;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 8px;
+            overflow: hidden;
+        }
+        .social-embed-body iframe,
+        .social-embed-body blockquote {
+            max-width: 100% !important;
+            margin: 0 auto !important;
+        }
+        .btn-instagram {
+            background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+            box-shadow: 0 4px 12px rgba(221, 42, 123, 0.28);
+        }
+        @media (max-width: 900px) {
+            .social-embeds-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -3438,16 +3505,49 @@
 
         <div id="home" class="section card hidden">
             <h2>SEGUICI SUI NOSTRI CANALI</h2>
-            <div class="social-links-row">
-                <a id="channel-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube">
-                    ▶ Vai al Canale YouTube
-                </a>
-                <a id="tiktok-btn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-tiktok">
-                    🎵 Vai al profilo TikTok
-                </a>
+
+            <div class="social-embeds-grid">
+                <!-- BOX YOUTUBE -->
+                <div class="social-embed-card yt-card">
+                    <div class="social-embed-header">
+                        <span class="social-embed-title">▶️ YouTube</span>
+                        <a id="channel-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube" style="min-height:32px; padding:5px 10px; font-size:0.78em;">
+                            Iscriviti al canale
+                        </a>
+                    </div>
+                    <div id="yt-embed-container" class="social-embed-body">
+                        <span style="font-size:0.85em; color:#64748b;">Collega il canale YouTube dal Pannello Amministrazione.</span>
+                    </div>
+                </div>
+
+                <!-- BOX TIKTOK -->
+                <div class="social-embed-card tt-card">
+                    <div class="social-embed-header">
+                        <span class="social-embed-title">🎵 TikTok</span>
+                        <a id="tiktok-btn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-tiktok" style="min-height:32px; padding:5px 10px; font-size:0.78em;">
+                            Segui su TikTok
+                        </a>
+                    </div>
+                    <div id="tt-embed-container" class="social-embed-body">
+                        <span style="font-size:0.85em; color:#64748b;">Collega il profilo TikTok dal Pannello Amministrazione.</span>
+                    </div>
+                </div>
+
+                <!-- BOX INSTAGRAM -->
+                <div class="social-embed-card ig-card">
+                    <div class="social-embed-header">
+                        <span class="social-embed-title">📸 Instagram</span>
+                        <a id="instagram-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="btn-link btn-instagram" style="min-height:32px; padding:5px 10px; font-size:0.78em;">
+                            Segui su Instagram
+                        </a>
+                    </div>
+                    <div id="ig-embed-container" class="social-embed-body">
+                        <span style="font-size:0.85em; color:#64748b;">Collega il profilo Instagram dal Pannello Amministrazione.</span>
+                    </div>
+                </div>
             </div>
 
-            <div id="featured-video-container">
+            <div id="featured-video-container" style="margin-top: 18px;">
                 <h3 id="featured-video-title" style="margin-bottom: 5px;">Nessun video caricato</h3>
                 <div id="video-player-box" class="video-wrapper hidden">
                     <iframe id="youtube-iframe" src="" allowfullscreen></iframe>
@@ -3882,23 +3982,28 @@
                 </div>
                 </details>
 
-                <!-- GESTIONE YOUTUBE & TIKTOK -->
+                <!-- GESTIONE YOUTUBE, TIKTOK & INSTAGRAM -->
                 <details class="admin-accordion">
-                    <summary class="admin-accordion-summary">Gestione Canale YouTube e TikTok</summary>
+                    <summary class="admin-accordion-summary">Gestione Canali Social (YouTube, TikTok e Instagram)</summary>
                     <div class="admin-accordion-body">
 
                     <label style="font-size: 0.85em; font-weight: bold;">Link del tuo Canale YouTube:</label>
                     <div class="input-group" style="margin-top: 4px;">
                         <input type="url" id="channel-url-input" placeholder="https://www.youtube.com/@TuoCanale">
-                        <button type="button" onclick="saveChannelUrl()">Salva</button>
+                        <button type="button" onclick="saveChannelUrl()">Salva YouTube</button>
                     </div>
 
                     <label style="font-size: 0.85em; font-weight: bold;">Link del tuo profilo TikTok:</label>
                     <div class="input-group" style="margin-top: 4px;">
                         <input type="url" id="tiktok-url-input" placeholder="https://www.tiktok.com/@TuoProfilo">
-                        <button type="button" onclick="saveTikTokUrl()">Salva</button>
+                        <button type="button" onclick="saveTikTokUrl()">Salva TikTok</button>
                     </div>
 
+                    <label style="font-size: 0.85em; font-weight: bold;">Link del tuo profilo Instagram:</label>
+                    <div class="input-group" style="margin-top: 4px;">
+                        <input type="url" id="instagram-url-input" placeholder="https://www.instagram.com/TuoProfilo/">
+                        <button type="button" onclick="saveInstagramUrl()">Salva Instagram</button>
+                    </div>
 
                     <div id="admin-video-list" class="video-list"></div>
                 </div>
@@ -4069,6 +4174,7 @@
             fontSize: DEFAULT_FONT_SIZE,
             channelUrl: "https://www.youtube.com",
             tiktokUrl: "https://www.tiktok.com",
+            instagramUrl: "https://www.instagram.com",
             videos: [],
             customCategory: {
                 name: "Formazioni",
@@ -4887,6 +4993,7 @@
                 fontSize: Number(state.fontSize) || DEFAULT_FONT_SIZE,
                 channelUrl: state.channelUrl || "https://www.youtube.com",
                 tiktokUrl: state.tiktokUrl || "https://www.tiktok.com",
+                instagramUrl: state.instagramUrl || "https://www.instagram.com",
                 videos: Array.isArray(state.videos) ? state.videos : [],
                 customCategory: {
                     name: state.customCategory?.name || "Formazioni",
@@ -5133,6 +5240,7 @@
             if (!Array.isArray(state.videos)) state.videos = [];
             if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
             state.tiktokUrl = sanitizeExternalUrl(state.tiktokUrl, "https://www.tiktok.com");
+            state.instagramUrl = sanitizeExternalUrl(state.instagramUrl, "https://www.instagram.com");
 
             if (!state.customCategory || typeof state.customCategory !== "object") {
                 state.customCategory = {
@@ -6819,6 +6927,8 @@
                 loadGithubConfigIntoUI();
                 document.getElementById('channel-url-input').value = state.channelUrl;
                 document.getElementById('tiktok-url-input').value = state.tiktokUrl;
+                const igInp = document.getElementById('instagram-url-input');
+                if (igInp) igInp.value = state.instagramUrl;
                 document.getElementById('custom-cat-name-input').value = state.customCategory.name || "";
                 if (document.getElementById('custom-cat-title-input')) document.getElementById('custom-cat-title-input').value = state.customCategory.videoTitle || "";
                 if (document.getElementById('custom-cat-filename-input')) document.getElementById('custom-cat-filename-input').value = state.customCategory.fileName || "";
@@ -6936,6 +7046,86 @@
                 state.tiktokUrl = sanitizeExternalUrl(raw, "https://www.tiktok.com");
                 saveState();
                 alert("Link TikTok aggiornato!");
+            }
+        }
+
+        function saveInstagramUrl() {
+            if (!isAdminUnlocked) return;
+            const raw = document.getElementById('instagram-url-input').value.trim();
+            if (raw) {
+                state.instagramUrl = sanitizeExternalUrl(raw, "https://www.instagram.com");
+                saveState();
+                alert("Link Instagram aggiornato!");
+            }
+        }
+
+        function renderSocialEmbeds() {
+            const ytUrl = sanitizeExternalUrl(state.channelUrl, "https://www.youtube.com");
+            const ttUrl = sanitizeExternalUrl(state.tiktokUrl, "https://www.tiktok.com");
+            const igUrl = sanitizeExternalUrl(state.instagramUrl, "https://www.instagram.com");
+
+            const channelBtn = document.getElementById('channel-btn');
+            const tiktokBtn = document.getElementById('tiktok-btn');
+            const igBtn = document.getElementById('instagram-btn');
+            if (channelBtn) channelBtn.href = ytUrl;
+            if (tiktokBtn) tiktokBtn.href = ttUrl;
+            if (igBtn) igBtn.href = igUrl;
+
+            // 1. YouTube (Pulsante Iscriviti + anteprima video se caricato)
+            const ytBox = document.getElementById('yt-embed-container');
+            if (ytBox) {
+                const ytHandleMatch = ytUrl.match(/youtube\.com\/(@[^/?#]+)/i);
+                const ytChannelIdMatch = ytUrl.match(/youtube\.com\/channel\/([^/?#]+)/i);
+                let ytWidget = '';
+                if (ytChannelIdMatch) {
+                    ytWidget = `<div class="g-ytsubscribe" data-channelid="${ytChannelIdMatch[1]}" data-layout="full" data-count="default"></div>`;
+                } else if (ytHandleMatch) {
+                    ytWidget = `<div style="text-align:center; padding:12px;">
+                        <div style="font-size:2.2em; margin-bottom:6px;">▶️</div>
+                        <div style="font-weight:900; margin-bottom:8px;">${escapeAttr(ytHandleMatch[1])}</div>
+                        <a href="${escapeAttr(ytUrl)}?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube">Iscriviti ora</a>
+                    </div>`;
+                } else {
+                    ytWidget = `<a href="${escapeAttr(ytUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link btn-youtube">Apri Canale YouTube</a>`;
+                }
+                ytBox.innerHTML = ytWidget;
+            }
+
+            // 2. TikTok (Embed ufficiale del profilo)
+            const ttBox = document.getElementById('tt-embed-container');
+            if (ttBox) {
+                const ttMatch = ttUrl.match(/tiktok\.com\/(@[^/?#]+)/i);
+                if (ttMatch) {
+                    const handle = ttMatch[1].replace(/^@/, '');
+                    ttBox.innerHTML = `
+                        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@${escapeAttr(handle)}" data-unique-id="${escapeAttr(handle)}" data-embed-type="creator" style="max-width: 100%; min-width: 240px;">
+                            <section><a target="_blank" href="https://www.tiktok.com/@${escapeAttr(handle)}">@${escapeAttr(handle)}</a></section>
+                        </blockquote>
+                    `;
+                    if (!document.getElementById('tiktok-embed-script')) {
+                        const s = document.createElement('script');
+                        s.id = 'tiktok-embed-script';
+                        s.src = 'https://www.tiktok.com/embed.js';
+                        s.async = true;
+                        document.body.appendChild(s);
+                    }
+                } else {
+                    ttBox.innerHTML = `<span style="font-size:0.84em; color:#64748b;">Inserisci un link TikTok valido (es. https://www.tiktok.com/@tuonome).</span>`;
+                }
+            }
+
+            // 3. Instagram (Embed ufficiale del profilo)
+            const igBox = document.getElementById('ig-embed-container');
+            if (igBox) {
+                const igMatch = igUrl.match(/instagram\.com\/([^/?#]+)/i);
+                if (igMatch && !['p', 'reel', 'tv', 'stories'].includes(igMatch[1].toLowerCase())) {
+                    const username = igMatch[1];
+                    igBox.innerHTML = `
+                        <iframe src="https://www.instagram.com/${encodeURIComponent(username)}/embed" width="100%" height="340" frameborder="0" scrolling="no" allowtransparency="true" style="border-radius:10px; background:#fff;"></iframe>
+                    `;
+                } else {
+                    igBox.innerHTML = `<span style="font-size:0.84em; color:#64748b;">Inserisci un link Instagram valido (es. https://www.instagram.com/tuonome/).</span>`;
+                }
             }
         }
 
@@ -7127,11 +7317,7 @@
             try { syncMinigamesWithLeagueData(); } catch (err) { console.error("Minigiochi:", err); }
             try { if (isAdminUnlocked) { renderPlayerCardsAdmin(); renderResultsAdmin(); renderBettingOddsAdmin(); renderMinigamesAdminUI(); } } catch (err) { console.error("Admin:", err); }
 
-            const channelBtn = document.getElementById('channel-btn');
-            if (channelBtn) channelBtn.href = state.channelUrl || "https://www.youtube.com";
-
-            const tiktokBtn = document.getElementById('tiktok-btn');
-            if (tiktokBtn) tiktokBtn.href = state.tiktokUrl || "https://www.tiktok.com";
+            try { renderSocialEmbeds(); } catch (err) { console.error("Social:", err); }
 
             const titleEl = document.getElementById('featured-video-title');
             const playerBox = document.getElementById('video-player-box');

@@ -1259,25 +1259,26 @@
         "playerName": "FALLETTA",
         "number": "45",
         "isCaptain": false,
-        "x": 81.1,
-        "y": 67.1
+        "x": 83.9,
+        "y": 44.4,
+        "photo": "1000007302.jpg"
       },
       {
         "id": "r4",
         "playerName": "VICÈ",
         "number": "99",
         "isCaptain": true,
-        "x": 52.2,
-        "y": 37
+        "x": 51,
+        "y": 33.5,
+        "photo": "1000007318.jpg"
       },
       {
-        "id": "r5",
+        "id": "rosa-1797957483365",
         "playerName": "NASTESE",
         "number": "15",
         "isCaptain": false,
-        "x": 50.1,
-        "y": 80.7,
-        "photo": "INGRASSIA28.png"
+        "x": 50.4,
+        "y": 81.1
       }
     ],
     "nera": [

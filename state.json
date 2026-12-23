@@ -499,6 +499,33 @@
   ],
   "matchResults": [
     {
+      "id": 1798037236626,
+      "matchday": "7° GIORNATA",
+      "date": "22/12/2026",
+      "team1": "Squadra Rosa",
+      "score": "22 - 9",
+      "team2": "Squadra Nera",
+      "rosaRoster": [
+        "SARA",
+        "FALLETTA",
+        "VICÈ",
+        "SMANNO",
+        "MANISCALCO"
+      ],
+      "neraRoster": [
+        "CARDINALE",
+        "RIZZUTO",
+        "CACIOPPO",
+        "KEKKO JR",
+        "BELLI"
+      ],
+      "scorersRosa": "SARA (3), SMANNO (6), FALLETTA (3), MANISCALCO (4), VICÈ (6)",
+      "scorersNera": "RIZZUTO, CACIOPPO (2), KEKKO JR (5), BELLI",
+      "assistsRosa": "FALLETTA (2), VICÈ (3), SMANNO (6)",
+      "assistsNera": "CARDINALE (5), RIZZUTO, CACIOPPO, BELLI",
+      "notes": ""
+    },
+    {
       "id": 1797668550480,
       "matchday": "6° giornata",
       "date": "18/12/2026",

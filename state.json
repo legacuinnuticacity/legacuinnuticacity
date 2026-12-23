@@ -1228,7 +1228,9 @@
         "id": "pn1",
         "playerName": "RIZZUTO",
         "vote": "7",
-        "badges": []
+        "badges": [
+          "b3"
+        ]
       },
       {
         "id": "pn2",

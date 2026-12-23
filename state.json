@@ -1348,13 +1348,13 @@
     ]
   },
   "pagelle": {
-    "videoTitle": "MVP 6° giornata",
-    "fileName": "JOSEMVP.mp4",
+    "videoTitle": "",
+    "fileName": "",
     "headline": "MAN OF THE MATCH",
-    "playerName": "JOSE'",
+    "playerName": "SMANNO",
     "badgeKey": "b1",
-    "goals": 0,
-    "assists": 5
+    "goals": 6,
+    "assists": 6
   },
   "minigamesConfig": {
     "enabled": true,

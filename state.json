@@ -1191,75 +1191,68 @@
     "rosaRows": [
       {
         "id": "pr1",
-        "playerName": "RIZZUTO",
-        "vote": "6.5",
-        "badges": []
+        "playerName": "SMANNO",
+        "vote": "8.5",
+        "badges": [
+          "b2",
+          "b1"
+        ]
       },
       {
         "id": "pr2",
         "playerName": "MANISCALCO",
-        "vote": "6.5",
+        "vote": "7.5",
         "badges": []
       },
       {
         "id": "pr3",
-        "playerName": "BELLI",
-        "vote": "6.5",
-        "badges": [
-          "b3"
-        ]
+        "playerName": "SARA",
+        "vote": "7",
+        "badges": []
       },
       {
         "id": "pr4",
-        "playerName": "VIRZI'",
-        "vote": "6.5",
+        "playerName": "FALLETTA",
+        "vote": "7",
         "badges": []
       },
       {
         "id": "pr5",
-        "playerName": "INGRASSIA",
-        "vote": "6.5",
+        "playerName": "VICÈ",
+        "vote": "7.5",
         "badges": []
       }
     ],
     "neraRows": [
       {
         "id": "pn1",
-        "playerName": "SMANNO",
+        "playerName": "RIZZUTO",
         "vote": "7",
-        "badges": [
-          "b5",
-          "b4"
-        ]
+        "badges": []
       },
       {
         "id": "pn2",
         "playerName": "CARDINALE",
-        "vote": "6.5",
+        "vote": "7",
         "badges": []
       },
       {
         "id": "pn3",
         "playerName": "KEKKO JR",
-        "vote": "6",
+        "vote": "7",
         "badges": []
       },
       {
         "id": "pn4",
         "playerName": "CACIOPPO",
-        "vote": "6.5",
-        "badges": [
-          "b3"
-        ]
+        "vote": "7",
+        "badges": []
       },
       {
         "id": "pn5",
-        "playerName": "JOSE'",
-        "vote": "7.5",
-        "badges": [
-          "b2",
-          "b1"
-        ]
+        "playerName": "BELLI",
+        "vote": "7",
+        "badges": []
       }
     ]
   },

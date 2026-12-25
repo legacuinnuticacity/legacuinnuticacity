@@ -1,23 +1,29 @@
 {
   "name": "Lega Cuinnuti Ca City",
-  "short_name": "Cuinnuti",
-  "description": "Classifiche, 1v1, formazioni e sondaggi della Lega Cuinnuti Ca City.",
+  "short_name": "Lega Cuinnuti",
+  "description": "Classifica, risultati, pagelle, badge, partecipanti e minigiochi ufficiali della Lega Cuinnuti Ca City.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b0b0d",
-  "theme_color": "#e91e63",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "./1024x1024.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "./1024x1024.png",
       "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./1024x1024.png",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any maskable"
     }

@@ -6272,6 +6272,13 @@
             const goalsVal = rankPlayer ? (rankPlayer.goals || 0) : 0;
             const assistsVal = rankPlayer ? (rankPlayer.assists || 0) : 0;
             const ovrVal = clampStat(card.ovr, 80);
+            const pointsVal = rankPlayer ? (rankPlayer.points || 0) : 0;
+            let rankPosLabel = "—";
+            if (rankPlayer && Array.isArray(state.players) && state.players.length > 0) {
+                const sortedRank = [...state.players].sort((a, b) => (b.points || 0) - (a.points || 0) || (b.goals || 0) - (a.goals || 0));
+                const idx = sortedRank.findIndex(p => p.id === rankPlayer.id || (p.name || "").toLowerCase() === (rankPlayer.name || "").toLowerCase());
+                if (idx >= 0) rankPosLabel = (idx + 1) + "°";
+            }
 
             const earnedBadges = [];
             if (rankPlayer && rankPlayer.badgeCounts) {
@@ -6319,6 +6326,8 @@
                 </div>
 
                 <div class="detail-kpi-grid">
+                    <div class="detail-kpi-card"><div class="detail-kpi-val">${rankPosLabel}</div><div class="detail-kpi-lbl">Pos. Classifica</div></div>
+                    <div class="detail-kpi-card"><div class="detail-kpi-val">${pointsVal}</div><div class="detail-kpi-lbl">Punti</div></div>
                     <div class="detail-kpi-card"><div class="detail-kpi-val">${ovrVal}</div><div class="detail-kpi-lbl">OVR</div></div>
                     <div class="detail-kpi-card"><div class="detail-kpi-val">${matchesVal}</div><div class="detail-kpi-lbl">Presenze</div></div>
                     <div class="detail-kpi-card"><div class="detail-kpi-val">${goalsVal}</div><div class="detail-kpi-lbl">Goal</div></div>
@@ -9584,7 +9593,11 @@
 
             if (!currentUser || !currentUser.name) {
                 if (authScreen) authScreen.classList.remove('hidden');
-                if (badgeEl) badgeEl.classList.add('hidden');
+                if (badgeEl) {
+                    badgeEl.classList.add('hidden');
+                    badgeEl.style.display = 'none';
+                }
+                if (typeof syncHeaderUserProfile === 'function') syncHeaderUserProfile(null);
                 if (logoutBtn) logoutBtn.classList.add('hidden');
                 if (adminNavBtn) adminNavBtn.classList.add('hidden');
                 if (adminSection) adminSection.classList.add('hidden');
@@ -9594,8 +9607,11 @@
             const canAccessAdmin = isCardinaleUser(currentUser);
             if (authScreen) authScreen.classList.add('hidden');
             if (badgeEl) {
-                badgeEl.textContent = `👤 ${currentUser.name}${canAccessAdmin ? ' (Admin)' : ''}`;
                 badgeEl.classList.remove('hidden');
+                badgeEl.style.display = 'inline-flex';
+            }
+            if (typeof syncHeaderUserProfile === 'function') {
+                syncHeaderUserProfile(currentUser);
             }
             if (logoutBtn) logoutBtn.classList.remove('hidden');
 

@@ -7146,9 +7146,13 @@
         }
 
         function saveState() {
+            const sharedObj = buildSharedStateObject();
             try {
-                localStorage.setItem('calcettoState', JSON.stringify(buildSharedStateObject()));
+                localStorage.setItem('calcettoState', JSON.stringify(sharedObj));
             } catch (e) {}
+            if (window.__firebaseSync && typeof window.__firebaseSync.saveStateToFirebase === 'function') {
+                window.__firebaseSync.saveStateToFirebase(sharedObj);
+            }
             updateUI();
         }
 
@@ -10416,7 +10420,7 @@
                         </div>
                     </div>
                     <p style="text-align:center; font-size:0.78em; color:#94a3b8; margin:14px 0 0 0;">
-                       
+                        Clicca di nuovo sulla tua scelta per annullare il voto. I voti vengono salvati in <code>localStorage</code> e sincronizzati in <code>state.json</code> tramite pubblicazione su GitHub.
                     </p>
                 </div>
             `;
@@ -10455,5 +10459,92 @@
         }
 
     </script>
+
+    <!-- Firebase Realtime Database SDK -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+      import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+      import { getDatabase, ref, onValue, set, get } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyD0ImfK1a7WpDAZKS9mpUAsfttm_dpQRBY",
+        authDomain: "legacuinnuticacity-fe1a6.firebaseapp.com",
+        databaseURL: "https://legacuinnuticacity-fe1a6-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "legacuinnuticacity-fe1a6",
+        storageBucket: "legacuinnuticacity-fe1a6.firebasestorage.app",
+        messagingSenderId: "47581351111",
+        appId: "1:47581351111:web:98efc5b2869fc0299dc2e2",
+        measurementId: "G-S47XDPWN3T"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const analytics = getAnalytics(app);
+      const db = getDatabase(app);
+      const stateRef = ref(db, "legaCuinnutiState");
+
+      let _isApplyingRemote = false;
+
+      window.__firebaseSync = {
+        enabled: true,
+        isReady: false,
+        saveStateToFirebase(sharedStateObj) {
+          if (_isApplyingRemote) return Promise.resolve();
+          try {
+            const cleanData = JSON.parse(JSON.stringify(sharedStateObj));
+            cleanData._updatedAt = Date.now();
+            return set(stateRef, cleanData).catch((err) => {
+              console.warn("Errore salvataggio Firebase:", err);
+            });
+          } catch (err) {
+            console.warn("Errore serializzazione stato Firebase:", err);
+            return Promise.resolve();
+          }
+        },
+        async pullStateOnce() {
+          try {
+            const snap = await get(stateRef);
+            if (snap.exists()) return snap.val();
+          } catch (err) {
+            console.warn("Errore lettura iniziale Firebase:", err);
+          }
+          return null;
+        }
+      };
+
+      onValue(stateRef, (snapshot) => {
+        window.__firebaseSync.isReady = true;
+        const remote = snapshot.val();
+        if (!remote || typeof remote !== "object") {
+          // Se il database è vuoto alla prima apertura, carica lo stato attuale locale
+          if (typeof buildSharedStateObject === "function") {
+            const initial = buildSharedStateObject();
+            window.__firebaseSync.saveStateToFirebase(initial);
+          }
+          return;
+        }
+        try {
+          _isApplyingRemote = true;
+          if (typeof state === "object" && state !== null) {
+            Object.keys(remote).forEach((k) => {
+              if (k === "_updatedAt") return;
+              state[k] = remote[k];
+            });
+            try {
+              localStorage.setItem('calcettoState', JSON.stringify(remote));
+            } catch (e) {}
+            if (typeof updateUI === "function") {
+              updateUI();
+            }
+          }
+        } catch (err) {
+          console.warn("Errore applicazione stato Firebase:", err);
+        } finally {
+          _isApplyingRemote = false;
+        }
+      }, (error) => {
+        console.warn("Errore listener realtime Firebase:", error);
+      });
+    </script>
+
 </body>
 </html>

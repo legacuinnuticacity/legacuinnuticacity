@@ -3589,6 +3589,180 @@
         font-size: 0.78rem !important;
     }
 }
+
+        /* =========================================================
+           SEZIONE SONDAGGIO (PRESENZE)
+           ========================================================= */
+        .poll-card-wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            background: linear-gradient(155deg, #1e293b 0%, #0f172a 70%, #090d16 100%);
+            color: #f8fafc;
+            border-radius: 18px;
+            padding: 22px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top: 4px solid #22c55e;
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.32);
+        }
+        .poll-question-title {
+            font-size: 1.45em;
+            font-weight: 900;
+            text-align: center;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+            line-height: 1.25;
+        }
+        .poll-meta-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            font-size: 0.84em;
+            color: #cbd5e1;
+        }
+        .poll-meta-pill {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+        .poll-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .poll-option-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .poll-option-box.poll-yes {
+            border-top: 5px solid #22c55e;
+        }
+        .poll-option-box.poll-no {
+            border-top: 5px solid #ef4444;
+        }
+        .poll-option-box.is-my-vote.poll-yes {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.12);
+            box-shadow: 0 0 22px rgba(34, 197, 94, 0.24);
+        }
+        .poll-option-box.is-my-vote.poll-no {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.12);
+            box-shadow: 0 0 22px rgba(239, 68, 68, 0.22);
+        }
+        .poll-option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .poll-option-label {
+            font-size: 1.15em;
+            font-weight: 900;
+            color: #ffffff;
+        }
+        .poll-option-count {
+            font-size: 0.9em;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.75);
+            color: #f8fafc;
+        }
+        .poll-bar-track {
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+        .poll-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+        .poll-bar-fill.yes {
+            background: linear-gradient(90deg, #16a34a 0%, #4ade80 100%);
+        }
+        .poll-bar-fill.no {
+            background: linear-gradient(90deg, #dc2626 0%, #f87171 100%);
+        }
+        .poll-vote-btn {
+            width: 100%;
+            min-height: 44px;
+            border-radius: 10px;
+            font-size: 0.95em;
+            font-weight: 900;
+            letter-spacing: 0.02em;
+        }
+        .poll-voters-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-height: 36px;
+            padding-top: 4px;
+        }
+        .poll-voter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+            padding: 3px 10px 3px 4px;
+            font-size: 0.8em;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .poll-voter-chip img {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+        .poll-voter-chip .poll-voter-emoji {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        .admin-poll-boxes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .admin-poll-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px;
+        }
+        .admin-poll-box.yes { border-top: 4px solid #22c55e; }
+        .admin-poll-box.no { border-top: 4px solid #ef4444; }
+        @media (max-width: 768px) {
+            .poll-options-grid,
+            .admin-poll-boxes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
 </style>
 </head>
 <body>
@@ -3648,6 +3822,7 @@
             <button type="button" class="nav-btn" onclick="showSection('profiles', this)">Partecipanti</button>
             <button type="button" class="nav-btn" onclick="showSection('h2h', this)">Confronto 1v1</button>
             <button type="button" class="nav-btn" onclick="showSection('pronostici', this)">Pronostici</button>
+            <button type="button" id="nav-btn-sondaggio" class="nav-btn" onclick="showSection('sondaggio', this)">📊 Sondaggio</button>
             <button type="button" id="nav-btn-minigiochi" class="nav-btn" onclick="showSection('minigiochi', this)">🎮 Minigiochi</button>
             <button type="button" class="nav-btn" onclick="showSection('home', this)">I nostri social</button>
             <button type="button" class="nav-btn" onclick="showSection('admin', this)">Pannello Amministrazione🔒</button>
@@ -3841,6 +4016,15 @@
                 Clicca sulle quote per compilare la tua schedina simbolica, salvala nel browser e condividila con gli altri.
             </p>
             <div id="betting-board-output"></div>
+        </div>
+
+        <!-- NUOVA CATEGORIA: SONDAGGIO PRESENZE -->
+        <div id="sondaggio" class="section card hidden">
+            <div class="section-header-share-row">
+                <h2>📊 Sondaggio</h2>
+                <button type="button" class="share-section-btn" onclick="shareSection('sondaggio', 'Sondaggio Presenze')">📤 Condividi</button>
+            </div>
+            <div id="poll-public-container"></div>
         </div>
 
         <!-- NUOVA CATEGORIA: SALA MINIGIOCHI ROSANERO (COLLEGATA AI DATI UFFICIALI) -->
@@ -4209,6 +4393,37 @@
                         <button type="button" class="admin-btn danger" onclick="resetLocalMinigameRecords()">Azzera Record Locali</button>
                     </div>
                 </div>
+                </details>
+
+                <!-- GESTIONE SONDAGGIO PRESENZE -->
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">📊 Gestione Sondaggio (Ci sono / Non ci sono)</summary>
+                    <div class="admin-accordion-body">
+                        <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
+                            Scrivi il titolo del sondaggio e gestisci i due box di voto. I tuoi amici votano con il proprio profilo loggato.
+                        </p>
+                        <div class="input-group" style="margin-bottom: 8px;">
+                            <input type="text" id="admin-poll-title-input" placeholder="Titolo sondaggio (es. Ci sei per la partita di giovedì?)" onchange="savePollAdmin()">
+                            <button type="button" class="success" onclick="savePollAdmin()">💾 Salva Sondaggio</button>
+                            <button type="button" class="admin-btn danger" onclick="resetPollVotesAdmin()">🗑️ Azzera Voti</button>
+                        </div>
+                        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86em; font-weight:700; margin-bottom:8px;">
+                            <input type="checkbox" id="admin-poll-enabled" checked onchange="savePollAdmin()">
+                            Mostra scheda Sondaggio nel menu
+                        </label>
+                        <div class="admin-poll-boxes-grid">
+                            <div class="admin-poll-box yes">
+                                <label style="display:block; font-size:0.78em; font-weight:900; color:#15803d; margin-bottom:4px;">BOX 1 — PRESENTE</label>
+                                <input type="text" id="admin-poll-yes-label" value="Ci sono" onchange="savePollAdmin()" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:800; margin-bottom:8px;">
+                                <div id="admin-poll-yes-voters" style="font-size:0.84em; color:#334155;"></div>
+                            </div>
+                            <div class="admin-poll-box no">
+                                <label style="display:block; font-size:0.78em; font-weight:900; color:#b91c1c; margin-bottom:4px;">BOX 2 — ASSENTE</label>
+                                <input type="text" id="admin-poll-no-label" value="Non ci sono" onchange="savePollAdmin()" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:800; margin-bottom:8px;">
+                                <div id="admin-poll-no-voters" style="font-size:0.84em; color:#334155;"></div>
+                            </div>
+                        </div>
+                    </div>
                 </details>
 
                 <!-- GESTIONE QUOTE & VOCI PRONOSTICI -->
@@ -4739,6 +4954,13 @@
             ],
             matchResults: [],
             bettingOdds: buildDefaultBettingOdds(),
+            poll: {
+                enabled: true,
+                title: "Ci sei per la prossima partita?",
+                yesLabel: "Ci sono",
+                noLabel: "Non ci sono",
+                votes: {}
+            },
             badges: DEFAULT_BADGES.map(b => ({ ...b })),
             bgImage: "",
             logoImage: "",
@@ -5548,6 +5770,13 @@
                     assistsNera: r.assistsNera || "",
                     notes: r.notes || ""
                 })),
+                poll: {
+                    enabled: state.poll?.enabled !== false,
+                    title: (state.poll?.title || "Ci sei per la prossima partita?").trim(),
+                    yesLabel: (state.poll?.yesLabel || "Ci sono").trim(),
+                    noLabel: (state.poll?.noLabel || "Non ci sono").trim(),
+                    votes: (state.poll?.votes && typeof state.poll.votes === "object") ? { ...state.poll.votes } : {}
+                },
                 bettingOdds: (state.bettingOdds || []).map(o => ({
                     id: String(o.id),
                     market: o.market || "EXTRA",
@@ -5811,6 +6040,21 @@
                 }));
             }
             if (!Array.isArray(state.videos)) state.videos = [];
+            if (!state.poll || typeof state.poll !== "object") {
+                state.poll = {
+                    enabled: true,
+                    title: "Ci sei per la prossima partita?",
+                    yesLabel: "Ci sono",
+                    noLabel: "Non ci sono",
+                    votes: {}
+                };
+            } else {
+                state.poll.enabled = state.poll.enabled !== false;
+                if (typeof state.poll.title !== "string" || !state.poll.title.trim()) state.poll.title = "Ci sei per la prossima partita?";
+                if (typeof state.poll.yesLabel !== "string" || !state.poll.yesLabel.trim()) state.poll.yesLabel = "Ci sono";
+                if (typeof state.poll.noLabel !== "string" || !state.poll.noLabel.trim()) state.poll.noLabel = "Non ci sono";
+                if (!state.poll.votes || typeof state.poll.votes !== "object") state.poll.votes = {};
+            }
             if (!state.channelUrl) state.channelUrl = "https://www.youtube.com";
             state.tiktokUrl = sanitizeExternalUrl(state.tiktokUrl, "https://www.tiktok.com");
             state.instagramUrl = sanitizeExternalUrl(state.instagramUrl, "https://www.instagram.com");
@@ -7487,6 +7731,7 @@
             if (btnElement) btnElement.classList.add('active');
             if (sectionId === 'h2h') renderHeadToHead();
             if (sectionId === 'pronostici') renderBettingBoard();
+            if (sectionId === 'sondaggio') renderPollSection();
             if (sectionId === 'profiles') attachHoloCardListeners();
             if (sectionId === 'minigiochi') {
                 syncMinigamesWithLeagueData();
@@ -7531,6 +7776,7 @@
                 renderResultsAdmin();
                 renderResultsPublic();
                 renderBettingOddsAdmin();
+                renderPollAdmin();
                 renderAdminPins();
                 refreshPublicAndTables();
             } else {
@@ -7902,9 +8148,10 @@
             try { renderPlayerCardsPublic(); } catch (err) { console.error("Schede:", err); }
             try { renderHeadToHead(); } catch (err) { console.error("1v1:", err); }
             try { renderBettingBoard(); } catch (err) { console.error("Pronostici:", err); }
+            try { renderPollSection(); } catch (err) { console.error("Sondaggio:", err); }
             try { renderResultsPublic(); } catch (err) { console.error("Risultati:", err); }
             try { syncMinigamesWithLeagueData(); } catch (err) { console.error("Minigiochi:", err); }
-            try { if (isAdminUnlocked) { renderPlayerCardsAdmin(); renderResultsAdmin(); renderBettingOddsAdmin(); renderMinigamesAdminUI(); } } catch (err) { console.error("Admin:", err); }
+            try { if (isAdminUnlocked) { renderPlayerCardsAdmin(); renderResultsAdmin(); renderBettingOddsAdmin(); renderPollAdmin(); renderMinigamesAdminUI(); } } catch (err) { console.error("Admin:", err); }
 
             try { renderSocialEmbeds(); } catch (err) { console.error("Social:", err); }
 
@@ -10013,6 +10260,200 @@
                     });
             });
         }
+    
+        /* =========================================================================
+           GESTIONE SONDAGGIO PRESENZE ("CI SONO" / "NON CI SONO")
+           ========================================================================= */
+        function ensurePollState() {
+            if (!state.poll || typeof state.poll !== "object") {
+                state.poll = {
+                    enabled: true,
+                    title: "Ci sei per la prossima partita?",
+                    yesLabel: "Ci sono",
+                    noLabel: "Non ci sono",
+                    votes: {}
+                };
+            }
+            if (!state.poll.votes || typeof state.poll.votes !== "object") {
+                state.poll.votes = {};
+            }
+        }
+
+        function getLoggedVoterName() {
+            if (typeof currentUser !== "undefined" && currentUser && currentUser.name) {
+                return String(currentUser.name).trim();
+            }
+            return "";
+        }
+
+        function findVoterPhoto(voterName) {
+            const key = String(voterName || "").trim().toUpperCase();
+            if (!key) return "";
+            const p = (state.players || []).find(pl => (pl.name || "").trim().toUpperCase() === key);
+            if (p && p.photo) return resolveImageSrc(p.photo);
+            const c = (state.playerCards || []).find(cd => (cd.fullName || "").trim().toUpperCase() === key || (cd.surname || "").trim().toUpperCase() === key);
+            if (c && c.photo) return resolveImageSrc(c.photo);
+            return "";
+        }
+
+        function voteInPoll(choice) {
+            ensurePollState();
+            const voter = getLoggedVoterName();
+            if (!voter) {
+                alert("Devi prima accedere con il tuo profilo per votare!");
+                return;
+            }
+            if (state.poll.votes[voter] === choice) {
+                delete state.poll.votes[voter];
+            } else {
+                state.poll.votes[voter] = choice;
+            }
+            saveState();
+        }
+
+        function savePollAdmin() {
+            if (!isAdminUnlocked) return;
+            ensurePollState();
+            const titleEl = document.getElementById('admin-poll-title-input');
+            const yesEl = document.getElementById('admin-poll-yes-label');
+            const noEl = document.getElementById('admin-poll-no-label');
+            const enEl = document.getElementById('admin-poll-enabled');
+            if (titleEl) state.poll.title = titleEl.value.trim() || "Ci sei per la prossima partita?";
+            if (yesEl) state.poll.yesLabel = yesEl.value.trim() || "Ci sono";
+            if (noEl) state.poll.noLabel = noEl.value.trim() || "Non ci sono";
+            if (enEl) state.poll.enabled = Boolean(enEl.checked);
+            saveState();
+        }
+
+        function removePollVoteAdmin(voterName) {
+            if (!isAdminUnlocked) return;
+            ensurePollState();
+            delete state.poll.votes[voterName];
+            saveState();
+        }
+
+        function resetPollVotesAdmin() {
+            if (!isAdminUnlocked) return;
+            if (!confirm("Vuoi davvero azzerare tutti i voti del sondaggio?")) return;
+            ensurePollState();
+            state.poll.votes = {};
+            saveState();
+        }
+
+        function renderPollVoterChips(voters) {
+            if (!voters.length) {
+                return `<span style="font-size:0.8em; color:#94a3b8;">Nessun voto ancora</span>`;
+            }
+            return voters.map(name => {
+                const src = findVoterPhoto(name);
+                const imgHtml = src
+                    ? `<img src="${escapeAttr(src)}" alt="${escapeAttr(name)}">`
+                    : `<span class="poll-voter-emoji">⚽</span>`;
+                return `<span class="poll-voter-chip">${imgHtml}<span>${escapeAttr(name)}</span></span>`;
+            }).join('');
+        }
+
+        function renderPollSection() {
+            ensurePollState();
+            const navBtn = document.getElementById('nav-btn-sondaggio');
+            if (navBtn) {
+                if (state.poll.enabled === false) navBtn.classList.add('hidden');
+                else navBtn.classList.remove('hidden');
+            }
+
+            const container = document.getElementById('poll-public-container');
+            if (!container) return;
+
+            const votes = state.poll.votes || {};
+            const yesVoters = [];
+            const noVoters = [];
+            Object.entries(votes).forEach(([name, val]) => {
+                if (val === 'yes') yesVoters.push(name);
+                else if (val === 'no') noVoters.push(name);
+            });
+
+            const total = yesVoters.length + noVoters.length;
+            const yesPct = total > 0 ? Math.round((yesVoters.length / total) * 100) : 0;
+            const noPct = total > 0 ? Math.round((noVoters.length / total) * 100) : 0;
+
+            const myName = getLoggedVoterName();
+            const myVote = myName ? votes[myName] : null;
+
+            container.innerHTML = `
+                <div class="poll-card-wrap">
+                    <h3 class="poll-question-title">${escapeAttr(state.poll.title)}</h3>
+                    <div class="poll-meta-row">
+                        <span class="poll-meta-pill">🗳️ Voti totali: <strong>${total}</strong></span>
+                        <span class="poll-meta-pill">${myName ? `👤 Loggato come: <strong>${escapeAttr(myName)}</strong>` : '🔒 Accedi per votare'}</span>
+                    </div>
+                    <div class="poll-options-grid">
+                        <div class="poll-option-box poll-yes ${myVote === 'yes' ? 'is-my-vote' : ''}">
+                            <div class="poll-option-header">
+                                <span class="poll-option-label">✅ ${escapeAttr(state.poll.yesLabel)}</span>
+                                <span class="poll-option-count">${yesVoters.length} (${yesPct}%)</span>
+                            </div>
+                            <div class="poll-bar-track">
+                                <div class="poll-bar-fill yes" style="width:${yesPct}%;"></div>
+                            </div>
+                            <button type="button" class="poll-vote-btn success" onclick="voteInPoll('yes')">
+                                ${myVote === 'yes' ? '✓ Hai votato "' + escapeAttr(state.poll.yesLabel) + '"' : 'Vota "' + escapeAttr(state.poll.yesLabel) + '"'}
+                            </button>
+                            <div class="poll-voters-list">${renderPollVoterChips(yesVoters)}</div>
+                        </div>
+
+                        <div class="poll-option-box poll-no ${myVote === 'no' ? 'is-my-vote' : ''}">
+                            <div class="poll-option-header">
+                                <span class="poll-option-label">❌ ${escapeAttr(state.poll.noLabel)}</span>
+                                <span class="poll-option-count">${noVoters.length} (${noPct}%)</span>
+                            </div>
+                            <div class="poll-bar-track">
+                                <div class="poll-bar-fill no" style="width:${noPct}%;"></div>
+                            </div>
+                            <button type="button" class="poll-vote-btn danger" onclick="voteInPoll('no')">
+                                ${myVote === 'no' ? '✓ Hai votato "' + escapeAttr(state.poll.noLabel) + '"' : 'Vota "' + escapeAttr(state.poll.noLabel) + '"'}
+                            </button>
+                            <div class="poll-voters-list">${renderPollVoterChips(noVoters)}</div>
+                        </div>
+                    </div>
+                    <p style="text-align:center; font-size:0.78em; color:#94a3b8; margin:14px 0 0 0;">
+                        Clicca di nuovo sulla tua scelta per annullare il voto. I voti vengono salvati in <code>localStorage</code> e sincronizzati in <code>state.json</code> tramite pubblicazione su GitHub.
+                    </p>
+                </div>
+            `;
+        }
+
+        function renderPollAdmin() {
+            ensurePollState();
+            const titleEl = document.getElementById('admin-poll-title-input');
+            const yesEl = document.getElementById('admin-poll-yes-label');
+            const noEl = document.getElementById('admin-poll-no-label');
+            const enEl = document.getElementById('admin-poll-enabled');
+            const yesList = document.getElementById('admin-poll-yes-voters');
+            const noList = document.getElementById('admin-poll-no-voters');
+
+            if (titleEl && document.activeElement !== titleEl) titleEl.value = state.poll.title || "";
+            if (yesEl && document.activeElement !== yesEl) yesEl.value = state.poll.yesLabel || "Ci sono";
+            if (noEl && document.activeElement !== noEl) noEl.value = state.poll.noLabel || "Non ci sono";
+            if (enEl) enEl.checked = state.poll.enabled !== false;
+
+            const votes = state.poll.votes || {};
+            const yesVoters = Object.entries(votes).filter(([, v]) => v === 'yes').map(([k]) => k);
+            const noVoters = Object.entries(votes).filter(([, v]) => v === 'no').map(([k]) => k);
+
+            const renderAdminList = (arr) => {
+                if (!arr.length) return `<span style="color:#64748b;">Nessun votante.</span>`;
+                return arr.map(name => `
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:4px 0; border-bottom:1px solid #f1f5f9;">
+                        <strong>${escapeAttr(name)}</strong>
+                        <button type="button" class="admin-btn danger" style="min-height:26px; padding:2px 8px; font-size:0.75em;" onclick="removePollVoteAdmin('${escapeAttr(name)}')">✕</button>
+                    </div>
+                `).join('');
+            };
+
+            if (yesList) yesList.innerHTML = `<div style="margin-bottom:4px; font-weight:800; color:#15803d;">Totale: ${yesVoters.length}</div>` + renderAdminList(yesVoters);
+            if (noList) noList.innerHTML = `<div style="margin-bottom:4px; font-weight:800; color:#b91c1c;">Totale: ${noVoters.length}</div>` + renderAdminList(noVoters);
+        }
+
     </script>
 </body>
 </html>

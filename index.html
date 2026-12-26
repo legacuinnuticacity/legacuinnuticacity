@@ -3849,7 +3849,7 @@
             <button type="button" class="nav-btn" onclick="showSection('pronostici', this)">Pronostici</button>
             <button type="button" id="nav-btn-minigiochi" class="nav-btn" onclick="showSection('minigiochi', this)">🎮 Minigiochi</button>
             <button type="button" class="nav-btn" onclick="showSection('home', this)">I nostri social</button>
-            <button type="button" class="nav-btn" onclick="showSection('admin', this)">Pannello Amministrazione🔒</button>
+            <button type="button" class="nav-btn hidden" id="admin-nav-btn" style="display:none" aria-hidden="true" onclick="showSection('admin', this)">Pannello Amministrazione🔒</button>
         </div>
 
         <div id="ranking" class="section card">
@@ -9892,7 +9892,14 @@
 
         function isCardinaleUser(user) {
             if (!user || !user.name) return false;
-            return String(user.name).trim().toUpperCase().includes('CARDINALE');
+            const normalizedName = String(user.name)
+                .normalize('NFD')
+                .replace(/[\\u0300-\\u036f]/g, '')
+                .replace(/[^A-Z0-9 ]/gi, ' ')
+                .replace(/\\s+/g, ' ')
+                .trim()
+                .toUpperCase();
+            return normalizedName === 'CARDINALE';
         }
 
         function getAuthParticipantsList() {
@@ -10073,7 +10080,8 @@
             const authScreen = document.getElementById('auth-screen');
             const badgeEl = document.getElementById('current-user-badge');
             const logoutBtn = document.getElementById('btn-user-logout');
-            const adminNavBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => (b.getAttribute('onclick') || '').includes("'admin'"));
+            const adminNavBtn = document.getElementById('admin-nav-btn') ||
+                Array.from(document.querySelectorAll('.nav-btn')).find(b => (b.getAttribute('onclick') || '').includes("'admin'"));
             const adminSection = document.getElementById('admin');
 
             if (!currentUser || !currentUser.name) {
@@ -10084,7 +10092,11 @@
                 }
                 if (typeof syncHeaderUserProfile === 'function') syncHeaderUserProfile(null);
                 if (logoutBtn) logoutBtn.classList.add('hidden');
-                if (adminNavBtn) adminNavBtn.classList.add('hidden');
+                if (adminNavBtn) {
+                    adminNavBtn.classList.add('hidden');
+                    adminNavBtn.style.display = 'none';
+                    adminNavBtn.setAttribute('aria-hidden', 'true');
+                }
                 if (adminSection) adminSection.classList.add('hidden');
                 return;
             }
@@ -10101,8 +10113,9 @@
             if (logoutBtn) logoutBtn.classList.remove('hidden');
 
             if (adminNavBtn) {
-                if (canAccessAdmin) adminNavBtn.classList.remove('hidden');
-                else adminNavBtn.classList.add('hidden');
+                adminNavBtn.classList.toggle('hidden', !canAccessAdmin);
+                adminNavBtn.style.display = canAccessAdmin ? '' : 'none';
+                adminNavBtn.setAttribute('aria-hidden', canAccessAdmin ? 'false' : 'true');
             }
 
             if (!canAccessAdmin) {

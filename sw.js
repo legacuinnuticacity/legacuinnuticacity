@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lega-cuinnuti-pwa-v2026-12-26';
+const CACHE_NAME = 'lega-cuinnuti-pwa-v2026-12-26-2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -36,7 +36,6 @@ self.addEventListener('fetch', (event) => {
   const isStateJson = url.pathname.endsWith('/state.json');
   const isHtml = req.mode === 'navigate' || url.pathname.endsWith('.html');
 
-  // Network-first con bypass della cache HTTP per HTML e state.json
   const fetchRequest = (isStateJson || isHtml)
     ? new Request(req, { cache: 'no-store' })
     : req;
@@ -46,7 +45,9 @@ self.addEventListener('fetch', (event) => {
       .then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
           const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, responseToCache));
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(req, responseToCache);
+          });
         }
         return networkResponse;
       })

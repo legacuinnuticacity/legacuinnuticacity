@@ -7680,7 +7680,7 @@
 
         function showSection(sectionId, btnElement) {
             if (sectionId === 'admin' && !isCardinaleUser(currentUser)) {
-                if (typeof showToast === 'function') showToast('Accesso riservato esclusivamente a CARDINALE.', 'error');
+                if (typeof showToast === 'function') showToast('Accesso riservato esclusivamente a CARDINALE PAOLO.', 'error');
                 const firstNav = document.querySelector('.nav-btn:not(.hidden)');
                 if (firstNav) showSection('ranking', firstNav);
                 return;
@@ -7713,7 +7713,7 @@
             if (!isCardinaleUser(currentUser)) {
                 isAdminUnlocked = false;
                 if (errorMsg) {
-                    errorMsg.textContent = 'Accesso consentito esclusivamente a CARDINALE.';
+                    errorMsg.textContent = 'Accesso consentito esclusivamente a CARDINALE PAOLO.';
                     errorMsg.classList.remove('hidden');
                 }
                 return;
@@ -9899,15 +9899,18 @@
                 .replace(/\s+/g, ' ')
                 .trim()
                 .toUpperCase();
-            return normalizedName === 'CARDINALE';
+            return normalizedName === 'CARDINALE PAOLO';
         }
 
         function getAuthParticipantsList() {
             const seen = new Set();
             const names = [];
             const add = (raw) => {
-                const clean = String(raw || '').trim();
+                let clean = String(raw || '').trim();
                 if (!clean) return;
+                if (clean.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toUpperCase() === 'CARDINALE') {
+                    clean = 'CARDINALE PAOLO';
+                }
                 const key = clean.toUpperCase();
                 if (!seen.has(key)) {
                     seen.add(key);
@@ -9930,6 +9933,9 @@
         function getPlayerPin(playerName) {
             const pins = (state.playerPins && typeof state.playerPins === 'object') ? state.playerPins : {};
             const key = String(playerName || '').trim().toUpperCase();
+            if (key === 'CARDINALE PAOLO') {
+                return pins[key] || pins['CARDINALE'] || pins[playerName] || '1234';
+            }
             return pins[key] || pins[playerName] || '1234';
         }
 

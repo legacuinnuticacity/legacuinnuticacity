@@ -9786,10 +9786,15 @@
                     names.push(clean);
                 }
             };
-            (state.players || []).forEach(p => add(p.name));
-            (state.playerCards || []).forEach(c => add(c.fullName || c.surname));
-            if (typeof DEFAULT_PLAYERS_LIST !== 'undefined' && Array.isArray(DEFAULT_PLAYERS_LIST)) {
-                DEFAULT_PLAYERS_LIST.forEach(p => add(p.name));
+            // Usa esclusivamente i giocatori presenti nella sezione "Partecipanti" (state.playerCards)
+            const cards = Array.isArray(state?.playerCards) ? state.playerCards : [];
+            cards.forEach(c => add(c.fullName || c.surname));
+            // Fallback di sicurezza solo se playerCards è completamente vuoto
+            if (!names.length) {
+                (state?.players || []).forEach(p => add(p.name));
+                if (typeof DEFAULT_PLAYERS_LIST !== 'undefined' && Array.isArray(DEFAULT_PLAYERS_LIST)) {
+                    DEFAULT_PLAYERS_LIST.forEach(p => add(p.name));
+                }
             }
             return names.sort((a, b) => a.localeCompare(b, 'it'));
         }

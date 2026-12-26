@@ -10114,18 +10114,17 @@
 
         if (typeof initMinigamesEngine === "function") initMinigamesEngine();
     </script>
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
-                    .then((registration) => {
-                        console.log('PWA Service Worker registrato con successo:', registration.scope);
-                    })
-                    .catch((error) => {
-                        console.log('Errore nella registrazione del Service Worker:', error);
-                    });
-            });
-        }
-    </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', async () => {
+      try {
+        const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+        reg.update();
+      } catch (err) {
+        console.error('Errore registrazione Service Worker:', err);
+      }
+    });
+  }
+</script>
 </body>
 </html>

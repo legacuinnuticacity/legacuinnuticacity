@@ -9774,24 +9774,33 @@
             if (!wrap) return;
             if (!state.playerPins || typeof state.playerPins !== 'object') state.playerPins = {};
             const list = getAuthParticipantsList();
-            wrap.innerHTML = list.map(name => {
+            wrap.innerHTML = list.map((name, idx) => {
                 const key = String(name || '').trim().toUpperCase();
                 const val = getPlayerPin(key);
+                const safeKeyAttr = escapeAttr(key);
                 return `
                     <div class="admin-pin-row">
                         <strong>${escapeAttr(name)}</strong>
-                        <input type="text" maxlength="8" value="${escapeAttr(val)}" onchange="updatePlayerPinAdmin('${escapeAttr(key)}', this.value)">
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <input type="text" id="admin-pin-input-${idx}" maxlength="8" value="${escapeAttr(val)}" data-player-key="${safeKeyAttr}" oninput="this.dataset.dirty='1'" onchange="updatePlayerPinAdmin(this.dataset.playerKey, this.value)">
+                            <button type="button" class="admin-btn success" data-player-key="${safeKeyAttr}" onclick="const inp=document.getElementById('admin-pin-input-${idx}'); updatePlayerPinAdmin(this.dataset.playerKey, inp ? inp.value : '1234', this)">💾 Salva</button>
+                        </div>
                     </div>
                 `;
             }).join('');
         }
 
-        function updatePlayerPinAdmin(playerKey, newPin) {
+        function updatePlayerPinAdmin(playerKey, newPin, btnEl) {
             if (!isAdminUnlocked) return;
             if (!state.playerPins || typeof state.playerPins !== 'object') state.playerPins = {};
             const clean = String(newPin || '').trim() || '1234';
             state.playerPins[String(playerKey || '').trim().toUpperCase()] = clean;
             saveState();
+            if (btnEl) {
+                const orig = btnEl.innerText;
+                btnEl.innerText = '✅ Salvato';
+                setTimeout(() => { btnEl.innerText = orig; }, 1200);
+            }
         }
 
         window.addEventListener('resize', () => {

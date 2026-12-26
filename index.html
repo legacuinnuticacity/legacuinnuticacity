@@ -3062,13 +3062,119 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* === LOGIN GIOCATORI UNIFICATO === */
+        .auth-wrapper {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 460px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 24px;
+            color: #f8fafc;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+        }
+        .auth-card h2 { margin: 0 0 8px; text-align: center; }
+        .auth-card p { margin: 0 0 18px; text-align: center; color: #94a3b8; font-size: 0.95rem; }
+        .auth-player-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .auth-player-btn {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 12px 8px;
+            cursor: pointer;
+            font-weight: 700;
+            text-align: center;
+        }
+        .auth-player-btn.selected {
+            border-color: #2563eb;
+            background: rgba(37, 99, 235, 0.25);
+        }
+        .auth-pin-box { display: flex; flex-direction: column; gap: 10px; }
+        .auth-pin-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #fff;
+            font-size: 1.2rem;
+            text-align: center;
+            letter-spacing: 0.25em;
+            font-weight: 800;
+        }
+        .user-session-bar {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .user-badge-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.2);
+            color: #93c5fd;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .admin-pin-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .admin-pin-row:last-child { border-bottom: none; }
+        .admin-pin-row input {
+            max-width: 120px;
+            text-align: center;
+            font-weight: 800;
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+        }
     </style>
 </head>
 <body>
 
+    <!-- SCHERMATA DI ACCESSO UNIFICATA: CHI SEI? -->
+    <div id="auth-screen" class="auth-wrapper">
+        <div class="auth-card">
+            <h2>⚽ Chi sei?</h2>
+            <p>Seleziona il tuo nome e inserisci il tuo PIN personale (default: <strong>1234</strong>).</p>
+            <div id="auth-players-grid" class="auth-player-grid"></div>
+            <div class="auth-pin-box">
+                <input id="auth-pin-input" class="auth-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" onkeydown="if(event.key==='Enter') submitPlayerPin()">
+                <button type="button" class="success" onclick="submitPlayerPin()">Entra</button>
+                <div id="auth-error" class="error-msg"></div>
+            </div>
+        </div>
+    </div>
+
     <div class="top-brand-bar">
         <div id="top-logo-box" class="brand-logo-box">⚽</div>
         <span class="brand-title-text">Lega Cuinnuti Ca City</span>
+        <div class="user-session-bar">
+            <span id="current-user-badge" class="user-badge-pill hidden"></span>
+            <button type="button" id="btn-user-logout" class="danger hidden" style="padding:5px 10px; font-size:0.8em;" onclick="logoutUser()">Esci</button>
+        </div>
     </div>
 
     <div class="main-wrapper">
@@ -3618,6 +3724,17 @@
                     <button type="button" class="admin-btn" onclick="toggleAllAdminAccordions(true)">📂 Espandi tutte le sezioni</button>
                     <button type="button" class="admin-btn" onclick="toggleAllAdminAccordions(false)">📁 Chiudi tutte le sezioni</button>
                 </div>
+
+                <!-- GESTIONE PIN PERSONALI GIOCATORI -->
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">🔑 PIN Personali Giocatori</summary>
+                    <div class="admin-accordion-body">
+                        <p style="font-size:0.84em; color:#475569; margin-top:0;">
+                            Imposta il PIN di accesso per ciascun giocatore (salvato in <code>state.json</code> alla pubblicazione).
+                        </p>
+                        <div id="admin-pins-list"></div>
+                    </div>
+                </details>
 
                 <!-- GESTIONE SALA MINIGIOCHI -->
                 <details class="admin-accordion">
@@ -4928,6 +5045,7 @@
 
         function buildSharedStateObject() {
             return {
+                playerPins: (state.playerPins && typeof state.playerPins === 'object') ? { ...state.playerPins } : {},
                 players: state.players.map(p => ({
                     id: p.id,
                     name: p.name,
@@ -6246,6 +6364,11 @@
             normalizeState();
             checkHashSharedSlip();
             updateUI();
+            try {
+                const savedUser = localStorage.getItem(SESSION_KEY);
+                if (savedUser) currentUser = JSON.parse(savedUser);
+            } catch (e) {}
+            applyUserSession();
         }
 
         function openVideoDB() {
@@ -6950,6 +7073,7 @@
                 renderResultsAdmin();
                 renderResultsPublic();
                 renderBettingOddsAdmin();
+                renderAdminPins();
                 refreshPublicAndTables();
             } else {
                 errorMsg.classList.remove('hidden');
@@ -9087,6 +9211,129 @@
         window.addEventListener('DOMContentLoaded', () => {
             setTimeout(handleSharedHashNavigation, 350);
         });
+
+
+        // === LOGIN GIOCATORI UNIFICATO ===
+        const SESSION_KEY = "cuinnuti_active_user";
+        let selectedAuthPlayerId = null;
+        let currentUser = null;
+
+        function ensurePlayerPins() {
+            if (!state.playerPins || typeof state.playerPins !== "object") {
+                state.playerPins = {};
+            }
+            (state.players || []).forEach(p => {
+                const key = String(p.id);
+                if (!state.playerPins[key]) state.playerPins[key] = "1234";
+            });
+        }
+
+        function renderAuthScreen() {
+            ensurePlayerPins();
+            const grid = document.getElementById("auth-players-grid");
+            if (!grid) return;
+            grid.innerHTML = (state.players || []).map(p => {
+                const sel = String(selectedAuthPlayerId) === String(p.id) ? "selected" : "";
+                return `<button type="button" class="auth-player-btn ${sel}" onclick="selectAuthPlayer('${escapeAttr(p.id)}')">${escapeAttr(p.name)}</button>`;
+            }).join("");
+        }
+
+        function selectAuthPlayer(playerId) {
+            selectedAuthPlayerId = String(playerId);
+            const err = document.getElementById("auth-error");
+            if (err) err.textContent = "";
+            renderAuthScreen();
+            const inp = document.getElementById("auth-pin-input");
+            if (inp) inp.focus();
+        }
+
+        function submitPlayerPin() {
+            ensurePlayerPins();
+            const errorEl = document.getElementById("auth-error");
+            const pin = String(document.getElementById("auth-pin-input")?.value || "").trim();
+            if (!selectedAuthPlayerId) {
+                if (errorEl) errorEl.textContent = "Seleziona prima il tuo nome.";
+                return;
+            }
+            const player = (state.players || []).find(p => String(p.id) === String(selectedAuthPlayerId));
+            if (!player) {
+                if (errorEl) errorEl.textContent = "Giocatore non trovato.";
+                return;
+            }
+            const expectedPin = String(state.playerPins[String(player.id)] || "1234");
+            if (pin !== expectedPin && pin !== ADMIN_PIN) {
+                if (errorEl) errorEl.textContent = "PIN errato.";
+                return;
+            }
+            currentUser = { id: player.id, name: player.name };
+            try { localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser)); } catch (e) {}
+            const pinInp = document.getElementById("auth-pin-input");
+            if (pinInp) pinInp.value = "";
+            if (errorEl) errorEl.textContent = "";
+
+            if (pin === ADMIN_PIN) {
+                isAdminUnlocked = true;
+                document.getElementById('admin-login')?.classList.add('hidden');
+                document.getElementById('admin-content')?.classList.remove('hidden');
+                renderAdminPins();
+            }
+            applyUserSession();
+        }
+
+        function applyUserSession() {
+            const authEl = document.getElementById("auth-screen");
+            const badgeEl = document.getElementById("current-user-badge");
+            const logoutBtn = document.getElementById("btn-user-logout");
+            if (!currentUser) {
+                authEl?.classList.remove("hidden");
+                badgeEl?.classList.add("hidden");
+                logoutBtn?.classList.add("hidden");
+                renderAuthScreen();
+                return;
+            }
+            authEl?.classList.add("hidden");
+            if (badgeEl) {
+                badgeEl.textContent = `👤 ${currentUser.name}`;
+                badgeEl.classList.remove("hidden");
+            }
+            logoutBtn?.classList.remove("hidden");
+
+            const slipAuthor = document.getElementById("slip-author-name");
+            if (slipAuthor && !slipAuthor.value) slipAuthor.value = currentUser.name;
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+            if (typeof lockAdmin === "function") lockAdmin();
+            applyUserSession();
+        }
+
+        function renderAdminPins() {
+            ensurePlayerPins();
+            const wrap = document.getElementById("admin-pins-list");
+            if (!wrap) return;
+            wrap.innerHTML = (state.players || []).map(p => {
+                const pinVal = state.playerPins[String(p.id)] || "1234";
+                return `
+                    <div class="admin-pin-row">
+                        <strong>${escapeAttr(p.name)}</strong>
+                        <input type="text" maxlength="8" value="${escapeAttr(pinVal)}"
+                               onchange="updatePlayerPin('${escapeAttr(p.id)}', this.value)">
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function updatePlayerPin(playerId, newPin) {
+            if (!isAdminUnlocked) return;
+            const clean = String(newPin || "").trim();
+            if (!clean) return;
+            ensurePlayerPins();
+            state.playerPins[String(playerId)] = clean;
+            saveState();
+            renderAdminPins();
+        }
 
         initMinigamesEngine();
         openVideoDB();

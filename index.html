@@ -3063,61 +3063,130 @@
             }
         }
 
-        /* === LOGIN GIOCATORI UNIFICATO === */
+                /* === LOGIN GIOCATORI UNIFICATO (RESTYLING + DROPDOWN) === */
         .auth-wrapper {
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background: #0f172a;
+            background:
+                radial-gradient(circle at 18% 18%, rgba(34, 197, 94, 0.22), transparent 42%),
+                radial-gradient(circle at 82% 78%, rgba(236, 72, 153, 0.20), transparent 45%),
+                linear-gradient(145deg, #060b16 0%, #0f172a 55%, #111827 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            backdrop-filter: blur(10px);
         }
         .auth-card {
+            position: relative;
             width: 100%;
-            max-width: 460px;
-            background: #1e293b;
-            border: 1px solid #334155;
+            max-width: 440px;
+            background: linear-gradient(165deg, rgba(30, 41, 59, 0.94) 0%, rgba(15, 23, 42, 0.97) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top: 4px solid #22c55e;
+            border-radius: 22px;
+            padding: 28px 24px 24px;
+            color: #f8fafc;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(34, 197, 94, 0.14);
+        }
+        .auth-brand-badge {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 12px;
             border-radius: 16px;
-            padding: 24px;
-            color: #f8fafc;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+            background: rgba(34, 197, 94, 0.14);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(34, 197, 94, 0.18);
         }
-        .auth-card h2 { margin: 0 0 8px; text-align: center; }
-        .auth-card p { margin: 0 0 18px; text-align: center; color: #94a3b8; font-size: 0.95rem; }
-        .auth-player-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-            gap: 10px;
-            margin-bottom: 18px;
+        .auth-brand-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
         }
-        .auth-player-btn {
-            background: #0f172a;
-            border: 1px solid #334155;
-            color: #f8fafc;
-            border-radius: 10px;
-            padding: 12px 8px;
-            cursor: pointer;
-            font-weight: 700;
+        .auth-card h2 {
+            margin: 0 0 6px;
             text-align: center;
+            font-size: 1.55em;
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            color: #ffffff;
         }
-        .auth-player-btn.selected {
-            border-color: #2563eb;
-            background: rgba(37, 99, 235, 0.25);
+        .auth-card p {
+            margin: 0 0 20px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.92rem;
+            line-height: 1.45;
         }
-        .auth-pin-box { display: flex; flex-direction: column; gap: 10px; }
+        .auth-field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .auth-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #cbd5e1;
+        }
+        .auth-select {
+            width: 100%;
+            min-height: 48px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: #090e1a;
+            color: #f8fafc;
+            font-size: 1rem;
+            font-weight: 700;
+            outline: none;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .auth-select:focus {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+        }
+        .auth-pin-box { display: flex; flex-direction: column; gap: 12px; }
         .auth-pin-input {
             width: 100%;
+            min-height: 50px;
             padding: 12px;
-            border-radius: 10px;
-            border: 1px solid #334155;
-            background: #0f172a;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: #090e1a;
             color: #fff;
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             text-align: center;
-            letter-spacing: 0.25em;
+            letter-spacing: 0.28em;
             font-weight: 800;
+            outline: none;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .auth-pin-input:focus {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+        }
+        .auth-submit-btn {
+            min-height: 48px;
+            border-radius: 12px;
+            font-size: 1rem;
+            letter-spacing: 0.03em;
+            background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+            box-shadow: 0 10px 24px rgba(34, 197, 94, 0.32);
+        }
+        .auth-footer-note {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: #64748b;
         }
         .user-session-bar {
             margin-left: auto;
@@ -3157,14 +3226,20 @@
     <!-- SCHERMATA DI ACCESSO UNIFICATA: CHI SEI? -->
     <div id="auth-screen" class="auth-wrapper">
         <div class="auth-card">
-            <h2>⚽ Chi sei?</h2>
-            <p>Seleziona il tuo nome e inserisci il tuo PIN personale (default: <strong>1234</strong>).</p>
-            <div id="auth-players-grid" class="auth-player-grid"></div>
+            <div id="auth-logo-box" class="auth-brand-badge">⚽</div>
+            <h2>Lega Cuinnuti Ca City</h2>
+            <p>Seleziona il tuo nome dal menù a tendina e inserisci il PIN personale (default: <strong>1234</strong>).</p>
+            <div class="auth-field-group">
+                <label for="auth-player-select" class="auth-label">Giocatore</label>
+                <select id="auth-player-select" class="auth-select" onchange="selectAuthPlayer(this.value)"></select>
+            </div>
             <div class="auth-pin-box">
-                <input id="auth-pin-input" class="auth-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" onkeydown="if(event.key==='Enter') submitPlayerPin()">
-                <button type="button" class="success" onclick="submitPlayerPin()">Entra</button>
+                <label for="auth-pin-input" class="auth-label">PIN personale</label>
+                <input id="auth-pin-input" class="auth-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" onkeydown="if(event.key==='Enter') submitPlayerPin()">
+                <button type="button" class="success auth-submit-btn" onclick="submitPlayerPin()">Entra nello spogliatoio</button>
                 <div id="auth-error" class="error-msg"></div>
             </div>
+            <div class="auth-footer-note">Accesso riservato ai partecipanti della Lega • Stagione 2026/27</div>
         </div>
     </div>
 
@@ -9351,6 +9426,533 @@
                     });
             });
         }
+    </script>
+</body>
+</html>
+                juggleState.particles.forEach((pt, i) => {
+                    pt.x += pt.vx;
+                    pt.y += pt.vy;
+                    pt.life -= 0.035;
+                    if (pt.life <= 0) {
+                        juggleState.particles.splice(i, 1);
+                        return;
+                    }
+                    jCtx.globalAlpha = Math.max(0, pt.life);
+                    jCtx.fillStyle = pt.color;
+                    jCtx.beginPath();
+                    jCtx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+                    jCtx.fill();
+                });
+                jCtx.globalAlpha = 1;
+
+                jCtx.save();
+                jCtx.translate(juggleState.x, juggleState.y);
+                jCtx.rotate(juggleState.rotation);
+                jCtx.fillStyle = '#ffffff';
+                jCtx.beginPath();
+                jCtx.arc(0, 0, juggleState.radius, 0, Math.PI * 2);
+                jCtx.fill();
+                jCtx.strokeStyle = '#09090b';
+                jCtx.lineWidth = 2.5;
+                jCtx.stroke();
+                jCtx.fillStyle = '#ec4899';
+                jCtx.beginPath();
+                jCtx.arc(0, 0, juggleState.radius * 0.36, 0, Math.PI * 2);
+                jCtx.fill();
+                jCtx.restore();
+
+                if (juggleState.gameOver) {
+                    jCtx.fillStyle = 'rgba(9, 9, 11, 0.72)';
+                    jCtx.fillRect(0, 0, w, h);
+                    jCtx.fillStyle = '#ffffff';
+                    jCtx.font = '900 24px sans-serif';
+                    jCtx.textAlign = 'center';
+                    jCtx.fillText('PALLONE A TERRA!', w * 0.5, h * 0.45);
+                    jCtx.font = '700 14px sans-serif';
+                    jCtx.fillStyle = '#f9a8d4';
+                    jCtx.fillText('Clicca o premi "Riavvia Pallone" per riprovare', w * 0.5, h * 0.55);
+                }
+            }
+            requestAnimationFrame(updateAndDrawJuggle);
+        }
+
+        /* --- MINIGIOCO 4: HIGHER OR LOWER --- */
+        let bomberState = { left: null, right: null, streak: 0, revealed: false };
+
+        function startBomberQuiz() {
+            const pool = getMinigamePlayersPool();
+            if (pool.length < 2) return;
+            bomberState.streak = 0;
+            nextBomberRound(pool);
+        }
+
+        function nextBomberRound(pool) {
+            const list = pool || getMinigamePlayersPool();
+            const left = list[Math.floor(Math.random() * list.length)];
+            let right = list[Math.floor(Math.random() * list.length)];
+            if (list.length > 1) {
+                let guard = 0;
+                while (right.id === left.id && guard < 15) {
+                    right = list[Math.floor(Math.random() * list.length)];
+                    guard++;
+                }
+            }
+            bomberState.left = left;
+            bomberState.right = right;
+            bomberState.revealed = false;
+            const fb = document.getElementById('bomber-feedback');
+            if (fb) fb.classList.add('hidden');
+            renderBomberArena();
+        }
+
+        function renderBomberArena() {
+            const lCard = document.getElementById('bomber-card-left');
+            const rCard = document.getElementById('bomber-card-right');
+            const stEl = document.getElementById('bomber-streak');
+            if (stEl) stEl.textContent = String(bomberState.streak);
+            if (!lCard || !rCard || !bomberState.left || !bomberState.right) return;
+
+            const l = bomberState.left;
+            const r = bomberState.right;
+
+            lCard.innerHTML = `
+                ${renderMgPlayerAvatar(l, 84)}
+                <div style="font-size:1.1em;font-weight:900;margin-top:10px;">${escapeAttr(l.name)}</div>
+                <div style="font-size:0.78em;color:#94a3b8;">${escapeAttr(l.role)}</div>
+                <div style="font-size:2em;font-weight:900;color:#fde047;margin-top:10px;">${l.goals} <span style="font-size:0.5em;color:#cbd5e1;">GOL</span></div>
+            `;
+
+            const rightGoalsHtml = bomberState.revealed
+                ? `<div style="font-size:2em;font-weight:900;color:#4ade80;margin-top:10px;">${r.goals} <span style="font-size:0.5em;color:#cbd5e1;">GOL</span></div>`
+                : `<div style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
+                        <button type="button" class="success" onclick="guessBomber('HIGHER')">▲ PIÙ GOL</button>
+                        <button type="button" class="danger" onclick="guessBomber('LOWER')">▼ MENO GOL</button>
+                   </div>`;
+
+            rCard.innerHTML = `
+                ${renderMgPlayerAvatar(r, 84)}
+                <div style="font-size:1.1em;font-weight:900;margin-top:10px;">${escapeAttr(r.name)}</div>
+                <div style="font-size:0.78em;color:#94a3b8;">${escapeAttr(r.role)}</div>
+                ${rightGoalsHtml}
+            `;
+        }
+
+        function guessBomber(choice) {
+            if (bomberState.revealed || !bomberState.left || !bomberState.right) return;
+            bomberState.revealed = true;
+            const lg = Number(bomberState.left.goals) || 0;
+            const rg = Number(bomberState.right.goals) || 0;
+            const ok = (choice === 'HIGHER' && rg >= lg) || (choice === 'LOWER' && rg <= lg);
+
+            const fb = document.getElementById('bomber-feedback');
+            const title = document.getElementById('bomber-feedback-title');
+            const sub = document.getElementById('bomber-feedback-sub');
+
+            if (ok) {
+                bomberState.streak += 1;
+                if (bomberState.streak > mgRecords.bomberBest) {
+                    mgRecords.bomberBest = bomberState.streak;
+                    saveMgRecords();
+                }
+                playMgSound('goal');
+                renderBomberArena();
+                setTimeout(() => nextBomberRound(), 950);
+            } else {
+                playMgSound('miss');
+                renderBomberArena();
+                if (fb) fb.classList.remove('hidden');
+                if (title) title.textContent = '❌ Striscia interrotta!';
+                if (sub) sub.textContent = `${bomberState.right.name} ha segnato ${rg} gol (contro i ${lg} di ${bomberState.left.name}).`;
+            }
+        }
+
+        /* --- LAVAGNA TATTICA --- */
+        function defaultTacticalLineups() {
+            return {
+                rosa: [
+                    { id: 'r1', playerName: 'CARDINALE', number: '10', captain: true, x: 50, y: 80 },
+                    { id: 'r2', playerName: 'RIZZUTO', number: '9', captain: false, x: 26, y: 55 },
+                    { id: 'r3', playerName: 'SMANNO', number: '7', captain: false, x: 74, y: 55 },
+                    { id: 'r4', playerName: 'CACIOPPO', number: '8', captain: false, x: 50, y: 26 }
+                ],
+                nera: [
+                    { id: 'n1', playerName: 'MANISCALCO', number: '1', captain: true, x: 50, y: 80 },
+                    { id: 'n2', playerName: 'PECORA', number: '5', captain: false, x: 26, y: 55 },
+                    { id: 'n3', playerName: "VIRZI'", number: '11', captain: false, x: 74, y: 55 },
+                    { id: 'n4', playerName: 'BELLI', number: '9', captain: false, x: 50, y: 26 }
+                ]
+            };
+        }
+
+        function ensureTacticalLineups() {
+            if (!state.tacticalLineups || typeof state.tacticalLineups !== 'object') {
+                state.tacticalLineups = defaultTacticalLineups();
+            }
+            if (!Array.isArray(state.tacticalLineups.rosa)) state.tacticalLineups.rosa = defaultTacticalLineups().rosa;
+            if (!Array.isArray(state.tacticalLineups.nera)) state.tacticalLineups.nera = defaultTacticalLineups().nera;
+        }
+
+        function renderAllTacticalBoards() {
+            ensureTacticalLineups();
+            renderPitchBoard('public-pitch-rosa', 'rosa', false);
+            renderPitchBoard('public-pitch-nera', 'nera', false);
+            if (isAdminUnlocked) {
+                renderPitchBoard('admin-pitch-rosa', 'rosa', true);
+                renderPitchBoard('admin-pitch-nera', 'nera', true);
+                renderAdminLineupSlots('rosa');
+                renderAdminLineupSlots('nera');
+            }
+        }
+
+        function renderPitchBoard(containerId, teamKey, draggable) {
+            const pitch = document.getElementById(containerId);
+            if (!pitch) return;
+            pitch.querySelectorAll('.tv-player-node').forEach(el => el.remove());
+
+            const slots = state.tacticalLineups[teamKey] || [];
+            const shieldClass = teamKey === 'rosa' ? 'tv-shield-rosa' : 'tv-shield-nera';
+
+            slots.forEach(slot => {
+                const pObj = (state.players || []).find(p => (p.name || '').trim().toUpperCase() === (slot.playerName || '').trim().toUpperCase());
+                const photoSrc = resolveImageSrc(pObj ? pObj.photo : '');
+                const node = document.createElement('div');
+                node.className = 'tv-player-node' + (draggable ? ' is-draggable' : '');
+                node.style.left = `${slot.x}%`;
+                node.style.top = `${slot.y}%`;
+
+                const avatarHtml = photoSrc
+                    ? `<img src="${escapeAttr(photoSrc)}" alt="${escapeAttr(slot.playerName)}">`
+                    : `<div class="tv-player-avatar-fallback">⚽</div>`;
+                const capBadge = slot.captain ? `<div class="tv-captain-badge">C</div>` : '';
+
+                node.innerHTML = `
+                    <div class="tv-player-avatar-wrap">
+                        ${avatarHtml}
+                        ${capBadge}
+                    </div>
+                    <div class="tv-player-shield ${shieldClass}">
+                        <div class="tv-shield-number">${escapeAttr(slot.number || '')}</div>
+                        <div class="tv-shield-name">${escapeAttr(slot.playerName || '')}</div>
+                    </div>
+                `;
+
+                if (draggable && isAdminUnlocked) {
+                    node.addEventListener('pointerdown', (e) => {
+                        e.preventDefault();
+                        node.classList.add('is-dragging');
+                        const rect = pitch.getBoundingClientRect();
+                        const onMove = (ev) => {
+                            const nx = Math.max(8, Math.min(92, ((ev.clientX - rect.left) / rect.width) * 100));
+                            const ny = Math.max(10, Math.min(90, ((ev.clientY - rect.top) / rect.height) * 100));
+                            slot.x = Number(nx.toFixed(1));
+                            slot.y = Number(ny.toFixed(1));
+                            node.style.left = `${slot.x}%`;
+                            node.style.top = `${slot.y}%`;
+                        };
+                        const onUp = () => {
+                            node.classList.remove('is-dragging');
+                            window.removeEventListener('pointermove', onMove);
+                            window.removeEventListener('pointerup', onUp);
+                            saveState();
+                        };
+                        window.addEventListener('pointermove', onMove);
+                        window.addEventListener('pointerup', onUp);
+                    });
+                }
+                pitch.appendChild(node);
+            });
+        }
+
+        function renderAdminLineupSlots(teamKey) {
+            const wrap = document.getElementById(`admin-slots-${teamKey}`);
+            if (!wrap) return;
+            ensureTacticalLineups();
+            const slots = state.tacticalLineups[teamKey] || [];
+            const playerOptions = (state.players || []).map(p =>
+                `<option value="${escapeAttr(p.name)}">${escapeAttr(p.name)}</option>`
+            ).join('');
+
+            wrap.innerHTML = slots.map((slot, idx) => `
+                <div class="admin-lineup-slot-row">
+                    <select onchange="updateTacticalSlot('${teamKey}', ${idx}, 'playerName', this.value)">
+                        <option value="${escapeAttr(slot.playerName)}">${escapeAttr(slot.playerName)}</option>
+                        ${playerOptions}
+                    </select>
+                    <input type="text" value="${escapeAttr(slot.number || '')}" placeholder="#" onchange="updateTacticalSlot('${teamKey}', ${idx}, 'number', this.value)">
+                    <button type="button" class="admin-btn ${slot.captain ? 'success' : ''}" onclick="updateTacticalSlot('${teamKey}', ${idx}, 'captain', ${!slot.captain})" title="Capitano">C</button>
+                    <button type="button" class="admin-btn danger" onclick="removeTacticalSlot('${teamKey}', ${idx})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function updateTacticalSlot(teamKey, idx, field, val) {
+            if (!isAdminUnlocked) return;
+            ensureTacticalLineups();
+            const slots = state.tacticalLineups[teamKey];
+            if (!slots || !slots[idx]) return;
+            if (field === 'captain') {
+                slots.forEach((s, i) => { s.captain = (i === idx) ? Boolean(val) : false; });
+            } else {
+                slots[idx][field] = val;
+            }
+            saveState();
+        }
+
+        function addTacticalSlot(teamKey) {
+            if (!isAdminUnlocked) return;
+            ensureTacticalLineups();
+            const firstPlayer = (state.players && state.players[0]) ? state.players[0].name : 'GIOCATORE';
+            state.tacticalLineups[teamKey].push({
+                id: `${teamKey}-${Date.now()}`,
+                playerName: firstPlayer,
+                number: '',
+                captain: false,
+                x: 50,
+                y: 50
+            });
+            saveState();
+        }
+
+        function removeTacticalSlot(teamKey, idx) {
+            if (!isAdminUnlocked) return;
+            ensureTacticalLineups();
+            state.tacticalLineups[teamKey].splice(idx, 1);
+            saveState();
+        }
+
+        function applyTacticalPreset(teamKey, preset) {
+            if (!isAdminUnlocked) return;
+            ensureTacticalLineups();
+            const coordsMap = {
+                '1-2-1': [[50, 82], [26, 56], [74, 56], [50, 26]],
+                '2-1-2': [[30, 78], [70, 78], [50, 52], [30, 26], [70, 26]],
+                '1-3-1': [[50, 84], [22, 58], [50, 58], [78, 58], [50, 24]],
+                '2-2':   [[30, 74], [70, 74], [30, 34], [70, 34]]
+            };
+            const coords = coordsMap[preset] || coordsMap['1-2-1'];
+            const slots = state.tacticalLineups[teamKey] || [];
+            slots.forEach((slot, i) => {
+                const c = coords[i % coords.length];
+                slot.x = c[0];
+                slot.y = c[1];
+            });
+            saveState();
+        }
+
+        /* --- CONDIVISIONE --- */
+        function shareSection(sectionId, label) {
+            const url = `${window.location.origin}${window.location.pathname}#${sectionId}`;
+            const txt = `⚽ Lega Cuinnuti Ca City — ${label}: ${url}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(() => alert('Link copiato negli appunti!')).catch(() => prompt('Copia il link:', txt));
+            } else {
+                prompt('Copia il link:', txt);
+            }
+        }
+
+        function sharePlayerCard(event, cardId) {
+            if (event) event.stopPropagation();
+            const card = (state.playerCards || []).find(c => c.id === cardId);
+            const name = card ? card.fullName : 'Giocatore';
+            const url = `${window.location.origin}${window.location.pathname}#profiles`;
+            const txt = `⚽ Scheda di ${name} — Lega Cuinnuti Ca City: ${url}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(() => alert('Scheda copiata negli appunti!')).catch(() => prompt('Copia:', txt));
+            } else {
+                prompt('Copia:', txt);
+            }
+        }
+
+
+        const SESSION_KEY = 'legaCuinnutiSession_v1';
+        let currentUser = null;
+        let selectedAuthPlayerName = '';
+
+        function isCardinaleUser(user) {
+            if (!user || !user.name) return false;
+            return String(user.name).trim().toUpperCase().includes('CARDINALE');
+        }
+
+        function getPlayerPin(playerName) {
+            const pins = (state.playerPins && typeof state.playerPins === 'object') ? state.playerPins : {};
+            const key = String(playerName || '').trim().toUpperCase();
+            return pins[key] || pins[playerName] || '1234';
+        }
+
+        function selectAuthPlayer(name) {
+            selectedAuthPlayerName = String(name || '').trim();
+            const errEl = document.getElementById('auth-error');
+            if (errEl) errEl.textContent = '';
+        }
+
+        function renderAuthScreen() {
+            const sel = document.getElementById('auth-player-select');
+            const logoBox = document.getElementById('auth-logo-box');
+            if (logoBox) {
+                const logoSrc = resolveImageSrc(state.logoImage);
+                logoBox.innerHTML = logoSrc ? `<img src="${escapeAttr(logoSrc)}" alt="Logo">` : '⚽';
+            }
+            if (!sel) return;
+            const list = (state.players && state.players.length) ? state.players : DEFAULT_PLAYERS_LIST;
+            sel.innerHTML = list.map(p => `<option value="${escapeAttr(p.name)}">${escapeAttr(p.name)}</option>`).join('');
+            if (!selectedAuthPlayerName && list.length) {
+                selectedAuthPlayerName = list[0].name;
+            }
+            if (selectedAuthPlayerName) {
+                sel.value = selectedAuthPlayerName;
+            }
+        }
+
+        function submitPlayerPin() {
+            const sel = document.getElementById('auth-player-select');
+            const pinInput = document.getElementById('auth-pin-input');
+            const errEl = document.getElementById('auth-error');
+            const name = (sel?.value || selectedAuthPlayerName || '').trim();
+            const pin = (pinInput?.value || '').trim();
+            if (!name) {
+                if (errEl) errEl.textContent = 'Seleziona un giocatore.';
+                return;
+            }
+            const expectedPin = String(getPlayerPin(name));
+            if (pin !== expectedPin && pin !== ADMIN_PIN) {
+                if (errEl) errEl.textContent = 'PIN non valido per ' + name + '.';
+                return;
+            }
+            currentUser = { name, isAdmin: isCardinaleUser({ name }) };
+            try { localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser)); } catch (e) {}
+            if (pinInput) pinInput.value = '';
+            if (errEl) errEl.textContent = '';
+            applyUserSession();
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            isAdminUnlocked = false;
+            try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+            applyUserSession();
+        }
+
+        function applyUserSession() {
+            renderAuthScreen();
+            const authScreen = document.getElementById('auth-screen');
+            const badgeEl = document.getElementById('current-user-badge');
+            const logoutBtn = document.getElementById('btn-user-logout');
+            const adminNavBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => (b.getAttribute('onclick') || '').includes("'admin'"));
+            const adminSection = document.getElementById('admin');
+
+            if (!currentUser || !currentUser.name) {
+                if (authScreen) authScreen.classList.remove('hidden');
+                if (badgeEl) badgeEl.classList.add('hidden');
+                if (logoutBtn) logoutBtn.classList.add('hidden');
+                if (adminNavBtn) adminNavBtn.classList.add('hidden');
+                if (adminSection) adminSection.classList.add('hidden');
+                return;
+            }
+
+            const canAccessAdmin = isCardinaleUser(currentUser);
+            if (authScreen) authScreen.classList.add('hidden');
+            if (badgeEl) {
+                badgeEl.textContent = `👤 ${currentUser.name}${canAccessAdmin ? ' (Admin)' : ''}`;
+                badgeEl.classList.remove('hidden');
+            }
+            if (logoutBtn) logoutBtn.classList.remove('hidden');
+
+            if (adminNavBtn) {
+                if (canAccessAdmin) adminNavBtn.classList.remove('hidden');
+                else adminNavBtn.classList.add('hidden');
+            }
+
+            if (!canAccessAdmin) {
+                isAdminUnlocked = false;
+                if (adminSection && !adminSection.classList.contains('hidden')) {
+                    const firstNav = document.querySelector('.nav-btn');
+                    showSection('ranking', firstNav);
+                }
+            }
+        }
+
+        function renderAdminPins() {
+            const wrap = document.getElementById('admin-pins-list');
+            if (!wrap) return;
+            if (!state.playerPins || typeof state.playerPins !== 'object') state.playerPins = {};
+            const list = (state.players && state.players.length) ? state.players : DEFAULT_PLAYERS_LIST;
+            wrap.innerHTML = list.map(p => {
+                const key = String(p.name || '').trim().toUpperCase();
+                const val = getPlayerPin(key);
+                return `
+                    <div class="admin-pin-row">
+                        <strong>${escapeAttr(p.name)}</strong>
+                        <input type="text" maxlength="8" value="${escapeAttr(val)}" onchange="updatePlayerPinAdmin('${escapeAttr(key)}', this.value)">
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updatePlayerPinAdmin(playerKey, newPin) {
+            if (!isAdminUnlocked) return;
+            if (!state.playerPins || typeof state.playerPins !== 'object') state.playerPins = {};
+            const clean = String(newPin || '').trim() || '1234';
+            state.playerPins[String(playerKey || '').trim().toUpperCase()] = clean;
+            saveState();
+        }
+
+        window.addEventListener('resize', () => {
+            resizePenaltyCanvas();
+            resizeJuggleCanvas();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const pCanvas = document.getElementById('penalty-canvas');
+            if (pCanvas) {
+                pCanvas.addEventListener('click', (e) => {
+                    const rect = pCanvas.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const nx = (e.clientX - rect.left) / rect.width;
+                    const ny = (e.clientY - rect.top) / rect.height;
+                    if (penaltyState.shotsTaken >= 5) resetPenaltyGame();
+                    launchPenaltyShot(nx, ny);
+                });
+            }
+            const jCanvas = document.getElementById('juggle-canvas');
+            if (jCanvas) {
+                jCanvas.addEventListener('pointerdown', (e) => {
+                    const rect = jCanvas.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const px = e.clientX - rect.left;
+                    const py = e.clientY - rect.top;
+                    if (juggleState.gameOver) {
+                        resetJuggleGame();
+                        return;
+                    }
+                    const dx = px - juggleState.x;
+                    const dy = py - juggleState.y;
+                    if (!juggleState.active || Math.hypot(dx, dy) <= juggleState.radius * 1.65) {
+                        juggleState.active = true;
+                        juggleState.score += 1;
+                        juggleState.vy = -8.6;
+                        juggleState.vx = Math.max(-6, Math.min(6, -dx * 0.14 + (Math.random() - 0.5) * 2.2));
+                        juggleState.vRot = (dx < 0 ? 1 : -1) * (0.12 + Math.random() * 0.12);
+                        if (juggleState.score > mgRecords.palleggioBest) {
+                            mgRecords.palleggioBest = juggleState.score;
+                            saveMgRecords();
+                        }
+                        const sc = document.getElementById('juggle-score');
+                        const lv = document.getElementById('juggle-level');
+                        if (sc) sc.textContent = String(juggleState.score);
+                        if (lv) lv.textContent = `Lv. ${Math.floor(juggleState.score / 8) + 1}`;
+                        spawnJuggleParticles(juggleState.x, juggleState.y + juggleState.radius * 0.5);
+                        playMgSound('kick');
+                    }
+                });
+            }
+            if (!juggleLoopStarted) {
+                juggleLoopStarted = true;
+                requestAnimationFrame(updateAndDrawJuggle);
+            }
+            loadMgRecords();
+            openVideoDB();
+            loadInitialData();
+        });
     </script>
 </body>
 </html>

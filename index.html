@@ -9764,6 +9764,7 @@
         }
 
 
+        /* --- LOGIN GIOCATORI UNIFICATO --- */
         const SESSION_KEY = 'legaCuinnutiSession_v1';
         let currentUser = null;
         let selectedAuthPlayerName = '';
@@ -9771,6 +9772,26 @@
         function isCardinaleUser(user) {
             if (!user || !user.name) return false;
             return String(user.name).trim().toUpperCase().includes('CARDINALE');
+        }
+
+        function getAuthParticipantsList() {
+            const seen = new Set();
+            const names = [];
+            const add = (raw) => {
+                const clean = String(raw || '').trim();
+                if (!clean) return;
+                const key = clean.toUpperCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    names.push(clean);
+                }
+            };
+            (state.players || []).forEach(p => add(p.name));
+            (state.playerCards || []).forEach(c => add(c.fullName || c.surname));
+            if (typeof DEFAULT_PLAYERS_LIST !== 'undefined' && Array.isArray(DEFAULT_PLAYERS_LIST)) {
+                DEFAULT_PLAYERS_LIST.forEach(p => add(p.name));
+            }
+            return names.sort((a, b) => a.localeCompare(b, 'it'));
         }
 
         function getPlayerPin(playerName) {
@@ -9789,18 +9810,20 @@
             const sel = document.getElementById('auth-player-select');
             const logoBox = document.getElementById('auth-logo-box');
             if (logoBox) {
-                const logoSrc = resolveImageSrc(state.logoImage);
+                const logoSrc = typeof resolveImageSrc === 'function' ? resolveImageSrc(state.logoImage) : '';
                 logoBox.innerHTML = logoSrc ? `<img src="${escapeAttr(logoSrc)}" alt="Logo">` : '⚽';
             }
             if (!sel) return;
-            const list = (state.players && state.players.length) ? state.players : DEFAULT_PLAYERS_LIST;
-            sel.innerHTML = list.map(p => `<option value="${escapeAttr(p.name)}">${escapeAttr(p.name)}</option>`).join('');
-            if (!selectedAuthPlayerName && list.length) {
-                selectedAuthPlayerName = list[0].name;
+            const list = getAuthParticipantsList();
+            if (!list.length) {
+                sel.innerHTML = `<option value="">Nessun giocatore disponibile</option>`;
+                return;
             }
-            if (selectedAuthPlayerName) {
-                sel.value = selectedAuthPlayerName;
+            sel.innerHTML = list.map(name => `<option value="${escapeAttr(name)}">${escapeAttr(name)}</option>`).join('');
+            if (!selectedAuthPlayerName || !list.some(n => n.toUpperCase() === selectedAuthPlayerName.toUpperCase())) {
+                selectedAuthPlayerName = list[0];
             }
+            sel.value = selectedAuthPlayerName;
         }
 
         function submitPlayerPin() {
@@ -9875,13 +9898,13 @@
             const wrap = document.getElementById('admin-pins-list');
             if (!wrap) return;
             if (!state.playerPins || typeof state.playerPins !== 'object') state.playerPins = {};
-            const list = (state.players && state.players.length) ? state.players : DEFAULT_PLAYERS_LIST;
-            wrap.innerHTML = list.map(p => {
-                const key = String(p.name || '').trim().toUpperCase();
+            const list = getAuthParticipantsList();
+            wrap.innerHTML = list.map(name => {
+                const key = String(name || '').trim().toUpperCase();
                 const val = getPlayerPin(key);
                 return `
                     <div class="admin-pin-row">
-                        <strong>${escapeAttr(p.name)}</strong>
+                        <strong>${escapeAttr(name)}</strong>
                         <input type="text" maxlength="8" value="${escapeAttr(val)}" onchange="updatePlayerPinAdmin('${escapeAttr(key)}', this.value)">
                     </div>
                 `;
@@ -9902,6 +9925,12 @@
         });
 
         document.addEventListener('DOMContentLoaded', () => {
+            try {
+                const saved = localStorage.getItem(SESSION_KEY);
+                if (saved) currentUser = JSON.parse(saved);
+            } catch (e) {}
+            renderAuthScreen();
+
             const pCanvas = document.getElementById('penalty-canvas');
             if (pCanvas) {
                 pCanvas.addEventListener('click', (e) => {
@@ -9952,6 +9981,7 @@
             loadMgRecords();
             openVideoDB();
             loadInitialData();
+            applyUserSession();
         });
     </script>
 </body>

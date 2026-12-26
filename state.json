@@ -13,18 +13,18 @@
     "1796564315736": "1234",
     "1796564329164": "1234",
     "1797063245232": "1234",
-    "PECORA GIACOMO": "2301",
-    "NASTESE GIUSEPPE": "6769",
-    "PICCIURRO GABRIEL": "5555",
-    "LA ROSA CRISTIAN": "2012",
     "BELLI KARIM": "2610",
-    "MANISCALCO GIUSEPPE": "7256",
-    "CARDINALE PAOLO": "270713",
     "CACIOPPO RICCARDO": "010110",
-    "SMANNO NICOLAS": "1900",
+    "CARDINALE PAOLO": "270713",
+    "LA ROSA CRISTIAN": "2012",
     "LO PICCOLO FRANCESCO": "1111",
+    "MANISCALCO GIUSEPPE": "7256",
     "MARTINEZ JOSE'": "2710",
+    "NASTESE GIUSEPPE": "6769",
+    "PECORA GIACOMO": "2301",
+    "PICCIURRO GABRIEL": "5555",
     "RIZZUTO FRANCESCO": "0611",
+    "SMANNO NICOLAS": "1900",
     "VIRZI' CRISTIAN": "7861"
   },
   "players": [
@@ -691,7 +691,7 @@
     {
       "id": 1796908081790,
       "matchday": "1° Giornata",
-      "date": "23/12/2026",
+      "date": "23/11/2026",
       "team1": "Squadra Rosa",
       "score": "9 - 14",
       "team2": "Squadra Nera",
@@ -716,6 +716,13 @@
       "notes": ""
     }
   ],
+  "poll": {
+    "enabled": true,
+    "title": "Ci sei per la prossima partita?",
+    "yesLabel": "Ci sono",
+    "noLabel": "Non ci sono",
+    "votes": {}
+  },
   "bettingOdds": [
     {
       "id": "1x2-1",
@@ -1218,160 +1225,152 @@
     "headerTitle": "LE PAGELLE",
     "rosaRows": [
       {
-        "id": "pr1",
-        "playerName": "SMANNO",
-        "vote": "8.5",
         "badges": [
           "b2",
           "b1"
-        ]
+        ],
+        "id": "pr1",
+        "playerName": "SMANNO",
+        "vote": "8.5"
       },
       {
         "id": "pr2",
         "playerName": "MANISCALCO",
-        "vote": "7.5",
-        "badges": []
+        "vote": "7.5"
       },
       {
         "id": "pr3",
         "playerName": "SARA",
-        "vote": "7",
-        "badges": []
+        "vote": "7"
       },
       {
         "id": "pr4",
         "playerName": "FALLETTA",
-        "vote": "7",
-        "badges": []
+        "vote": "7"
       },
       {
         "id": "pr5",
         "playerName": "VICÈ",
-        "vote": "7.5",
-        "badges": []
+        "vote": "7.5"
       }
     ],
     "neraRows": [
       {
-        "id": "pn1",
-        "playerName": "RIZZUTO",
-        "vote": "7",
         "badges": [
           "b3"
-        ]
+        ],
+        "id": "pn1",
+        "playerName": "RIZZUTO",
+        "vote": "7"
       },
       {
         "id": "pn2",
         "playerName": "CARDINALE",
-        "vote": "7",
-        "badges": []
+        "vote": "7"
       },
       {
         "id": "pn3",
         "playerName": "KEKKO JR",
-        "vote": "7",
-        "badges": []
+        "vote": "7"
       },
       {
         "id": "pn4",
         "playerName": "CACIOPPO",
-        "vote": "7",
-        "badges": []
+        "vote": "7"
       },
       {
         "id": "pn5",
         "playerName": "BELLI",
-        "vote": "7",
-        "badges": []
+        "vote": "7"
       }
     ]
   },
   "tacticalLineups": {
-    "rosa": [
-      {
-        "id": "r1",
-        "playerName": "SMANNO",
-        "number": "69",
-        "isCaptain": false,
-        "x": 51.3,
-        "y": 11.9
-      },
-      {
-        "id": "r2",
-        "playerName": "MANISCALCO",
-        "number": "30",
-        "isCaptain": false,
-        "x": 18.2,
-        "y": 44.6
-      },
-      {
-        "id": "r3",
-        "playerName": "FALLETTA",
-        "number": "45",
-        "isCaptain": false,
-        "x": 87.2,
-        "y": 44.1,
-        "photo": "1000007302.jpg"
-      },
-      {
-        "id": "r4",
-        "playerName": "VICÈ",
-        "number": "99",
-        "isCaptain": true,
-        "x": 51,
-        "y": 33.5,
-        "photo": "1000007318.jpg"
-      },
-      {
-        "id": "rosa-1797957483365",
-        "playerName": "SMANNO S.",
-        "number": "46",
-        "isCaptain": false,
-        "x": 50.4,
-        "y": 81.1
-      }
-    ],
     "nera": [
       {
         "id": "n1",
-        "playerName": "RIZZUTO",
-        "number": "7",
         "isCaptain": true,
+        "number": "7",
+        "playerName": "RIZZUTO",
         "x": 50.7,
         "y": 17.8
       },
       {
         "id": "n2",
-        "playerName": "CACIOPPO",
-        "number": "1",
         "isCaptain": true,
+        "number": "1",
+        "playerName": "CACIOPPO",
         "x": 80.2,
         "y": 48.1
       },
       {
         "id": "n3",
-        "playerName": "KEKKO JR",
-        "number": "11",
         "isCaptain": false,
+        "number": "11",
+        "playerName": "KEKKO JR",
         "x": 20.8,
         "y": 48.1
       },
       {
         "id": "n4",
-        "playerName": "CARDINALE",
-        "number": "27",
         "isCaptain": false,
+        "number": "27",
+        "photo": "INGRASSIA28.png",
+        "playerName": "CARDINALE",
         "x": 78.1,
-        "y": 83.4,
-        "photo": "INGRASSIA28.png"
+        "y": 83.4
       },
       {
         "id": "n5",
-        "playerName": "BELLI",
-        "number": "26",
         "isCaptain": false,
+        "number": "26",
+        "playerName": "BELLI",
         "x": 22.5,
         "y": 83.4
+      }
+    ],
+    "rosa": [
+      {
+        "id": "r1",
+        "isCaptain": false,
+        "number": "69",
+        "playerName": "SMANNO",
+        "x": 51.3,
+        "y": 11.9
+      },
+      {
+        "id": "r2",
+        "isCaptain": false,
+        "number": "30",
+        "playerName": "MANISCALCO",
+        "x": 18.2,
+        "y": 44.6
+      },
+      {
+        "id": "r3",
+        "isCaptain": false,
+        "number": "45",
+        "photo": "1000007302.jpg",
+        "playerName": "FALLETTA",
+        "x": 87.2,
+        "y": 44.1
+      },
+      {
+        "id": "r4",
+        "isCaptain": true,
+        "number": "99",
+        "photo": "1000007318.jpg",
+        "playerName": "VICÈ",
+        "x": 51,
+        "y": 33.5
+      },
+      {
+        "id": "rosa-1797957483365",
+        "isCaptain": false,
+        "number": "46",
+        "playerName": "SMANNO S.",
+        "x": 50.4,
+        "y": 81.1
       }
     ]
   },

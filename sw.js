@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lega-cuinnuti-pwa-v1';
+const CACHE_NAME = 'lega-cuinnuti-pwa-v2026-12-26';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -16,32 +16,40 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
+    caches.keys().then((cacheNames) =>
+      Promise.all(
         cacheNames
           .filter((name) => name !== CACHE_NAME)
           .map((name) => caches.delete(name))
-      );
-    }).then(() => self.clients.claim())
+      )
+    ).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const req = event.request;
+  if (req.method !== 'GET') return;
 
-  // Network-first strategy: mantiene i dati sempre aggiornati quando c'è connessione,
-  // usando la cache come fallback offline.
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isStateJson = url.pathname.endsWith('/state.json');
+  const isHtml = req.mode === 'navigate' || url.pathname.endsWith('.html');
+
+  // Network-first con bypass della cache HTTP per HTML e state.json
+  const fetchRequest = (isStateJson || isHtml)
+    ? new Request(req, { cache: 'no-store' })
+    : req;
+
   event.respondWith(
-    fetch(event.request)
+    fetch(fetchRequest)
       .then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
           const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, responseToCache));
         }
         return networkResponse;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(req))
   );
 });

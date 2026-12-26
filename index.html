@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Lega Cuinnuti Ca City</title>
     <meta name="description" content="Classifica, risultati, pagelle, badge, partecipanti e minigiochi ufficiali della Lega Cuinnuti Ca City.">
 
@@ -15,7 +15,7 @@
     <meta property="og:description" content="Classifica, risultati, pagelle, badge, partecipanti e minigiochi ufficiali della Lega Cuinnuti Ca City."/>
     <meta property="og:image" content="https://legacuinnuticacity.github.io/legacuinnuticacity/lokiu.jpg?v=3"/>
     <meta property="og:image:secure_url" content="https://legacuinnuticacity.github.io/legacuinnuticacity/lokiu.jpg?v=3"/>
-    <meta property="og:image:type" content="image/png"/>
+    <meta property="og:image:type" content="image/jpeg"/>
     <meta property="og:image:width" content="1024"/>
     <meta property="og:image:height" content="1024"/>
 
@@ -3219,6 +3219,115 @@
             border-radius: 6px;
             border: 1px solid #cbd5e1;
         }
+    
+        /* === MOBILE APP / PWA & CLICKABLE PROFILE PILL === */
+        .user-profile-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 12px 4px 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 46, 136, 0.45);
+            border-radius: 999px;
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
+            max-width: 210px;
+            vertical-align: middle;
+        }
+        .user-profile-pill:hover,
+        .user-profile-pill:active {
+            background: rgba(255, 46, 136, 0.2);
+            border-color: #ff2e88;
+            transform: scale(0.98);
+        }
+        .user-profile-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 1.5px solid #ff2e88;
+            background: #171720;
+            flex-shrink: 0;
+        }
+        .user-profile-emoji {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 46, 136, 0.18);
+            border: 1px solid rgba(255, 46, 136, 0.4);
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .user-profile-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+            -webkit-font-smoothing: antialiased;
+        }
+        header, .header, .top-bar, .navbar {
+            padding-top: max(10px, env(safe-area-inset-top));
+            padding-left: max(12px, env(safe-area-inset-left));
+            padding-right: max(12px, env(safe-area-inset-right));
+        }
+        main, .container, .main-content, #app {
+            padding-bottom: max(24px, env(safe-area-inset-bottom));
+        }
+        .table-responsive, .ranking-wrapper, .table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        @media (max-width: 640px) {
+            .user-profile-pill {
+                max-width: 152px;
+                padding: 3px 10px 3px 3px;
+                gap: 6px;
+            }
+            .user-profile-avatar,
+            .user-profile-emoji {
+                width: 28px;
+                height: 28px;
+            }
+            .user-profile-name {
+                font-size: 0.78rem;
+            }
+            .nav-tabs, .nav-bar, .tabs-bar {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .nav-tabs::-webkit-scrollbar,
+            .nav-bar::-webkit-scrollbar,
+            .tabs-bar::-webkit-scrollbar {
+                display: none;
+            }
+            button, .btn, .nav-btn, .tab-btn {
+                min-height: 40px;
+            }
+            .modal-content, .player-detail-modal, .modal-box {
+                width: 95vw !important;
+                max-height: 88dvh !important;
+                overflow-y: auto;
+                border-radius: 16px;
+            }
+            .holo-card, .glass-card, .card-holo {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -3247,7 +3356,11 @@
         <div id="top-logo-box" class="brand-logo-box">⚽</div>
         <span class="brand-title-text">Lega Cuinnuti Ca City</span>
         <div class="user-session-bar">
-            <span id="current-user-badge" class="user-badge-pill hidden"></span>
+            <button type="button" id="current-user-badge" class="user-profile-pill" onclick="openOwnPlayerProfile()" title="Apri il tuo profilo e le tue statistiche" style="display:none;">
+                        <img id="current-user-avatar" class="user-profile-avatar" src="" alt="Foto giocatore" style="display:none;">
+                        <span id="current-user-emoji" class="user-profile-emoji">⚽</span>
+                        <span id="current-user-name" class="user-profile-name">Giocatore</span>
+                    </button>
             <button type="button" id="btn-user-logout" class="danger hidden" style="padding:5px 10px; font-size:0.8em;" onclick="logoutUser()">Esci</button>
         </div>
     </div>
@@ -9383,6 +9496,82 @@
             isAdminUnlocked = false;
             try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
             applyUserSession();
+        }
+
+        
+        function findPlayerCardForUser(user) {
+            if (!user || !Array.isArray(state.playerCards)) return null;
+            const norm = (s) => (s || '').toString().trim().toLowerCase();
+            if (user.cardId) {
+                const byId = state.playerCards.find(c => c.id === user.cardId);
+                if (byId) return byId;
+            }
+            const uName = norm(user.name);
+            const uNick = norm(user.nickname);
+            return state.playerCards.find(c => {
+                const cName = norm(c.name);
+                const cNick = norm(c.nickname);
+                return (uName && (cName === uName || cNick === uName)) ||
+                       (uNick && (cName === uNick || cNick === uNick));
+            }) || null;
+        }
+
+        function syncHeaderUserProfile(user) {
+            const pill = document.getElementById('current-user-badge');
+            const avatarImg = document.getElementById('current-user-avatar');
+            const emojiEl = document.getElementById('current-user-emoji');
+            const nameEl = document.getElementById('current-user-name');
+            if (!pill || !avatarImg || !emojiEl || !nameEl) return;
+
+            if (!user || !user.name) {
+                pill.style.display = 'none';
+                avatarImg.style.display = 'none';
+                emojiEl.style.display = 'inline-flex';
+                return;
+            }
+
+            const matchedCard = findPlayerCardForUser(user);
+            const rankPlayer = (typeof findMatchingRankingPlayer === 'function' && matchedCard)
+                ? findMatchingRankingPlayer(matchedCard)
+                : (state.players || []).find(p => (p.name || '').toLowerCase() === (user.name || '').toLowerCase());
+
+            const displayName = user.nickname || user.name || (matchedCard && matchedCard.name) || 'Giocatore';
+            const rawPhoto = (matchedCard && matchedCard.photo) || (rankPlayer && rankPlayer.photo) || user.photo || '';
+            const photoSrc = rawPhoto ? (typeof resolveImageSrc === 'function' ? resolveImageSrc(rawPhoto) : rawPhoto) : '';
+
+            nameEl.textContent = displayName;
+            emojiEl.textContent = (matchedCard && matchedCard.emoji) || user.emoji || '⚽';
+
+            if (photoSrc) {
+                avatarImg.src = photoSrc;
+                avatarImg.alt = displayName;
+                avatarImg.style.display = 'block';
+                emojiEl.style.display = 'none';
+                avatarImg.onerror = () => {
+                    avatarImg.style.display = 'none';
+                    emojiEl.style.display = 'inline-flex';
+                };
+            } else {
+                avatarImg.style.display = 'none';
+                emojiEl.style.display = 'inline-flex';
+            }
+
+            pill.style.display = 'inline-flex';
+        }
+
+        function openOwnPlayerProfile() {
+            if (!currentUser || !currentUser.name) return;
+            const matchedCard = findPlayerCardForUser(currentUser);
+            if (matchedCard && typeof openPlayerDetailModal === 'function') {
+                openPlayerDetailModal(matchedCard.id);
+                return;
+            }
+            if (typeof switchTab === 'function') {
+                switchTab('profiles');
+            }
+            if (typeof showToast === 'function') {
+                showToast('Profilo giocatore aperto', 'info');
+            }
         }
 
         function applyUserSession() {

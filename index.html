@@ -3663,6 +3663,131 @@
                 min-height: 34px !important;
             }
         }
+    
+        /* --- MOBILE POLISH: ANDROID + iOS / SAFE AREAS --- */
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            scroll-padding-top: max(12px, env(safe-area-inset-top));
+        }
+        body {
+            padding-left: max(10px, env(safe-area-inset-left));
+            padding-right: max(10px, env(safe-area-inset-right));
+            padding-bottom: max(18px, env(safe-area-inset-bottom));
+            -webkit-tap-highlight-color: transparent;
+        }
+        button, .btn-link, .file-label, select, input, textarea {
+            touch-action: manipulation;
+        }
+        input, select, textarea {
+            max-width: 100%;
+            min-width: 0;
+            font-size: 16px;
+        }
+        img, canvas, video, iframe {
+            max-width: 100%;
+        }
+        .section, .card, .admin-accordion-body, .admin-box {
+            min-width: 0;
+        }
+        @media (max-width: 768px) {
+            body {
+                padding-top: max(8px, env(safe-area-inset-top));
+                padding-bottom: max(18px, env(safe-area-inset-bottom));
+            }
+            .main-wrapper { padding-top: 2px; }
+            .nav {
+                position: sticky;
+                top: max(4px, env(safe-area-inset-top));
+                z-index: 40;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 7px;
+                max-height: min(42vh, 330px);
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+            }
+            .nav button, .nav .nav-btn {
+                min-width: 0;
+                min-height: 44px;
+                line-height: 1.2;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                padding: 9px 7px;
+            }
+            .nav button:last-child { grid-column: 1 / -1; }
+            .card {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .section-header-share-row {
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .section-header-share-row h2 { flex: 1 1 100%; }
+            .admin-accordion-summary {
+                min-height: 48px;
+                padding: 13px 42px 13px 12px;
+                line-height: 1.35;
+            }
+            .admin-accordion-body { padding: 12px; }
+            .admin-accordion-body input:not([type="checkbox"]):not([type="radio"]),
+            .admin-accordion-body select,
+            .admin-accordion-body textarea {
+                width: 100%;
+                max-width: 100% !important;
+                min-height: 44px;
+            }
+            .admin-accordion-body button,
+            .admin-accordion-toolbar button {
+                min-height: 44px;
+                max-width: 100%;
+                white-space: normal;
+            }
+            .admin-accordion-toolbar {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .admin-accordion-toolbar button { flex: 1 1 145px; }
+            .pin-box, #admin-login {
+                width: 100%;
+                max-width: 100%;
+            }
+            .pin-input {
+                width: 100%;
+                min-height: 48px;
+                font-size: 18px;
+            }
+            table {
+                display: block;
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+        @media (max-width: 390px) {
+            body { padding-left: 8px; padding-right: 8px; }
+            .top-brand-bar { flex-wrap: wrap; }
+            .brand-title-text { white-space: normal; text-align: center; }
+            .nav { gap: 5px; padding: 5px; }
+            .nav button, .nav .nav-btn {
+                font-size: 0.78em;
+                padding: 8px 5px;
+            }
+            .card { padding: 10px; }
+        }
+        @media (hover: none) and (pointer: coarse) {
+            button:hover, .btn-link:hover, .file-label:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -7554,6 +7679,12 @@
         }
 
         function showSection(sectionId, btnElement) {
+            if (sectionId === 'admin' && !isCardinaleUser(currentUser)) {
+                if (typeof showToast === 'function') showToast('Accesso riservato esclusivamente a CARDINALE.', 'error');
+                const firstNav = document.querySelector('.nav-btn:not(.hidden)');
+                if (firstNav) showSection('ranking', firstNav);
+                return;
+            }
             document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             const target = document.getElementById(sectionId);
@@ -7579,6 +7710,14 @@
         function checkPin() {
             const input = document.getElementById('pin-input').value;
             const errorMsg = document.getElementById('pin-error');
+            if (!isCardinaleUser(currentUser)) {
+                isAdminUnlocked = false;
+                if (errorMsg) {
+                    errorMsg.textContent = 'Accesso consentito esclusivamente a CARDINALE.';
+                    errorMsg.classList.remove('hidden');
+                }
+                return;
+            }
             if (input === ADMIN_PIN) {
                 isAdminUnlocked = true;
                 document.getElementById('pin-input').value = '';
@@ -9824,7 +9963,7 @@
                 return;
             }
             const expectedPin = String(getPlayerPin(name));
-            if (pin !== expectedPin && pin !== ADMIN_PIN) {
+            if (pin !== expectedPin) {
                 if (errEl) errEl.textContent = 'PIN non valido per ' + name + '.';
                 return;
             }
@@ -9836,6 +9975,7 @@
         }
 
         function logoutUser() {
+            if (typeof lockAdmin === 'function') lockAdmin();
             currentUser = null;
             isAdminUnlocked = false;
             try { localStorage.removeItem(SESSION_KEY); } catch (e) {}

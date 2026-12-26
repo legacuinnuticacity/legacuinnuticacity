@@ -3328,7 +3328,137 @@
             }
         }
 
-    </style>
+    
+        /* === OTTIMIZZAZIONE APP MOBILE (FIX PROPORZIONI & TAP) === */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        .user-profile-pill {
+            cursor: pointer;
+            touch-action: manipulation;
+            user-select: none;
+            z-index: 20;
+            position: relative;
+        }
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+                padding-bottom: max(18px, env(safe-area-inset-bottom));
+            }
+            .container, main, .app-container, .section-card {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+            header {
+                padding: 10px 10px 8px !important;
+            }
+            .header-top, .header-actions {
+                flex-wrap: wrap !important;
+                gap: 8px !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+            }
+            header h1 {
+                font-size: 1.2rem !important;
+                line-height: 1.2 !important;
+            }
+            .user-profile-pill {
+                max-width: 65vw;
+                padding: 5px 10px !important;
+                font-size: 0.82rem !important;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            nav, .nav-bar, .nav-tabs {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: none !important;
+                gap: 6px !important;
+                padding: 6px 8px !important;
+                width: 100% !important;
+            }
+            nav::-webkit-scrollbar, .nav-bar::-webkit-scrollbar, .nav-tabs::-webkit-scrollbar {
+                display: none;
+            }
+            .nav-btn {
+                flex: 0 0 auto !important;
+                white-space: nowrap !important;
+                padding: 8px 12px !important;
+                font-size: 0.8rem !important;
+                border-radius: 999px !important;
+            }
+            .card, .panel, .box, .widget {
+                padding: 12px !important;
+                border-radius: 14px !important;
+                margin-bottom: 12px !important;
+            }
+            .table-responsive, .table-wrap, .ranking-table-wrap {
+                width: 100% !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+            }
+            table {
+                font-size: 0.78rem !important;
+            }
+            th, td {
+                padding: 6px 5px !important;
+                white-space: nowrap;
+            }
+            input, select, textarea {
+                font-size: 16px !important;
+                max-width: 100% !important;
+            }
+            button {
+                touch-action: manipulation;
+            }
+            .player-detail-modal-backdrop {
+                padding: 8px !important;
+                align-items: flex-end !important;
+            }
+            .player-detail-modal {
+                width: 100% !important;
+                max-width: 100% !important;
+                max-height: 92vh !important;
+                padding: 16px 14px max(20px, env(safe-area-inset-bottom)) !important;
+                border-radius: 20px 20px 12px 12px !important;
+            }
+            .detail-hero-row {
+                flex-direction: column !important;
+                align-items: center !important;
+                text-align: center !important;
+            }
+            .players-grid, .profiles-grid, .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+                gap: 10px !important;
+            }
+            img, video, iframe {
+                max-width: 100% !important;
+                height: auto;
+            }
+        }
+        @media (max-width: 480px) {
+            .players-grid, .profiles-grid, .cards-grid {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 8px !important;
+            }
+            .nav-btn {
+                padding: 7px 11px !important;
+                font-size: 0.76rem !important;
+            }
+        }
+</style>
 </head>
 <body>
 
@@ -9517,11 +9647,20 @@
             }
             const uName = norm(user.name);
             const uNick = norm(user.nickname);
+            const candidates = [uName, uNick].filter(Boolean);
+            if (!candidates.length) return null;
+
+            // Exact match against fullName, surname, name, or nickname
+            let found = state.playerCards.find(c => {
+                const fields = [norm(c.fullName), norm(c.surname), norm(c.name), norm(c.nickname)].filter(Boolean);
+                return candidates.some(u => fields.includes(u));
+            });
+            if (found) return found;
+
+            // Partial match fallback (e.g. "Mario" vs "Mario Rossi")
             return state.playerCards.find(c => {
-                const cName = norm(c.name);
-                const cNick = norm(c.nickname);
-                return (uName && (cName === uName || cNick === uName)) ||
-                       (uNick && (cName === uNick || cNick === uNick));
+                const fields = [norm(c.fullName), norm(c.surname), norm(c.name), norm(c.nickname)].filter(Boolean);
+                return candidates.some(u => fields.some(f => f.includes(u) || u.includes(f)));
             }) || null;
         }
 
@@ -9575,11 +9714,12 @@
                 openPlayerDetailModal(matchedCard.id);
                 return;
             }
-            if (typeof switchTab === 'function') {
-                switchTab('profiles');
+            if (typeof showSection === 'function') {
+                const profilesBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => (b.getAttribute('onclick') || '').includes("'profiles'"));
+                showSection('profiles', profilesBtn || null);
             }
             if (typeof showToast === 'function') {
-                showToast('Profilo giocatore aperto', 'info');
+                showToast('Apri la tua card in Partecipanti (non trovata automaticamente)', 'info');
             }
         }
 

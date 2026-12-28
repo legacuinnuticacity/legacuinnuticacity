@@ -718,9 +718,9 @@
   ],
   "poll": {
     "enabled": true,
-    "title": "Ci sei per la prossima partita?",
-    "yesLabel": "Ci sono",
-    "noLabel": "Non ci sono",
+    "title": "8° Giornata - Giorno 30 Dicembre 2026 - Ore 21:00",
+    "yesLabel": "Ci sono ⚽",
+    "noLabel": "Non ci sono ❌",
     "votes": {}
   },
   "bettingOdds": [

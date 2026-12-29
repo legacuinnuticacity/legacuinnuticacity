@@ -527,6 +527,33 @@
   ],
   "matchResults": [
     {
+      "id": 1798573728305,
+      "matchday": "8° GIORNATA",
+      "date": "28/12/2026",
+      "team1": "Squadra Rosa",
+      "score": "17 - 14",
+      "team2": "Squadra Nera",
+      "rosaRoster": [
+        "CARDINALE",
+        "LA ROSA",
+        "LA ROSA CARMELO",
+        "INGRASSIA",
+        "RUSSO"
+      ],
+      "neraRoster": [
+        "SMANNO",
+        "RIZZUTO",
+        "CACIOPPO",
+        "KEKKO JR",
+        "ZITO"
+      ],
+      "scorersRosa": "CARDINALE, LA ROSA (5), LA ROSA CARMELO (3), INGRASSIA, RUSSO (7)",
+      "scorersNera": "SMANNO (2), RIZZUTO (3), CACIOPPO (3), KEKKO JR, ZITO (5)",
+      "assistsRosa": "CARDINALE (4), LA ROSA (6), LA ROSA CARMELO (4), INGRASSIA, RUSSO (2)",
+      "assistsNera": "SMANNO, RIZZUTO, CACIOPPO, KEKKO JR (3), ZITO",
+      "notes": ""
+    },
+    {
       "id": 1798037236626,
       "matchday": "7° GIORNATA",
       "date": "22/12/2026",
@@ -718,7 +745,7 @@
   ],
   "poll": {
     "enabled": true,
-    "title": "8° Giornata - Giorno 30 Dicembre 2026 - Ore 21:00",
+    "title": "Coming Soon ...",
     "yesLabel": "Ci sono ⚽",
     "noLabel": "Non ci sono ❌",
     "votes": {}

@@ -1248,37 +1248,39 @@
     "title1": "Pagelle Squadra Rosa",
     "photo2": "pagelle 1.png",
     "title2": "Pagelle Squadra Nera",
-    "matchdayText": "7° GIORNATA CUINNUTI CA CITY",
+    "matchdayText": "8° GIORNATA CUINNUTI CA CITY",
     "headerTitle": "LE PAGELLE",
     "rosaRows": [
       {
-        "badges": [
-          "b2",
-          "b1"
-        ],
         "id": "pr1",
-        "playerName": "SMANNO",
-        "vote": "8.5"
+        "playerName": "CARDINALE",
+        "vote": "7"
       },
       {
+        "badges": [
+          "b3",
+          "b2",
+          "b1",
+          "b5"
+        ],
         "id": "pr2",
-        "playerName": "MANISCALCO",
+        "playerName": "LA ROSA",
         "vote": "7.5"
       },
       {
         "id": "pr3",
-        "playerName": "SARA",
+        "playerName": "LA ROSA CARMELO",
         "vote": "7"
       },
       {
         "id": "pr4",
-        "playerName": "FALLETTA",
-        "vote": "7"
+        "playerName": "RUSSO",
+        "vote": "8.5"
       },
       {
         "id": "pr5",
-        "playerName": "VICÈ",
-        "vote": "7.5"
+        "playerName": "INGRASSIA",
+        "vote": "7"
       }
     ],
     "neraRows": [
@@ -1292,7 +1294,7 @@
       },
       {
         "id": "pn2",
-        "playerName": "CARDINALE",
+        "playerName": "SMANNO",
         "vote": "7"
       },
       {
@@ -1301,14 +1303,17 @@
         "vote": "7"
       },
       {
+        "badges": [
+          "b4"
+        ],
         "id": "pn4",
         "playerName": "CACIOPPO",
         "vote": "7"
       },
       {
         "id": "pn5",
-        "playerName": "BELLI",
-        "vote": "7"
+        "playerName": "ZITO",
+        "vote": "7.5"
       }
     ]
   },

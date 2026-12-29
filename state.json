@@ -1240,8 +1240,8 @@
     "name": "Formazioni",
     "videoTitle": "Formazioni 5° Giornata",
     "fileName": "5giornata.mp4",
-    "tacticalTitle": "Formazioni 7° Giornata",
-    "tacticalSubtitle": "Formazioni ufficiali della 7° giornata della lega"
+    "tacticalTitle": "Formazioni 8° Giornata",
+    "tacticalSubtitle": "Formazioni ufficiali della 8° giornata della lega"
   },
   "formations": {
     "photo1": "pagelle 2.png",
@@ -1321,88 +1321,89 @@
     "nera": [
       {
         "id": "n1",
-        "isCaptain": true,
+        "isCaptain": false,
         "number": "7",
         "playerName": "RIZZUTO",
-        "x": 50.7,
-        "y": 17.8
+        "x": 50,
+        "y": 48.1
       },
       {
         "id": "n2",
-        "isCaptain": true,
-        "number": "1",
-        "playerName": "CACIOPPO",
-        "x": 80.2,
-        "y": 48.1
+        "isCaptain": false,
+        "number": "11",
+        "playerName": "KEKKO JR",
+        "x": 20.4,
+        "y": 20.1
       },
       {
         "id": "n3",
         "isCaptain": false,
-        "number": "11",
-        "playerName": "KEKKO JR",
-        "x": 20.8,
-        "y": 48.1
+        "number": "69",
+        "playerName": "SMANNO",
+        "x": 76.8,
+        "y": 15.2
       },
       {
         "id": "n4",
         "isCaptain": false,
-        "number": "27",
-        "photo": "INGRASSIA28.png",
-        "playerName": "CARDINALE",
-        "x": 78.1,
-        "y": 83.4
+        "number": "88",
+        "photo": "Screenshot 2026-12-29 215302.png",
+        "playerName": "ZITO",
+        "x": 82.1,
+        "y": 71.3
       },
       {
         "id": "n5",
         "isCaptain": false,
-        "number": "26",
-        "playerName": "BELLI",
-        "x": 22.5,
-        "y": 83.4
+        "number": "1",
+        "playerName": "CACIOPPO",
+        "x": 15.2,
+        "y": 71.2
       }
     ],
     "rosa": [
       {
         "id": "r1",
         "isCaptain": false,
-        "number": "69",
-        "playerName": "SMANNO",
-        "x": 51.3,
-        "y": 11.9
+        "number": "9",
+        "playerName": "LA ROSA",
+        "x": 76.8,
+        "y": 20.1
       },
       {
         "id": "r2",
         "isCaptain": false,
-        "number": "30",
-        "playerName": "MANISCALCO",
-        "x": 18.2,
-        "y": 44.6
+        "number": "25",
+        "photo": "Screenshot 2026-12-29 214859.png",
+        "playerName": "RUSSO",
+        "x": 22.3,
+        "y": 16.4
       },
       {
         "id": "r3",
         "isCaptain": false,
         "number": "45",
-        "photo": "1000007302.jpg",
-        "playerName": "FALLETTA",
-        "x": 87.2,
-        "y": 44.1
+        "photo": "Screenshot 2026-12-29 214754.png",
+        "playerName": "LA ROSA C.",
+        "x": 50.4,
+        "y": 47.6
       },
       {
         "id": "r4",
-        "isCaptain": true,
-        "number": "99",
-        "photo": "1000007318.jpg",
-        "playerName": "VICÈ",
-        "x": 51,
-        "y": 33.5
+        "isCaptain": false,
+        "number": "28",
+        "photo": "INGRASSIA28.png",
+        "playerName": "INGRASSIA",
+        "x": 77.8,
+        "y": 81.9
       },
       {
         "id": "rosa-1797957483365",
-        "isCaptain": false,
-        "number": "46",
-        "playerName": "SMANNO S.",
-        "x": 50.4,
-        "y": 81.1
+        "isCaptain": true,
+        "number": "27",
+        "playerName": "CARDINALE",
+        "x": 22.1,
+        "y": 81.8
       }
     ]
   },

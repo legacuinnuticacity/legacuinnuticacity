@@ -3775,9 +3775,90 @@
     align-items: center;
     justify-content: space-between;
   }
+  .tactical-boards-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .tactical-board-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  .tactical-board-header {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
   .futsal-pitch {
     position: relative !important;
-    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  .admin-lineup-slot-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 52px auto auto auto !important;
+    gap: 6px !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .admin-lineup-slot-row select,
+  .admin-lineup-slot-row input[type="text"] {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .admin-captain-label {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-height: 32px !important;
+    padding: 0 7px !important;
+    border-radius: 6px !important;
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #334155 !important;
+    font-weight: 800 !important;
+    font-size: 0.78em !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    z-index: 10 !important;
+    pointer-events: auto !important;
+  }
+  .admin-captain-label.is-cap {
+    background: #fef3c7 !important;
+    border-color: #f59e0b !important;
+    color: #92400e !important;
+  }
+  .admin-captain-label input[type="checkbox"] {
+    margin: 0 !important;
+    width: 15px !important;
+    height: 15px !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+  }
+  @media (max-width: 768px) {
+    .tactical-boards-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 14px !important;
+    }
+    .tactical-board-card {
+      padding: 8px !important;
+    }
+    .admin-lineup-slot-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    }
   }
   .admin-captain-btn,
   .captain-toggle-btn,
@@ -9730,7 +9811,7 @@
                     `<option value="${escapeAttr(name)}" ${name.toUpperCase() === (slot.playerName || '').toUpperCase() ? 'selected' : ''}>${escapeAttr(name)}</option>`
                 ).join('');
                 return `
-                    <div class="admin-lineup-slot-row" style="grid-template-columns: 1fr 1fr 54px auto 34px auto;">
+                    <div class="admin-lineup-slot-row">
                         <select title="Scegli dalla classifica" onchange="if(this.value) updateTacticalSlot('${teamKey}', '${slot.id}', 'playerName', this.value)">
                             <option value="">-- Classifica --</option>
                             ${selectOptions}
@@ -9739,8 +9820,9 @@
                         <input type="text" value="${escapeAttr(slot.number || '')}" placeholder="N°" onchange="updateTacticalSlot('${teamKey}', '${slot.id}', 'number', this.value)">
                         <label class="photo-upload-btn" for="tac-photo-${teamKey}-${slot.id}" title="${slot.photo ? escapeAttr(slot.photo) : 'Carica foto giocatore (GitHub)'}" style="min-height:30px; padding:3px 7px;">📷</label>
                         <input type="file" id="tac-photo-${teamKey}-${slot.id}" accept="image/*" class="hidden" onchange="changeTacticalSlotPhoto('${teamKey}', '${slot.id}', this)">
-                        <label style="display:flex; align-items:center; justify-content:center; cursor:pointer;" title="Capitano">
+                        <label class="admin-captain-label ${slot.isCaptain ? 'is-cap' : ''}" title="Capitano">
                             <input type="checkbox" ${slot.isCaptain ? 'checked' : ''} onchange="updateTacticalSlot('${teamKey}', '${slot.id}', 'isCaptain', this.checked)">
+                            <span>C</span>
                         </label>
                         <button type="button" class="admin-btn danger" onclick="removeTacticalSlot('${teamKey}', '${slot.id}')" style="min-height:30px; padding:3px 7px;">✕</button>
                     </div>

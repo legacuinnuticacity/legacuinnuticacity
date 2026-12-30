@@ -1324,8 +1324,8 @@
         "isCaptain": false,
         "number": "7",
         "playerName": "RIZZUTO",
-        "x": 50,
-        "y": 48.1
+        "x": 50.1,
+        "y": 49.3
       },
       {
         "id": "n2",
@@ -1367,8 +1367,8 @@
         "isCaptain": false,
         "number": "9",
         "playerName": "LA ROSA",
-        "x": 76.8,
-        "y": 20.1
+        "x": 74.6,
+        "y": 27.9
       },
       {
         "id": "r2",
@@ -1376,8 +1376,8 @@
         "number": "25",
         "photo": "Screenshot 2026-12-29 214859.png",
         "playerName": "RUSSO",
-        "x": 22.3,
-        "y": 16.4
+        "x": 18.6,
+        "y": 20
       },
       {
         "id": "r3",
@@ -1385,8 +1385,8 @@
         "number": "45",
         "photo": "Screenshot 2026-12-29 214754.png",
         "playerName": "LA ROSA C.",
-        "x": 50.4,
-        "y": 47.6
+        "x": 49.9,
+        "y": 48.1
       },
       {
         "id": "r4",
@@ -1394,16 +1394,16 @@
         "number": "28",
         "photo": "INGRASSIA28.png",
         "playerName": "INGRASSIA",
-        "x": 77.8,
-        "y": 81.9
+        "x": 22.1,
+        "y": 86.3
       },
       {
         "id": "rosa-1797957483365",
         "isCaptain": true,
         "number": "27",
         "playerName": "CARDINALE",
-        "x": 22.1,
-        "y": 81.8
+        "x": 77.5,
+        "y": 86
       }
     ]
   },

@@ -3764,8 +3764,79 @@
         }
 
 </style>
+
+<style id="lega-fixed-upgrades-css">
+  /* Fix responsive e tasto Capitano in Gestione Formazioni */
+  .admin-formation-row,
+  .pitch-editor-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .futsal-pitch {
+    position: relative !important;
+    overflow: visible !important;
+  }
+  .admin-captain-btn,
+  .captain-toggle-btn,
+  button[data-captain],
+  .pitch-player-node .cap-badge {
+    min-width: 32px !important;
+    min-height: 32px !important;
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 25 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+  }
+  @media (max-width: 768px) {
+    #admin-pitch-rosa, #admin-pitch-nera {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 auto 14px auto !important;
+      box-sizing: border-box !important;
+    }
+    .admin-formation-row > * {
+      max-width: 100%;
+    }
+  }
+  /* Modalità Ospite (Solo lettura) */
+  body.guest-mode button[onclick*="showSection('admin'"],
+  body.guest-mode #admin,
+  body.guest-mode .poll-vote-btn,
+  body.guest-mode #btn-vote-yes,
+  body.guest-mode #btn-vote-no,
+  body.guest-mode .edit-btn,
+  body.guest-mode .danger {
+    display: none !important;
+  }
+  #guest-banner {
+    display: none;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    text-align: center;
+    border-bottom: 1px solid #334155;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  body.guest-mode #guest-banner {
+    display: flex;
+  }
+</style>
+
 </head>
 <body>
+<div id="guest-banner">
+  <span>👀 Stai navigando in <strong>Modalità Ospite</strong> (solo lettura).</span>
+  <button type="button" onclick="exitGuestMode()" style="padding:4px 10px; border-radius:6px; border:none; background:#22c55e; color:#000; font-weight:700; cursor:pointer;">Accedi</button>
+</div>
 
     <!-- SCHERMATA DI ACCESSO UNIFICATA: CHI SEI? -->
     <div id="auth-screen" class="auth-wrapper">
@@ -3781,6 +3852,7 @@
                 <label for="auth-pin-input" class="auth-label">PIN personale</label>
                 <input id="auth-pin-input" class="auth-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" onkeydown="if(event.key==='Enter') submitPlayerPin()">
                 <button type="button" class="success auth-submit-btn" onclick="submitPlayerPin()">Entra</button>
+                <button type="button" class="nav-btn auth-submit-btn" style="margin-top:8px; width:100%; background:#334155; color:#fff; border:1px solid rgba(255,255,255,0.2);" onclick="enterAsGuest()">👀 Entra come Ospite (Solo lettura)</button>
                 <div id="auth-error" class="error-msg"></div>
             </div>
             <div class="auth-footer-note">Accesso riservato ai partecipanti della Lega • Stagione 2026/27</div>
@@ -3821,8 +3893,7 @@
             <button type="button" class="nav-btn" onclick="showSection('badges', this)">Badge</button>
             <button type="button" class="nav-btn" onclick="showSection('profiles', this)">Partecipanti</button>
             <button type="button" class="nav-btn" onclick="showSection('h2h', this)">Confronto 1v1</button>
-            <button type="button" class="nav-btn" onclick="showSection('pronostici', this)">Pronostici</button>
-            <button type="button" id="nav-btn-sondaggio" class="nav-btn" onclick="showSection('sondaggio', this)">📊 Sondaggio</button>
+<button type="button" id="nav-btn-sondaggio" class="nav-btn" onclick="showSection('sondaggio', this)">📊 Sondaggio</button>
             <button type="button" id="nav-btn-minigiochi" class="nav-btn" onclick="showSection('minigiochi', this)">🎮 Minigiochi</button>
             <button type="button" class="nav-btn" onclick="showSection('home', this)">I nostri social</button>
             <button type="button" class="nav-btn" onclick="showSection('admin', this)">Pannello Amministrazione🔒</button>
@@ -4007,15 +4078,6 @@
                 </div>
             </div>
             <div id="h2h-arena-output"></div>
-        </div>
-
-        <!-- NUOVA CATEGORIA: PRONOSTICI & SCOMMESSE SIMBOLICHE -->
-        <div id="pronostici" class="section card hidden">
-            <h2>🎯 Pronostici & Scommesse Simboliche</h2>
-            <p style="text-align:center; font-size:0.88em; color:#475569; margin:0 0 10px 0;">
-                Clicca sulle quote per compilare la tua schedina simbolica, salvala nel browser e condividila con gli altri.
-            </p>
-            <div id="betting-board-output"></div>
         </div>
 
         <!-- NUOVA CATEGORIA: SONDAGGIO PRESENZE -->
@@ -4358,95 +4420,109 @@
                     <button type="button" class="admin-btn" onclick="toggleAllAdminAccordions(false)">📁 Chiudi tutte le sezioni</button>
                 </div>
 
-                <!-- GESTIONE PIN PERSONALI GIOCATORI -->
+                <!-- GESTIONE GIOCATORI, TREND DI FORMA E COUNTER BADGE -->
                 <details class="admin-accordion">
-                    <summary class="admin-accordion-summary">🔑 PIN Personali Giocatori</summary>
+                    <summary class="admin-accordion-summary">Gestione Giocatori, Trend di Forma e Statistiche</summary>
                     <div class="admin-accordion-body">
-                        <p style="font-size:0.84em; color:#475569; margin-top:0;">
-                            Imposta il PIN di accesso per ciascun giocatore (salvato in <code>state.json</code> alla pubblicazione).
-                        </p>
-                        <div id="admin-pins-list"></div>
-                    </div>
-                </details>
-
-                <!-- GESTIONE SALA MINIGIOCHI -->
-                <details class="admin-accordion">
-                    <summary class="admin-accordion-summary">🎮 Gestione Sala Minigiochi</summary>
-                    <div class="admin-accordion-body">
-                    <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
-                        I minigiochi usano automaticamente i giocatori, le foto e i gol reali della Classifica. Qui puoi personalizzare titolo, sottotitolo, portiere parartigori, difficoltà e record.
-                    </p>
                     <div class="input-group">
-                        <input type="text" id="admin-mg-title" placeholder="Titolo Sala Giochi (es. Minigiochi Cuinnuti Ca City)" onchange="updateMinigamesConfigAdmin()">
-                        <input type="text" id="admin-mg-subtitle" placeholder="Sottotitolo descrittivo" onchange="updateMinigamesConfigAdmin()">
-                    </div>
-                    <div class="input-group">
-                        <select id="admin-mg-difficulty" onchange="updateMinigamesConfigAdmin()" style="max-width:220px;">
-                            <option value="easy">Difficoltà Rigori: Facile</option>
-                            <option value="normal">Difficoltà Rigori: Normale</option>
-                            <option value="hard">Difficoltà Rigori: Difficile</option>
+                        <input type="text" id="new-player-name" placeholder="Nome nuovo giocatore">
+                        <select id="new-player-trend">
+                            <option value="neutral">➖ Stabile</option>
+                            <option value="hot">🔥 In striscia positiva</option>
+                            <option value="rising">📈 In crescita</option>
+                            <option value="dip">📉 In calo</option>
+                            <option value="cold">🧊 Freddo</option>
                         </select>
-                        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86em; font-weight:700;">
-                            <input type="checkbox" id="admin-mg-enabled" checked onchange="updateMinigamesConfigAdmin()">
-                            Mostra scheda Minigiochi nel menu
-                        </label>
-                        <button type="button" class="admin-btn danger" onclick="resetLocalMinigameRecords()">Azzera Record Locali</button>
+                        <label class="file-label" for="new-player-photo" style="background: #334155;">📷 Carica Foto</label>
+                        <input type="file" id="new-player-photo" accept="image/*" class="hidden" onchange="updateFileLabel(this)">
+                        <button type="button" onclick="addPlayer()">Aggiungi Giocatore</button>
                     </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="avatar-col">Foto</th>
+                                <th>Giocatore</th>
+                                <th>Trend Forma</th>
+                                <th>Partite giocate</th>
+                                <th>Goal</th>
+                                <th>Assist</th>
+                                <th>Badge</th>
+                                <th>Rimuovi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-body"></tbody>
+                    </table>
                 </div>
                 </details>
-
-                <!-- GESTIONE SONDAGGIO PRESENZE -->
+<!-- GESTIONE FORMAZI0NI (CATEGORIA VIDEO) -->
                 <details class="admin-accordion">
-                    <summary class="admin-accordion-summary">📊 Gestione Sondaggio (Ci sono / Non ci sono)</summary>
+                    <summary class="admin-accordion-summary">Gestione Formazioni</summary>
                     <div class="admin-accordion-body">
-                        <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
-                            Scrivi il titolo del sondaggio e gestisci i due box di voto. I tuoi amici votano con il proprio profilo loggato.
+                    <label style="font-size: 0.85em; font-weight: bold;">Nome della categoria nella barra in alto:</label>
+                    <div class="input-group" style="margin-top: 4px;">
+                        <input type="text" id="custom-cat-name-input" placeholder="Es. Formazioni 1° Giornata / Extra">
+                        <button type="button" onclick="saveCustomCategoryName()">Salva Nome Categoria</button>
+                    </div>
+
+                    <label style="font-size: 0.85em; font-weight: bold;">Titolo sezione Formazioni (Lavagna Tattica):</label>
+                    <div class="input-group" style="margin-top: 4px;">
+                        <input type="text" id="tactical-title-input" placeholder="Es. ⚽ Lavagna Tattica Calcio a 5" onchange="saveTacticalTexts()">
+                        <button type="button" onclick="saveTacticalTexts()">Salva Titolo e Testo</button>
+                    </div>
+                    <label style="font-size: 0.85em; font-weight: bold;">Testo descrittivo sotto il titolo:</label>
+                    <div class="input-group" style="margin-top: 4px;">
+                        <input type="text" id="tactical-subtitle-input" placeholder="Es. Formazioni ufficiali in campo — puoi gestire giocatori, numeri, capitano e posizioni direttamente dal Pannello Amministrazione." onchange="saveTacticalTexts()">
+                    </div>
+
+                    <div class="tactical-pitch-section" style="margin-top:16px; padding-top:14px;">
+                        <h4 style="margin:0 0 6px 0; text-align:left;">2) Gestione Formazioni</h4>
+                        <p style="font-size:0.82em; color:#475569; margin:0 0 12px 0;">
+                            Scegli i giocatori dalla classifica, imposta il numero di maglia e la fascia da capitano (<strong>C</strong>), poi <strong>trascina le figurine con il mouse o il dito</strong> direttamente sul campetto! Le coordinate si salvano in automatico nel browser e in <code>state.json</code>.
                         </p>
-                        <div class="input-group" style="margin-bottom: 8px;">
-                            <input type="text" id="admin-poll-title-input" placeholder="Titolo sondaggio (es. Ci sei per la partita di giovedì?)" onchange="savePollAdmin()">
-                            <button type="button" class="success" onclick="savePollAdmin()">💾 Salva Sondaggio</button>
-                            <button type="button" class="admin-btn danger" onclick="resetPollVotesAdmin()">🗑️ Azzera Voti</button>
-                        </div>
-                        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86em; font-weight:700; margin-bottom:8px;">
-                            <input type="checkbox" id="admin-poll-enabled" checked onchange="savePollAdmin()">
-                            Mostra scheda Sondaggio nel menu
-                        </label>
-                        <div class="admin-poll-boxes-grid">
-                            <div class="admin-poll-box yes">
-                                <label style="display:block; font-size:0.78em; font-weight:900; color:#15803d; margin-bottom:4px;">BOX 1 — PRESENTE</label>
-                                <input type="text" id="admin-poll-yes-label" value="Ci sono" onchange="savePollAdmin()" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:800; margin-bottom:8px;">
-                                <div id="admin-poll-yes-voters" style="font-size:0.84em; color:#334155;"></div>
-                            </div>
-                            <div class="admin-poll-box no">
-                                <label style="display:block; font-size:0.78em; font-weight:900; color:#b91c1c; margin-bottom:4px;">BOX 2 — ASSENTE</label>
-                                <input type="text" id="admin-poll-no-label" value="Non ci sono" onchange="savePollAdmin()" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:800; margin-bottom:8px;">
-                                <div id="admin-poll-no-voters" style="font-size:0.84em; color:#334155;"></div>
-                            </div>
-                        </div>
-                    </div>
-                </details>
 
-                <!-- GESTIONE QUOTE & VOCI PRONOSTICI -->
-                <details class="admin-accordion">
-                    <summary class="admin-accordion-summary">🎯 Gestione Quote & Voci Pronostici</summary>
-                    <div class="admin-accordion-body">
-                    <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
-                        Modifica nomi, quote o aggiungi nuove voci/quote nella categoria Pronostici.
-                    </p>
-                    <div class="input-group">
-                        <select id="admin-new-odd-market" style="max-width:220px;">
-                            <option value="1X2">1 / X / 2 (Esito Partita)</option>
-                            <option value="UNDER_OVER">Under / Over (1.5 - 20.5)</option>
-                            <option value="SCORER">Marcatore</option>
-                            <option value="ASSIST">Assistman</option>
-                            <option value="EXTRA">Special / Extra</option>
-                        </select>
-                        <input type="text" id="admin-new-odd-label" placeholder="Voce (es. Over 12.5 / Cardinale Marcatore)">
-                        <input type="number" id="admin-new-odd-value" step="0.05" min="1.01" max="100" placeholder="Quota (es. 1.85)" style="max-width:130px;">
-                        <button type="button" class="success" onclick="addBettingOddAdmin()">+ Aggiungi Quota</button>
-                        <button type="button" class="admin-btn" onclick="resetDefaultBettingOddsAdmin()">Ripristina Quote Default</button>
+                        <div class="tactical-boards-grid">
+                            <div class="tactical-board-card rosa-board">
+                                <div class="tactical-board-header">
+                                    <span style="color:#f9a8d4;">Squadra Rosa</span>
+                                    <select class="admin-btn" onchange="applyTacticalPreset('rosa', this.value)" style="min-height:28px; font-size:0.72em; padding:2px 6px;">
+                                        <option value="1-2-1">Rombo 1-2-1</option>
+                                        <option value="2-1-2">Modulo 2-1-2</option>
+                                        <option value="1-3-1">Modulo 1-3-1</option>
+                                        <option value="2-2">Quadrato 2-2</option>
+                                    </select>
+                                </div>
+                                <div id="admin-pitch-rosa" class="futsal-pitch">
+                                    <div class="pitch-line-mid"></div>
+                                    <div class="pitch-circle-mid"></div>
+                                    <div class="pitch-box-top"></div>
+                                    <div class="pitch-box-bottom"></div>
+                                </div>
+                                <div style="margin-top:10px;" id="admin-slots-rosa"></div>
+                                <button type="button" class="admin-btn success" onclick="addTacticalSlot('rosa')" style="width:100%; margin-top:4px;">+ Aggiungi giocatore Rosa</button>
+                            </div>
+
+                            <div class="tactical-board-card nera-board">
+                                <div class="tactical-board-header">
+                                    <span style="color:#000000; background:#e2e8f0; padding:2px 8px; border-radius:6px;">Squadra Nera</span>
+                                    <select class="admin-btn" onchange="applyTacticalPreset('nera', this.value)" style="min-height:28px; font-size:0.72em; padding:2px 6px;">
+                                        <option value="1-2-1">Rombo 1-2-1</option>
+                                        <option value="2-1-2">Modulo 2-1-2</option>
+                                        <option value="1-3-1">Modulo 1-3-1</option>
+                                        <option value="2-2">Quadrato 2-2</option>
+                                    </select>
+                                </div>
+                                <div id="admin-pitch-nera" class="futsal-pitch">
+                                    <div class="pitch-line-mid"></div>
+                                    <div class="pitch-circle-mid"></div>
+                                    <div class="pitch-box-top"></div>
+                                    <div class="pitch-box-bottom"></div>
+                                </div>
+                                <div style="margin-top:10px;" id="admin-slots-nera"></div>
+                                <button type="button" class="admin-btn success" onclick="addTacticalSlot('nera')" style="width:100%; margin-top:4px;">+ Aggiungi giocatore Nera</button>
+                            </div>
+                        </div>
                     </div>
-                    <div id="admin-betting-odds-list"></div>
                 </div>
                 </details>
 
@@ -4547,36 +4623,6 @@
                 </div>
                 </details>
 
-                <!-- GESTIONE SCHEDE GIOCATORI + CARTA FIFA -->
-                <details class="admin-accordion">
-                    <summary class="admin-accordion-summary">Gestione Schede Giocatori & Carta FIFA</summary>
-                    <div class="admin-accordion-body">
-                    <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
-                        Caricando una foto dal PC viene salvato solo il nome del file (es. <code>mario.jpg</code>): carica lo stesso file nella cartella del repository su GitHub. In <strong>Partecipanti</strong> il click sulla card apre il <strong>Dettaglio Giocatore</strong> (e il pulsante <em>Carta FIFA</em> alterna la vista FIFA).
-                    </p>
-                    <div class="input-group">
-                        <input type="text" id="new-card-name" placeholder="Nome Cognome">
-                        <input type="text" id="new-card-surname" placeholder="Cognome su FIFA (es. CARDINALE)">
-                        <input type="text" id="new-card-number" placeholder="Numero (es. 10)" style="max-width: 110px;">
-                        <input type="text" id="new-card-role" placeholder="Ruolo (es. Attaccante)">
-                        <input type="number" id="new-card-ovr" placeholder="OVR (es. 84)" min="1" max="99" style="max-width: 100px;">
-                        <input type="number" id="new-card-age" placeholder="Età" min="5" max="99" style="max-width: 90px;">
-                        <select id="new-card-foot">
-                            <option value="Destro">Piede: Destro</option>
-                            <option value="Sinistro">Piede: Sinistro</option>
-                            <option value="Ambidestro">Piede: Ambidestro</option>
-                        </select>
-                        <input type="text" id="new-card-skill" placeholder="Skill (es. Tiro / Dribbling)">
-                        <input type="text" id="new-card-team" placeholder="Soprannome">
-                        <input type="text" id="new-card-bio" placeholder="Descrizione / Note giocatore">
-                        <label class="file-label" for="new-card-photo" style="background: #334155;">Carica foto giocatore 📷</label>
-                        <input type="file" id="new-card-photo" accept="image/*" class="hidden" onchange="updateCardPhotoLabel(this)">
-                        <button type="button" class="success" onclick="addPlayerCard()">+ Aggiungi Membro</button>
-                    </div>
-                    <div id="admin-profiles-list"></div>
-                </div>
-                </details>
-
                 <!-- GESTIONE PAGELLE (2 BOX MODIFICABILI ROSA & NERA) -->
                 <details class="admin-accordion">
                     <summary class="admin-accordion-summary">Gestione Pagelle (Squadra Rosa & Nera)</summary>
@@ -4639,133 +4685,101 @@
                     </div>
                 </details>
 
-                <!-- GESTIONE FORMAZI0NI (CATEGORIA VIDEO) -->
+                <!-- GESTIONE SONDAGGIO PRESENZE -->
                 <details class="admin-accordion">
-                    <summary class="admin-accordion-summary">Gestione Formazioni</summary>
+                    <summary class="admin-accordion-summary">📊 Gestione Sondaggio (Ci sono / Non ci sono)</summary>
                     <div class="admin-accordion-body">
-                    <label style="font-size: 0.85em; font-weight: bold;">Nome della categoria nella barra in alto:</label>
-                    <div class="input-group" style="margin-top: 4px;">
-                        <input type="text" id="custom-cat-name-input" placeholder="Es. Formazioni 1° Giornata / Extra">
-                        <button type="button" onclick="saveCustomCategoryName()">Salva Nome Categoria</button>
-                    </div>
-
-                    <label style="font-size: 0.85em; font-weight: bold;">Titolo sezione Formazioni (Lavagna Tattica):</label>
-                    <div class="input-group" style="margin-top: 4px;">
-                        <input type="text" id="tactical-title-input" placeholder="Es. ⚽ Lavagna Tattica Calcio a 5" onchange="saveTacticalTexts()">
-                        <button type="button" onclick="saveTacticalTexts()">Salva Titolo e Testo</button>
-                    </div>
-                    <label style="font-size: 0.85em; font-weight: bold;">Testo descrittivo sotto il titolo:</label>
-                    <div class="input-group" style="margin-top: 4px;">
-                        <input type="text" id="tactical-subtitle-input" placeholder="Es. Formazioni ufficiali in campo — puoi gestire giocatori, numeri, capitano e posizioni direttamente dal Pannello Amministrazione." onchange="saveTacticalTexts()">
-                    </div>
-
-                    <div class="tactical-pitch-section" style="margin-top:16px; padding-top:14px;">
-                        <h4 style="margin:0 0 6px 0; text-align:left;">🧩 Editor Lavagna Tattica (Trascina i giocatori sul campetto)</h4>
-                        <p style="font-size:0.82em; color:#475569; margin:0 0 12px 0;">
-                            Scegli i giocatori dalla classifica, imposta il numero di maglia e la fascia da capitano (<strong>C</strong>), poi <strong>trascina le figurine con il mouse o il dito</strong> direttamente sul campetto! Le coordinate si salvano in automatico nel browser e in <code>state.json</code>.
+                        <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
+                            Scrivi il titolo del sondaggio e gestisci i due box di voto. I tuoi amici votano con il proprio profilo loggato.
                         </p>
-
-                        <div class="tactical-boards-grid">
-                            <div class="tactical-board-card rosa-board">
-                                <div class="tactical-board-header">
-                                    <span style="color:#f9a8d4;">Squadra Rosa</span>
-                                    <select class="admin-btn" onchange="applyTacticalPreset('rosa', this.value)" style="min-height:28px; font-size:0.72em; padding:2px 6px;">
-                                        <option value="1-2-1">Rombo 1-2-1</option>
-                                        <option value="2-1-2">Modulo 2-1-2</option>
-                                        <option value="1-3-1">Modulo 1-3-1</option>
-                                        <option value="2-2">Quadrato 2-2</option>
-                                    </select>
-                                </div>
-                                <div id="admin-pitch-rosa" class="futsal-pitch">
-                                    <div class="pitch-line-mid"></div>
-                                    <div class="pitch-circle-mid"></div>
-                                    <div class="pitch-box-top"></div>
-                                    <div class="pitch-box-bottom"></div>
-                                </div>
-                                <div style="margin-top:10px;" id="admin-slots-rosa"></div>
-                                <button type="button" class="admin-btn success" onclick="addTacticalSlot('rosa')" style="width:100%; margin-top:4px;">+ Aggiungi giocatore Rosa</button>
+                        <div class="input-group" style="margin-bottom: 8px;">
+                            <input type="text" id="admin-poll-title-input" placeholder="Titolo sondaggio (es. Ci sei per la partita di giovedì?)" onchange="savePollAdmin()">
+                            <button type="button" class="success" onclick="savePollAdmin()">💾 Salva Sondaggio</button>
+                            <button type="button" class="admin-btn danger" onclick="resetPollVotesAdmin()">🗑️ Azzera Voti</button>
+                        </div>
+                        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86em; font-weight:700; margin-bottom:8px;">
+                            <input type="checkbox" id="admin-poll-enabled" checked onchange="savePollAdmin()">
+                            Mostra scheda Sondaggio nel menu
+                        </label>
+                        <div class="admin-poll-boxes-grid">
+                            <div class="admin-poll-box yes">
+                                <label style="display:block; font-size:0.78em; font-weight:900; color:#15803d; margin-bottom:4px;">BOX 1 — PRESENTE</label>
+                                <input type="text" id="admin-poll-yes-label" value="Ci sono" onchange="savePollAdmin()" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:800; margin-bottom:8px;">
+                                <div id="admin-poll-yes-voters" style="font-size:0.84em; color:#334155;"></div>
                             </div>
-
-                            <div class="tactical-board-card nera-board">
-                                <div class="tactical-board-header">
-                                    <span style="color:#000000; background:#e2e8f0; padding:2px 8px; border-radius:6px;">Squadra Nera</span>
-                                    <select class="admin-btn" onchange="applyTacticalPreset('nera', this.value)" style="min-height:28px; font-size:0.72em; padding:2px 6px;">
-                                        <option value="1-2-1">Rombo 1-2-1</option>
-                                        <option value="2-1-2">Modulo 2-1-2</option>
-                                        <option value="1-3-1">Modulo 1-3-1</option>
-                                        <option value="2-2">Quadrato 2-2</option>
-                                    </select>
-                                </div>
-                                <div id="admin-pitch-nera" class="futsal-pitch">
-                                    <div class="pitch-line-mid"></div>
-                                    <div class="pitch-circle-mid"></div>
-                                    <div class="pitch-box-top"></div>
-                                    <div class="pitch-box-bottom"></div>
-                                </div>
-                                <div style="margin-top:10px;" id="admin-slots-nera"></div>
-                                <button type="button" class="admin-btn success" onclick="addTacticalSlot('nera')" style="width:100%; margin-top:4px;">+ Aggiungi giocatore Nera</button>
+                            <div class="admin-poll-box no">
+                                <label style="display:block; font-size:0.78em; font-weight:900; color:#b91c1c; margin-bottom:4px;">BOX 2 — ASSENTE</label>
+                                <input type="text" id="admin-poll-no-label" value="Non ci sono" onchange="savePollAdmin()" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:800; margin-bottom:8px;">
+                                <div id="admin-poll-no-voters" style="font-size:0.84em; color:#334155;"></div>
                             </div>
                         </div>
                     </div>
-                </div>
                 </details>
 
-                <!-- LOGO PERSONALIZZATO -->
+                <!-- GESTIONE PIN PERSONALI GIOCATORI -->
                 <details class="admin-accordion">
-                    <summary class="admin-accordion-summary">Logo in Alto a Sinistra</summary>
+                    <summary class="admin-accordion-summary">🔑 PIN Personali Giocatori</summary>
                     <div class="admin-accordion-body">
-                    <div class="bg-preview-box">
-                        <div id="logo-thumb" class="bg-thumb">⚽</div>
-                        <label class="file-label" for="logo-image-input" style="background: #334155;">📷 Carica Logo</label>
-                        <input type="file" id="logo-image-input" accept="image/*" class="hidden" onchange="changeLogoImage(this)">
-                        <button type="button" class="admin-btn danger" onclick="resetLogoImage()">Rimuovi Logo</button>
+                        <p style="font-size:0.84em; color:#475569; margin-top:0;">
+                            Imposta il PIN di accesso per ciascun giocatore (salvato in <code>state.json</code> alla pubblicazione).
+                        </p>
+                        <div id="admin-pins-list"></div>
                     </div>
-                </div>
                 </details>
 
-                <!-- FONT E DIMENSIONE TESTO -->
+                <!-- GESTIONE SCHEDE GIOCATORI + CARTA FIFA -->
                 <details class="admin-accordion">
-                    <summary class="admin-accordion-summary">Font e Dimensione Testo</summary>
+                    <summary class="admin-accordion-summary">Gestione Schede Giocatori & Carta FIFA</summary>
                     <div class="admin-accordion-body">
-                    <div class="font-controls">
-                        <label for="font-family-select" style="font-size: 0.9em; font-weight: bold;">Font:</label>
-                        <select id="font-family-select" onchange="changeFontFamily(this.value)">
-                            <option value='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'>Sans Pulito (Predefinito)</option>
-                            <option value='"Trebuchet MS", "Segoe UI", sans-serif'>Sportivo / Bold</option>
-                            <option value='Verdana, Geneva, sans-serif'>Largo / Leggibile</option>
-                            <option value='Georgia, "Times New Roman", serif'>Classico / Editoriale</option>
-                            <option value='"Courier New", Courier, monospace'>Tabellare / Monospace</option>
+                    <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
+                        Caricando una foto dal PC viene salvato solo il nome del file (es. <code>mario.jpg</code>): carica lo stesso file nella cartella del repository su GitHub. In <strong>Partecipanti</strong> il click sulla card apre il <strong>Dettaglio Giocatore</strong> (e il pulsante <em>Carta FIFA</em> alterna la vista FIFA).
+                    </p>
+                    <div class="input-group">
+                        <input type="text" id="new-card-name" placeholder="Nome Cognome">
+                        <input type="text" id="new-card-surname" placeholder="Cognome su FIFA (es. CARDINALE)">
+                        <input type="text" id="new-card-number" placeholder="Numero (es. 10)" style="max-width: 110px;">
+                        <input type="text" id="new-card-role" placeholder="Ruolo (es. Attaccante)">
+                        <input type="number" id="new-card-ovr" placeholder="OVR (es. 84)" min="1" max="99" style="max-width: 100px;">
+                        <input type="number" id="new-card-age" placeholder="Età" min="5" max="99" style="max-width: 90px;">
+                        <select id="new-card-foot">
+                            <option value="Destro">Piede: Destro</option>
+                            <option value="Sinistro">Piede: Sinistro</option>
+                            <option value="Ambidestro">Piede: Ambidestro</option>
                         </select>
-
-                        <div class="font-size-group">
-                            <label for="font-size-range" style="font-size: 0.9em; font-weight: bold;">Dimensione:</label>
-                            <input type="range" id="font-size-range" min="14" max="20" step="1" value="16" oninput="changeFontSize(this.value)">
-                            <span id="font-size-label" style="font-weight: bold; min-width: 42px;">16px</span>
-                        </div>
-
-                        <button type="button" class="admin-btn" onclick="resetFontSettings()">Ripristina</button>
+                        <input type="text" id="new-card-skill" placeholder="Skill (es. Tiro / Dribbling)">
+                        <input type="text" id="new-card-team" placeholder="Soprannome">
+                        <input type="text" id="new-card-bio" placeholder="Descrizione / Note giocatore">
+                        <label class="file-label" for="new-card-photo" style="background: #334155;">Carica foto giocatore 📷</label>
+                        <input type="file" id="new-card-photo" accept="image/*" class="hidden" onchange="updateCardPhotoLabel(this)">
+                        <button type="button" class="success" onclick="addPlayerCard()">+ Aggiungi Membro</button>
                     </div>
+                    <div id="admin-profiles-list"></div>
                 </div>
                 </details>
 
-                <!-- SFONDO PAGINA -->
+                <!-- GESTIONE SALA MINIGIOCHI -->
                 <details class="admin-accordion">
-                    <summary class="admin-accordion-summary">Sfondo Pagina Personalizzato</summary>
+                    <summary class="admin-accordion-summary">🎮 Gestione Sala Minigiochi</summary>
                     <div class="admin-accordion-body">
-                    <div class="bg-preview-box">
-                        <div id="bg-thumb" class="bg-thumb">Default</div>
-                        <label class="file-label" for="bg-image-input" style="background: #334155;">📷 Carica Sfondo</label>
-                        <input type="file" id="bg-image-input" accept="image/*" class="hidden" onchange="changeBackgroundImage(this)">
-                        <button type="button" class="admin-btn danger" onclick="resetBackgroundImage()">Ripristina Sfondo</button>
+                    <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
+                        I minigiochi usano automaticamente i giocatori, le foto e i gol reali della Classifica. Qui puoi personalizzare titolo, sottotitolo, portiere parartigori, difficoltà e record.
+                    </p>
+                    <div class="input-group">
+                        <input type="text" id="admin-mg-title" placeholder="Titolo Sala Giochi (es. Minigiochi Cuinnuti Ca City)" onchange="updateMinigamesConfigAdmin()">
+                        <input type="text" id="admin-mg-subtitle" placeholder="Sottotitolo descrittivo" onchange="updateMinigamesConfigAdmin()">
                     </div>
-                </div>
-                </details>
-
-                <!-- GESTIONE FOTO E NOMI DEI 5 BADGE -->
-                <details class="admin-accordion">
-                    <summary class="admin-accordion-summary">Gestione Badge</summary>
-                    <div class="admin-accordion-body">
-                    <div id="badge-config-grid" class="badge-config-grid"></div>
+                    <div class="input-group">
+                        <select id="admin-mg-difficulty" onchange="updateMinigamesConfigAdmin()" style="max-width:220px;">
+                            <option value="easy">Difficoltà Rigori: Facile</option>
+                            <option value="normal">Difficoltà Rigori: Normale</option>
+                            <option value="hard">Difficoltà Rigori: Difficile</option>
+                        </select>
+                        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.86em; font-weight:700;">
+                            <input type="checkbox" id="admin-mg-enabled" checked onchange="updateMinigamesConfigAdmin()">
+                            Mostra scheda Minigiochi nel menu
+                        </label>
+                        <button type="button" class="admin-btn danger" onclick="resetLocalMinigameRecords()">Azzera Record Locali</button>
+                    </div>
                 </div>
                 </details>
 
@@ -4796,42 +4810,66 @@
                 </div>
                 </details>
 
-                <!-- GESTIONE GIOCATORI, TREND DI FORMA E COUNTER BADGE -->
+                <!-- LOGO PERSONALIZZATO -->
                 <details class="admin-accordion">
-                    <summary class="admin-accordion-summary">Gestione Giocatori, Trend di Forma e Statistiche</summary>
+                    <summary class="admin-accordion-summary">Logo in Alto a Sinistra</summary>
                     <div class="admin-accordion-body">
-                    <div class="input-group">
-                        <input type="text" id="new-player-name" placeholder="Nome nuovo giocatore">
-                        <select id="new-player-trend">
-                            <option value="neutral">➖ Stabile</option>
-                            <option value="hot">🔥 In striscia positiva</option>
-                            <option value="rising">📈 In crescita</option>
-                            <option value="dip">📉 In calo</option>
-                            <option value="cold">🧊 Freddo</option>
-                        </select>
-                        <label class="file-label" for="new-player-photo" style="background: #334155;">📷 Carica Foto</label>
-                        <input type="file" id="new-player-photo" accept="image/*" class="hidden" onchange="updateFileLabel(this)">
-                        <button type="button" onclick="addPlayer()">Aggiungi Giocatore</button>
+                    <div class="bg-preview-box">
+                        <div id="logo-thumb" class="bg-thumb">⚽</div>
+                        <label class="file-label" for="logo-image-input" style="background: #334155;">📷 Carica Logo</label>
+                        <input type="file" id="logo-image-input" accept="image/*" class="hidden" onchange="changeLogoImage(this)">
+                        <button type="button" class="admin-btn danger" onclick="resetLogoImage()">Rimuovi Logo</button>
                     </div>
-
-                    <table>
-                        <thead>
-                            <tr>
-                                <th class="avatar-col">Foto</th>
-                                <th>Giocatore</th>
-                                <th>Trend Forma</th>
-                                <th>Partite giocate</th>
-                                <th>Goal</th>
-                                <th>Assist</th>
-                                <th>Badge</th>
-                                <th>Rimuovi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-body"></tbody>
-                    </table>
                 </div>
                 </details>
-            </div>
+
+                <!-- SFONDO PAGINA -->
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">Sfondo Pagina Personalizzato</summary>
+                    <div class="admin-accordion-body">
+                    <div class="bg-preview-box">
+                        <div id="bg-thumb" class="bg-thumb">Default</div>
+                        <label class="file-label" for="bg-image-input" style="background: #334155;">📷 Carica Sfondo</label>
+                        <input type="file" id="bg-image-input" accept="image/*" class="hidden" onchange="changeBackgroundImage(this)">
+                        <button type="button" class="admin-btn danger" onclick="resetBackgroundImage()">Ripristina Sfondo</button>
+                    </div>
+                </div>
+                </details>
+
+                <!-- GESTIONE FOTO E NOMI DEI 5 BADGE -->
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">Gestione Badge</summary>
+                    <div class="admin-accordion-body">
+                    <div id="badge-config-grid" class="badge-config-grid"></div>
+                </div>
+                </details>
+
+                <!-- FONT E DIMENSIONE TESTO -->
+                <details class="admin-accordion">
+                    <summary class="admin-accordion-summary">Font e Dimensione Testo</summary>
+                    <div class="admin-accordion-body">
+                    <div class="font-controls">
+                        <label for="font-family-select" style="font-size: 0.9em; font-weight: bold;">Font:</label>
+                        <select id="font-family-select" onchange="changeFontFamily(this.value)">
+                            <option value='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'>Sans Pulito (Predefinito)</option>
+                            <option value='"Trebuchet MS", "Segoe UI", sans-serif'>Sportivo / Bold</option>
+                            <option value='Verdana, Geneva, sans-serif'>Largo / Leggibile</option>
+                            <option value='Georgia, "Times New Roman", serif'>Classico / Editoriale</option>
+                            <option value='"Courier New", Courier, monospace'>Tabellare / Monospace</option>
+                        </select>
+
+                        <div class="font-size-group">
+                            <label for="font-size-range" style="font-size: 0.9em; font-weight: bold;">Dimensione:</label>
+                            <input type="range" id="font-size-range" min="14" max="20" step="1" value="16" oninput="changeFontSize(this.value)">
+                            <span id="font-size-label" style="font-weight: bold; min-width: 42px;">16px</span>
+                        </div>
+
+                        <button type="button" class="admin-btn" onclick="resetFontSettings()">Ripristina</button>
+                    </div>
+                </div>
+                </details>
+
+                            </div>
         </div>
     </div>
 
@@ -10545,6 +10583,143 @@
         console.warn("Errore listener realtime Firebase:", error);
       });
     </script>
+
+
+<script id="lega-fixed-upgrades-js">
+  // 1) UPLOAD AUTOMATICO IMMAGINI SU GITHUB
+  window.uploadImageToGitHub = async function(file, folder = 'images') {
+    const cfg = (typeof getGithubConfig === 'function') ? getGithubConfig() : null;
+    if (!cfg || !cfg.token) {
+      console.warn('Token GitHub non configurato: upload automatico saltato.');
+      return null;
+    }
+    const owner = cfg.owner || 'legacuinnuticacity';
+    const repo = cfg.repo || 'legacuinnuticacity';
+    const branch = cfg.branch || 'main';
+    const base64Content = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+    const cleanName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const path = folder + '/' + cleanName;
+    const apiUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + path;
+    let sha = null;
+    try {
+      const checkRes = await fetch(apiUrl + '?ref=' + branch, {
+        headers: { Authorization: 'token ' + cfg.token }
+      });
+      if (checkRes.ok) {
+        const existingData = await checkRes.json();
+        sha = existingData.sha;
+      }
+    } catch (e) {}
+    const body = {
+      message: 'Upload automatico immagine ' + cleanName + ' da Pannello Admin',
+      content: base64Content,
+      branch: branch
+    };
+    if (sha) body.sha = sha;
+    const uploadRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers: {
+        Authorization: 'token ' + cfg.token,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body)
+    });
+    if (!uploadRes.ok) {
+      const err = await uploadRes.json().catch(() => ({}));
+      throw new Error(err.message || 'Errore upload immagine su GitHub');
+    }
+    return path;
+  };
+
+  // Intercetta automaticamente tutti gli input file immagine nel pannello admin
+  document.addEventListener('change', async function(ev) {
+    const input = ev.target;
+    if (!input || input.tagName !== 'INPUT' || input.type !== 'file') return;
+    if (!input.closest('#admin-content')) return;
+    const file = input.files && input.files[0];
+    if (!file || !file.type.startsWith('image/')) return;
+    try {
+      const uploadedPath = await window.uploadImageToGitHub(file, 'images');
+      if (uploadedPath) {
+        console.log('Immagine caricata automaticamente su GitHub:', uploadedPath);
+        if (typeof showToast === 'function') {
+          showToast('✅ Immagine caricata su GitHub: ' + uploadedPath);
+        }
+      }
+    } catch (err) {
+      console.warn('Errore upload automatico GitHub:', err);
+    }
+  });
+
+  // 2) ALLINEAMENTO AUTOMATICO FORMAZIONI (DISTANZE FISSE 1-2-1)
+  window.autoAlignFormations = function() {
+    const fixedSlots = [
+      { left: 50, top: 84 }, // Portiere
+      { left: 26, top: 60 }, // Difensore SX
+      { left: 74, top: 60 }, // Difensore DX
+      { left: 50, top: 38 }, // Centrale / Laterale
+      { left: 50, top: 16 }  // Pivot
+    ];
+    ['admin-pitch-rosa', 'admin-pitch-nera'].forEach(pitchId => {
+      const pitch = document.getElementById(pitchId);
+      if (!pitch) return;
+      const nodes = pitch.querySelectorAll('.pitch-player, .player-token, .pitch-node');
+      nodes.forEach((node, idx) => {
+        const slot = fixedSlots[idx % fixedSlots.length];
+        node.style.position = 'absolute';
+        node.style.left = slot.left + '%';
+        node.style.top = slot.top + '%';
+        node.style.transform = 'translate(-50%, -50%)';
+      });
+    });
+    if (typeof showToast === 'function') {
+      showToast('📐 Formazioni allineate automaticamente (modulo 1-2-1)!');
+    }
+  };
+
+  // 3) MODALITÀ OSPITE (SOLO LETTURA)
+  window.enterAsGuest = function() {
+    try {
+      sessionStorage.setItem('legaGuestMode', '1');
+      localStorage.setItem('legaGuestMode', '1');
+    } catch (e) {}
+    document.body.classList.add('guest-mode');
+    const authScreen = document.getElementById('auth-screen');
+    if (authScreen) {
+      authScreen.classList.add('hidden');
+      authScreen.style.display = 'none';
+    }
+    const appShell = document.getElementById('app-shell') || document.querySelector('.container');
+    if (appShell) appShell.classList.remove('hidden');
+  };
+
+  window.exitGuestMode = function() {
+    try {
+      sessionStorage.removeItem('legaGuestMode');
+      localStorage.removeItem('legaGuestMode');
+    } catch (e) {}
+    document.body.classList.remove('guest-mode');
+    const authScreen = document.getElementById('auth-screen');
+    if (authScreen) {
+      authScreen.classList.remove('hidden');
+      authScreen.style.display = '';
+    }
+  };
+
+  // Ripristina automaticamente modalità ospite se già attiva
+  window.addEventListener('DOMContentLoaded', function() {
+    try {
+      if (sessionStorage.getItem('legaGuestMode') === '1' || localStorage.getItem('legaGuestMode') === '1') {
+        window.enterAsGuest();
+      }
+    } catch (e) {}
+  });
+</script>
 
 </body>
 </html>

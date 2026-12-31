@@ -2955,16 +2955,21 @@
         /* =========================================================
            PULSANTI DI CONDIVISIONE (WHATSAPP / SOCIAL / LINK)
            ========================================================= */
+        .section-header-share-row,
         .section-er-share-row {
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            text-align: center;
+            gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
+        .section-header-share-row h2,
         .section-er-share-row h2 {
             margin: 0;
+            text-align: center;
         }
         .share-section-btn {
             background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
@@ -4480,6 +4485,30 @@
                     </div>
                     <textarea id="json-preview-textarea" class="json-textarea" readonly></textarea>
                 </div>
+
+                <!-- INVIO NOTIFICHE PUSH (ONESIGNAL) -->
+                <details class="admin-accordion" open>
+                    <summary class="admin-accordion-summary">🔔 Invia Notifiche Push a Tutti (OneSignal)</summary>
+                    <div class="admin-accordion-body">
+                        <p style="font-size: 0.84em; color: #475569; margin-top: 0;">
+                            Invia una notifica push istantanea a tutti gli utenti iscritti all'app tramite <strong>OneSignal</strong>. La <strong>REST API Key</strong> viene salvata solo in questo browser (<code>localStorage</code>) e <strong>non</strong> viene mai inclusa in <code>state.json</code>.
+                        </p>
+                        <div class="input-group" style="margin-bottom: 8px;">
+                            <input type="text" id="os-app-id" placeholder="OneSignal App ID" value="0aca713b-1d8d-40c0-810f-be5eec05c032">
+                            <input type="password" id="os-rest-key" placeholder="OneSignal REST API Key (salvata solo qui)">
+                        </div>
+                        <div class="input-group" style="flex-direction: column; gap: 8px; margin-bottom: 10px;">
+                            <input type="text" id="os-notif-title" placeholder="Titolo notifica (es. ⚽ Nuova Partita!)" style="width: 100%; box-sizing: border-box;">
+                            <textarea id="os-notif-msg" rows="3" placeholder="Scrivi il messaggio da inviare a tutti i partecipanti..." style="width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.92em; resize: vertical;"></textarea>
+                            <input type="text" id="os-notif-url" placeholder="Link opzionale all'apertura (default: pagina attuale)" style="width: 100%; box-sizing: border-box;">
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                            <button type="button" class="success" id="os-send-btn" onclick="sendOneSignalPush()">📣 Invia Notifica a Tutti</button>
+                            <button type="button" class="admin-btn" onclick="saveOneSignalConfig()">💾 Salva API Key</button>
+                        </div>
+                        <div id="os-feedback" class="sync-feedback" style="margin-top: 8px;"></div>
+                    </div>
+                </details>
 
                 <!-- PUBBLICAZIONE AUTOMATICA SU GITHUB (state.json) -->
                 <details class="admin-accordion" open>
@@ -10809,6 +10838,120 @@
       }
     } catch (e) {}
   });
+</script>
+
+
+<script id="onesignal-admin-push-js">
+  const OS_CFG_KEY = 'legaOneSignalAdminCfg_v1';
+
+  function loadOneSignalAdminConfig() {
+    try {
+      const raw = localStorage.getItem(OS_CFG_KEY);
+      if (!raw) return;
+      const cfg = JSON.parse(raw);
+      const appEl = document.getElementById('os-app-id');
+      const keyEl = document.getElementById('os-rest-key');
+      if (appEl && cfg.appId) appEl.value = cfg.appId;
+      if (keyEl && cfg.restKey) keyEl.value = cfg.restKey;
+    } catch (e) {}
+  }
+
+  function saveOneSignalConfig(silent = false) {
+    const appId = (document.getElementById('os-app-id')?.value || '').trim();
+    const restKey = (document.getElementById('os-rest-key')?.value || '').trim();
+    const fb = document.getElementById('os-feedback');
+    try {
+      localStorage.setItem(OS_CFG_KEY, JSON.stringify({ appId, restKey }));
+      if (!silent && fb) {
+        fb.style.color = '#15803d';
+        fb.textContent = '✅ Configurazione OneSignal salvata in questo browser.';
+      }
+    } catch (e) {
+      if (!silent && fb) {
+        fb.style.color = '#b91c1c';
+        fb.textContent = '❌ Impossibile salvare in localStorage.';
+      }
+    }
+  }
+
+  async function sendOneSignalPush() {
+    const appId = (document.getElementById('os-app-id')?.value || '0aca713b-1d8d-40c0-810f-be5eec05c032').trim();
+    const restKey = (document.getElementById('os-rest-key')?.value || '').trim();
+    const title = (document.getElementById('os-notif-title')?.value || '').trim();
+    const message = (document.getElementById('os-notif-msg')?.value || '').trim();
+    const url = (document.getElementById('os-notif-url')?.value || (window.location.origin + window.location.pathname)).trim();
+    const fb = document.getElementById('os-feedback');
+    const btn = document.getElementById('os-send-btn');
+
+    if (!appId) {
+      if (fb) { fb.style.color = '#b91c1c'; fb.textContent = '❌ Inserisci l'App ID di OneSignal.'; }
+      return;
+    }
+    if (!restKey) {
+      if (fb) { fb.style.color = '#b91c1c'; fb.textContent = '❌ Inserisci la REST API Key di OneSignal per inviare le notifiche.'; }
+      return;
+    }
+    if (!message) {
+      if (fb) { fb.style.color = '#b91c1c'; fb.textContent = '❌ Scrivi il testo del messaggio della notifica.'; }
+      return;
+    }
+
+    saveOneSignalConfig(true);
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Invio in corso...'; }
+    if (fb) { fb.style.color = '#475569'; fb.textContent = 'Invio notifica tramite OneSignal...'; }
+
+    const payload = {
+      app_id: appId,
+      included_segments: ['All'],
+      contents: { it: message, en: message },
+      url: url
+    };
+    if (title) {
+      payload.headings = { it: title, en: title };
+    }
+
+    try {
+      const authHeader = restKey.startsWith('Key ') || restKey.startsWith('Basic ')
+        ? restKey
+        : (restKey.startsWith('os_v2_') ? 'Key ' + restKey : 'Basic ' + restKey);
+
+      const res = await fetch('https://api.onesignal.com/notifications', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Authorization': authHeader
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const errMsg = (data.errors && (Array.isArray(data.errors) ? data.errors.join(', ') : JSON.stringify(data.errors))) || ('Errore HTTP ' + res.status);
+        throw new Error(errMsg);
+      }
+
+      const recipients = typeof data.recipients === 'number' ? data.recipients : null;
+      if (fb) {
+        fb.style.color = '#15803d';
+        fb.textContent = recipients !== null
+          ? `✅ Notifica inviata con successo! (Destinatari raggiunti: ${recipients})`
+          : '✅ Notifica inviata con successo a tutti gli iscritti!';
+      }
+      const titleEl = document.getElementById('os-notif-title');
+      const msgEl = document.getElementById('os-notif-msg');
+      if (titleEl) titleEl.value = '';
+      if (msgEl) msgEl.value = '';
+    } catch (err) {
+      if (fb) {
+        fb.style.color = '#b91c1c';
+        fb.textContent = '❌ Errore invio OneSignal: ' + (err.message || err);
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '📣 Invia Notifica a Tutti'; }
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', loadOneSignalAdminConfig);
 </script>
 
 </body>

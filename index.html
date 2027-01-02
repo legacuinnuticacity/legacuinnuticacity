@@ -3919,12 +3919,13 @@
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-   OneSignal.init({
-  appId: "0aca713b-1d8d-40c0-810f-be5eec05c032",
-  serviceWorkerParam: { scope: "/legacuinnuticacity/" },
-  serviceWorkerPath: "/legacuinnuticacity/OneSignalSDKWorker.js",
+OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({
+    appId: "0aca713b-1d8d-40c0-810f-be5eec05c032",
+    serviceWorkerParam: { scope: "/legacuinnuticacity/" },
+    serviceWorkerPath: "/legacuinnuticacity/OneSignalSDKWorker.js",
   });
+});
 </script>
 </head>
 <body>

@@ -1,3 +1,4 @@
+importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 const CACHE_NAME = 'lega-cuinnuti-pwa-v2026-12-26-2';
 const ASSETS_TO_CACHE = [
   './',
